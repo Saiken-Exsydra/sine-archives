@@ -42,13 +42,9 @@
   },
   "affiliations": [
     {
-      "institution": "house-engelmeyer",
+      "institution": "ardeatan-von-engelmeyer-lineage",
       "kind": "blood-lineage",
-      "primary": true,
-      "branch": {
-        "en": "Estranged expatriate branch",
-        "pt-BR": "Ramo expatriado, separado da linha principal"
-      }
+      "primary": true
     },
     {
       "institution": "apocachynthion",

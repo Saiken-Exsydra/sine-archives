@@ -2,7 +2,7 @@
 
 **LEONARD VON-ENGELMEYER**
 
-Registered Practitioner · Stylus · Mark 4 · Thermodynamic Anchor (Confirmed) · Expatriate Branch, House Engelmeyer · Apocachynthion Senior Instructor  
+Registered Practitioner · Stylus · Mark 4 · Thermodynamic Anchor (Confirmed) · Ardeatan von-Engelmeyer Noble Lineage · Apocachynthion Senior Instructor  
 Filed by: Apocachynthion, Central Registry — intake completed c. 1111 · Stylus elevation recorded c. 1117 · Mark 4 current · file active
 
 *"Most practitioners impose their will upon the world like a hammer. Master von-Engelmeyer imposes it like a hearth. I have stood next to him when he demonstrates what he calls the 'Kalorian Nova.' The air does not just burn. It forgets that it was ever permitted to be cold. He does this without raising his voice, without breaking his sentence, and with an empathy that makes the raw violence of the mathematics almost gentle."* — Senior Assessor Vel'omis, Central Academy, private notation appended to the Imperial Year 1124 instructional review.
@@ -21,7 +21,7 @@ Filed by: Apocachynthion, Central Registry — intake completed c. 1111 · Stylu
 | **Registry Status** | Registered — asylum intake c. Imperial Year 1111; Sealed instructional file current |
 | **Rank** | Stylus (Thermodynamic Anchor) |
 | **Designation** | STASE-SURVIVOR (Restricted Classification) |
-| **House** | House Engelmeyer (Imperial lineage; western band origin. His branch is expatriate and formally estranged from the main line) |
+| **House** | Ardeatan von-Engelmeyer aristocratic lineage; common ancestry with Imperial House Engelmeyer, independent of its recognized branches and succession |
 | **Residence** | Kalt'sen, Central Region (Apocachynthion Academy Quarters) |
 | **Occupation** | Senior Instructor of Kinetic and Thermodynamic Redactory |
 | **Anomalous Companion** | One (1) SOE (Traversal-Independent Entity), housed in an Ardeatan mechanical avian construct. Designation: *Kerz*. |
@@ -58,11 +58,11 @@ Filed by: Apocachynthion, Central Registry — intake completed c. 1111 · Stylu
 
 ## II. LINEAGE AND THE ARDEATAN EXILE
 
-House Engelmeyer held foundry jurisdictions across the old kingdom and western industrial corridors before the Great Cisma divided the family. Leonard's grandfather belonged to a southern-aligned furnace line related to the Voren branch through two marriages. He left the western corridor during the late 1030s, before the destruction of the Voren Works in Year 1043, and entered the communities that would join the Ardeatan federation in Year 1058.
+House Engelmeyer held mineral and foundry jurisdictions across the old kingdom before the Great Cisma divided the family. Leonard's grandfather belonged to a southern-aligned furnace line related to the Voren branch through two marriages. He left the western corridor in the late 1030s, before the destruction of the Voren Works in Year 1043, and entered established eastern kingdoms whose later wars, alliances, and consolidation produced the Ardeatan federation in Year 1058.
 
 This distinction matters. Leonard descends from the broader Engelmeyer migration into Ardeatus. He is not descended from one of the forty-three people scarred inside the Works lattice and is not part of the direct hereditary sequence that later produced Re'lha and Le'nore.
 
-His family adopted the Ardeatan *von-* particle and established itself in the western frontier city of Eraveth. Leonard's grandfather also carried copies of Engelmeyer furnace shipment records east into Ardeatus. One damaged route ledger passed into Leonard's effects and returned west with him to Synus c. Imperial Year 1111. It proves that the Voren Works' south casting channel had been modified before the catastrophe. The Apocachynthion archived the document with Leonard's asylum material and never joined it to later Drevholt assessments.
+His family received hereditary noble recognition in the eastern societies into which it integrated, adopted the Ardeatan *von-* particle, and established itself in the western frontier city of Eraveth. The von-Engelmeyers developed substantial industrial and political influence without ruling the federation. Leonard's grandfather carried copies of Engelmeyer furnace shipment records east. One damaged route ledger passed into Leonard's effects and returned west with him to Synus c. Imperial Year 1111. It establishes that the Voren Works' south casting channel had been modified before the catastrophe, but not what initiated the disaster. The Apocachynthion archived the document with Leonard's asylum material and never joined it to later Drevholt assessments.
 
 Leonard’s parents were highly visible figures in Eraveth. His mother, **Elara ker-Vane**, was a brilliant material scientist at the Forge Academy of Kovansk, researching thermal thresholds in BrightCrystal stress fractures. His father, **Kaelen von-Engelmeyer**, was a fiercely vocal Ardeatan politician who built his career fighting the encroachment of imperial corporatism. Specifically, Kaelen successfully blocked an Evanote-backed extension of the public Imperial Arterial Railway into Eraveth’s sovereign logistics network, arguing that a nominally public corridor built around SiNE standards was a prelude to corporate subjugation.
 

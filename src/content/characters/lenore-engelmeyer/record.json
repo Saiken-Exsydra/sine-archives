@@ -34,7 +34,7 @@
       "en": "Independent practitioner",
       "pt-BR": "Praticante independente"
     },
-    "birthName": "Le’nore Engelmeyer"
+    "birthName": "Le’nore Voren"
   },
   "affiliations": [
     {
@@ -54,16 +54,8 @@
       "institution": "house-engelmeyer",
       "kind": "blood-lineage",
       "branch": {
-        "en": "Voren cadet branch",
-        "pt-BR": "Ramo cadete Voren"
-      }
-    },
-    {
-      "institution": "furnace-council",
-      "kind": "association",
-      "role": {
-        "en": "House administration",
-        "pt-BR": "Administração da Casa"
+        "en": "Voren branch",
+        "pt-BR": "Ramo Voren"
       }
     }
   ],

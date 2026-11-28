@@ -6,6 +6,13 @@
     },
     "category": "house"
   },
+  "ardeatan-von-engelmeyer-lineage": {
+    "name": {
+      "en": "Ardeatan von-Engelmeyer lineage",
+      "pt-BR": "Linhagem ardeatana von-Engelmeyer"
+    },
+    "category": "other"
+  },
   "house-wonderwall": {
     "name": {
       "en": "House Wonderwall",
@@ -21,13 +28,6 @@
     },
     "category": "household",
     "parent": "house-wonderwall"
-  },
-  "furnace-council": {
-    "name": {
-      "en": "Furnace Council",
-      "pt-BR": "Conselho das Fornalhas"
-    },
-    "category": "other"
   },
   "apocachynthion": {
     "name": "Apocachynthion",

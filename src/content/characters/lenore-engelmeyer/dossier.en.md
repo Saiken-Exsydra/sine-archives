@@ -1,6 +1,6 @@
 # PERSONAL DOSSIER — RESTRICTED
 ## LE'NORE VOREN ENGELMEYER
-**Registered Practitioner · Quill · Mark 2 · Deception-Anchor (Confirmed Classification) · House Seat of Engelmeyer (Reintegrated, Furnace Council Administration) · Sealed Practice File**
+**Registered Practitioner · Quill · Mark 2 · Deception-Anchor (Confirmed Classification) · House Seat of Engelmeyer (Voren Restitution, 1567) · Sealed Practice File**
 *Filed by: Apocachynthion, Hora'veil Regional Academy — initial intake completed c. 1565 · Quill certification issued c. 1566 · file active and open*
 *Secondary cross-reference filed: SiNE S-AE Branch, Central Region analytical registry — western-band liaison incidents, no formal classification, monitoring status*
 
@@ -15,7 +15,7 @@
 
 | Field | Entry |
 |---|---|
-| **Full Name** | Le'nore Voren Engelmeyer — formal name since reintegration in 1567; legal birth registration: Le'nore Engelmeyer; *Voren* used within the branch and applied retrospectively in lineage records |
+| **Full Name** | Le'nore Voren Engelmeyer — formal House name since restitution and accession in 1567; civil birth registration: Le'nore Voren |
 | **Secondary Name Note** | *Maris* belonged to an eleven-Lunar-Year-old Voren child killed in the Imperial Year 1043 Works catastrophe. The damaged ancestral label recurs in compromised lineage, poetic, and astronomical records whose anomaly source remains unresolved. It is not Le'nore's name and has no current legal or House standing. |
 | **Year of Birth** | c. Imperial Year 1558 (age 23 Lunar Years at time of filing, Imperial Year 1568) |
 | **Birthplace** | Drevholt, a small township in the western band interior, approximately forty kilometers east of the Vel'hara city-state |
@@ -24,7 +24,7 @@
 | **Rank** | Quill |
 | **Anchor Classification** | Deception — confirmed through specialist panel assessment, c. Imperial Year 1566. No Inkless designation. No outstanding classification review. Classification is not under contest. |
 | **Bloom Inheritance** | Bearer of Vodden's prototype Flower, inherited through the Voren lineage. Its Rootline reaches directly into the Shores, outside the Garden. |
-| **House** | Engelmeyer — Voren cadet-branch origin; formally reintegrated to main-line recognition Year 1567 and registered as the current House Seat under the House's standing Furnace Council. *Voren* is the branch identifier inherited through her mother's line; Al'tair adopted it upon marriage. Le'nore's civil documents used the two-name form before reintegration, while branch records used the full lineage form. |
+| **House** | Engelmeyer — current lawful House Seat since 1567; one of seven recognized branches, Voren. The restored branch designation was her maternal civil surname before restoration. Her House Minister administers regional affairs under her authority. |
 | **Current Residence** | Vel'hara, independent western-band city-state — relocated Year 1567 under House arrangement. Registered through the Vel'hara–Apocachynthion inter-registry compact, with Hora'veil Academy holding the imperial side of her file. |
 | **Occupation** | Independent practitioner — civic practice under conditional terms; no martial placement |
 | **Height** | 169 cm |
@@ -69,25 +69,25 @@
 
 ### II.1 House Engelmeyer — Historical Position
 
-House Engelmeyer is one of the Fifteen Founding Houses and one of the surviving dynastic sources of the old Twelve. Its authority rests on foundry governance, metallurgy, pressure systems, armament work, and the repeated appearance of genuine Redactors with heat- and material-adjacent Anchors. The House does not inherit a single forge power. It inherits a high probability of useful routes through thermal and structural transformation.
+House Engelmeyer is one of the Fifteen Founding Houses and one of the surviving dynastic sources of the old Twelve. Its authority rests on mineral extraction, metallurgy, material processing, foundry governance, pressure systems, heavy manufacturing, and armament work. Most family residences and principal ancestral estates lie in the Southern Region, where the House maintains extensive extraction belts for BrightCrystal, iron, copper, lithium, and other minerals. It also maintains holdings in the north and center. Genuine Redactors with heat- and material-adjacent Anchors recur in the lineage; the House does not inherit a single forge power.
 
-The Great Cisma divided this inheritance three ways. The recognized main line remained in Synus, accepted the First Charter of Inscription, and consolidated imperial foundry jurisdiction. Southern furnace lines migrated east, married into existing communities, and helped give the future Ardeatan federation enough industrial continuity to survive. The Voren line attempted armed neutrality from a contested forge-holding on the western edge of the future Central Region.
+During the Great Cisma, Imperial lines accepted the First Charter of Inscription. Other Engelmeyers migrated into existing eastern kingdoms and integrated through wealth, technical knowledge, marriage, and Redactory. Their descendants became the influential Ardeatan von-Engelmeyer nobility as regional wars and consolidation produced the federation in 1058. They are not its rulers or subordinate to the Imperial Seat. The Voren branch remained loyal to Synus, administering its extensive industrial territory on the western edge of the future Central Region.
 
-That holding — the Voren Works — was destroyed in Year 1043. The recognized line benefited from the loss. Twenty survivors traveled east from the southern furnace corridor into Ardeatan communities. Nineteen western survivors carried the name to Drevholt. House Engelmeyer's later silence therefore concealed more than embarrassing cousins: it concealed a disaster settlement, divided blood, and a contingent succession right that remained legally dormant until Le'nore.
+The Voren Works catastrophe of Year 1043 killed more than 12,000 people and forced entire neighboring cities to evacuate. Emergency containment prevented greater destruction, but the family-keyed lattice left forty-three documented survivors scarred. The recognized lines gained contracts after the disaster. Twenty scarred survivors traveled east into existing eastern communities, and nineteen went west to Drevholt. Their injury and the stigma attached to its subsequent manifestations led to the branch's loss of House standing. The Vorens continued as a living, comparatively comfortable civil family with local recognition, genealogy, and no aristocratic privilege.
 
-The full account is held in *The Engelmeyer Lineage Codex*. No current House faction knows the full sequence of events.
+The full account is held in *The Engelmeyer Lineage Codex*. No current House faction knows the complete causal history of the family's inherited condition.
 
 ---
 
 ### II.2 The Cadet Branch — House Record and the Long Difficulty
 
-Voren was documented as a place before it became a permanent branch designation: a gorge, estate, worker settlement, and BrightCrystal-assisted forge complex standing where Central Region roads divided west toward the independent ports and east through the southern furnace network. The Engelmeyers who administered it used *Voren* as a geographic branch marker before the Great Cisma.
+Voren was documented as a place before it became a permanent branch designation: a gorge and estate at the center of a vast industrial territory of worker and residential districts, interconnected foundries, reservoirs, and BrightCrystal-assisted forge infrastructure. Central Region roads divided there west toward the independent ports and east through the southern furnace network. The Engelmeyers who administered it used *Voren* as a geographic branch marker before the Great Cisma.
 
 Vodden, the legitimate Elemental of Lake Vodden born during the primordial Night of Ksy'luer, is the ancient ancestral and etymological root. Xhi'zen gave Vodden the prototype Flower before the Fracture. Vodden's later genuine human union began an Accorded Lineage; the intermediary genealogy and the name's transmission into the later gorge and holding remain incomplete. The lake and Works are different locations. Biological inheritance, telluric relation, the unusual ontological signature, the acquired 1043 scar, and the later awareness adopting Quiet Moon are distinct layers. No assessor has traced all of these inheritances.
 
-During the Year 1043 siege, loyalist thermal denial, a separatist BrightCrystal modification, and the branch keeper's emergency family-keyed hold crossed the same control lattice. The Works exploded and the gorge collapsed. Forty-three people carrying active Voren family signatures survived inside the routed field. The lattice had used their recursive structures as continuity references while related people died through the network. It left those survivors able to retain partial family information and adjacent grammar without immediate rejection. The thermal lattice and its BrightCrystal routing are well attested. Whether they ever interacted with a surviving Fire-interface imprint of Ard'eathus is unknown. The surviving records cannot trace such an interaction from the Works into the later expression of Vodden's inheritance.
+During the Year 1043 catastrophe the Works exploded and the gorge collapsed. A regional industrial and Redactory cascade killed more than 12,000 people. Ys'ara's family-keyed emergency hold and other containment efforts saved lives and prevented further devastation. The initiating cause remains unresolved. Forty-three people carrying active Voren family signatures survived inside the routed field with the acquired injury. The lattice had used their recursive structures as continuity references while related people died through the network. It left those survivors able to retain partial family information and adjacent grammar without immediate rejection. The thermal lattice and its BrightCrystal routing are well attested. Whether they ever interacted with a surviving Fire-interface imprint of Ard'eathus is unknown. The surviving records cannot trace such an interaction from the Works into the later expression of Vodden's inheritance.
 
-Nineteen survivors went west and settled in or around Drevholt. Twenty traveled east from the southern furnace corridor and became part of Ardeatan furnace communities. The Drevholt line retained the Engelmeyer name while losing property, ordinary House advancement, and any socially usable account of what had happened.
+Nineteen scarred survivors went west and settled in or around Drevholt. Twenty traveled east from the southern furnace corridor and became part of eastern furnace communities. Four disappear from complete records. The Drevholt line gradually lost its property claims and recognized aristocratic standing as the consequences of the injury developed. Its members bore Voren as their civil surname, maintained their households and local reputation, and were neither rich nobles nor impoverished exiles.
 
 Across generations, descendants heard voices, recognized rooms they had never entered, carried sensory fragments belonging to the dead, and experienced interruption between self-address and inherited information. Some were genuine Redactors whose Dive interfaces rendered the same unreachable foundry. Others had no Redactory at all. The scar altered recursive handling; it did not grant an Anchor.
 
@@ -103,17 +103,17 @@ The Corvel Institute is a research body operating under Vel'haran commercial cha
 
 The Institute's defining specialization is genetic research — specifically, the study of heritable biological and coherence anomalies: the mechanisms by which certain structural properties propagate through bloodlines, the relationship between genetic inheritance and Redactory manifestation, and the question of whether certain anomalous conditions in lineages can be traced to a transmissible biological origin rather than accident or environmental cause.
 
-In this frame, the Voren Engelmeyer branch was a subject of considerable interest. What had ***been*** documented across four institutional assessments — anomalous coherence signatures, heritable instability, persistent perceptual phenomena — was, to an institution built around the question of what heritable anomalous conditions actually are and how they propagate, not a sad provincial family with a recurring illness. It was a research opportunity.
+In this frame, the Voren family was a subject of considerable interest. What had ***been*** documented across four institutional assessments — anomalous coherence signatures, heritable instability, persistent perceptual phenomena — was, to an institution built around the question of what heritable anomalous conditions actually are and how they propagate, not a sad provincial family with a recurring illness. It was a research opportunity.
 
 The Institute had identified the branch through cross-referencing Apocachynthion assessment records — accessible through channels the Institute does not document — with its own internal taxonomy of lineages showing heritable anomalous presentation. Generation after generation, the same presentations. The same phenomenological character. The same institutional inability to classify it.
 
-Corvel also possessed an incomplete pre-Cisma genealogy and a fragment of the Voren Works casualty pattern. It knew that Drevholt was a refuge rather than the branch's original seat. It did not possess the loyalist denial order, the complete lattice record, or knowledge of the ancient Vodden ancestry or later awareness. Its research model therefore began from a correct observation — the condition followed a specific survivor line — and a false hope that one transmissible biological cause would explain it.
+Corvel also possessed an incomplete pre-Cisma genealogy and a fragment of the Voren Works casualty pattern. It knew that Drevholt was a refuge rather than the branch's original seat. It did not possess the House's complete internal disaster files, the complete lattice record, or knowledge of the ancient Vodden ancestry or later awareness. Its research model therefore began from a correct observation — the condition followed a specific survivor line — and a false hope that one transmissible biological cause would explain it.
 
 Al'tair Aldhor was twenty-two Lunar Years old when the Institute selected him for the Drevholt engagement. He was a physician on the Institute's research staff — trained in both conventional medicine and in the Institute's own methodology for the study of anomalous biological conditions. He was selected for this assignment because he was competent, because he was young enough to sustain a long-term placement, and because he had requested it.
 
 He was also selected because Corvel's assessments described his recursive profile as unusually stable and low in expressive noise. The Institute did not tell him that it considered his possible intimacy with the lineage a useful variable. It told him he was being sent to observe one.
 
-The Institute's interest was institutional. Al'tair's interest was also personal: he had been studying the documentation on the Voren Engelmeyer branch for two Lunar Years before the assignment was formalized and had developed, in that time, the specific investment of a researcher who has found a case that does not resolve the way cases are supposed to resolve. He wanted to go. The Institute sent him because wanting to go made him more useful for the kind of long-term observational work the assignment required.
+The Institute's interest was institutional. Al'tair's interest was also personal: he had been studying the documentation on the Voren family for two Lunar Years before the assignment was formalized and had developed, in that time, the specific investment of a researcher who has found a case that does not resolve the way cases are supposed to resolve. He wanted to go. The Institute sent him because wanting to go made him more useful for the kind of long-term observational work the assignment required.
 
 He arrived in Drevholt c. Imperial Year 1554. He presented as a physician establishing a quiet provincial practice — which was true, as cover goes. He was qualified. He opened a small practice. He began seeing patients. He began, through the ordinary social machinery of a small town's medical life, meeting the family he had come to study.
 
@@ -125,7 +125,7 @@ Re'lha learned the truth c. Imperial Year 1555 when she found a duplicated sympt
 
 **Al'tair Aldhor** — Le'nore's father. Born c. Imperial Year 1544. Living. Currently resident at the Corvel Institute's primary facility in Vel'hara, where he has been a senior research physician since c. Imperial Year 1564.
 
-He arrived in Drevholt as Al'tair Aldhor, physician and researcher, with no House affiliation and no middle name. He married Re'lha Voren Engelmeyer c. Imperial Year 1557, in the provincial fashion, without a formal House ceremony. By marriage, he adopted the Voren branch-identifier name, becoming Al'tair Voren Engelmeyer in all subsequent institutional documentation.
+He arrived in Drevholt as Al'tair Aldhor, physician and researcher, with no House affiliation. He married Re'lha Voren c. Imperial Year 1557, in the provincial fashion, without a formal House ceremony. By marriage, he adopted her civil family name, becoming Al'tair Voren. Following the family's restoration in 1567, current records recognize him in the Voren Engelmeyer House form.
 
 He spent roughly twenty-three Lunar Years in Drevholt. He loved Re'lha. He continued studying her. He loved Le'nore. He kept developmental notes on her. These statements are all supported by the surviving correspondence and do not resolve one another. The Institute's complete Drevholt record is not available to the Apocachynthion. Al'tair maintains a separate set of notebooks that Corvel has never received in full.
 
@@ -135,11 +135,11 @@ He writes to Le'nore. She writes back. The correspondence is not in any institut
 
 ---
 
-**Re'lha Voren Engelmeyer** — Le'nore's mother. Born c. Imperial Year 1546. Disappeared c. Imperial Year 1562. Listed in the Drevholt civil register as a missing person, case unresolved.
+**Re'lha Voren** — Le'nore's mother. Born c. Imperial Year 1546. Disappeared c. Imperial Year 1562. Listed in the Drevholt civil register as a missing person, case unresolved.
 
 She was the carrier of the Voren branch's anomalous presentation in its most developed documented form at the time of Al'tair's arrival. The Apocachynthion's assessment of her, conducted c. Imperial Year 1554, correctly identified genuine low-output Redactory and a recursive architecture showing periodic interruption. It incorrectly treated the interruption as an ordinary property of unstable low-tier manifestation. The Redactory finding was sound. The causal account was not.
 
-She experienced the voices. She experienced the perceptual disturbances. She experienced, with greater frequency and clarity than most documented branch members before her, the persistent sense of something attending to her from somewhere enormous and unnamed. Her grandmother, Isolde Voren Engelmeyer, taught her to treat voices as weather: record useful information, refuse commands, and address exhaustion before theology. Re'lha feared the interruptions in her own self-address. She also loved some inherited impressions — a weaving rhythm, the warmth of a destroyed room, a dead relative's correction of her hands at the loom.
+She experienced the voices. She experienced the perceptual disturbances. She experienced, with greater frequency and clarity than most documented branch members before her, the persistent sense of something attending to her from somewhere enormous and unnamed. Her grandmother, Isolde Voren, taught her to treat voices as weather: record useful information, refuse commands, and address exhaustion before theology. Re'lha feared the interruptions in her own self-address. She also loved some inherited impressions — a weaving rhythm, the warmth of a destroyed room, a dead relative's correction of her hands at the loom.
 
 She was a weaver. The work appears in the family record as occupation and as genuine skill. She had a market reach extending beyond Drevholt. By all available account, she was someone who had built a life around a clear knowledge of herself rather than in spite of it.
 
@@ -151,7 +151,7 @@ The civil register records her as a missing person. There was no body. There was
 
 *What follows is codex truth. No in-world institution possesses this complete account. Le'nore retains the event structurally but refuses direct examination of it; Al'tair has inferred the result without understanding its full mechanism.*
 
-Re'lha Voren Engelmeyer did not disappear. She was consumed by her daughter.
+Re'lha Voren did not disappear. She was consumed by her daughter.
 
 Le'nore was nine Lunar Years old. The hunger had not yet developed the legible character it would take on in adolescence — it was not yet something she could name or recognize or manage. What she experienced on that night c. Imperial Year 1562 was not appetite in the sense she would later understand. It was something earlier and more fundamental: a drive without a frame, without context, without the architecture to hold it at a distance and examine it. It overwhelmed her completely. It was the first and only time in her life that something operating through her did so without any capacity for resistance on her part.
 
@@ -173,21 +173,19 @@ He has never asked Le'nore what happened. The absence is deliberate on both side
 
 ---
 
-### II.5 The Naming — What the Prefix Meant
+### II.5 The Naming and the Manufactured Succession
 
-Le'nore was named with a two-letter prefix by a cadet-branch craftsperson and a research physician with no House affiliation. Within the Empire's social grammar, this naming was a declaration: *we believe this child is someone.* It was presumptuous in proportion to the distance between the family's current standing and what the prefix implied.
+Le'nore was named by a weaver from the demoted Voren family and a research physician with no House affiliation. Her civil registration was Le'nore Voren. Her given name was a declaration that her ancestry and her family's loss of standing need not define her possibilities. The apostrophe in the given name carried no legal claim to aristocracy.
 
-The main line heard about it within months. They noted it, remembered it, and added it to the existing file of things the Voren branch had done that required no immediate response and some eventual one.
+The Apocachynthion intake c. Imperial Year 1565 and a subsequent meeting with a House-connected representative in Hora'veil c. 1566 made her abilities and identity legible to senior relatives. By then an influential Engelmeyer branch had investigated the history of the Voren family and its living descendants as part of a plan to gain practical control of the House.
 
-The eventual response began when Le'nore's Apocachynthion intake reached the registry c. Imperial Year 1565 and a House-connected contact flagged it. A representative met her in Hora'veil c. Imperial Year 1566 and reported that the naming was not presumptuous. The report alone did not cause reintegration. It made Le'nore legible when the House's succession later failed.
+**Restricted dynastic truth:** Vael'ric Soren Engelmeyer was assassinated in Year 1565 through a conspiracy originating within his House. The absence of an uncontested eligible successor was exploited to advance a genuine restitution claim. In 1566 House counsel petitioned the Imperial Courts on evidence of the loyal Voren family's disproportionate exclusion following the Works catastrophe. The Court restored their aristocratic eligibility. Political negotiation, a succession vote, and formal recognition followed. In Year 1567 Le'nore became the lawful Seat and acquired the legal name Le'nore Voren Engelmeyer. Voren is one of seven recognized branches; the Ardeatan family is legally independent.
 
-The recognized House Seat became vacant in Year 1565. House counsel reopened the **Voren Reserve**, a sealed Year 1051 instrument preserving the western survivors' contingent right to re-enter the line if the main succession failed. Reintegration proceedings began in Year 1566 and concluded in Year 1567. The legal three-name structure was conferred: Le'nore Voren Engelmeyer.
+No unified House motive produced the result. The principal conspirators sought a politically isolated young Seat they could influence. Others supported restitution out of legal concern, protection from unilateral custody, reconciliation, or the preservation of House jurisdiction. Not all supporters knew the circumstances of Vael'ric's death.
 
-No unified House motive produced the result. One faction needed a claimant to preserve founding jurisdiction. One wanted her protected from Corvel and foreign custody. One wanted her contained inside House obligations. One saw an Ardeatan bridge. One considered her proof of old treason and accepted her only because the alternative threatened the House's Senate standing.
+The House Minister conducts daily territorial and industrial administration under Le'nore's authority and participates in the conspiracy with the collaborating branches. The Minister neither holds a separate Senate vote nor possesses her dynastic office. Le'nore is the actual House Seat.
 
-Le'nore accepted because recognition opened the sealed genealogy, made unilateral custody more difficult, and gave her a legal instrument against the people attempting to use her. The Senate registry recognizes her as the current Engelmeyer House Seat. The standing Furnace Council administers daily industrial jurisdictions while every faction waits to discover whether she can be taught to behave like the kind of Seat it wanted.
-
-She understands that she is being protected, watched, underestimated, and used. She is using the arrangement in return.
+Le'nore accepted because recognition opened the sealed genealogy, made unilateral custody more difficult, granted financial independence, and gave her a legal instrument against those attempting to use her. She knows something is wrong. She deliberately presents herself as obedient, deferential, and eager to learn from her relatives, while observing their arrangements and learning the political game. Her apparent submission is a means of studying those who expect to control her. The extent to which she has connected the restoration to the assassination is unknown.
 
 ---
 
@@ -221,7 +219,7 @@ He left when she was fourteen Lunar Years old, c. Imperial Year 1564. She filed 
 
 She managed the years between nine and fourteen with the particular quality of someone who has absorbed something enormous and is building, with no framework and no guidance, the architecture to contain it. She was thirteen when the hunger clarified from a peripheral pressure into something she could name, at least to herself. She was fourteen when the first documented manifestation occurred. She was fifteen when the Apocachynthion assessors arrived.
 
-She had two years between naming the hunger and the first external observation of her abilities. In those two years, she produced the framework that has governed her management of herself ever since. She produced it alone, in a small town that knew her family as *those Engelmeyers*, with her father gone and her mother absent in the only way she will never fully examine.
+She had two years between naming the hunger and the first external observation of her abilities. In those two years, she produced the framework that has governed her management of herself ever since. She produced it alone, in a small town that knew her family as *the Vorens*, with her father gone and her mother absent in the only way she will never fully examine.
 
 She was fifteen. The framework has held for eight Lunar Years. This is not a small thing.
 
@@ -575,7 +573,7 @@ The file does not know. She may not know. She is existing in the present tense, 
 
 ### XI.1 Knowledge Boundaries
 
-**She knows:** Voren was a forge-holding destroyed during the Great Cisma; western survivors settled at Drevholt; eastbound survivors entered Ardeatus from the southern furnace corridor; the main House profited from the branch's loss; Re'lha inherited the voices; Al'tair came through Corvel; the House reintegrated her through a sealed succession instrument.
+**She knows:** Voren was a vast industrial territory destroyed during the Great Cisma; her ancestors remained loyal and suffered a hereditary injury; western survivors settled at Drevholt and eastbound survivors entered the societies that became Ardeatus; the main House profited from the branch's loss and withdrew its standing; Re'lha inherited the voices; Al'tair came through Corvel; the Imperial Court restored her family's eligibility and a political vote brought her to the Seat. She recognizes concealed interests in her elevation.
 
 **She suspects:** her childhood event caused Re'lha's disappearance; Al'tair recognized what happened; Corvel holds an incomplete genealogy; the information inside her includes people older than Re'lha.
 
@@ -583,7 +581,7 @@ The file does not know. She may not know. She is existing in the present tense, 
 
 **She refuses to examine:** the final minutes with Re'lha. The refusal is active and personal, not evidence that the memory is unavailable.
 
-**Hidden from her:** the exact Works lattice cascade; the complete survivor count; Al'tair's selection profile; the objective nature of the Quiet Moon; the extent of the Ardeatan Vorn genealogy.
+**Knowledge boundaries:** The complete Works lattice record, the full survivor genealogy, Al'tair's selection profile, the objective nature of the Quiet Moon, and the extent of the Ardeatan Vorn genealogy are not available to her. The extent of her knowledge of Vael'ric's assassination and the Minister's participation is unknown.
 
 ---
 
@@ -594,11 +592,11 @@ Present by correspondence. He is in Vel'hara. She is in Vel'hara. They have not 
 
 The question of whether he loved her mother or studied her — whether those were separate things or the same thing — is a question Le'nore has. She has not asked it. He has not answered it. This is the only thread in her life she has not pulled.
 
-**Re'lha Voren Engelmeyer — Mother**
+**Re'lha Voren — Mother**
 She does not discuss her mother in any documented context. The available record does not reach the interior of this. It is present in the file as an absence with a specific shape and a specific weight, and a specific silence that fourteen Lunar Years of correspondence with her father has not broken.
 
-**House Engelmeyer — Main Line**
-A useful arrangement navigated with clarity. She is their registered House Seat and not yet their daily industrial governor. She does not dislike them. She does not trust them in any depth. She is learning which relatives want protection, containment, restitution, succession, or obedience before she decides how much of the House to carry.
+**House Engelmeyer — The Seven Branches and the House Minister**
+A useful arrangement navigated with calculated cooperation. She holds the dynastic office and Senate vote while her Minister administers daily affairs. She does not trust her relatives in any depth. Outwardly she accepts guidance and follows their expectations; privately she studies their alliances, ambitions, and methods. She is learning which relatives want protection, restitution, containment, or obedience. The Minister is part of the concealed succession conspiracy. Her apparent deference gives her time to understand the arrangement without surrendering her authority.
 
 **The Vorn Descendants — Unmet Kin**
 Living Ardeatan relatives preserved in a register she has not seen. She rejects the premise that either state can convert shared ancestry into ownership of her. She has not decided whether that rejection permits her to leave the relatives themselves unanswered.
@@ -697,7 +695,7 @@ Le'nore's *Do you see?* remains intimate, final, and personal: her face, her nat
 
 *END OF FILE*
 
-*Le'nore Voren Engelmeyer · b. c. Imperial Year 1558, Drevholt, western band interior · Quill, Deception-Anchor (confirmed) · Mark 2 active · intake c. 1565, certification c. 1566 · reintegrated to House Engelmeyer main line 1567 · currently resident Vel'hara, western band · file open*
+*Le'nore Voren Engelmeyer · b. c. Imperial Year 1558, Drevholt, western band interior · Quill, Deception-Anchor (confirmed) · Mark 2 active · intake c. 1565, certification c. 1566 · restored to House Engelmeyer and recognized as Seat 1567 · currently resident Vel'hara, western band · file open*
 
 ---
 
