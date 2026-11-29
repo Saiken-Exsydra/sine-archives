@@ -41,10 +41,7 @@
       "institution": "house-engelmeyer",
       "kind": "office",
       "primary": true,
-      "role": {
-        "en": "House Seat of Engelmeyer",
-        "pt-BR": "Seat da Casa Engelmeyer"
-      }
+      "role": "Engelmeyer Seat"
     },
     {
       "institution": "house-engelmeyer",

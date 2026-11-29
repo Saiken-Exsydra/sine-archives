@@ -9,6 +9,8 @@
     "build": "npm run assets:check && npm run content:check && npm run check && vite build",
     "review": "node tools/content/review.mjs",
     "test": "playwright test",
+    "test:install": "playwright install chromium",
+    "test:live": "node tools/check-local-browser.mjs",
     "content:check": "node tools/content/characters.mjs",
     "content:test": "node --test tools/content/characters.test.mjs tools/content/review-preview.test.mjs",
     "archive:check": "node tools/archive/check.mjs",

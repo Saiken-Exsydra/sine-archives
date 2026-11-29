@@ -10,4 +10,13 @@ Use the [Google Drive source folder](https://drive.google.com/drive/folders/1FE6
 Follow the [character publication workflow](CHARACTER_PUBLICATION.md) for new editions, retcon reconciliation, translation updates and freshness investigations. Treat investigation as read-only and prepare editions in a private copy outside this checkout. Read the Archive authoring standard and the current governing sources. Obtain explicit approval of the exact examination and Complete Dossier editions by language before promoting them or recording a reviewed revision. Obtain separate authorization before committing, pushing, deploying or editing canonical sources.
 Every new character entry must include an English Complete Dossier, which both interface languages open. Derive Overview, Biography, Abilities and Relations from the dossier and governing sources. Review the dossier alongside the examination and hold promotion until both have an approved edition.
 Preserve public canon and locale-specific wording. Use addressable routes, keyboard focus, full-motion transitions with reduced-motion support, and effect cleanup.
-Use the root `Start-React-Systems.cmd` launcher and Zen Browser for live local verification. Use `http://localhost:5174` for all local review, including staged character editions under `/__review/`. Validate with `npm run build` and `npm test`. The Chromium tests load the built files without starting a server.
+
+## Non-intrusive browser testing
+
+This policy applies throughout SiNE Archives development and in every agent session.
+
+- Use Playwright with its bundled Chromium in headless mode for all automated browser testing, visual inspection, screenshot capture, responsive testing and regression testing. Drive the page programmatically in an isolated Playwright browser context.
+- Capture and directly inspect rendered screenshots for visual review. Where useful for a visual change, compare before-and-after screenshots at matching viewport sizes and page states, then refine the result.
+- Obtain explicit user permission before launching a default browser, Zen Browser, Microsoft Edge or any other visible browser window. Keep website testing headless. Never control the physical desktop, mouse, keyboard or active application windows for testing, or interrupt the user's normal computer use.
+- If headless automation is unavailable or fails, diagnose the cause and report any remaining limitation. Desktop interaction is unavailable as a fallback.
+- Use `http://localhost:5174` for live local review, including staged character editions under `/__review/`. Run `npm run test:install` to install the bundled Chromium and `npm run test:live` against the local server for a connection check and responsive screenshots. Run `npm run build` and `npm test` for regression validation. The regression tests load the built files without starting a server.

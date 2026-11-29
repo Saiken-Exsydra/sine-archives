@@ -808,7 +808,7 @@ It is nevertheless true.
 
 Al'ithia's present authority is her own.
 
-Under the Third Name Accord, Athena's memories and the First Radiance's A'licia-continuity may inform her testimony but do not create multiple legal persons, votes, inherited offices, or automatic property claims. She occupies the Hearth Meridian as Al'ithia Rae Wonderwall. She is First Hearth and the de facto public political head of House Wonderwall; she is not the Wonderwall Seat and has not been named successor.
+Under the Third Name Accord, Athena's memories and the First Radiance's A'licia-continuity may inform her testimony but do not create multiple legal persons, votes, inherited offices, or automatic property claims. She occupies the Hearth Meridian as Al'ithia Rae Wonderwall. She serves as House Minister of Wonderwall and is the House's de facto public political head; she is not the Wonderwall Seat and has not been named successor.
 
 The Accord was not enacted to regularize a common condition. Al'ithia remains the only confirmed stable third-self. Its broader provisions exist because her singular case revealed how quickly Houses, churches, states, and corporations would turn an unprecedented person into permission to manufacture another.
 

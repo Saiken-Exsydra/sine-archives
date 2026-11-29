@@ -292,6 +292,23 @@
       }
     ]
   },
+  "house-engelmeyer-quill": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "6741e26e12232ed5dea1a00c1fecabdbcc632049834bceeded9eb47150eadd26",
+    "sourceBytes": 1657,
+    "sourceWidth": 910,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "house-engelmeyer-quill-910-e0fc61ca7f03acd7.svg",
+        "width": 910,
+        "height": 1095,
+        "bytes": 1657,
+        "sha256": "e0fc61ca7f03acd7c30fc364a71b6da1cc1d342853abe7c96ff5eceb62bbfbff"
+      }
+    ]
+  },
   "ayanna-aedh-aibhilyn-portrait": {
     "category": "character",
     "profile": "portrait",

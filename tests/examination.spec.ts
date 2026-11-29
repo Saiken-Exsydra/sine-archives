@@ -90,7 +90,7 @@ for (const { width, height, locale } of viewports.flatMap(([width, height]) =>
     await page.setViewportSize({ width, height });
     for (const id of ['lenore-engelmeyer', 'hisui-kirasagi']) {
       const hisui = id === 'hisui-kirasagi';
-      const affiliation = hisui ? ['Household service', 'Serviço doméstico'] : ['OfficeHouse Seat of Engelmeyer', 'CargoSeat da Casa Engelmeyer'];
+      const affiliation = hisui ? ['Household service', 'Serviço doméstico'] : ['OfficeEngelmeyer Seat', 'CargoEngelmeyer Seat'];
       await page.goto('/?lang=' + locale + '#/characters/' + id);
       const hero = page.locator('.character-exhibit .scene-art');
       await expect(page.locator('.character-caption h3')).toContainText(hisui ? 'Hisui' : 'Engelmeyer');
@@ -102,8 +102,16 @@ for (const { width, height, locale } of viewports.flatMap(([width, height]) =>
       const name = await caption.locator('h3').elementHandle();
       const bounds = await hero.boundingBox();
       const source = await hero.evaluate((image: HTMLImageElement) => image.currentSrc);
-      await expect(page.locator('.affiliation-insignia:visible')).toContainText(affiliation[locale === 'en' ? 0 : 1]);
-      await expect(page.locator('.affiliation-insignia img')).toHaveCount(0);
+      const affiliationPanel = page.locator('.affiliation-insignia:visible');
+      await expect(affiliationPanel).toContainText(affiliation[locale === 'en' ? 0 : 1]);
+      const quill = affiliationPanel.locator('img');
+      if (hisui) {
+        await expect(quill).toHaveCount(0);
+      } else {
+        await expect(quill).toBeVisible();
+        await expect(quill).toHaveAttribute('src', /\/house-engelmeyer-quill-[^/]+\.svg$/);
+        await quill.evaluate((image: HTMLImageElement) => image.decode());
+      }
       const tabs = page.getByRole('tab');
       await tabs.first().focus();
       for (const key of ['ArrowDown', 'ArrowDown', 'End', 'Home']) await page.keyboard.press(key);

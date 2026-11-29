@@ -28,11 +28,11 @@ The private Dy’Aspora Archive contains the canonical dossiers and governing so
 
 ## Run locally
 
-On Windows, double-click **Start-React-Systems.cmd** and leave the first server window open. The launcher installs dependencies on first use and opens SiNE Archives in Zen when available. Starting it again reuses the running server for this checkout. The launcher reports a port conflict if another application owns port 5174.
+On Windows, **Start-React-Systems.cmd** starts the local server. It installs dependencies on first use and reuses the running server for this checkout on subsequent launches. The launcher reports a port conflict if another application owns port 5174.
 
 Use `http://localhost:5174` for all local review. Interface, motion and checked-in publication edits update through Vite. [Staged character editions](CHARACTER_PUBLICATION.md#validation-and-preview) open under `/__review/` on the same server. Reload that tab after staging a revision.
 
-For visual review, open the [development replay](http://localhost:5174/?replay=1#/) in Zen Browser. Wait for the emblem, then move the pointer. A completed visit is remembered on refresh. The replay link resets that visit, and the browser’s reduced-motion preference still takes precedence.
+For visual review, use Playwright’s bundled headless Chromium in an isolated browser context. To review the [development replay](http://localhost:5174/?replay=1#/), wait for the emblem, then move the simulated pointer with Playwright. A completed visit is remembered on refresh. The replay link resets that visit, and the browser’s reduced-motion preference still takes precedence.
 
 From a terminal with Node.js 22.18 or later and npm, run:
 
@@ -43,7 +43,7 @@ npm run dev
 
 Edit components, navigation, and styles in `src/`. The six System Markdown records in `src/content/en/` and `src/content/pt-br/` supply the Systems study. Character editions live in `src/content/characters/`. Bundled artwork lives in `src/art/` and responsive publication derivatives in `public/media/`. The full existing website lives on `main`.
 
-Run `npm run build` to type-check and build. Run `npx playwright install chromium` once for browser tests, then `npm test` after building. Playwright loads the build directly into Chromium without opening a listening port.
+Run `npm run test:install` to install Playwright’s bundled Chromium. With the local server running, `npm run test:live` verifies the connection and captures desktop and phone screenshots under `test-results/live-browser/`. Open those image files to inspect the rendered result. For regressions, run `npm run build` and then `npm test`. The regression suite loads the build directly into headless Chromium without opening a listening port. [Browser testing policy](AGENTS.md#non-intrusive-browser-testing)
 
 ## Local workspace
 

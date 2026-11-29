@@ -179,52 +179,73 @@ test('Back and resize during the handoff restore the originating record and rele
   await expect(page).toHaveTitle('Hisui Kirasagi · SiNE Archives');
 });
 
-test('the portrait reveal starts at the visible part of a scrolled phone card', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 640 });
-  let release!: () => void;
-  const delay = new Promise<void>(resolve => { release = resolve; });
-  await page.route('**/media/vaey-viktor-hero-*.webp', async route => { await delay; await route.fallback(); });
-  await page.goto('/#/characters/lenore-engelmeyer');
-  await page.locator('.registry-trigger').click();
-  const track = page.locator('.registry-track');
-  const vaey = page.getByRole('link', { name: 'Vaey Viktor' });
-  await track.evaluate(el => { el.scrollTop = el.scrollHeight; });
-  await vaey.click();
-  await expect(page.getByRole('dialog').getByRole('status')).toContainText('Opening Vaey Viktor');
-  await track.evaluate(el => { el.scrollTop -= 130; });
-  const frame = (await vaey.locator('.registry-frame').boundingBox())!;
-  const view = (await track.boundingBox())!;
-  expect(frame.y + frame.height).toBeGreaterThan(view.y + view.height);
-  const origin = { x: (frame.x + frame.width / 2) / 390 * 100, y: (frame.y + view.y + view.height) / 2 / 640 * 100 };
-  const observed = page.evaluate(() => {
-    const glass = document.querySelector('.registry-glass')!;
-    const smoke = document.querySelector('.registry-smoke')!;
-    return new Promise<number[][]>(resolve => {
-      function observe() {
-        const paths = [glass, smoke].map(el => getComputedStyle(el).clipPath);
-        if (paths.every(path => path.startsWith('polygon('))) {
-          resolve(paths.map(path => {
-            const corners = path.split(',').slice(5, 9).map(point => point.trim().split(' ').map(parseFloat));
-            return [0, 1].map(axis => corners.reduce((sum, corner) => sum + corner[axis], 0) / corners.length);
-          }));
-        } else if (glass.isConnected) {
-          requestAnimationFrame(observe);
-        } else {
-          resolve([]);
-        }
-      }
-      observe();
+test.describe('mobile portrait reveal', () => {
+  const viewport = { width: 390, height: 640 };
+  test.use({ hasTouch: true, viewport, reducedMotion: 'no-preference' });
+
+  test('the portrait reveal starts at the visible part of a scrolled phone card', async ({ page }) => {
+    let release!: () => void;
+    const delay = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/media/vaey-viktor-hero-*.webp', async route => { await delay; await route.fallback(); });
+    await page.goto('/#/characters/lenore-engelmeyer');
+    await page.locator('.registry-trigger').tap();
+    await expect(page.locator('.registry-panel')).toHaveCSS('transform', 'none');
+    await page.evaluate(() => document.fonts.ready);
+    const vaey = page.getByRole('link', { name: 'Vaey Viktor' });
+    await vaey.tap();
+    await expect(page.getByRole('dialog').getByRole('status')).toContainText('Opening Vaey Viktor');
+
+    // Clip half the selected portrait at the scroller's lower edge, regardless of row order.
+    const clipped = await vaey.locator('.registry-frame').evaluate(portrait => {
+      const track = portrait.closest<HTMLElement>('.registry-track')!;
+      const edge = track.getBoundingClientRect().bottom;
+      const before = portrait.getBoundingClientRect();
+      track.scrollTop += before.top + before.height / 2 - edge;
+      const { left, right, top, bottom, height } = portrait.getBoundingClientRect();
+      return { left, right, top, bottom, height, edge };
     });
+    expect(clipped.top).toBeLessThan(clipped.edge);
+    expect(clipped.bottom).toBeGreaterThan(clipped.edge);
+    expect(Math.abs(clipped.edge - clipped.top - clipped.height / 2)).toBeLessThanOrEqual(1);
+    const origin = {
+      x: (clipped.left + clipped.right) / 2 / viewport.width * 100,
+      y: (clipped.top + clipped.edge) / 2 / viewport.height * 100,
+    };
+    await page.screenshot({ path: review + 'registry-phone-clipped-portrait.png' });
+
+    // Install the observer before releasing the requested hero.
+    const observed = await page.evaluateHandle(() => {
+      const glass = document.querySelector('.registry-glass')!;
+      const smoke = document.querySelector('.registry-smoke')!;
+      const centers = new Promise<number[][]>(resolve => {
+        function observe() {
+          const paths = [glass, smoke].map(el => getComputedStyle(el).clipPath);
+          if (paths.every(path => path.startsWith('polygon('))) {
+            resolve(paths.map(path => {
+              const corners = path.split(',').slice(5, 9).map(point => point.trim().split(' ').map(parseFloat));
+              return [0, 1].map(axis => corners.reduce((sum, corner) => sum + corner[axis], 0) / corners.length);
+            }));
+          } else if (glass.isConnected) {
+            requestAnimationFrame(observe);
+          } else {
+            resolve([]);
+          }
+        }
+        observe();
+      });
+      return { centers };
+    });
+    release();
+    const centers = await observed.evaluate(result => result.centers);
+    await observed.dispose();
+    expect(centers).toHaveLength(2);
+    for (const [x, y] of centers) {
+      expect(Math.abs(x - origin.x)).toBeLessThan(1);
+      expect(Math.abs(y - origin.y)).toBeLessThan(1);
+    }
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('.character-caption h3')).toHaveText('Vaey Viktor');
   });
-  release();
-  const centers = await observed;
-  expect(centers).toHaveLength(2);
-  for (const [x, y] of centers) {
-    expect(Math.abs(x - origin.x)).toBeLessThan(1);
-    expect(Math.abs(y - origin.y)).toBeLessThan(1);
-  }
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.locator('.character-caption h3')).toHaveText('Vaey Viktor');
 });
 
 test('the persistent return and current, hover and focus states remain distinct', async ({page}) => {

@@ -55,6 +55,13 @@
     "publishOriginalSvg": true
   },
   {
+    "id": "house-engelmeyer-quill",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "e0fc61ca7f03acd7c30fc364a71b6da1cc1d342853abe7c96ff5eceb62bbfbff",
+    "publishOriginalSvg": true
+  },
+  {
     "id": "ayanna-aedh-aibhilyn-portrait",
     "category": "character",
     "profile": "portrait",

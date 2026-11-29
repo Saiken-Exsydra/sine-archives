@@ -34,6 +34,10 @@ for (const [width, height, dpr, heroWidth, portraitWidth] of [
       await page.goto('/#/characters');
       const art = page.locator(hero);
       await art.evaluate((img: HTMLImageElement) => img.decode());
+      const quill = page.locator('.affiliation-insignia img');
+      await expect(quill).toHaveCount(1);
+      await quill.evaluate((img: HTMLImageElement) => img.decode());
+      const originalQuill = await quill.elementHandle();
       await page.locator('.registry-trigger').click();
       const portrait = page.locator('.registry-frame img').first();
       await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -43,6 +47,8 @@ for (const [width, height, dpr, heroWidth, portraitWidth] of [
       await page.keyboard.press('Escape');
       await expect(page.getByRole('dialog')).toHaveCount(0);
       const geometry = await sectionGeometry(page);
+      expect(await quill.evaluate((img, initial) => img === initial, originalQuill)).toBe(true);
+      expect(files.filter(file => file.startsWith('house-engelmeyer-quill-'))).toHaveLength(1);
       expect(geometry.source).toContain('hero-' + heroWidth + '-');
       expect(geometry.fit).toBe('cover');
       expect(geometry.position).toBe(width > 700 ? '42% 28%' : '39% 20%');

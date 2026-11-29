@@ -15,13 +15,17 @@ function onCompactChange(callback: () => void) {
   return () => compact.removeEventListener('change', callback);
 }
 
+function useCompactExamination() {
+  return useSyncExternalStore(onCompactChange, () => compact.matches);
+}
+
 export function ExaminationNavigation({ character, section, locale, inert, entryRef }: Props & {
   inert: boolean; entryRef: Ref<HTMLAnchorElement>;
 }) {
-  const horizontal = useSyncExternalStore(onCompactChange, () => compact.matches);
+  const horizontal = useCompactExamination();
   const primary = character.affiliations?.find(entry => entry.primary);
   return <div className="examination-nav examination-chrome" inert={inert} aria-hidden={inert}>
-    {primary && <AffiliationInsignia affiliation={primary} locale={locale}/>}
+    {!horizontal && primary && <AffiliationInsignia affiliation={primary} locale={locale}/>}
     <div role="tablist" aria-label={locale === 'en' ? 'Record sections' : 'Seções do registro'}
       aria-orientation={horizontal ? 'horizontal' : 'vertical'}>
       {sections.map((item, index) => <a key={item} href={characterHref(character.id, item)} role="tab" className="pearl-interaction"
@@ -59,13 +63,8 @@ function ReadingContent({ character, section, locale }: Props) {
     initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, transition: { duration: reduced ? 0 : motionTokens.control } }}
     transition={{ duration: reduced ? 0 : motionTokens.selection, ease: motionTokens.ease }}>
-    {section === 'overview' && <>
-      {character.affiliations?.filter(entry => entry.primary).map(entry =>
-        <div key={entry.institution + entry.kind} className="compact-affiliation">
-        <AffiliationInsignia affiliation={entry} locale={locale}/></div>)}
-      <dl className="personal-particulars">{character.overview.map(([label, value]) =>
-        <div key={label.en}><dt className="exam-label">{label[locale]}</dt><dd>{value[locale]}</dd></div>)}</dl>
-    </>}
+    {section === 'overview' && <dl className="personal-particulars">{character.overview.map(([label, value]) =>
+      <div key={label.en}><dt className="exam-label">{label[locale]}</dt><dd>{value[locale]}</dd></div>)}</dl>}
     {(section === 'overview' || section === 'abilities') && <ArchivalInsignia character={character} locale={locale}/>}
     {section !== 'overview' && character[section][locale].map((passage, index) =>
       <div className="examination-passage" key={index}>
@@ -82,6 +81,8 @@ function ReadingContent({ character, section, locale }: Props) {
 }
 
 export function ExaminationReading({ active, ...props }: Props & { active: boolean }) {
+  const compactLayout = useCompactExamination();
+  const primary = props.character.affiliations?.find(entry => entry.primary);
   const panel = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
@@ -117,6 +118,9 @@ export function ExaminationReading({ active, ...props }: Props & { active: boole
       const surface = reader.closest<HTMLElement>('.character-caption[data-scroll-all]') ?? reader;
       surface.scrollTo({ top: event.key === 'Home' ? 0 : surface.scrollHeight, behavior: 'instant' });
     }}>
+    {compactLayout && primary && <div className="compact-affiliation" hidden={props.section !== 'overview'}>
+      <AffiliationInsignia affiliation={primary} locale={props.locale}/>
+    </div>}
     <AnimatePresence initial={false}><ReadingContent key={[props.character.id, props.section, props.locale].join('/')} {...props}/></AnimatePresence>
     {props.section === 'overview' && <div ref={end} className="overview-end" aria-hidden="true"/>}
   </div>

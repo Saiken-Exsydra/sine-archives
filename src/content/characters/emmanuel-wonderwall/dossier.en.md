@@ -43,7 +43,7 @@
 | **Additional Designation** | Remainder-bearer, primary expression. Over a Lunar millennium of sustained contact — 442 Imperial Years. This designation does not appear in any institutional document. The name has never been spoken where another person could hear it. |
 | **CLOCKWORK Relationship** | Sole objective authority as the Wonderwall Seat under the Accord of the Unspent Beat. The Dial translates; twelve Hourhands execute 144 active Redactor seats. Meridian, Crown, HourGlass, Clepsydra, and Apoc hold no command. |
 | **Project Kaleidoscope** | Authorizing director and primary accountable sponsor. Biological production permanently ended in Imperial Year 1559; care, reparations, protected disclosure, and archive obligations remain active. |
-| **House Government** | Wonderwall Seat. Al'ithia holds First Hearth and the Hearth Meridian; House recognition and family consequence do not reduce to his corporate command. |
+| **House Government** | Wonderwall Seat. Al'ithia serves as House Minister of Wonderwall and holds the Hearth Meridian; House recognition and family consequence do not reduce to his corporate command. |
 | **SiNE Government** | Chief executive above the Meridian Council. May issue a Forced Meridian Order but cannot manufacture technical truth, personhood consent, judicial capacity, or Crown sovereignty. |
 | **Shore Contact** | Confirmed private event. Em'manuel has walked a Shore once. He did not possess the Shores framework at the time and cannot identify which Shore it was. Current interpretation remains theoretical. |
 
