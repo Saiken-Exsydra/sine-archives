@@ -59,7 +59,7 @@ export function SkipLink({ inert = false }: { inert?: boolean }) {
     e.preventDefault(); document.getElementById('reading')?.focus();
   }}>{pt ? 'Ir para o conteúdo' : 'Skip to content'}</a>;
 }
-export function LanguageSelector() {
+export function LanguageSelector({ compact = false }: { compact?: boolean } = {}) {
   const locale = useLocale();
   const reduced = useMotionPreference();
   const selector = useRef<HTMLDivElement>(null);
@@ -88,8 +88,8 @@ export function LanguageSelector() {
       : <m.span className="locale-selection" aria-hidden="true" initial={false} animate={selection}
           transition={{ duration: motionTokens.selection, ease: motionTokens.ease }} />)}
     {languages.map(language => <a key={language.locale} className="locale-option" href={localeUrl(language.locale).href}
-      lang={language.lang} hrefLang={language.lang} aria-current={locale === language.locale ? 'true' : undefined}
-      onClick={event => selectLocale(event, language.locale)}>{language.label}</a>)}
+      aria-label={compact ? language.label : undefined} lang={language.lang} hrefLang={language.lang} aria-current={locale === language.locale ? 'true' : undefined}
+      onClick={event => selectLocale(event, language.locale)}>{compact ? language.lang.toUpperCase() : language.label}</a>)}
   </div>;
 }
 

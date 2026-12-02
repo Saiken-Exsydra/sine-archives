@@ -252,21 +252,12 @@
   padding: 120px max(var(--academy-gutter), calc((100vw - 1390px) / 2)) 80px;
   background: radial-gradient(ellipse at 21% 52%, #292929, var(--academy-obsidian) 68%);
 }
-[data-room='library'] .academy-annex { background: radial-gradient(ellipse at 79% 52%, #292929, var(--academy-obsidian) 68%); }
-[data-room='library'] .academy-annex-motif { grid-column: 2; grid-row: 1; }
-[data-room='library'] .academy-annex-copy { grid-column: 1; grid-row: 1; }
 .academy-annex-motif { height: min(48vh, 440px); border: 1px solid var(--academy-rule); }
 [data-room='instruments'] .academy-annex-motif {
   background:
     linear-gradient(transparent, #e6e6e646, transparent) center / 1px 100% no-repeat,
     linear-gradient(90deg, transparent, #e6e6e646, transparent) center / 100% 1px no-repeat,
     repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #e6e6e616 calc(25% - 1px) 25%);
-}
-[data-room='library'] .academy-annex-motif {
-  background:
-    repeating-linear-gradient(0deg, #e6e6e61d 0 1px, transparent 1px 22px) center / 73% 60% no-repeat,
-    linear-gradient(90deg, transparent, #e6e6e629, transparent) center / 100% 1px no-repeat,
-    linear-gradient(90deg, transparent 12%, #e6e6e62d 12% calc(12% + 1px), transparent calc(12% + 1px));
 }
 .academy-annex .academy-title { font-size: clamp(3.1rem, 5.7vw, 6.3rem); }
 .academy-annex-links { display: grid; justify-items: start; gap: 4px; margin-block-start: 34px; }
@@ -306,8 +297,8 @@
   .academy-link-label { font-size: clamp(1.04rem, 4.3vw, 1.6rem); }
   .academy-link-note { font-size: .6rem; letter-spacing: .08em; }
   .academy-annex { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 23px; padding-block: 105px 60px; }
-  .academy-annex-motif, [data-room='library'] .academy-annex-motif { grid-area: 1 / 1; height: clamp(54px, 15vh, 136px); }
-  .academy-annex-copy, [data-room='library'] .academy-annex-copy { grid-area: 2 / 1; }
+  .academy-annex-motif { grid-area: 1 / 1; height: clamp(54px, 15vh, 136px); }
+  .academy-annex-copy { grid-area: 2 / 1; }
   .academy-annex .academy-title { font-size: clamp(2.6rem, 11vw, 5.2rem); }
   .academy-annex-links { margin-block-start: 24px; }
 }

@@ -4,7 +4,7 @@ import { Atlas } from '../infinite-index/atlas';
 import type { AcademyView } from '../navigation';
 import { Apocachynthion } from './Apocachynthion';
 
-export default function SystemsEntrance({ academy }: { academy?: AcademyView }) {
+export default function SystemsEntrance({ academy, publicationId }: { academy?: AcademyView; publicationId?: string }) {
   const index = !academy;
   const [hasIndex, setHasIndex] = useState(index);
   const hasVisitedAcademy = useRef(Boolean(academy));
@@ -40,6 +40,6 @@ export default function SystemsEntrance({ academy }: { academy?: AcademyView }) 
     {(index || hasIndex) && <div ref={indexSurface} hidden={!index}>
       <Atlas edition="nacre" published active={index} returningToRedactory={hasVisitedAcademy.current} />
     </div>}
-    {academy && <Apocachynthion view={academy} />}
+    {academy && <Apocachynthion view={academy} publicationId={publicationId} />}
   </div>;
 }

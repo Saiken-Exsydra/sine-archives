@@ -8,7 +8,7 @@ function plain(tokens: Token[] = []): string {
 }
 
 // Build the contents and the React document in the same traversal.
-export function parseDossier(source: string) {
+export function parseDossier(source: string, renderImage?: (source: string, alt: string) => ReactNode) {
   const headings: DocumentHeading[] = [];
   const ids = new Set<string>();
   function children(tokens: Token[] = []): ReactNode {
@@ -35,7 +35,9 @@ export function parseDossier(source: string) {
         return <div className="dossier-table" tabIndex={0}><table><thead><tr>{cells(token.header)}</tr></thead>
           <tbody>{token.rows.map((row: Tokens.TableCell[], i: number) => <tr key={i}>{cells(row)}</tr>)}</tbody></table></div>;
       }
-      case 'paragraph': return <p>{children(token.tokens)}</p>;
+      case 'paragraph':
+        if (renderImage && token.tokens?.some((child: Token) => child.type === 'image')) return <div>{children(token.tokens)}</div>;
+        return <p>{children(token.tokens)}</p>;
       case 'blockquote': return <blockquote>{children(token.tokens)}</blockquote>;
       case 'strong': case 'em': case 'del': return createElement(token.type, null, children(token.tokens));
       case 'link': {
@@ -49,7 +51,8 @@ export function parseDossier(source: string) {
       case 'hr': return <hr/>;
       case 'br': return <br/>;
       case 'text': return token.tokens ? children(token.tokens) : token.text;
-      case 'image': case 'html': case 'escape': return token.text;
+      case 'image': return renderImage ? renderImage(token.href, token.text) : token.text;
+      case 'html': case 'escape': return token.text;
       default: return null;
     }
   }

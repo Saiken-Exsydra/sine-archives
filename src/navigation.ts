@@ -8,7 +8,7 @@ export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curricul
 
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | DiveLessonId;
 
-export type Location = { characterId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView };
+export type Location = { publicationId?: string; characterId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView };
 export function parseLocation(hash: string): Location {
   // A dossier can carry one document-local heading inside its hash route.
   const routeHash = hash.replace(/(\/dossier)\?heading=[^#]*$/, '$1');
@@ -18,6 +18,8 @@ export function parseLocation(hash: string): Location {
   if (character) return { domain: 'characters', characterId: character[1], section: character[2], home: false, system: null, anchor: false, valid: true };
   if (path === '/history') return { domain: 'history', home: false, system: null, anchor: false, valid: true };
   if (path === '/systems') return { home: false, system: null, anchor: false, valid: true };
+  const publication = path.match(/^\/systems\/redactory\/library\/([a-z0-9-]+)(?:\?heading=[^#]*)?$/);
+  if (publication) return { home: false, system: 'redactory', anchor: false, valid: true, academy: 'library', publicationId: publication[1] };
   const academy = path === academyPath ? 'threshold' : path === divePath ? 'dive'
     : path === `${academyPath}/instruments` ? 'instruments' : path === `${academyPath}/library` ? 'library'
     : path === `${divePath}&lesson=page` ? 'entering'

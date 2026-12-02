@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { AnimatePresence, m, useIsPresent, type Variants } from 'motion/react';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { academyPath, divePath, type AcademyView, type DiveLessonId } from '../navigation';
 import { LanguageSelector, SkipLink, useLocale } from '../site';
+import { Library } from './library/Library';
 import { Dive } from './dive/Dive';
 import './apocachynthion.css';
 
@@ -23,10 +24,9 @@ const copy = {
     subtitle: 'An introduction to the art of routing reality.',
     dive: 'The Dive', descend: 'Descend to understand',
     instruments: 'Instruments of Redactory',
-    library: 'The Apocachynthion Library', libraryLink: 'Library',
+    library: 'The Library', libraryLink: 'Library',
     scrollCue: 'Scroll to descend',
     instrumentsNote: 'Examinations of the apparatus of Redactory are in preparation.',
-    libraryNote: 'The Library’s reference material is in preparation.',
     navigation: 'Explore the Apocachynthion',
   },
   'pt-br': {
@@ -34,10 +34,9 @@ const copy = {
     subtitle: 'Uma introdução à arte de rotear a realidade.',
     dive: 'O Dive', descend: 'Desça para entender',
     instruments: 'Instrumentos de Redactory',
-    library: 'Biblioteca do Apocachynthion', libraryLink: 'Biblioteca',
+    library: 'A Biblioteca', libraryLink: 'Biblioteca',
     scrollCue: 'Role para descer',
     instrumentsNote: 'Os exames dos aparatos de Redactory estão em preparação.',
-    libraryNote: 'O material de consulta da Biblioteca está em preparação.',
     navigation: 'Explore o Apocachynthion',
   },
 };
@@ -45,9 +44,9 @@ type Copy = (typeof copy)[keyof typeof copy];
 
 const positions: Record<Room, number> = { instruments: -1, threshold: 0, library: 1 };
 const slide: Variants = {
-  enter: (direction: number) => ({ x: `${direction * 14}%`, opacity: 0 }),
+  enter: (distance: number) => ({ x: `${distance}%`, opacity: 0 }),
   visible: { x: '0%', opacity: 1, transition: { duration: motionTokens.settle, ease: motionTokens.ease } },
-  exit: (direction: number) => ({ x: `${direction * -14}%`, opacity: 0,
+  exit: (distance: number) => ({ x: `${-distance}%`, opacity: 0,
     transition: { duration: motionTokens.settle, ease: motionTokens.ease } }),
 };
 
@@ -87,18 +86,17 @@ function Threshold({ text, active, reduced }: { text: Copy; active: boolean; red
   </>;
 }
 
-function AdjacentRoom({ room, text }: { room: Exclude<Room, 'threshold'>; text: Copy }) {
-  const instruments = room === 'instruments';
-  return <section className="academy-annex" aria-labelledby={`academy-${room}-title`}>
+function Instruments({ text }: { text: Copy }) {
+  return <section className="academy-annex" aria-labelledby="academy-instruments-title">
     <div className="academy-annex-motif" aria-hidden="true" />
     <div className="academy-annex-copy">
       <p className="academy-inscription">{text.name}</p>
-      <h1 id={`academy-${room}-title`} className="academy-title" tabIndex={-1} data-academy-heading>{text[room]}</h1>
-      <p className="academy-subtitle">{instruments ? text.instrumentsNote : text.libraryNote}</p>
+      <h1 id="academy-instruments-title" className="academy-title" tabIndex={-1} data-academy-heading>{text.instruments}</h1>
+      <p className="academy-subtitle">{text.instrumentsNote}</p>
       <nav aria-label={text.navigation} className="academy-annex-links">
-        <PassageLink to="threshold" direction={instruments ? 'right' : 'left'}>{text.back}</PassageLink>
-        <PassageLink to={instruments ? 'library' : 'instruments'} direction={instruments ? 'right' : 'left'}>
-          {instruments ? text.library : text.instruments}
+        <PassageLink to="threshold" direction="right">{text.back}</PassageLink>
+        <PassageLink to="library" direction="right">
+          {text.library}
         </PassageLink>
         <PassageLink to="dive" direction="down">{text.dive}</PassageLink>
       </nav>
@@ -106,8 +104,8 @@ function AdjacentRoom({ room, text }: { room: Exclude<Room, 'threshold'>; text: 
   </section>;
 }
 
-function Chamber({ room, section, text, direction, reduced }: {
-  room: Room; section: Section; text: Copy; direction: number; reduced: boolean;
+function Chamber({ room, section, text, direction, reduced, publicationId }: {
+  publicationId?: string; room: Room; section: Section; text: Copy; direction: number; reduced: boolean;
 }) {
   const active = useIsPresent();
   const surface = useRef<HTMLDivElement>(null);
@@ -127,7 +125,7 @@ function Chamber({ room, section, text, direction, reduced }: {
   useLayoutEffect(() => {
     if (active) showSection(section, requestedScroll.current === section);
     requestedScroll.current = null;
-  }, [section, active]);
+  }, [section, active, publicationId]);
 
   function followSection(event: MouseEvent<HTMLElement>) {
     if (room !== 'threshold' || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -145,33 +143,38 @@ function Chamber({ room, section, text, direction, reduced }: {
   return <m.div ref={surface} id={active ? 'reading' : undefined} tabIndex={-1} className="academy-room"
     data-room={room} data-active={active} inert={!active} onClick={followSection}
     custom={direction} variants={slide} initial={reduced ? false : 'enter'} animate="visible" exit={reduced ? undefined : 'exit'}>
-    {room === 'threshold' ? <Threshold text={text} active={active} reduced={reduced} /> : <AdjacentRoom room={room} text={text} />}
+    {room === 'threshold' ? <Threshold text={text} active={active} reduced={reduced} /> : room === 'library' ? <Library name={text.library} documentId={publicationId} navigation={
+      <nav aria-label={text.navigation}>
+        <PassageLink to="threshold" direction="left">{text.back}</PassageLink>
+      </nav>}/> : <Instruments text={text} />}
   </m.div>;
 }
 
-export function Apocachynthion({ view }: { view: AcademyView }) {
+export function Apocachynthion({ view, publicationId }: { view: AcademyView; publicationId?: string }) {
   const text = copy[useLocale()];
   const reduced = useMotionPreference();
   const section = view === 'instruments' || view === 'library' ? 'threshold' : view;
   const room = view === 'instruments' || view === 'library' ? view : 'threshold';
   const previous = useRef<Room>(room);
-  const direction = Math.sign(positions[room] - positions[previous.current]);
+  const sign = Math.sign(positions[room] - positions[previous.current]);
+  const libraryPassage = room === 'library' || previous.current === 'library';
+  const direction = sign * (libraryPassage ? 18 : 14);
 
   useLayoutEffect(() => { previous.current = room; }, [room]);
   useLayoutEffect(() => {
     document.title = view === 'threshold' ? `Redactory · ${text.name}` : `${text[room === 'threshold' ? 'dive' : room]} · Redactory`;
   }, [view, room, text]);
 
-  return <div className="academy">
+  return <div className="academy" style={{ '--settle': motionTokens.settle + 's' } as CSSProperties}>
     <SkipLink />
-    <div className="academy-utilities">
+    {room !== 'library' && <div className="academy-utilities">
       <a className="academy-systems pearl-interaction" href="#/systems"><span className="academy-arrow" aria-hidden="true" />
         <span className="pearl-text">{text.systems}</span></a>
       <LanguageSelector />
-    </div>
+    </div>}
     <main className="academy-stage">
       <AnimatePresence initial={false} custom={direction}>
-        <Chamber key={room} room={room} section={section} text={text}
+        <Chamber key={room} room={room} publicationId={publicationId} section={section} text={text}
           direction={direction} reduced={reduced} />
       </AnimatePresence>
     </main>

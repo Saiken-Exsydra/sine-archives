@@ -89,6 +89,12 @@ The Characters exhibition discovers bilingual records in `src/content/characters
 
 The Complete Dossier opens in place from the link below the examination tabs. Both interfaces open the English edition, and the Portuguese reader labels the document “Texto em inglês”. Follow the generated contents or scroll the document. Close Dossier restores the section that opened it. To update an edition after an Archive change, use the [dossier refresh workflow](CHARACTER_PUBLICATION.md#refreshing-a-complete-dossier-from-the-archive).
 
+## Library publications
+
+The [Library](http://localhost:5174/#/systems/redactory/library) reserves the permanent ID `index-theorem` for its foundational reading. Prepare manuscripts outside this checkout. After editorial approval by language, import each approved Markdown file with `?raw` into [the public register](src/content/library.ts) and attach it to its publication ID and locale. Only registered editions in the selected language appear in search and browsing. The reader opens at `#/systems/redactory/library/<id>`. Use that address for links between publications and keep related publication IDs in `references` for future discovery.
+
+Markdown headings generate contents through the shared dossier renderer. For an approved illustration, use Markdown image syntax with its existing asset manifest ID and localized alternative text. A standalone Markdown image with destination `diagram:inscription` embeds the interactive Library plate. Keep drafts and private codices outside the register and web source tree.
+
 ## Registry of Individuals
 
 Examination keeps one individual's hero and four reading sections in view. The bottom control raises the [Registry dialog](src/grand-index/IndividualRegistry.tsx) over the same hero. The [smoked glass surface](src/grand-index/registry.css) keeps the artwork visible and gives the grid its own vertical scroll. The centered return control stays visible while browsing. Use the arrow keys to move by column or row and Home and End to reach either end of the collection. Tab follows the published order. The modal isolates the underlying interface and dismissal returns focus to the opener. Reopening the same record restores the browsing position. Opening from a different record brings that subject into view.

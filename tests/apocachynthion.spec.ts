@@ -38,12 +38,12 @@ test('the Systems emblem crosses into the Threshold and returns to its original 
   expect(errors).toEqual([]);
 });
 
-test('each adjacent room enters from its side and reverses on return', async ({ page }) => {
+test('Instruments enters from the left and the Library from the right, reversing on return', async ({ page }) => {
   await page.goto(`/${threshold}`);
   const thresholdRoom = page.locator('[data-room=threshold]');
   for (const [room, link, heading, incomingSign] of [
     ['instruments', 'Instruments of Redactory', 'Instruments of Redactory', -1],
-    ['library', 'Library', 'The Apocachynthion Library', 1],
+    ['library', 'Library', 'The Library', 1],
   ] as const) {
     const adjacent = page.locator(`[data-room=${room}]`);
     await page.getByRole('link', { name: link, exact: true }).press('Enter');
@@ -146,7 +146,7 @@ test('direct rooms support both languages, narrow screens and reduced motion', a
   });
   for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900], [2560, 1080]]) {
     await page.setViewportSize({ width, height });
-    for (const [route, label] of [['', 'Redactory'], ['/instruments', 'Instrumentos de Redactory'], ['/library', 'Biblioteca do Apocachynthion']]) {
+    for (const [route, label] of [['', 'Redactory'], ['/instruments', 'Instrumentos de Redactory'], ['/library', 'A Biblioteca']]) {
       await page.goto(`/?lang=pt-br${threshold}${route}`);
       const heading = page.getByRole('heading', { name: label, exact: true });
       await expect(heading).toBeFocused();
@@ -162,9 +162,9 @@ test('direct rooms support both languages, narrow screens and reduced motion', a
   await english.press('Enter');
   await expect(english).toBeFocused();
   await expect(page).toHaveURL(/lang=en#\/systems\/redactory\/library$/);
-  await expect(page.getByRole('heading', { name: 'The Apocachynthion Library' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Library' })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('heading', { name: 'Biblioteca do Apocachynthion' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'A Biblioteca' })).toBeVisible();
   await page.getByRole('link', { name: 'Voltar ao Limiar' }).press('Enter');
   await expect(page.getByRole('link', { name: 'Instrumentos de Redactory', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Biblioteca', exact: true })).toBeVisible();
