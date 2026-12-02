@@ -6,7 +6,7 @@ The intention is for this website to **eventually replace the current website on
 
 ## Direction
 
-The [Imperial Obsidian design philosophy](DESIGN_PHILOSOPHY.md) governs visual and interaction decisions for the React reconstruction. The [Pearl Spectrum guide](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice) records the four implemented surfaces and how to apply their principles in future interface work. The Grand Index Systems exhibition is part of Phase IV. Phase V was cancelled, and development of the dedicated Systems pages is deferred.
+The [Imperial Obsidian design philosophy](DESIGN_PHILOSOPHY.md) governs visual and interaction decisions for the React reconstruction. The [Pearl Spectrum guide](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice) records the four implemented surfaces and how to apply their principles in future interface work. The Grand Index Systems exhibition is part of Phase IV. Phase V was cancelled. The dedicated Redactory experience begins with the Apocachynthion Threshold.
 
 - **Reconstruct, rather than immediately port, the website.** Existing content and functionality can inform the redesign without requiring a one-to-one technical migration.
 - **Use React as the primary interface technology.** The implementation may evolve as the new site develops.
@@ -18,7 +18,9 @@ There is currently **no fixed launch date, cutover schedule, or commitment to me
 
 ## Current React experience
 
-This branch began as the **React Systems experiment**. Its present experience lets visitors explore Redactory, Divination, and Bloom in English or Brazilian Portuguese. Select Redactory and then **Examine the Anchor** to follow the first concept.
+The [Infinite Index roadmap and checkpoint record](INFINITE_INDEX.md) tracks the Nacre entrance at `#/systems`, its performance results and the Apocachynthion page handoff.
+
+This branch began as the **React Systems experiment**. Its present experience lets visitors explore Redactory, Divination, and Bloom in English or Brazilian Portuguese. Select Redactory in [Systems](http://localhost:5174/#/systems) to review the passage into [the Apocachynthion Threshold](http://localhost:5174/#/systems/redactory). The Dive begins below it, with Instruments to the left and the Library to the right. The existing [Anchor record](http://localhost:5174/#/systems/redactory/anchor) retains its direct URL.
 
 Visitors enter through Obsidian Awakening. A single ripple crosses the obsidian from the central emblem, followed by the wordmark, navigation and Index link. The Grand Index opens below the entrance with Characters at its center, Systems to the left and History to the right.
 
@@ -28,7 +30,7 @@ The private Dy’Aspora Archive contains the canonical dossiers and governing so
 
 ## Run locally
 
-On Windows, **Start-React-Systems.cmd** starts the local server. It installs dependencies on first use and reuses the running server for this checkout on subsequent launches. The launcher reports a port conflict if another application owns port 5174.
+On Windows, **Start-React-Systems.cmd** starts the local server. It installs dependencies on first use. If this checkout is already running, the launcher shows the server address and waits for a keypress. Open that address in your browser. The launcher reports a port conflict if another application owns port 5174.
 
 Use `http://localhost:5174` for all local review. Interface, motion and checked-in publication edits update through Vite. [Staged character editions](CHARACTER_PUBLICATION.md#validation-and-preview) open under `/__review/` on the same server. Reload that tab after staging a revision.
 

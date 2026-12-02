@@ -99,7 +99,7 @@ test('keyboard, deep links and disabled storage retain access', async ({ page })
   await expect(phase(page)).toHaveAttribute('data-phase','manifested');
   await page.getByRole('link',{name:'INDEX',exact:true}).click();
   await page.getByRole('button',{name:'Show Systems'}).click();
-  await page.getByRole('link',{name:/Explore the systems/}).click();
+  await page.getByRole('link',{name:'Redactory',exact:true}).click();
   await page.goBack();
   await page.goBack();
   await expect(phase(page)).toHaveAttribute('data-phase','manifested');

@@ -13,12 +13,15 @@ export const reveal: Variants = {
 };
 
 const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-function subscribe(callback: () => void) {
+export function subscribeToMotionPreference(callback: () => void) {
   preference.addEventListener('change', callback);
   return () => preference.removeEventListener('change', callback);
 }
 export function useMotionPreference() {
-  return useSyncExternalStore(subscribe, () => preference.matches);
+  return useSyncExternalStore(subscribeToMotionPreference, prefersReducedMotion);
+}
+export function prefersReducedMotion() {
+  return preference.matches;
 }
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user" transition={{ duration: motionTokens.control, ease: motionTokens.ease }}><LazyMotion features={domAnimation}>{children}</LazyMotion></MotionConfig>;

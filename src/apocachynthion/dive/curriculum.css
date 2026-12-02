@@ -1,0 +1,244 @@
+.dive-lessons {
+  --dive-chapter-gap: clamp(76px, 11vh, 126px);
+  --dive-lesson-gap: clamp(40px, 6vh, 72px);
+}
+.dive-chapter + .dive-chapter { margin-block-start: var(--dive-chapter-gap); }
+.dive-chapter-name {
+  margin-block-end: 16px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--dive-rule);
+  color: var(--academy-silver);
+  font-size: .73rem;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.dive-chapter .dive-lesson { scroll-margin-block-start: var(--dive-focus-clearance); }
+.dive-chapter .dive-lesson + .dive-lesson {
+  margin-block-start: var(--dive-lesson-gap);
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+.dive-chapter .dive-lesson h3 { font-size: clamp(2.2rem, 4.15vw, 4.35rem); }
+.dive-chapter [data-dive-lesson='redactory'] h3 { font-size: clamp(2.65rem, 5.7vw, 5.5rem); }
+.dive-chapter .dive-lesson-heading {
+  align-items: center;
+  gap: clamp(15px, 3vw, 42px);
+  margin-block-end: clamp(19px, 2.6vw, 38px);
+}
+.dive-chapter .dive-lesson[data-layout='strip'] {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 60px);
+}
+.dive-lesson[data-layout='strip'] .dive-lesson-heading {
+  display: block;
+  margin: 0;
+}
+.dive-lesson[data-layout='strip'] .dive-lesson-heading p { margin-top: 15px; }
+.dive-lesson[data-layout='strip'] .dive-study .dive-study-drawing { height: auto; max-height: 255px; }
+.dive-lesson h3 { text-wrap: balance; }
+.dive-lesson-body { min-width: 0; }
+
+.dive-reading-position { margin: 0 12px 15px; }
+.dive-index-count {
+  display: block;
+  margin-block-end: 6px;
+  color: var(--academy-silver);
+  font-size: .66rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .12em;
+}
+.dive-current-lesson { font-size: .86rem; line-height: 1.25; }
+.dive-index-toggle {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--dive-rule);
+  border-radius: 0;
+  background: var(--dive-glass);
+  color: var(--academy-highlight);
+  font-size: .77rem;
+  font-weight: 650;
+  line-height: 1.18;
+  font-family: inherit;
+  cursor: pointer;
+}
+.dive-index-toggle:focus-visible, .dive-onward a:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.dive-index-menu {
+  position: absolute;
+  inset: 100% auto auto 0;
+  width: min(305px, 85vw);
+  max-height: min(62dvh, calc(100dvh - var(--dive-utility-clearance) - 185px));
+  overflow: auto;
+  overscroll-behavior-y: auto;
+  border: 1px solid var(--dive-rule);
+  background: #0b141a;
+  box-shadow: 0 16px 30px #0007;
+}
+.dive-index-chapter h4 {
+  margin: 0;
+  padding: 12px 13px 4px;
+  color: var(--academy-silver);
+  font-size: .66rem;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.dive-lesson-index .dive-index-chapter a { min-height: 44px; }
+.dive-index-chapter + .dive-index-chapter { border-top: 1px solid var(--dive-rule); }
+
+.dive-study, .dive-gallery > figure {
+  margin: 0;
+  border: 1px solid var(--dive-rule);
+  background: var(--dive-glass);
+  box-shadow: inset 0 1px #e7f2f122, 0 16px 42px #0003;
+}
+.dive-diagram {
+  color: var(--academy-silver);
+  background: radial-gradient(ellipse at 50% 35%, #21343e, #0c171e 70%);
+}
+.dive-study-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 25vw, 275px);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dive-study-drawing .study-trace { stroke: var(--academy-highlight); stroke-width: 1.45; }
+.dive-study-drawing .study-quiet { stroke: currentColor; stroke-width: 1; }
+.dive-study-drawing .study-faint { stroke: currentColor; stroke-opacity: .36; stroke-width: 1; }
+.dive-study-drawing .study-anchor { fill: #13242e; stroke: var(--academy-highlight); stroke-width: 1.5; }
+.dive-study-drawing .study-object { fill: #28404c; stroke: var(--academy-platinum); stroke-width: 1.5; }
+.study-point {
+  fill: var(--academy-highlight);
+  cx: var(--point-x);
+  cy: var(--point-y);
+  transition: cx var(--selection) var(--ease), cy var(--selection) var(--ease);
+}
+.study-bands rect { fill: #101c23; stroke: var(--dive-rule); }
+.study-bands rect[data-band='0'] { fill: #1c303a; }
+.study-bands rect[data-band='2'] { fill: #091117; }
+.study-bands rect[data-selected=true] { stroke: currentColor; }
+.study-type {
+  fill: var(--academy-platinum);
+  font: 11px system-ui, sans-serif;
+}
+.dive-plot-bands {
+  background: repeating-linear-gradient(to right, transparent 0 calc(20% - 1px), var(--dive-rule-faint) calc(20% - 1px) 20%);
+}
+.dive-study-controls {
+  padding: clamp(12px, 2.25vw, 23px);
+  border-block-start: 1px solid var(--dive-rule-faint);
+}
+.dive-state { min-height: 2.9em; margin: 10px 0 0; color: var(--dive-ink); font-size: .9rem; line-height: 1.47; }
+.dive-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 9px;
+}
+.dive-gallery figcaption { padding: 12px 13px 15px; border-block-start: 1px solid var(--dive-rule-faint); }
+.dive-gallery h4 { margin: 0; font: 400 clamp(1rem, 2vw, 1.32rem)/1.15 var(--academy-serif); }
+.dive-gallery p { margin: 5px 0 0; color: var(--dive-ink); font-size: .84rem; line-height: 1.45; }
+.dive-gallery .dive-study-drawing, .dive-gallery .dive-thermal-specimen { height: min(17vw, 146px); min-height: 100px; }
+.dive-stock { fill: #819296; stroke: var(--academy-platinum); }
+.dive-hammer-study { background: radial-gradient(ellipse at 50% 46%, #253a44, #0b1318 67%); }
+.dive-hammer-study .dive-hammer-specimen { margin-inline: auto; max-height: 280px; }
+.dive-hammer-study[data-phase='1'] .dive-nail { animation: dive-nail-seat var(--selection) var(--ease); }
+
+.dive-lesson[data-layout='interlude'] .dive-lesson-heading { display: block; text-align: center; }
+.dive-lesson[data-layout='interlude'] h3 { display: inline-block; }
+.dive-lesson[data-layout='interlude'] :is(.dive-lesson-heading p, .dive-footnote) { margin: 18px auto 0; text-align: center; }
+.dive-lesson[data-layout='interlude'] .dive-footnote { padding-inline: 0; border-inline: 0; }
+.dive-lesson[data-layout='interlude'] .dive-study { border: 0; background: none; box-shadow: none; }
+.dive-lesson[data-layout='interlude'] .dive-diagram { background: none; }
+.dive-onward {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: 28px;
+}
+.dive-onward a {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--dive-rule);
+  background: var(--dive-glass);
+  font-size: .83rem;
+  text-align: center;
+}
+.dive-onward a:is(:hover, :active) { border-color: var(--academy-platinum); }
+
+@media (max-width: 960px) {
+  .dive-lesson-index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 7px;
+    min-height: 53px;
+    border-block-end: 1px solid var(--dive-rule);
+  }
+  .dive-reading-position { margin: 0 0 0 9px; min-width: 0; padding-block: 6px; }
+  .dive-index-count { margin-block-end: 3px; }
+  .dive-current-lesson { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .dive-index-toggle { width: auto; margin-inline-end: 4px; }
+  .dive-index-menu { width: 100%; max-height: min(64dvh, calc(100dvh - var(--dive-utility-clearance) - 69px)); }
+  .dive-lesson-index .dive-index-chapter ol { display: block; }
+  .dive-lesson-index .dive-index-chapter a { justify-content: start; padding-inline: 13px; border-block-start: 1px solid var(--dive-rule-faint); }
+  .dive-lessons { --dive-focus-clearance: calc(var(--dive-utility-clearance) + 78px); }
+  .dive-chapter .dive-lesson:nth-child(2) { scroll-margin-block-start: calc(var(--dive-focus-clearance) + 18px); }
+}
+@media (max-width: 670px) {
+  .dive-chapter .dive-lesson[data-layout='strip'], .dive-chapter .dive-lesson-heading { grid-template-columns: 1fr; }
+  .dive-chapter .dive-lesson h3 { font-size: clamp(2.1rem, 9vw, 3.3rem); text-wrap: pretty; }
+  .dive-chapter [data-dive-lesson='redactory'] h3 { font-size: clamp(2.5rem, 10.8vw, 4rem); }
+  .dive-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dive-state { min-height: 4.4em; }
+  .dive-gallery figcaption { padding-inline: 9px; }
+}
+@media (max-width: 360px) {
+  .dive-index-chapter .dive-index-number { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dive-hammer-study[data-phase='1'] .dive-nail { animation: none; }
+}
+@media (forced-colors: active) {
+  .dive-study-drawing .study-point { fill: CanvasText; }
+  .dive-study-drawing :is(.study-trace, .study-quiet, .study-faint, .study-anchor, .study-object) { stroke: CanvasText; }
+  .study-bands rect, .dive-study-drawing :is(.study-anchor, .study-object) { fill: Canvas; }
+  .study-bands rect[data-selected=true] { stroke: Highlight; }
+  .study-type { fill: CanvasText; }
+}
+.dive-hammer-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); }
+.dive-hammer-stories figure, .dive-gallery figure { display: flex; flex-direction: column; justify-content: space-between; }
+.dive-observation-caption, .dive-gallery figcaption { padding: clamp(16px, 2.6vw, 30px); color: var(--dive-ink); font-size: 1rem; line-height: 1.55; }
+.dive-observation-caption h4, .dive-reading-subhead { color: var(--academy-highlight); margin: 0; font: 400 clamp(1.45rem, 2.5vw, 2.15rem)/1.15 var(--academy-serif); }
+.dive-observation-caption p { margin: .65em 0 0; }
+.dive-observation-art { width: 100%; max-height: 175px; display: block; background: #12232c; color: var(--academy-platinum); }
+.observation-line { fill: none; stroke: currentColor; stroke-width: 2; }
+.dive-observation-art text, .dive-study-drawing .study-label { font: 15px system-ui, sans-serif; fill: currentColor; }
+.dive-study-drawing .study-type { font-size: 14px; }
+.dive-reading-subhead { margin: clamp(32px, 5vw, 60px) 0 18px; }
+.dive-event { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.dive-study-controls .dive-state { margin: 0 0 16px; min-height: 0; }
+.dive-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dive-gallery p { font-size: 1rem; }
+@media (max-width: 670px) {
+  .dive-hammer-stories, .dive-event, .dive-gallery, .dive-release-instrument .dive-hammer-pair { grid-template-columns: 1fr; }
+  .dive-chapter .dive-lesson + .dive-lesson { margin-block-start: 64px; }
+  .dive-gallery .dive-study-drawing, .dive-gallery .dive-thermal-specimen { height: 128px; }
+}
+.dive-story-frame { padding: 0 clamp(16px, 2.6vw, 30px) 20px; }
+.dive-story-frame svg, .dive-event .dive-hammer-specimen { max-height: 175px; }
+.dive-story-frame p { margin: 8px 0 20px; color: var(--dive-ink); line-height: 1.5; }
+.dive-term { border-top: 1px solid var(--dive-rule); }
+.dive-term button { font: inherit; color: var(--academy-highlight); background: transparent; border: 0; min-height: 44px; width: 100%; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.dive-term button:focus-visible { outline: 2px solid var(--focus); }
+

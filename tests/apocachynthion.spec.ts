@@ -1,0 +1,175 @@
+import { test, expect } from './browser';
+
+const threshold = '#/systems/redactory';
+
+test('the Systems emblem crosses into the Threshold and returns to its original link', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = update => {
+      const crossing = start(update);
+      void crossing.ready.then(() => {
+        const root = document.documentElement;
+        const insignia = getComputedStyle(root, '::view-transition-group(academy-insignia)');
+        if (insignia.animationName !== 'none') root.dataset.testPassage = root.dataset.academyPassage;
+      }).catch(() => {});
+      return crossing;
+    };
+  });
+  await page.goto('/#/systems');
+  const root = page.locator('html');
+  await expect(page.locator('[data-passage-ready]')).toHaveCount(1);
+  await page.getByRole('button', { name: /Pause motion/ }).click();
+  await page.getByRole('link', { name: 'Redactory', exact: true }).press('Enter');
+  await expect(root).toHaveAttribute('data-test-passage', 'enter');
+  await expect(page.getByRole('heading', { name: 'Redactory', exact: true })).toBeFocused();
+  await expect(root).not.toHaveAttribute('data-academy-passage');
+  await page.goBack();
+  await expect(root).toHaveAttribute('data-test-passage', 'return');
+  await expect(page.getByRole('link', { name: 'Redactory', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: /Resume motion/ })).toBeVisible();
+  await expect(root).not.toHaveAttribute('data-academy-passage');
+  await page.goForward();
+  await expect(root).toHaveAttribute('data-test-passage', 'enter');
+  await expect(page.getByRole('heading', { name: 'Redactory', exact: true })).toBeFocused();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(root).not.toHaveAttribute('data-academy-passage');
+  expect(errors).toEqual([]);
+});
+
+test('each adjacent room enters from its side and reverses on return', async ({ page }) => {
+  await page.goto(`/${threshold}`);
+  const thresholdRoom = page.locator('[data-room=threshold]');
+  for (const [room, link, heading, incomingSign] of [
+    ['instruments', 'Instruments of Redactory', 'Instruments of Redactory', -1],
+    ['library', 'Library', 'The Apocachynthion Library', 1],
+  ] as const) {
+    const adjacent = page.locator(`[data-room=${room}]`);
+    await page.getByRole('link', { name: link, exact: true }).press('Enter');
+    await expect(page).toHaveURL(new RegExp(`/${room}$`));
+    await expect(thresholdRoom).toHaveAttribute('inert', '');
+    await expect.poll(async () => adjacent.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(incomingSign);
+    await expect.poll(async () => thresholdRoom.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(-incomingSign);
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeFocused();
+    await expect(thresholdRoom).toHaveCount(0);
+
+    await page.getByRole('link', { name: 'Return to the Threshold' }).press('Enter');
+    await expect(page).toHaveURL(/#\/systems\/redactory$/);
+    await expect.poll(async () => thresholdRoom.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(-incomingSign);
+    await expect.poll(async () => adjacent.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(incomingSign);
+    await expect(adjacent).toHaveCount(0);
+  }
+});
+
+test('the Dive scrolls within the Threshold and restores the linked section in history', async ({ page }) => {
+  await page.goto(`/${threshold}`);
+  const surface = page.locator('.academy-room');
+  const dive = page.getByRole('heading', { name: 'The Dive', exact: true });
+  await surface.hover({ position: { x: 250, y: 250 } });
+  await page.mouse.wheel(0, 950);
+  await expect(dive).toBeInViewport();
+  await expect(page.locator('.dive-stage')).toHaveAttribute('data-dive-renderer', 'canvas');
+  await expect(page).toHaveURL(/#\/systems\/redactory$/);
+  await page.getByRole('link', { name: 'Return to the Threshold' }).click();
+  await expect.poll(() => surface.evaluate(el => el.scrollTop)).toBe(0);
+
+  await page.getByRole('link', { name: /The Dive/ }).press('Enter');
+  await expect(page).toHaveURL(/\?section=dive$/);
+  await expect(dive).toBeFocused();
+  await expect(dive).toBeInViewport();
+  await expect(page.locator('.academy-room')).toHaveCount(1);
+  await page.goBack();
+  await expect.poll(() => surface.evaluate(el => el.scrollTop)).toBe(0);
+  await page.goForward();
+  await expect(dive).toBeInViewport();
+  await page.reload();
+  await expect(dive).toBeInViewport();
+});
+
+test('the Dive progresses and reverses with native scroll, then settles under reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/?lang=pt-br${threshold}?section=dive`);
+  const stage = page.locator('.dive-stage');
+  const dive = page.locator('[data-academy-dive]');
+  const surface = page.locator('.academy-room');
+  const move = (progress: number) => surface.evaluate((el, progress) => {
+    const dive = el.querySelector<HTMLElement>('[data-academy-dive]')!;
+    el.scrollTop = dive.offsetTop + (dive.offsetHeight - el.clientHeight) * progress;
+  }, progress);
+  const depth = () => dive.evaluate(el => Number(el.style.getPropertyValue('--dive-progress')));
+
+  await expect(page.getByRole('heading', { name: 'O Dive', exact: true })).toBeFocused();
+  await expect(stage).toHaveAttribute('data-dive-renderer', 'canvas');
+  await move(.57);
+  await expect.poll(depth).toBeGreaterThan(.56);
+  await expect.poll(() => stage.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
+  await move(.19);
+  await expect.poll(depth).toBeLessThan(.2);
+  await expect(page).toHaveURL(/\?section=dive$/);
+  await move(1);
+  await expect.poll(depth).toBe(1);
+  await expect(page.getByRole('link', { name: 'Voltar ao Limiar' })).toBeInViewport();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(stage).not.toHaveAttribute('data-dive-renderer');
+  await expect(page.locator('.dive-ocean')).toBeHidden();
+  await page.getByRole('link', { name: 'Voltar ao Limiar' }).click();
+  await expect(page.getByRole('heading', { name: 'Redactory', exact: true })).toBeFocused();
+  await expect.poll(() => surface.evaluate(el => el.scrollTop)).toBe(0);
+});
+
+test('the Dive can be scrolled and exited when its canvas is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type: string, options?: unknown) {
+      return type === 'webgl' && this.classList.contains('dive-ocean') ? null : Reflect.apply(original, this, [type, options]);
+    } as typeof original;
+  });
+  await page.goto(`/${threshold}?section=dive`);
+  await expect(page.getByRole('heading', { name: 'The Dive', exact: true })).toBeInViewport();
+  await expect(page.getByText('Scroll to descend', { exact: true })).toBeInViewport();
+  const stage = page.locator('.dive-stage');
+  const surface = page.locator('.academy-room');
+  await surface.evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await expect(page.locator('[data-academy-dive]')).toHaveCSS('--dive-progress', '1');
+  await expect(stage).not.toHaveAttribute('data-dive-renderer');
+  await page.getByRole('link', { name: 'Return to the Threshold' }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Redactory', exact: true })).toBeFocused();
+  await expect.poll(() => surface.evaluate(el => el.scrollTop)).toBe(0);
+});
+
+test('direct rooms support both languages, narrow screens and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    document.startViewTransition = () => { throw new Error('Unexpected motion'); };
+  });
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900], [2560, 1080]]) {
+    await page.setViewportSize({ width, height });
+    for (const [route, label] of [['', 'Redactory'], ['/instruments', 'Instrumentos de Redactory'], ['/library', 'Biblioteca do Apocachynthion']]) {
+      await page.goto(`/?lang=pt-br${threshold}${route}`);
+      const heading = page.getByRole('heading', { name: label, exact: true });
+      await expect(heading).toBeFocused();
+      await expect(page.locator('html')).toHaveAttribute('lang', 'pt-br');
+      await expect(page.locator('.academy-room')).toHaveCSS('transform', 'none');
+      await expect(page.getByRole('banner')).toHaveCount(0);
+      await expect(page.getByRole('contentinfo')).toHaveCount(0);
+      expect(await page.locator('.academy-room').evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    }
+  }
+  const english = page.getByRole('link', { name: 'English', exact: true });
+  await english.press('Enter');
+  await expect(english).toBeFocused();
+  await expect(page).toHaveURL(/lang=en#\/systems\/redactory\/library$/);
+  await expect(page.getByRole('heading', { name: 'The Apocachynthion Library' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Biblioteca do Apocachynthion' })).toBeVisible();
+  await page.getByRole('link', { name: 'Voltar ao Limiar' }).press('Enter');
+  await expect(page.getByRole('link', { name: 'Instrumentos de Redactory', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Biblioteca', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Sistemas', exact: true }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'O Índice Infinito' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Redactory', exact: true })).toBeFocused();
+  await expect(page.locator('html')).not.toHaveAttribute('data-academy-passage');
+});

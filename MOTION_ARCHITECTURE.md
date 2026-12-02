@@ -10,6 +10,44 @@ For a new interaction, define its settled, keyboard-accessible state first. Reus
 
 ## Source map
 
+### Nacre · resting Systems entrance
+
+Open the [Systems entrance](http://localhost:5174/#/systems), the [moving Nacre study](http://localhost:5174/studies/infinite-index/?study=nacre) or its [matched still](http://localhost:5174/studies/infinite-index/?study=nacre&still=1). The singularity stays fixed. Two open orbital ribbons tilt over 38 and 29 seconds. A pearl highlight travels from the centre to each system along its access path. Redactory takes 11 seconds, Divination 13 and Bloom 16. The brightest star layer changes opacity over 19 seconds.
+
+The [Nacre artwork and visibility controller](src/infinite-index/nacre.tsx) measures the four illustrations when their layout changes. [Scoped CSS](src/infinite-index/nacre.css) controls the six clocks. Pause holds the current frame. Resume continues it. Hidden and offscreen rooms suspend playback. Reduced motion and the still link show the fixed composition.
+
+For replay, reload the moving link. Try Pause, switch locale, resume and toggle the browser's reduced-motion preference. Enter a record and return with Back. The [Infinite Index checkpoint](INFINITE_INDEX.md) records desktop and phone measurements and review media.
+
+### Redactory Academy emblem
+
+The Apocachynthion master supplies the crescent, writing instrument and book through its named SVG groups. The instrument and book stay fixed while the crescent fades in over 420 ms and out over 240 ms. Hover, visible keyboard focus and touch press share this reveal. Reduced motion and still mode switch states immediately.
+
+### Apocachynthion Threshold
+
+The [passage controller](src/apocachynthion/passage.ts) matches the approved emblem in the Infinite Index to the same master in the Threshold. The browser carries it between the two positions over 650 ms using a named view transition. The outgoing field fades and recedes over 450 ms. The new field starts to appear after 210 ms and finishes with the emblem. Returning reverses the shared geometry and restores focus to Redactory in the Index. Direct URLs, reduced motion and browsers without view transitions open the requested route immediately. If artwork is unavailable, navigation still resolves without waiting for it.
+
+The [Apocachynthion layout](src/apocachynthion/Apocachynthion.tsx) keeps the Systems and language controls stationary during room changes. Instruments comes from the left and Library from the right. Each room travels up to 14% of its width while crossfading on the shared 650 ms settle. Returning reverses the direction. The exiting room becomes inert immediately. The Dive uses the Threshold's native vertical scrolling surface. The Dive link scrolls to its section and moves focus to the heading. Direct section links and browser history restore the section immediately. Reduced motion also settles the rooms and section navigation immediately.
+
+To replay in headless Playwright, open [Systems](http://localhost:5174/#/systems), select Redactory and capture the emblem in transit. Return through the Systems link or browser Back. Replay the left and right entrances from the [Threshold](http://localhost:5174/#/systems/redactory), including their return links. Scroll into the Dive, then try its link and replay the same sequence under reduced motion. [Threshold browser checks](tests/apocachynthion.spec.ts)
+
+### Beneath the Surface
+
+The [Dive](src/apocachynthion/dive/Dive.tsx) pins a single ocean environment behind the Threshold’s native scroll area. Its progress runs from zero when the top of the Dive reaches the viewport to one at the return link’s final frame. The reading rail follows native scroll. The water uses measured curriculum landmarks so the opening, middle water and darker limits retain their timing as the lessons reflow. Its continuous positions reach .37 near Entering the Dive, .65 near Depth and Reach and .89 near Limits of Control. The surface rises from the upper third and passes out of view around the Depth chapter. Refraction falls away, a diffuse current crosses the middle water, and suspended particles rise at different apparent speeds. Scrolling upward reverses the same composition. The entrance and exit use normal document flow.
+
+The [ocean renderer](src/apocachynthion/dive/ocean.ts) draws only on scroll, entry, resizing, or restoration. The canvas has a 524,288-pixel budget and uses the shared 300 ms selection interval to replace the CSS surface after the first draw. The CSS environment follows the same scroll position when WebGL is unavailable or lost. Reduced motion uses a still surface and a shorter, ordinarily scrolling passage. High-contrast mode uses ordinary content and controls.
+
+Open [the Dive](http://localhost:5174/#/systems/redactory?section=dive) in headless Playwright and capture the surface, the middle water and the return link. Scroll upward to compare the same positions in reverse. Repeat at phone width and under reduced motion. The browser regressions exercise direct access, section history, reverse scrolling and the no-WebGL fallback. [Dive browser checks](tests/apocachynthion.spec.ts)
+
+### John’s first exercise
+
+[The illustrated lesson](src/apocachynthion/dive/JohnDive.tsx) follows the Academy room’s native scroll. The classroom and Dive views read the same narrative position. Intention, recognition, routing, stabilization and expression can be revisited in either direction. The release comparison reuses the hammer from John’s first route. Reduced motion shows each settled state immediately. The release comparison loops while visible, with 2.2 seconds of setup, 1.7 seconds for the strike and 3.6 seconds on the outcome. Pause and resume are available by keyboard or touch. Reduced motion uses manual stepping.
+
+The hammer pivots about the grip during the backswing, makes contact at 36 percent of the strike and seats the nail at 64 percent. Material and inquiry choices in the Depth and Reach study move the exercise marker independently.
+
+For local review, enter [John’s first route](http://localhost:5174/#/systems/redactory?section=dive&lesson=routing), read past expression and scroll back to intention. Compare the Shallow session with the stationary Deep Metal Anchor. Follow the strike and the two outcomes in the release comparison in both languages.
+
+### Existing surfaces
+
 | To change | Start here |
 | --- | --- |
 | Pearl Spectrum reveal on lettering, edges or glass | [Shared optical styles](src/grand-index/pearl-interaction.css) and [surface precedents](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice). Use the 300 ms selection interval for reveal and the 180 ms control interval for withdrawal. |

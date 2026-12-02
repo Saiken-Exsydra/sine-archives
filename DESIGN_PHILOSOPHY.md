@@ -21,7 +21,7 @@ Imperial Obsidian sets the material and lighting environment. The five approved 
 
 ## Pearl Spectrum in practice
 
-Use this design language as a standing reference whenever an interface enters development. Pearl Spectrum Phase V was cancelled. Work on the dedicated Redactory and other Systems pages is deferred. Phase IV covers their entries inside the Grand Index.
+Use this design language as a standing reference whenever an interface enters development. Pearl Spectrum Phase V was cancelled. Phase IV covers the Systems entries inside the Grand Index. The Apocachynthion uses the same restrained optical interaction in the institution's approved achromatic palette.
 
 Compose the approved colors as light on a single material. Begin with a broad area of Pearl White, warm it to Soft Ivory, then pass through Pale Platinum and Ice Aqua to an Opaline Lilac tip. Choose where a reader would see that light on the particular object. It can sit in the strokes of a display title, catch a cut in glass, or run beneath a disclosure. A quiet control may need only its ordinary label. Reserve sustained color for deliberate details and keep faces, heraldry and long passages clear.
 

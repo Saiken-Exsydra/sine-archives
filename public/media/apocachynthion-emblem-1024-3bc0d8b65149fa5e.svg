@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Apocachynthion emblem</title>
+  <desc id="desc">An upright writing instrument between two descending crescent arms, above an open book with three sweeping page tiers. Metallic silver on a transparent field.</desc>
+  <defs>
+    <linearGradient id="silver-metal" gradientUnits="userSpaceOnUse" x1="160" y1="90" x2="1084" y2="875">
+      <stop offset="0" stop-color="#898989"/>
+      <stop offset="0.14" stop-color="#B0B0B0"/>
+      <stop offset="0.3" stop-color="#F5F5F5"/>
+      <stop offset="0.42" stop-color="#C9C9C9"/>
+      <stop offset="0.49" stop-color="#929292"/>
+      <stop offset="0.57" stop-color="#BBBBBB"/>
+      <stop offset="0.7" stop-color="#F1F1F1"/>
+      <stop offset="0.83" stop-color="#C6C6C6"/>
+      <stop offset="1" stop-color="#909090"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(-110 25)" fill="url(#silver-metal)">
+  <g id="crescent">
+    <path d="M 565,102 C 438,136 354,234 354,347 C 354,443 410,522 493,575 C 438,535 407,481 407,425 C 407,340 466,265 553,231 C 549,221 548,214 551,209 C 531,195 542,179 565,176 Z"/>
+    <path d="M 679,102 C 806,136 890,234 890,347 C 890,443 834,522 751,575 C 806,535 837,481 837,425 C 837,340 778,265 691,231 C 695,221 696,214 693,209 C 713,195 702,179 679,176 Z"/>
+  </g>
+  <g id="writing-instrument">
+    <path d="M 562,70 C 562,53 588,39 622,39 C 656,39 682,53 682,70 C 682,88 656,103 622,103 C 588,103 562,88 562,70 Z"/>
+    <path d="M 585,96 Q 622,111 659,96 L 659,173 Q 622,169 585,173 Z"/>
+    <rect x="561" y="185" width="122" height="28" rx="14"/>
+    <path d="M 582,225 Q 568,225 568,235 Q 568,244 583,246 L 597,579 L 647,579 L 661,246 Q 676,244 676,235 Q 676,225 662,225 Z"/>
+    <rect x="583" y="588" width="78" height="24" rx="12"/>
+    <path d="M 599,619 L 645,619 L 622,827 Z"/>
+  </g>
+  <g id="open-book">
+    <path d="M 238,514 C 308,571 381,614 459,668 C 522,712 576,780 609,871 C 541,779 432,715 245,676 C 267,624 269,565 238,514 Z"/>
+    <path d="M 1006,514 C 936,571 863,614 785,668 C 722,712 668,780 635,871 C 703,779 812,715 999,676 C 977,624 975,565 1006,514 Z"/>
+    <path d="M 164,588 C 211,623 233,663 215,714 C 376,707 520,765 606,877 C 485,775 308,728 160,765 C 184,724 189,653 164,588 Z"/>
+    <path d="M 1080,588 C 1033,623 1011,663 1029,714 C 868,707 724,765 638,877 C 759,775 936,728 1084,765 C 1060,724 1055,653 1080,588 Z"/>
+    <path d="M 198,793 C 364,773 516,811 598,899 Q 611,916 622,911 Q 633,916 646,899 C 728,811 880,773 1046,793 Q 1035,818 1048,852 C 906,809 738,835 662,913 Q 654,922 650,936 L 594,936 Q 590,922 582,913 C 506,835 338,809 196,852 Q 209,818 198,793 Z"/>
+  </g>
+  </g>
+</svg>

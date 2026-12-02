@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Apocachynthion — Synchronization — Convergence</title>
+  <desc id="desc">Scientific Synchronization notation for a successful connection between a Synchronizer and a practitioner's Anchor Line, enabling measurement and authorized return assistance. Transparent background.</desc>
+  <g transform="translate(16 16) scale(3)">
+    <g id="open-fields" fill="none" stroke="#C9C9C9" stroke-width="2.5">
+      <path d="M70 30 A53 53 0 1 0 70 130 M90 30 A53 53 0 1 1 90 130"/>
+      <path id="convergence" d="M80 49 L111 80 L80 111 L49 80 Z" stroke-linejoin="miter"/>
+      <path id="contact-axis" d="M31 80 H129" stroke-width="1.5"/>
+    </g>
+    <g id="contact-markers" fill="#E6E6E6">
+      <circle cx="49" cy="80" r="5"/>
+      <circle cx="111" cy="80" r="5"/>
+    </g>
+    <circle id="connection-marker" cx="80" cy="80" r="3" fill="#C9C9C9"/>
+  </g>
+</svg>

@@ -1,14 +1,14 @@
 import { test, expect } from './browser';
 
-test('Systems opens into Redactory and Anchor with history and deep links', async ({ page }) => {
+test('Systems opens the Threshold and the established Anchor URL still resolves', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/#/systems');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Three ways to touch reality.');
-  await page.locator('.system-portal').filter({ hasText: 'Redactory' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Infinite Index');
+  await page.locator('.door, .system-portal').filter({ hasText: 'Redactory' }).click();
   await expect(page).toHaveURL(/#\/systems\/redactory$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Redactory');
-  await page.getByRole('link', { name: /Examine the Anchor/ }).click();
+  await page.goto('/#/systems/redactory/anchor');
   await expect(page).toHaveURL(/#\/systems\/redactory\/anchor$/);
   await expect(page.locator('.measures dt')).toHaveText(['01Anchor Depth', '02Dive Depth', '03Reach']);
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
@@ -24,14 +24,15 @@ test('Systems opens into Redactory and Anchor with history and deep links', asyn
 test('all three public systems can be selected without leaving the React app', async ({ page }) => {
   await page.goto('/#/systems');
   for (const name of ['Divination', 'Bloom', 'Redactory']) {
-    await page.locator('.system-portal').filter({ hasText: name }).click();
+    await page.locator('.door, .system-portal').filter({ hasText: name }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
-    await expect(page.locator('.reading-pane .body-copy')).not.toBeEmpty();
+    if (name === 'Redactory') await expect(page.locator('.academy-identity')).toBeVisible();
+    else await expect(page.locator('.reading-pane .body-copy')).not.toBeEmpty();
   }
   await page.goto('/#/systems/bloom/anchor');
   await expect(page.getByText('This path is not part of the archive yet.')).toBeVisible();
   await page.getByRole('link', { name: '← All systems', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Three ways to touch reality.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Infinite Index');
 });
 
 test('Portuguese content and locale switching preserve the selected path', async ({ page }) => {
@@ -62,36 +63,38 @@ test('keyboard navigation keeps full portal color and suppresses motion under a 
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
   await expect(page).toHaveURL(/#\/systems$/);
-  await page.locator('.system-portal').filter({ hasText: 'Redactory' }).focus();
-  const art = page.locator('.portal-art').first();
+  await page.locator('.door, .system-portal').filter({ hasText: 'Redactory' }).focus();
+  const art = page.locator('.door-0 .academy-crescent');
   await expect(art).toHaveCSS('opacity', '1');
   await expect(art).toHaveCSS('filter', 'none');
-  await expect(art).toHaveCSS('transform', 'none');
+  await expect(page.locator('.nacre')).toHaveAttribute('data-ambient', 'still');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
-  await page.getByRole('link', { name: /Examine the Anchor/ }).focus();
+  await page.getByRole('link', { name: 'Skip to content' }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A point of reference.');
+  await expect(page.locator('.academy-room')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: /The Dive/ })).toBeFocused();
 });
 
 test('layout fits small phones and wide desktops, including expanded content', async ({ page }, testInfo) => {
   for (const width of [320, 390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['systems', 'systems/redactory', 'systems/redactory/anchor']) {
+    for (const route of ['systems', 'systems/redactory/anchor']) {
       await page.goto(`/#/${route}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expect(page.locator('.archive-app')).toHaveAttribute('data-motion', 'settled');
+      if (route !== 'systems') await expect(page.locator('.archive-app')).toHaveAttribute('data-motion', 'settled');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       expect(overflow, `${width}px / ${route}`).toBe(false);
-      await expect(page.locator('.system-portal')).toHaveCount(3);
-      expect(await page.locator('.system-field').evaluate(field => {
+      await expect(page.locator('.door, .system-portal')).toHaveCount(3);
+      expect(await page.locator('.system-field, .atlas-room').evaluate(field => {
         const bounds = field.getBoundingClientRect();
-        return Array.from(field.querySelectorAll('.system-portal')).every(portal => {
+        return Array.from(field.querySelectorAll('.door, .system-portal')).every(portal => {
           const box = portal.getBoundingClientRect();
           return box.left >= bounds.left - 1 && box.right <= bounds.right + 1 && box.top >= bounds.top - 1 && box.bottom <= bounds.bottom + 1;
         });
       }), `Portals stay inside their field at ${width}px / ${route}`).toBe(true);
-      if (testInfo.project.name === 'chromium' && ((width === 1440 && route !== 'systems/redactory') || (width === 390 && route === 'systems/redactory/anchor'))) {
+      if (testInfo.project.name === 'chromium' && (width === 1440 || (width === 390 && route === 'systems/redactory/anchor'))) {
         await page.screenshot({ path: `test-results/react-review/${width}-${route.replaceAll('/', '-')}.png`, fullPage: true });
       }
     }
@@ -100,13 +103,13 @@ test('layout fits small phones and wide desktops, including expanded content', a
 
 test('rapid navigation and live reduced-motion changes settle cleanly', async ({ page }) => {
   await page.goto('/#/systems');
-  await page.locator('.system-portal').filter({ hasText: 'Redactory' }).click();
-  await page.getByRole('link', { name: /Examine the Anchor/ }).click();
+  await page.locator('.door, .system-portal').filter({ hasText: 'Redactory' }).click();
+  await page.getByRole('link', { name: /Instruments of Redactory/ }).click();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goBack();
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Three ways to touch reality.');
-  await expect(page.locator('.system-portal').first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Infinite Index');
+  await expect(page.locator('.door, .system-portal').first()).toBeVisible();
 });
 
 test('archive index supports both locales, keyboard entry and direct record links', async ({ page }) => {
@@ -137,15 +140,20 @@ test('archive index supports both locales, keyboard entry and direct record link
     await page.keyboard.press('Enter');
     await expect(page.locator('#archive-index')).toBeFocused();
     await page.keyboard.press('ArrowLeft');
-    await page.getByRole('link', { name: locale === 'en' ? /Explore the systems/ : /Explorar os sistemas/ }).focus();
+    await expect(page.locator('.atlas[data-embedded] .nacre-sphere')).toBeVisible();
+    await page.getByRole('link', { name: 'Redactory', exact: true }).focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/systems$/);
+    await expect(page).toHaveURL(/#\/systems\/redactory$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
     await page.goBack();
     await expect(page.locator('#archive-index')).toBeFocused();
     for (const name of ['Redactory', 'Divination', 'Bloom']) {
       await page.getByRole('link', { name, exact: true }).click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      if (name === 'Redactory') {
+        await page.getByRole('link', { name: locale === 'en' ? 'Systems' : 'Sistemas', exact: true }).click();
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'en' ? 'The Infinite Index' : 'O Índice Infinito');
+      }
       await page.getByRole('link', { name: 'SiNE Archives', exact: true }).click();
       await expect(home).toBeFocused();
     }
@@ -157,4 +165,35 @@ test('archive index supports both locales, keyboard entry and direct record link
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', next);
   }
+});
+
+test('the resting Index keeps its route and paused motion when switching language', async ({ page }) => {
+  await page.goto('/?lang=en#/systems');
+  const room = page.locator('.nacre');
+  await expect(room).toHaveAttribute('data-playing', 'true');
+  await page.getByRole('button', { name: /Pause motion/ }).click();
+  await page.getByRole('link', { name: /Português \(BR\)/i }).click();
+  await expect(page).toHaveURL(/lang=pt-br#\/systems$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('O Índice Infinito');
+  await page.getByRole('button', { name: /Retomar movimento/ }).click();
+  await expect(room).toHaveAttribute('data-playing', 'true');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(room).toHaveAttribute('data-ambient', 'still');
+});
+
+test('the Academy crescent reveals on attention and releases while the book and pen stay visible', async ({ page }) => {
+  await page.goto('/#/systems');
+  const link = page.getByRole('link', {name:'Redactory', exact:true});
+  const crescent = link.locator('.academy-crescent');
+  await expect(crescent).toHaveCSS('opacity','0');
+  await link.hover();
+  await expect(crescent).toHaveCSS('opacity','1');
+  await page.mouse.move(0,0);
+  await expect(crescent).toHaveCSS('opacity','0');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.keyboard.press('Tab');
+  await link.focus();
+  await expect(crescent).toHaveCSS('opacity','1');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/systems\/redactory$/);
 });

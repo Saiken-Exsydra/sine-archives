@@ -1,0 +1,121 @@
+export const bands = ['Shallow', 'Deep', 'Abyssal'] as const;
+
+// Public explanations adapted from The Redactory Codex §§ I.1, III.1–4, IV.1, V.1 and VI.1.
+export const lessonCopy = {
+  en: {
+    routing: {
+      title: 'From intention to reality',
+      intro: 'You want a hammer just long enough to drive the nail. To make one, the Redactor holds a connection to a possible form of the metal. That connection they establish and sustain is called a route.',
+      context: 'The diamond marks the Anchor. The dotted outline shows the chosen hammer. Once the hammer takes physical form, the route supports it until the blow is finished.',
+      prompt: 'Trace the change',
+      specimen: 'The nail at the wall',
+      stages: [
+        { label: 'Intention', heading: 'Choose an outcome', detail: 'The nail rests against the wood. The Redactor needs a hammer for one blow.' },
+        { label: 'Access', heading: 'Find familiar ground', detail: 'In the Dive, the Redactor finds their bearings through the concept they know by instinct: metal.' },
+        { label: 'Selection', heading: 'Choose the form', detail: 'They establish a route to a hammer with a head and handle that can take the blow.' },
+        { label: 'Expression', heading: 'Take the hammer in hand', detail: 'The hammer is physically present. The Redactor can pick it up and use it.' },
+        { label: 'Release', heading: 'Finish the job', detail: 'After the strike the Redactor lets the route go. The hammer disappears and the driven nail stays put.' },
+      ],
+    },
+    axes: {
+      title: 'Depth and Reach',
+      intro: 'Read down to see how deeply the Redactor is working. Read across to see how far the task takes them from familiar ground. A metal specialist can try making a wooden chair while staying in the Shallow band.',
+      depthControl: 'Dive Depth',
+      reachControl: 'Reach',
+      native: 'Native Anchor',
+      session: 'Selected route',
+      depthLabel: 'Dive Depth ↓',
+      reachLabel: 'Reach →',
+      readoutTitle: 'Selected stratum',
+      depths: [
+        { example: 'One bend', detail: 'One metal nail changes shape.' },
+        { example: 'Deformation', detail: 'The relationships that govern how materials change shape.' },
+        { example: 'Form', detail: 'The underlying concept of having a form.' },
+      ],
+      reaches: ['Within Anchor', 'Adjacent', 'Off-Anchor', 'Far', 'Very far'],
+      reachDetails: [
+        'The route relies on relationships native to the Anchor.',
+        'The route extends into closely related work while keeping the Anchor as a guide.',
+        'A metal-aligned Redactor with sufficient Reach could make a wooden chair. An unfamiliar task can still be shallow.',
+        'Guidance from the Anchor is weaker here. Knowledge and preparation can help the practitioner work across the distance.',
+        'With very little direct guidance, a route can be difficult to resolve and keep stable at any Dive Depth.',
+      ],
+      note: 'The chart illustrates two independent demands. A trained practitioner can descend below their Anchor’s native band and still use it as a guide. Selecting a position gives no guarantee that a Redactor could sustain it safely.',
+    },
+    release: {
+      title: 'What survives release?',
+      intro: 'Compare two ways to make a hammer. John keeps the first one solid by holding its route. For the second, imagine shaping a piece of scrap metal into the same tool. Each hammer drives a nail. What stays when John lets go of both routes?',
+      pause: 'Pause animation', resume: 'Resume animation',
+      actions: ['Drive the nails', 'Release both routes', 'Reset demonstration'],
+      phases: ['Both routes active', 'Both nails driven', 'Both routes released'],
+      captions: [
+        'One route sustains a hammer. The other has reshaped existing metal into an identical hammer.',
+        'Both hammers have moved their nails into the wall. The nails and walls are ordinary physical objects.',
+        'Both nails stay driven in. The first hammer disappears. The reshaped hammer stays because the metal can now hold that form on its own.',
+      ],
+      modes: [
+        { name: 'Sustained instancing', origin: 'The active route carries the hammer.', outcome: 'The hammer disappears when the route ends.' },
+        { name: 'Stable reconfiguration', origin: 'Existing metal has been reshaped into a hammer.', outcome: 'The hammer remains when the route ends.' },
+      ],
+      note: 'The wall holds both nails in place. Only the reshaped hammer remains. The metal now holds that shape on its own.',
+    },
+  },
+  'pt-br': {
+    routing: {
+      title: 'Da intenção à realidade',
+      intro: 'Você quer um martelo só pelo tempo de cravar o prego. Para isso, o Redactor mantém uma ligação com uma forma possível do metal. Essa ligação que ele estabelece e sustenta é a rota.',
+      context: 'O losango indica a Anchor. O contorno pontilhado mostra o martelo escolhido. Quando o martelo ganha corpo, a rota o sustenta até a batida terminar.',
+      prompt: 'Acompanhe a mudança',
+      specimen: 'O prego na parede',
+      stages: [
+        { label: 'Intenção', heading: 'Escolher o resultado', detail: 'O prego está encostado na madeira. O Redactor precisa de um martelo para uma batida.' },
+        { label: 'Acesso', heading: 'Recorrer ao metal', detail: 'No Dive, o Redactor se orienta pela Anchor que já conhece: o metal.' },
+        { label: 'Seleção', heading: 'Escolher a forma', detail: 'Ele estabelece uma rota para um martelo com cabeça e cabo que suportem a batida.' },
+        { label: 'Expressão', heading: 'Segurar o martelo', detail: 'Agora o martelo está presente. O Redactor pode pegá-lo e usá-lo.' },
+        { label: 'Liberação', heading: 'Encerrar o trabalho', detail: 'Depois da batida, o Redactor solta a rota. O martelo desaparece e o prego fica cravado.' },
+      ],
+    },
+    axes: {
+      title: 'Depth e Reach',
+      intro: 'Leia de cima para baixo para ver a profundidade em que o Redactor atua. Na horizontal, veja quanto a tarefa se afasta do que ele conhece. Um especialista em metal pode tentar criar uma cadeira de madeira sem sair da faixa Shallow.',
+      depthControl: 'Dive Depth',
+      reachControl: 'Reach',
+      native: 'Anchor nativa',
+      session: 'Rota selecionada',
+      depthLabel: 'Dive Depth ↓',
+      reachLabel: 'Reach →',
+      readoutTitle: 'Estrato selecionado',
+      depths: [
+        { example: 'Uma dobra', detail: 'Um prego de metal muda de forma.' },
+        { example: 'Deformação', detail: 'As relações que regem a mudança de forma dos materiais.' },
+        { example: 'Forma', detail: 'O conceito fundamental de ter uma forma.' },
+      ],
+      reaches: ['Na Anchor', 'Adjacente', 'Fora da Anchor', 'Longe', 'Muito longe'],
+      reachDetails: [
+        'A rota se apoia em relações próprias da Anchor.',
+        'A rota se estende a relações próximas e mantém a Anchor como guia.',
+        'Um Redactor alinhado ao metal, com Reach suficiente, poderia criar uma cadeira de madeira. Uma tarefa pouco familiar ainda pode ser Shallow.',
+        'A orientação da Anchor é mais fraca. Conhecimento e preparo podem ajudar o Redactor a trabalhar a essa distância.',
+        'Com pouca orientação direta, pode ser difícil resolver e manter a rota em qualquer Dive Depth.',
+      ],
+      note: 'O diagrama ilustra duas demandas independentes. Com treino, um Redactor pode descer além da faixa nativa da Anchor e continuar a usá-la como guia. Selecionar uma posição não garante que um Redactor possa sustentá-la em segurança.',
+    },
+    release: {
+      title: 'O que persiste após a liberação?',
+      intro: 'Compare duas maneiras de criar um martelo. John mantém o primeiro sólido enquanto sustenta a rota. Para o segundo, imagine dar a um pedaço de sucata a forma da mesma ferramenta. Cada martelo crava um prego. O que fica quando John solta as duas rotas?',
+      pause: 'Pausar animação', resume: 'Retomar animação',
+      actions: ['Cravar os pregos', 'Liberar as duas rotas', 'Reiniciar demonstração'],
+      phases: ['As duas rotas estão ativas', 'Os dois pregos foram cravados', 'As duas rotas foram liberadas'],
+      captions: [
+        'Uma rota sustenta um martelo. A outra remodelou metal existente na forma de um martelo idêntico.',
+        'Os dois martelos moveram seus pregos para dentro das paredes. Os pregos e as paredes são objetos físicos comuns.',
+        'Os dois pregos continuam cravados. O primeiro martelo desaparece. O martelo remodelado permanece porque o próprio metal agora sustenta essa forma.',
+      ],
+      modes: [
+        { name: 'Instanciação sustentada', origin: 'A rota ativa sustenta o martelo.', outcome: 'O martelo desaparece quando a rota termina.' },
+        { name: 'Reconfiguração estável', origin: 'O martelo foi formado a partir de metal que já existia.', outcome: 'O martelo permanece quando a rota termina.' },
+      ],
+      note: 'A parede mantém os dois pregos no lugar. Só o martelo remodelado permanece. O próprio metal conserva a forma que recebeu.',
+    },
+  },
+};

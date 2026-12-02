@@ -216,5 +216,12 @@
     "category": "character",
     "profile": "portrait",
     "approvedSha256": "cf3a299fab63b1d7d7fefe1d996c4f14acabf4d1ce1a51e427064a23fa4e2048"
+  },
+  {
+    "id": "apocachynthion-emblem",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "3bc0d8b65149fa5e248f7dffbd2d66c6198771f5f82d48d03c39e3aa71fc6bea",
+    "publishOriginalSvg": true
   }
 ]

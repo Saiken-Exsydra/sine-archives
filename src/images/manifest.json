@@ -1205,5 +1205,22 @@
         "sha256": "62e7d2caa2a7a9875a8e8d8c631df9efc429d4b0da1d31adfca24b37e8615480"
       }
     ]
+  },
+  "apocachynthion-emblem": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "484cf8031c97c37e212048ebc5865f832d0c9862a09293915e82d4b2e7a70077",
+    "sourceBytes": 2738,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-emblem-1024-3bc0d8b65149fa5e.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2738,
+        "sha256": "3bc0d8b65149fa5e248f7dffbd2d66c6198771f5f82d48d03c39e3aa71fc6bea"
+      }
+    ]
   }
 }

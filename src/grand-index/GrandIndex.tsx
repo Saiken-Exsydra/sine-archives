@@ -80,7 +80,7 @@ export function GrandIndex({ section, ready, returnDomain, character, featured =
     <p className="index-folio catalog-label index-chrome" aria-hidden={examining}>{pt ? 'Arquivos' : 'Archives'} <span>/</span> {pt ? 'Índice de domínios' : 'Domain index'}</p>
     <AnimatePresence initial={false}>{examining && <ExaminationTools/>}</AnimatePresence>
     <div className="domain-track" style={{ transform: 'translate3d(' + offset + '%,0,0)' }}>{domains.map(({id, Showcase, href}, i) =>
-      <div className="domain-room" key={id} inert={i !== active} aria-hidden={i !== active}><Showcase href={href} route={character} featured={featured}/></div>
+      <div className="domain-room" key={id} inert={i !== active} aria-hidden={i !== active}><Showcase active={ready && i === active} href={href} route={character} featured={featured}/></div>
     )}</div>
     {[-1, 1].map(step => {
       const neighbor = domains[active + step];
