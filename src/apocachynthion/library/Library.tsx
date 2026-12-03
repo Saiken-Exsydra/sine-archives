@@ -1,14 +1,13 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { LanguageSelector, useLocale } from '../../site';
-import { PublicationImage, isAssetId } from '../../images/publication';
-import { parseDossier } from '../../grand-index/dossierDocument';
+import { PublicationImage } from '../../images/publication';
+import { AcademyReader } from './AcademyReader';
 import {
   catalog,
   fold,
   foundationalId,
   libraryPath,
   publications,
-  type LibraryEdition,
 } from '../../content/library';
 import { InscriptionPlate } from './InscriptionPlate';
 import './library.css';
@@ -108,48 +107,6 @@ function Collection() {
   );
 }
 
-function Manuscript({ edition }: { edition: LibraryEdition }) {
-  const pt = useLocale() === 'pt-br';
-  const { body, headings } = useMemo(
-    () =>
-      parseDossier(edition.markdown, (source, alt) => {
-        if (source === 'diagram:inscription') return <InscriptionPlate />;
-        return isAssetId(source) ? (
-          <PublicationImage asset={source} sizes="min(90vw, 720px)" alt={alt} />
-        ) : (
-          alt
-        );
-      }),
-    [edition],
-  );
-  useEffect(() => {
-    const focusHeading = () => {
-      const heading = new URLSearchParams(location.hash.split('?')[1]).get('heading');
-      if (heading) document.getElementById('dossier-' + heading)?.focus();
-    };
-    focusHeading();
-    window.addEventListener('hashchange', focusHeading);
-    return () => window.removeEventListener('hashchange', focusHeading);
-  }, [edition]);
-  return (
-    <article className="lib-reader">
-      <a href={'#' + libraryPath}>← {pt ? 'Biblioteca' : 'Library'}</a>
-      <h2>{edition.title}</h2>
-      <p>{edition.attribution}</p>
-      {headings.length > 0 && (
-        <nav aria-label={pt ? 'Sumário' : 'Contents'}>
-          {headings.map((h) => (
-            <a key={h.id} href={location.hash.split('?')[0] + '?heading=' + encodeURIComponent(h.id)}>
-              {h.label}
-            </a>
-          ))}
-        </nav>
-      )}
-      {body}
-    </article>
-  );
-}
-
 export function Library({
   name,
   navigation,
@@ -163,13 +120,14 @@ export function Library({
   const pt = locale === 'pt-br';
   const featured = publications.find((p) => p.id === foundationalId)?.editions[locale];
   const edition = publications.find((p) => p.id === documentId)?.editions[locale];
+  const title = <>{pt ? 'O ' : 'The '}<em>Index</em> Theorem</>;
   return (
     <section className="library">
       <div className="lib-inner">
         <header className="lib-mast">
           <div>
             <PublicationImage asset="apocachynthion-emblem" alt="" sizes="56px" loading="eager" />
-            <h1 tabIndex={-1} data-academy-heading>
+            <h1 tabIndex={-1} data-academy-heading={edition ? undefined : ''}>
               {name}
             </h1>
           </div>
@@ -178,7 +136,7 @@ export function Library({
         </header>
         {documentId ? (
           edition ? (
-            <Manuscript edition={edition} />
+            <AcademyReader documentId={documentId} edition={edition} />
           ) : (
             <p>
               {pt ? 'Edição indisponível.' : 'Edition unavailable.'} <a href={'#' + libraryPath}>{name}</a>
@@ -193,10 +151,7 @@ export function Library({
                     ? 'O Apocachynthion — Estudos fundamentais'
                     : 'The Apocachynthion — Foundational studies'}
                 </p>
-                <h2>
-                  {pt ? 'O ' : 'The '}
-                  <em>Index</em> Theorem
-                </h2>
+                <h2>{title}</h2>
                 <p className="lib-sub">
                   {pt
                     ? 'Sobre a Página, sua Sintaxe e a linguagem de Redactory'
@@ -209,8 +164,8 @@ export function Library({
                 </p>
                 <div className="lib-feature-end">
                   {featured ? (
-                    <a href={'#' + libraryPath + '/' + foundationalId}>
-                      {pt ? 'Ler a publicação' : 'Read publication'} →
+                    <a className="lib-read" href={'#' + libraryPath + '/' + foundationalId}>
+                      {pt ? 'Ler a publicação' : 'Read publication'} <span aria-hidden="true">→</span>
                     </a>
                   ) : (
                     <p className="lib-status">

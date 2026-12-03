@@ -8,7 +8,7 @@ function plain(tokens: Token[] = []): string {
 }
 
 // Build the contents and the React document in the same traversal.
-export function parseDossier(source: string, renderImage?: (source: string, alt: string) => ReactNode) {
+export function parseDossier(source: string, renderImage?: (source: string, alt: string) => ReactNode, headingPrefix = 'dossier-') {
   const headings: DocumentHeading[] = [];
   const ids = new Set<string>();
   function children(tokens: Token[] = []): ReactNode {
@@ -23,7 +23,7 @@ export function parseDossier(source: string, renderImage?: (source: string, alt:
         for (let suffix = 2; ids.has(id); suffix++) id = slug + '-' + suffix;
         ids.add(id);
         headings.push({ id, label, depth: token.depth });
-        return createElement('h' + token.depth, { id: 'dossier-' + id, tabIndex: -1 }, children(token.tokens));
+        return createElement('h' + token.depth, { id: headingPrefix + id, tabIndex: -1 }, children(token.tokens));
       }
       case 'list': {
         const items = token.items.map((item: Tokens.ListItem, i: number) => <li key={i}>{children(item.tokens)}</li>);

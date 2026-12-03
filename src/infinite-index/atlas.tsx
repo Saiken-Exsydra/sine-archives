@@ -1,22 +1,28 @@
 import { useLayoutEffect, useRef } from 'react';
 import { LanguageSelector, SkipLink, useLocale } from '../site';
+import { systemsArchivePath } from '../navigation';
 import logo from '../art/SiNE-Principal-Logo.svg';
 import { AcademyEmblem, ArchiveSeal, ManuscriptField, Phenomenon, type Edition } from './atlas-art';
 import './atlas.css';
 import { NacreRoutes, NacreSky, NacreSphere, useNacreClock } from './nacre';
 
-export function Atlas({edition, published = false, embedded = false, active = true, returningToRedactory = false}:{edition:Edition; published?:boolean; embedded?:boolean; active?:boolean; returningToRedactory?:boolean}) {
+export function Atlas({edition, published = false, embedded = false, active = true, returnFocus}:{edition:Edition; published?:boolean; embedded?:boolean; active?:boolean; returnFocus?:'archive'|'redactory'}) {
   const pt = useLocale()==='pt-br', base=published || embedded ? '' : '/?lang='+(pt?'pt-br':'en');
   const concepts=pt?['Indexação · Rota','Fusão · Manifestação','Flower · Rootline']:['Index · Route','Fuse · Manifest','Flower · Rootline'];
   const nacre = edition === 'nacre';
-  const { room, still, paused, toggle } = useNacreClock(nacre && active);
+  const { room, still, paused, toggle, surge } = useNacreClock(nacre && active);
   const Room = embedded ? 'div' : 'main';
   const Heading = embedded ? 'h2' : 'h1';
   const title = useRef<HTMLHeadingElement>(null);
   const redactory = useRef<HTMLAnchorElement>(null);
+  const archive = useRef<HTMLAnchorElement>(null);
+  const archiveName = pt ? 'O Archive' : 'The Archive';
   useLayoutEffect(() => {
-    if (published && active) (returningToRedactory ? redactory.current : title.current)?.focus({preventScroll:true});
-  }, [published, active, returningToRedactory]);
+    if (published && active) {
+      const target = returnFocus === 'archive' ? archive : returnFocus === 'redactory' ? redactory : title;
+      target.current?.focus({preventScroll:true});
+    }
+  }, [published, active, returnFocus]);
   useLayoutEffect(() => {
     if (published && active) document.title = (pt ? 'O Índice Infinito' : 'The Infinite Index') + ' · SiNE Archives';
   }, [pt, published, active]);
@@ -27,7 +33,11 @@ export function Atlas({edition, published = false, embedded = false, active = tr
     <Room tabIndex={embedded ? undefined : -1} id={embedded || !active ? undefined : "reading"} className="atlas-room">{nacre && <NacreRoutes/>}
       <div className="atlas-title">{!embedded && <div className="breadcrumb"><a href={base+'#archive-index'}>{pt?'Grande índice':'Grand Index'}</a> <span>/</span> {pt?'Sistemas':'Systems'}</div>}
         <Heading ref={title} tabIndex={embedded ? undefined : -1}>{pt?'O Índice':'The Infinite'} <em>{pt?'Infinito':'Index'}</em></Heading></div>
-      <figure className="archive">{nacre ? <NacreSphere/> : <ArchiveSeal edition={edition}/>}<figcaption>{pt?'O Archive':'The Archive'}</figcaption></figure>
+      {nacre && (published || embedded) ? <a ref={archive} className="archive archive-entry pearl-interaction" href={'#' + systemsArchivePath}
+        onPointerEnter={event => { if (event.pointerType !== 'touch') surge(); }}
+        onFocus={event => { if (event.currentTarget.matches(':focus-visible')) surge(); }}>
+        <NacreSphere/><span className="archive-label pearl-text">{archiveName}</span>
+      </a> : <figure className="archive">{nacre ? <NacreSphere/> : <ArchiveSeal edition={edition}/>}<figcaption className="archive-label">{archiveName}</figcaption></figure>}
       <nav aria-label={pt?'Sistemas':'Systems'}>{['Redactory','Divination','Bloom'].map((name,i)=>
         <a aria-label={name} key={name} ref={i === 0 ? redactory : undefined} className={'door door-'+i+' pearl-interaction'} href={base+'#/systems/'+name.toLowerCase()}>
           {nacre && i === 0 ? <AcademyEmblem active={active} shared={published}/> : <Phenomenon kind={i}/>}<span className="system-name pearl-text">{name}</span><small>{concepts[i]}</small>

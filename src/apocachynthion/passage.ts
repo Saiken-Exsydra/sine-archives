@@ -28,7 +28,7 @@ export function subscribeToAppHash(notify: () => void) {
 
     const from = parseLocation(displayedHash);
     const to = parseLocation(next);
-    const isIndex = (route: ReturnType<typeof parseLocation>) => route.valid && !route.domain && !route.system && !route.home;
+    const isIndex = (route: ReturnType<typeof parseLocation>) => route.valid && !route.domain && !route.system && !route.home && !route.systemsArchive;
     const entering = isIndex(from) && to.academy === 'threshold';
     const returning = Boolean(from.academy) && isIndex(to);
     const commit = () => {

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { AnimatePresence, m, useIsPresent, type Variants } from 'motion/react';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
@@ -26,7 +26,8 @@ const copy = {
     instruments: 'Instruments of Redactory',
     library: 'The Library', libraryLink: 'Library',
     scrollCue: 'Scroll to descend',
-    instrumentsNote: 'Examinations of the apparatus of Redactory are in preparation.',
+    instrumentsStatus: 'Work in Progress',
+    instrumentsNote: 'This section is still in development and will open at a later date.',
     navigation: 'Explore the Apocachynthion',
   },
   'pt-br': {
@@ -36,17 +37,23 @@ const copy = {
     instruments: 'Instrumentos de Redactory',
     library: 'A Biblioteca', libraryLink: 'Biblioteca',
     scrollCue: 'Role para descer',
-    instrumentsNote: 'Os exames dos aparatos de Redactory estão em preparação.',
+    instrumentsStatus: 'Em desenvolvimento',
+    instrumentsNote: 'Esta seção ainda está em preparação e será aberta futuramente.',
     navigation: 'Explore o Apocachynthion',
   },
 };
 type Copy = (typeof copy)[keyof typeof copy];
 
 const positions: Record<Room, number> = { instruments: -1, threshold: 0, library: 1 };
+type Passage = { distance: number; axis: 'x' | 'y' };
+function offsetPassage({ distance, axis }: Passage, direction: number) {
+  const offset = `${distance * direction}%`;
+  return axis === 'x' ? { x: offset, opacity: 0 } : { y: offset, opacity: 1 };
+}
 const slide: Variants = {
-  enter: (distance: number) => ({ x: `${distance}%`, opacity: 0 }),
-  visible: { x: '0%', opacity: 1, transition: { duration: motionTokens.settle, ease: motionTokens.ease } },
-  exit: (distance: number) => ({ x: `${-distance}%`, opacity: 0,
+  enter: (passage: Passage) => offsetPassage(passage, 1),
+  visible: { x: '0%', y: '0%', opacity: 1, transition: { duration: motionTokens.settle, ease: motionTokens.ease } },
+  exit: (passage: Passage) => ({ ...offsetPassage(passage, -1),
     transition: { duration: motionTokens.settle, ease: motionTokens.ease } }),
 };
 
@@ -63,7 +70,9 @@ function PassageLink({ to, direction, children, description }: {
   </a>;
 }
 
-function Threshold({ text, active, reduced }: { text: Copy; active: boolean; reduced: boolean }) {
+function Threshold({ text, active, reduced, surface }: {
+  text: Copy; active: boolean; reduced: boolean; surface: RefObject<HTMLDivElement | null>;
+}) {
   return <>
     <section className="academy-chamber" aria-labelledby="academy-title">
       <div className="academy-identity">
@@ -81,31 +90,26 @@ function Threshold({ text, active, reduced }: { text: Copy; active: boolean; red
         <PassageLink to="library" direction="right">{text.libraryLink}</PassageLink>
       </nav>
     </section>
-    <Dive title={text.dive} scrollCue={text.scrollCue} active={active} reduced={reduced}
+    <Dive title={text.dive} scrollCue={text.scrollCue} active={active} reduced={reduced} surface={surface}
       returnLink={<PassageLink to="threshold" direction="up">{text.back}</PassageLink>} />
   </>;
 }
 
 function Instruments({ text }: { text: Copy }) {
-  return <section className="academy-annex" aria-labelledby="academy-instruments-title">
-    <div className="academy-annex-motif" aria-hidden="true" />
-    <div className="academy-annex-copy">
-      <p className="academy-inscription">{text.name}</p>
-      <h1 id="academy-instruments-title" className="academy-title" tabIndex={-1} data-academy-heading>{text.instruments}</h1>
+  return <section className="academy-instruments" aria-labelledby="academy-instruments-title">
+    <div className="academy-instruments-copy">
+      <h1 id="academy-instruments-title" className="academy-inscription" tabIndex={-1} data-academy-heading>{text.instruments}</h1>
+      <p className="academy-title">{text.instrumentsStatus}</p>
       <p className="academy-subtitle">{text.instrumentsNote}</p>
-      <nav aria-label={text.navigation} className="academy-annex-links">
+      <nav aria-label={text.navigation}>
         <PassageLink to="threshold" direction="right">{text.back}</PassageLink>
-        <PassageLink to="library" direction="right">
-          {text.library}
-        </PassageLink>
-        <PassageLink to="dive" direction="down">{text.dive}</PassageLink>
       </nav>
     </div>
   </section>;
 }
 
-function Chamber({ room, section, text, direction, reduced, publicationId }: {
-  publicationId?: string; room: Room; section: Section; text: Copy; direction: number; reduced: boolean;
+function Chamber({ room, section, text, passage, reduced, publicationId }: {
+  publicationId?: string; room: Room; section: Section; text: Copy; passage: Passage; reduced: boolean;
 }) {
   const active = useIsPresent();
   const surface = useRef<HTMLDivElement>(null);
@@ -115,7 +119,8 @@ function Chamber({ room, section, text, direction, reduced, publicationId }: {
     const area = surface.current!;
     const stop = target === 'threshold' ? null : area.querySelector<HTMLElement>(
       target === 'dive' ? '[data-academy-dive]' : `[data-dive-lesson="${target}"]`);
-    const heading = stop ? stop.querySelector<HTMLElement>('h2, h3') : area.querySelector<HTMLElement>('[data-academy-heading]');
+    const heading = stop ? stop.querySelector<HTMLElement>('h2, h3, h4, [data-dive-focus]')
+      : area.querySelector<HTMLElement>('[data-academy-heading]');
     const inset = stop ? Number.parseFloat(getComputedStyle(stop).scrollMarginTop) || 0 : 0;
     const top = stop ? area.scrollTop + stop.getBoundingClientRect().top - area.getBoundingClientRect().top - inset : 0;
     heading?.focus({ preventScroll: true });
@@ -125,7 +130,7 @@ function Chamber({ room, section, text, direction, reduced, publicationId }: {
   useLayoutEffect(() => {
     if (active) showSection(section, requestedScroll.current === section);
     requestedScroll.current = null;
-  }, [section, active, publicationId]);
+  }, [section, active]);
 
   function followSection(event: MouseEvent<HTMLElement>) {
     if (room !== 'threshold' || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -142,8 +147,8 @@ function Chamber({ room, section, text, direction, reduced, publicationId }: {
 
   return <m.div ref={surface} id={active ? 'reading' : undefined} tabIndex={-1} className="academy-room"
     data-room={room} data-active={active} inert={!active} onClick={followSection}
-    custom={direction} variants={slide} initial={reduced ? false : 'enter'} animate="visible" exit={reduced ? undefined : 'exit'}>
-    {room === 'threshold' ? <Threshold text={text} active={active} reduced={reduced} /> : room === 'library' ? <Library name={text.library} documentId={publicationId} navigation={
+    custom={passage} variants={slide} initial={reduced ? false : 'enter'} animate="visible" exit={reduced ? undefined : 'exit'}>
+    {room === 'threshold' ? <Threshold text={text} active={active} reduced={reduced} surface={surface} /> : room === 'library' ? <Library name={text.library} documentId={publicationId} navigation={
       <nav aria-label={text.navigation}>
         <PassageLink to="threshold" direction="left">{text.back}</PassageLink>
       </nav>}/> : <Instruments text={text} />}
@@ -156,9 +161,15 @@ export function Apocachynthion({ view, publicationId }: { view: AcademyView; pub
   const section = view === 'instruments' || view === 'library' ? 'threshold' : view;
   const room = view === 'instruments' || view === 'library' ? view : 'threshold';
   const previous = useRef<Room>(room);
-  const sign = Math.sign(positions[room] - positions[previous.current]);
+  const chamberKey = publicationId ? `library/${publicationId}` : room;
+  const withinLibrary = room === 'library' && previous.current === 'library';
   const libraryPassage = room === 'library' || previous.current === 'library';
-  const direction = sign * (libraryPassage ? 18 : 14);
+  const passage: Passage = {
+    distance: withinLibrary
+      ? (publicationId ? 100 : -100)
+      : Math.sign(positions[room] - positions[previous.current]) * (libraryPassage ? 18 : 14),
+    axis: withinLibrary ? 'y' : 'x',
+  };
 
   useLayoutEffect(() => { previous.current = room; }, [room]);
   useLayoutEffect(() => {
@@ -173,9 +184,9 @@ export function Apocachynthion({ view, publicationId }: { view: AcademyView; pub
       <LanguageSelector />
     </div>}
     <main className="academy-stage">
-      <AnimatePresence initial={false} custom={direction}>
-        <Chamber key={room} room={room} publicationId={publicationId} section={section} text={text}
-          direction={direction} reduced={reduced} />
+      <AnimatePresence initial={false} custom={passage}>
+        <Chamber key={chamberKey} room={room} publicationId={publicationId} section={section} text={text}
+          passage={passage} reduced={reduced} />
       </AnimatePresence>
     </main>
   </div>;

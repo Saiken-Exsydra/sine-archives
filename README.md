@@ -24,6 +24,8 @@ This branch began as the **React Systems experiment**. Its present experience le
 
 Visitors enter through Obsidian Awakening. A single ripple crosses the obsidian from the central emblem, followed by the wordmark, navigation and Index link. The Grand Index opens below the entrance with Characters at its center, Systems to the left and History to the right.
 
+The [Dive lesson](http://localhost:5174/#/systems/redactory?section=dive) follows John’s first exercise from a metal hammer to a safe return. Its illustrations introduce the reusable [Academy educational illustration standards](APOCACHYNTHION_ILLUSTRATIONS.md).
+
 ## Source material
 
 The private Dy’Aspora Archive contains the canonical dossiers and governing sources. The [Redactory Academy Experience Lab](https://drive.google.com/drive/folders/1FE6HmV2ajz02Or79rc95Nyd-A8wmICrN) contains reference copies. The [character publication guide](CHARACTER_PUBLICATION.md) covers editorial review, approved editions, local Archive configuration and recovery. The site runs from the checked-in publication files.
@@ -93,7 +95,7 @@ The Complete Dossier opens in place from the link below the examination tabs. Bo
 
 The [Library](http://localhost:5174/#/systems/redactory/library) reserves the permanent ID `index-theorem` for its foundational reading. Prepare manuscripts outside this checkout. After editorial approval by language, import each approved Markdown file with `?raw` into [the public register](src/content/library.ts) and attach it to its publication ID and locale. Only registered editions in the selected language appear in search and browsing. The reader opens at `#/systems/redactory/library/<id>`. Use that address for links between publications and keep related publication IDs in `references` for future discovery.
 
-Markdown headings generate contents through the shared dossier renderer. For an approved illustration, use Markdown image syntax with its existing asset manifest ID and localized alternative text. A standalone Markdown image with destination `diagram:inscription` embeds the interactive Library plate. Keep drafts and private codices outside the register and web source tree.
+Each registered edition uses the [Academy reader](src/apocachynthion/library/AcademyReader.tsx). Its title, subtitle and attribution come from the register. Separate manuscript paragraphs with blank lines. Markdown headings generate the desktop contents rail and the collapsible phone contents. Section links use the heading order across translations. For an approved illustration, use Markdown image syntax with its existing asset manifest ID and localized alternative text. A standalone Markdown image can also embed a registered [Academy diagram](APOCACHYNTHION_ILLUSTRATIONS.md#embedding-a-figure-in-a-library-entry). Keep drafts and private codices outside the register and web source tree.
 
 ## Registry of Individuals
 

@@ -9,10 +9,10 @@ test('Library search and engraving retain their state across languages and histo
   const search = page.getByRole('searchbox');
   const ink = page.locator('.plate-overlay > path').first();
   await expect(ink).toHaveCSS('stroke-dashoffset', '0px');
-  await search.fill('syntax');
+  await search.fill('unlisted-phrase');
   await expect(page.getByRole('status')).toHaveText('No publications match your search.');
   await page.getByRole('link', { name: /Português/ }).press('Enter');
-  await expect(search).toHaveValue('syntax');
+  await expect(search).toHaveValue('unlisted-phrase');
   await expect(page.getByRole('status')).toHaveText('Nenhuma publicação encontrada.');
   await expect(page.locator('.inscription-plate figcaption')).toHaveText('A Arte da Redactory');
   await expect(ink).toHaveCSS('stroke-dashoffset', '0px');
@@ -21,7 +21,7 @@ test('Library search and engraving retain their state across languages and histo
   await search.focus();
   await expect(search).toHaveCSS('outline-style', 'solid');
   await search.fill('');
-  await expect(page.getByRole('status')).toHaveText(/in preparation/);
+  await expect(page.locator('.lib-catalog li')).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'The Dive', exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Instruments of Redactory' })).toHaveCount(0);
   await page.getByRole('link', { name: 'Return to the Threshold' }).press('Enter');
@@ -57,6 +57,83 @@ test('the quill writes once per Library visit and rests through a language chang
   await page.getByRole('link', { name: 'Voltar ao Limiar' }).click();
   await page.getByRole('link', { name: 'Instrumentos de Redactory' }).click();
   const instruments = page.locator('[data-room=instruments][data-active=true]');
-  await instruments.getByRole('link', { name: 'A Biblioteca', exact: true }).click();
+  await instruments.getByRole('link', { name: 'Voltar ao Limiar' }).click();
+  await page.getByRole('link', { name: 'Biblioteca', exact: true }).click();
   await checkVisit();
+});
+
+test('the read control opens each complete edition and contents links survive language changes', async ({ page }) => {
+  for (const [locale, title, readLabel, ending] of [
+    ['en', 'The Index Theorem', 'Read publication', 'That is often where the teaching begins.'],
+    ['pt-br', 'O Index Theorem', 'Ler a publicação', 'Muitas vezes, é aí que o ensino começa.'],
+  ]) {
+    await page.goto('/?lang=' + locale + '#/systems/redactory/library');
+    const feature = page.locator('.lib-feature');
+    await expect(feature.getByRole('heading', { name: title })).toBeVisible();
+    await expect(feature.getByRole('link')).toHaveCount(1);
+    await feature.getByRole('link', { name: readLabel }).press('Enter');
+    await expect(page).toHaveURL(/library\/index-theorem$/);
+    const reader = page.locator('.lib-reader');
+    await expect(reader.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    await expect(reader.locator('p').last()).toContainText(ending);
+    await expect(reader.locator('nav a')).toHaveCount(5);
+    await reader.locator('nav a').nth(3).click();
+    await expect(reader.locator('h3').nth(3)).toBeFocused();
+    await page.getByRole('link', {name: locale === 'en' ? /Português/ : 'English'}).click();
+    await expect(reader.locator('h3').nth(3)).toBeFocused();
+    await expect(reader.locator('h3').nth(3)).toContainText(locale === 'en' ? 'Por que' : 'Why');
+  }
+});
+
+test('phone reader opens contents by keyboard and restores the linked section on reload', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=pt-br#/systems/redactory/library/index-theorem');
+  const contents = page.getByRole('navigation', { name: 'Sumário' });
+  const toggle = contents.getByRole('button');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.press('Enter');
+  await contents.getByRole('link').nth(2).press('Enter');
+  const heading = page.locator('.manuscript-body h3').nth(2);
+  await expect(heading).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(contents.locator('[aria-current="location"]')).toHaveText(await heading.innerText());
+  await page.reload();
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+});
+
+test('library entry slides up from below and down on close', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/?lang=en#/systems/redactory/library');
+  const incoming = page.locator('[data-room="library"][data-active="true"]');
+  const outgoing = page.locator('[data-room="library"][data-active="false"]');
+  const offset = (element: Element) => new DOMMatrix(getComputedStyle(element).transform).m42;
+  const checkSlide = async (direction: number) => {
+    await expect.poll(async () => {
+      const [enter, exit] = await Promise.all([
+        incoming.evaluateAll(elements => elements[0]?.getBoundingClientRect().top ?? 0),
+        outgoing.evaluateAll(elements => elements[0]?.getBoundingClientRect().top ?? 0),
+      ]);
+      return enter * direction > 0 && exit * direction < 0;
+    }, { intervals: [16, 32, 50] }).toBe(true);
+    await expect(outgoing).toHaveCount(0);
+    await expect.poll(() => incoming.evaluate(offset)).toBe(0);
+  };
+
+  await incoming.getByRole('link', { name: 'Read publication' }).press('Enter');
+  await checkSlide(1);
+  await expect(incoming.getByRole('heading', { name: 'The Index Theorem' })).toBeFocused();
+  await page.goBack();
+  await checkSlide(-1);
+  await page.goForward();
+  await checkSlide(1);
+  await incoming.getByRole('link', { name: 'Return to the Library' }).first().press('Enter');
+  await checkSlide(-1);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await incoming.getByRole('link', { name: 'Read publication' }).press('Enter');
+  await expect(incoming.getByRole('heading', { name: 'The Index Theorem' })).toBeFocused();
+  await expect(outgoing).toHaveCount(0);
+  await expect.poll(() => incoming.evaluate(offset)).toBe(0);
 });

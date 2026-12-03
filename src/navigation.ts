@@ -1,14 +1,16 @@
-import { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curriculum';
+import { resolveDiveLesson, type DiveLessonId } from './apocachynthion/dive/curriculum';
 import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import type { SystemId } from './content';
 
 export const academyPath = '/systems/redactory';
+export const systemsArchivePath = '/systems/archive';
 export const divePath = `${academyPath}?section=dive`;
+const diveLessonPath = divePath + '&lesson=';
 export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curriculum';
 
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | DiveLessonId;
 
-export type Location = { publicationId?: string; characterId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView };
+export type Location = { publicationId?: string; characterId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; systemsArchive?: true };
 export function parseLocation(hash: string): Location {
   // A dossier can carry one document-local heading inside its hash route.
   const routeHash = hash.replace(/(\/dossier)\?heading=[^#]*$/, '$1');
@@ -18,13 +20,12 @@ export function parseLocation(hash: string): Location {
   if (character) return { domain: 'characters', characterId: character[1], section: character[2], home: false, system: null, anchor: false, valid: true };
   if (path === '/history') return { domain: 'history', home: false, system: null, anchor: false, valid: true };
   if (path === '/systems') return { home: false, system: null, anchor: false, valid: true };
+  if (path === systemsArchivePath) return { home: false, system: null, anchor: false, valid: true, systemsArchive: true };
   const publication = path.match(/^\/systems\/redactory\/library\/([a-z0-9-]+)(?:\?heading=[^#]*)?$/);
   if (publication) return { home: false, system: 'redactory', anchor: false, valid: true, academy: 'library', publicationId: publication[1] };
   const academy = path === academyPath ? 'threshold' : path === divePath ? 'dive'
     : path === `${academyPath}/instruments` ? 'instruments' : path === `${academyPath}/library` ? 'library'
-    : path === `${divePath}&lesson=page` ? 'entering'
-    : (path === `${divePath}&lesson=instancing` || path === `${divePath}&lesson=reconfiguration`) ? 'release'
-    : diveLessonIds.find(lesson => path === `${divePath}&lesson=${lesson}`);
+    : path.startsWith(diveLessonPath) ? resolveDiveLesson(path.slice(diveLessonPath.length)) : undefined;
   if (academy) return { home: false, system: 'redactory', anchor: false, valid: true, academy };
   const match = path.match(/^\/systems\/(redactory|divination|bloom)(\/anchor)?$/);
   if (!match || (match[2] && match[1] !== 'redactory')) return { home: false, system: null, anchor: false, valid: false };

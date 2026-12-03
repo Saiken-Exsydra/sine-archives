@@ -1,10 +1,12 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { createOcean } from './ocean';
 import { JohnDive } from './JohnDive';
 import './dive.css';
+import './lesson.css';
 
-export function Dive({ title, scrollCue, returnLink, active, reduced }: {
+export function Dive({ title, scrollCue, returnLink, active, reduced, surface }: {
   title: string; scrollCue: string; returnLink: ReactNode; active: boolean; reduced: boolean;
+  surface: RefObject<HTMLDivElement | null>;
 }) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -15,17 +17,12 @@ export function Dive({ title, scrollCue, returnLink, active, reduced }: {
     const passage = section.current!;
     const view = stage.current!;
     const painting = canvas.current!;
-    const scroller = passage.closest<HTMLElement>('.academy-room')!;
+    const scroller = surface.current!;
     let visible = false;
     let frame = 0;
-    let lastProgress = -1;
     let lastOcean = -1;
     let needsMeasure = true;
-    const landmarks = [
-      { target: passage.querySelector('[data-dive-chapter="entry"]')!, light: .37 },
-      { target: passage.querySelector('[data-dive-chapter="strata"]')!, light: .65 },
-      { target: passage.querySelector('[data-dive-chapter="limits"]')!, light: .89 },
-    ];
+    const landmarks = [...passage.querySelectorAll<HTMLElement>('[data-dive-light]')];
     let stops: { top: number; light: number }[] = [];
     let lastWidth = 0;
     let lastHeight = 0;
@@ -41,18 +38,18 @@ export function Dive({ title, scrollCue, returnLink, active, reduced }: {
       if (traveled <= -height) return;
       const distance = Math.max(1, passage.offsetHeight - height);
       const distanceNow = Math.min(distance, Math.max(0, traveled));
-      const progress = distanceNow / distance;
       if (needsMeasure) {
         const top = passage.getBoundingClientRect().top;
-        stops = [{ top: 0, light: 0 }, ...landmarks.filter(mark => mark.target).map(mark => ({
-          top: mark.target.getBoundingClientRect().top - top, light: mark.light,
-        })), { top: distance, light: 1 }];
+        const interior = landmarks.map(mark => ({
+          top: mark.getBoundingClientRect().top - top, light: Number(mark.dataset.diveLight),
+        })).filter(stop => stop.top > 0 && stop.top < distance);
+        stops = [{ top: 0, light: 0 }, ...interior, { top: distance, light: 0 }];
         needsMeasure = false;
       }
       const nextStop = stops.findIndex(stop => stop.top > distanceNow);
       const from = stops[nextStop - 1];
       const to = stops[nextStop];
-      const ocean = to ? from.light + (to.light - from.light) * (distanceNow - from.top) / (to.top - from.top) : 1;
+      const ocean = to ? from.light + (to.light - from.light) * (distanceNow - from.top) / (to.top - from.top) : 0;
       const resized = width !== lastWidth || height !== lastHeight;
       const moved = ocean !== lastOcean;
       if (!attempted) {
@@ -62,13 +59,11 @@ export function Dive({ title, scrollCue, returnLink, active, reduced }: {
       } else if (resized) {
         renderer?.resize(width, height);
       }
-      if (progress !== lastProgress) passage.style.setProperty('--dive-progress', String(progress));
       if (moved) passage.style.setProperty('--dive-ocean-progress', String(ocean));
       if (renderer && (moved || resized)) {
         renderer.draw(ocean);
         view.dataset.diveRenderer = 'canvas';
       }
-      lastProgress = progress;
       lastOcean = ocean;
       lastWidth = width;
       lastHeight = height;
@@ -104,7 +99,7 @@ export function Dive({ title, scrollCue, returnLink, active, reduced }: {
       needsMeasure = true;
       schedule();
     });
-    passage.querySelectorAll('[data-dive-chapter]').forEach(chapter => resize.observe(chapter));
+    landmarks.forEach(mark => resize.observe(mark));
     observer.observe(passage);
     resize.observe(scroller);
     resize.observe(passage);
@@ -124,10 +119,9 @@ export function Dive({ title, scrollCue, returnLink, active, reduced }: {
       painting.removeEventListener('webglcontextrestored', restoreContext);
       renderer?.dispose();
       delete view.dataset.diveRenderer;
-      passage.style.removeProperty('--dive-progress');
       passage.style.removeProperty('--dive-ocean-progress');
     };
-  }, [active, reduced]);
+  }, [active, reduced, surface]);
 
   return <section ref={section} className="academy-dive" aria-labelledby="academy-dive-title" data-academy-dive>
     <div className="dive-environment" aria-hidden="true">
@@ -135,14 +129,9 @@ export function Dive({ title, scrollCue, returnLink, active, reduced }: {
         <div className="dive-water" />
         <canvas ref={canvas} className="dive-ocean" />
         <div className="dive-seam" />
-        <span className="dive-travel" />
       </div>
     </div>
-    <div className="dive-entry">
-      <h2 id="academy-dive-title" className="academy-title" tabIndex={-1}>{title}</h2>
-      <p className="dive-cue"><span>{scrollCue}</span><span className="academy-arrow" aria-hidden="true" /></p>
-    </div>
-    <JohnDive />
+    <JohnDive title={title} scrollCue={scrollCue} surface={surface} reduced={reduced} />
     <div className="dive-exit">{returnLink}</div>
   </section>;
 }

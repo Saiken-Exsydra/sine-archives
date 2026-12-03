@@ -1,20 +1,22 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { prepareImage } from '../images/publication';
+import { ArchivePlaceholder } from '../infinite-index/ArchivePlaceholder';
 import { Atlas } from '../infinite-index/atlas';
 import type { AcademyView } from '../navigation';
 import { Apocachynthion } from './Apocachynthion';
 
-export default function SystemsEntrance({ academy, publicationId }: { academy?: AcademyView; publicationId?: string }) {
-  const index = !academy;
+export default function SystemsEntrance({ academy, publicationId, archive }: { academy?: AcademyView; publicationId?: string; archive?: boolean }) {
+  const destination = archive ? 'archive' : academy ? 'redactory' : undefined;
+  const index = !destination;
   const [hasIndex, setHasIndex] = useState(index);
-  const hasVisitedAcademy = useRef(Boolean(academy));
+  const returnFocus = useRef<typeof destination>(destination);
   const indexSurface = useRef<HTMLDivElement>(null);
   const indexScroll = useRef(0);
 
   useLayoutEffect(() => {
-    if (academy) hasVisitedAcademy.current = true;
+    if (destination) returnFocus.current = destination;
     if (index) setHasIndex(true);
-  }, [academy, index]);
+  }, [destination, index]);
 
   useLayoutEffect(() => {
     if (!index) return;
@@ -38,8 +40,9 @@ export default function SystemsEntrance({ academy, publicationId }: { academy?: 
 
   return <div className="academy-family">
     {(index || hasIndex) && <div ref={indexSurface} hidden={!index}>
-      <Atlas edition="nacre" published active={index} returningToRedactory={hasVisitedAcademy.current} />
+      <Atlas edition="nacre" published active={index} returnFocus={returnFocus.current} />
     </div>}
     {academy && <Apocachynthion view={academy} publicationId={publicationId} />}
+    {archive && <ArchivePlaceholder />}
   </div>;
 }

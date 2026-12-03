@@ -1,10 +1,12 @@
 import { memo, useLayoutEffect, useEffect, useRef, useState } from 'react';
-import { useMotionPreference } from '../motion/system';
+import { animate } from 'motion/react';
+import { motionTokens, useMotionPreference } from '../motion/system';
 
 import './nacre.css';
 
 export function useNacreClock(active: boolean) {
   const room = useRef<HTMLDivElement>(null);
+  const stopSurge = useRef<(() => void) | null>(null);
   const reduced = useMotionPreference();
   const [paused, setPaused] = useState(false);
   // Use the poster on first paint and whenever reduced motion is requested.
@@ -13,7 +15,11 @@ export function useNacreClock(active: boolean) {
     const element = room.current;
     if (!active || !element || still || paused) return;
     let inView = false;
-    const sync = () => { element.dataset.playing = String(inView && !document.hidden); };
+    const sync = () => {
+      const playing = inView && !document.hidden;
+      element.dataset.playing = String(playing);
+      if (!playing) stopSurge.current?.();
+    };
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
     observer.observe(element);
     document.addEventListener('visibilitychange', sync);
@@ -21,9 +27,31 @@ export function useNacreClock(active: boolean) {
       observer.disconnect();
       document.removeEventListener('visibilitychange', sync);
       delete element.dataset.playing;
+      stopSurge.current?.();
     };
   }, [active, paused, still]);
-  return { room, still, paused, toggle: () => setPaused(value => !value) };
+
+  function surge() {
+    const element = room.current;
+    if (!active || paused || still || element?.dataset.playing !== 'true' || stopSurge.current) return;
+    const orbits = Array.from(element.querySelectorAll('.nacre-sphere .nacre-track'))
+      .flatMap(track => track.getAnimations());
+    if (!orbits.length) return;
+
+    // Changing playback rate keeps the ribbons at their current phase.
+    const setRate = (rate: number) => orbits.forEach(orbit => orbit.updatePlaybackRate(rate));
+    const reset = () => { setRate(1); stopSurge.current = null; };
+    const pulse = animate(1, [1, 5, 1], {
+      duration: motionTokens.settle * 2,
+      times: [0, .28, 1],
+      ease: motionTokens.ease,
+      onUpdate: setRate,
+      onComplete: reset,
+    });
+    stopSurge.current = () => { pulse.stop(); reset(); };
+  }
+
+  return { room, still, paused, surge, toggle: () => setPaused(value => !value) };
 }
 
 // Project inclined orbital planes onto the glass. Varying the inclination

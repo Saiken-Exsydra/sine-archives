@@ -181,6 +181,47 @@ test('the resting Index keeps its route and paused motion when switching languag
   await expect(room).toHaveAttribute('data-ambient', 'still');
 });
 
+test('the Archive brightens and briefly accelerates its ribbons before opening its own page', async ({ page }) => {
+  await page.goto('/?lang=en#/systems');
+  const room = page.locator('.nacre');
+  const link = page.getByRole('link', { name: 'The Archive', exact: true });
+  const art = link.locator('.nacre-sphere');
+  const rates = () => art.evaluate(el => el.getAnimations({ subtree: true }).map(animation => animation.playbackRate));
+  await expect(room).toHaveAttribute('data-playing', 'true');
+  await expect.poll(rates).toEqual([1, 1]);
+  await link.hover();
+  await expect.poll(async () => (await rates()).filter(rate => rate > 2).length, { intervals: [16, 50, 100] }).toBe(2);
+  await expect(art).toHaveCSS('filter', 'brightness(1.5)');
+  await expect.poll(rates).toEqual([1, 1]);
+  await link.click();
+  await expect(page).toHaveURL(/#\/systems\/archive$/);
+  await expect(page.getByRole('heading', { name: 'Work in Progress' })).toBeFocused();
+  await page.goBack();
+  await expect(link).toBeFocused();
+  await page.getByRole('button', { name: /Pause motion/ }).click();
+  await link.hover();
+  await expect(art).toHaveCSS('filter', 'brightness(1.5)');
+  await expect.poll(rates).toEqual([1, 1]);
+});
+
+test('the Archive has a bilingual direct route and reduced-motion keyboard access', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/?lang=pt-br#/systems/archive');
+  await expect(page.getByRole('heading', { name: 'Em desenvolvimento' })).toBeFocused();
+  await page.getByRole('link', { name: 'Voltar ao Índice Infinito' }).press('Enter');
+  const link = page.getByRole('link', { name: 'O Archive', exact: true });
+  await expect(link).toBeFocused();
+  const art = link.locator('.nacre-sphere');
+  await expect(art).toHaveCSS('filter', 'brightness(1.5)');
+  await expect(art.locator('.nacre-outer')).toHaveCSS('animation-name', 'none');
+  await link.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Em desenvolvimento' })).toBeFocused();
+  await page.getByRole('link', { name: 'English' }).press('Enter');
+  await expect(page).toHaveURL(/lang=en#\/systems\/archive$/);
+  await expect(page.getByRole('heading', { name: 'Work in Progress' })).toBeVisible();
+});
+
 test('the Academy crescent reveals on attention and releases while the book and pen stay visible', async ({ page }) => {
   await page.goto('/#/systems');
   const link = page.getByRole('link', {name:'Redactory', exact:true});

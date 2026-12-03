@@ -66,8 +66,9 @@ test('the Dive scrolls within the Threshold and restores the linked section in h
   await page.goto(`/${threshold}`);
   const surface = page.locator('.academy-room');
   const dive = page.getByRole('heading', { name: 'The Dive', exact: true });
+  const thresholdHeight = await surface.locator('.academy-chamber').evaluate(el => el.clientHeight);
   await surface.hover({ position: { x: 250, y: 250 } });
-  await page.mouse.wheel(0, 950);
+  await page.mouse.wheel(0, thresholdHeight);
   await expect(dive).toBeInViewport();
   await expect(page.locator('.dive-stage')).toHaveAttribute('data-dive-renderer', 'canvas');
   await expect(page).toHaveURL(/#\/systems\/redactory$/);
@@ -93,22 +94,26 @@ test('the Dive progresses and reverses with native scroll, then settles under re
   const stage = page.locator('.dive-stage');
   const dive = page.locator('[data-academy-dive]');
   const surface = page.locator('.academy-room');
-  const move = (progress: number) => surface.evaluate((el, progress) => {
-    const dive = el.querySelector<HTMLElement>('[data-academy-dive]')!;
-    el.scrollTop = dive.offsetTop + (dive.offsetHeight - el.clientHeight) * progress;
-  }, progress);
-  const depth = () => dive.evaluate(el => Number(el.style.getPropertyValue('--dive-progress')));
+  const move = (lesson: string) => surface.evaluate((el, lesson) => {
+    const target = el.querySelector('[data-dive-lesson="' + lesson + '"]')!;
+    el.scrollTop += target.getBoundingClientRect().top - el.getBoundingClientRect().top;
+  }, lesson);
+  const depth = () => dive.evaluate(el => Number(el.style.getPropertyValue('--dive-ocean-progress')));
 
   await expect(page.getByRole('heading', { name: 'O Dive', exact: true })).toBeFocused();
   await expect(stage).toHaveAttribute('data-dive-renderer', 'canvas');
-  await move(.57);
-  await expect.poll(depth).toBeGreaterThan(.56);
+  await move('depth');
+  await expect.poll(depth).toBeGreaterThan(.7);
   await expect.poll(() => stage.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
-  await move(.19);
-  await expect.poll(depth).toBeLessThan(.2);
+  await move('routing');
+  await expect.poll(depth).toBeGreaterThan(.77);
+  await move('entering');
+  await expect.poll(depth).toBeLessThan(.5);
+  await move('return');
+  await expect.poll(depth).toBeLessThan(.4);
   await expect(page).toHaveURL(/\?section=dive$/);
-  await move(1);
-  await expect.poll(depth).toBe(1);
+  await surface.evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await expect.poll(depth).toBe(0);
   await expect(page.getByRole('link', { name: 'Voltar ao Limiar' })).toBeInViewport();
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -131,8 +136,12 @@ test('the Dive can be scrolled and exited when its canvas is unavailable', async
   await expect(page.getByText('Scroll to descend', { exact: true })).toBeInViewport();
   const stage = page.locator('.dive-stage');
   const surface = page.locator('.academy-room');
-  await surface.evaluate(el => { el.scrollTop = el.scrollHeight; });
-  await expect(page.locator('[data-academy-dive]')).toHaveCSS('--dive-progress', '1');
+  await surface.evaluate(el => {
+    const target = el.querySelector('[data-dive-lesson=depth]')!;
+    el.scrollTop += target.getBoundingClientRect().top;
+  });
+  const depth = page.locator('[data-academy-dive]');
+  await expect.poll(() => depth.evaluate(el => Number(getComputedStyle(el).getPropertyValue('--dive-ocean-progress')))).toBeGreaterThan(.7);
   await expect(stage).not.toHaveAttribute('data-dive-renderer');
   await page.getByRole('link', { name: 'Return to the Threshold' }).press('Enter');
   await expect(page.getByRole('heading', { name: 'Redactory', exact: true })).toBeFocused();

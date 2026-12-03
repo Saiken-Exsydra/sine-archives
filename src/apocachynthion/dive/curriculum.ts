@@ -1,13 +1,24 @@
-export const diveChapters = [
-  { id: 'surface', lessons: ['redactory'] },
-  { id: 'entry', lessons: ['entering', 'perception'] },
-  { id: 'anchor', lessons: ['anchor-line', 'anchors'] },
-  { id: 'strata', lessons: ['depth', 'anchor-depth', 'reach', 'depth-reach'] },
-  { id: 'expression', lessons: ['routing'] },
-  { id: 'configuration', lessons: ['release'] },
-  { id: 'limits', lessons: ['overreach', 'sinking', 'drowning'] },
-  { id: 'unknown', lessons: ['unknown', 'direct-nail'] },
+export const diveLessonIds = [
+  'redactory', 'anchor-line', 'entering', 'depth', 'routing',
+  'strike', 'release', 'return', 'limits', 'sinking', 'drowning', 'reading',
 ] as const;
 
-export type DiveLessonId = typeof diveChapters[number]['lessons'][number];
-export const diveLessonIds = diveChapters.flatMap<DiveLessonId>(chapter => chapter.lessons);
+export type DiveLessonId = typeof diveLessonIds[number];
+
+const previousLessons = new Map<string, DiveLessonId>([
+  ['anchors', 'anchor-line'],
+  ['page', 'entering'],
+  ['perception', 'entering'],
+  ['anchor-depth', 'depth'],
+  ['reach', 'depth'],
+  ['depth-reach', 'depth'],
+  ['direct-nail', 'strike'],
+  ['instancing', 'release'],
+  ['reconfiguration', 'release'],
+  ['overreach', 'limits'],
+  ['unknown', 'reading'],
+]);
+
+export function resolveDiveLesson(id: string) {
+  return diveLessonIds.find(lesson => lesson === id) ?? previousLessons.get(id);
+}

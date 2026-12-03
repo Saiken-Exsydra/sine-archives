@@ -36,6 +36,8 @@ For a new control, start with the closest example above. Share the same color st
 
 Keep the interface palette consistent across subjects. Artwork, heraldry, maps and published illustrations keep their authored colors. Use local contrast gradients to make the interface legible over the artwork. Functional colors for status, warnings and other established meanings retain their role and have a textual or structural cue when the distinction matters.
 
+Scientific figures in the Apocachynthion use its charcoal and silver material language. Each figure can give its subject a distinct geometry and reserve functional colors for the states it teaches. See the [Apocachynthion educational illustration standards](APOCACHYNTHION_ILLUSTRATIONS.md).
+
 ## Geometry
 
 **Every interface component has sharp, 90-degree corners. The design system uses zero border radius.** Apply this to buttons, navigation, language selectors, cards, search fields, dropdowns, dialogs, tooltips, sidebars, tabs, document containers, notifications, scrollbars, and other interactive controls. Preserve this geometry across all states, including focus and press.

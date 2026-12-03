@@ -16,6 +16,8 @@ Open the [Systems entrance](http://localhost:5174/#/systems), the [moving Nacre 
 
 The [Nacre artwork and visibility controller](src/infinite-index/nacre.tsx) measures the four illustrations when their layout changes. [Scoped CSS](src/infinite-index/nacre.css) controls the six clocks. Pause holds the current frame. Resume continues it. Hidden and offscreen rooms suspend playback. Reduced motion and the still link show the fixed composition.
 
+Hover or keyboard-focus **The Archive** in the live Index to brighten the sphere and accelerate both ribbon clocks. Their playback rate rises to five times normal and settles over 1.3 seconds, preserving their positions throughout. Paused and reduced-motion views brighten the artwork without speeding up. Select the sphere or its label to open the Archive, then return to restore focus to the link.
+
 For replay, reload the moving link. Try Pause, switch locale, resume and toggle the browser's reduced-motion preference. Enter a record and return with Back. The [Infinite Index checkpoint](INFINITE_INDEX.md) records desktop and phone measurements and review media.
 
 ### Redactory Academy emblem
@@ -32,21 +34,25 @@ To replay in headless Playwright, open [Systems](http://localhost:5174/#/systems
 
 Open the [Library](http://localhost:5174/#/systems/redactory/library) to see **The Art of Redactory**. The quill writes once over 1.3 seconds and rests at the end of the stroke. The underlying Syntax stays fixed. Return from Systems or another room to replay it. Changing language preserves the stroke. Reduced motion shows the finished page immediately.
 
+Hover **Read publication** to sweep a silver reflection across the stationary button over the shared 650 ms settle. The reflection plays once per hover. Reduced motion retains the steady hover highlight.
+
+Open any Library entry to see the reader rise from below as the collection slides up. The panes travel the full room height on the shared 650 ms settle. Return to the Library or use browser Back to slide the reader down and bring the collection back from above. Direct entry URLs and reduced motion settle immediately. Language changes and contents links stay in the current pane. [Library browser checks](tests/library.spec.ts)
+
 ### Beneath the Surface
 
-The [Dive](src/apocachynthion/dive/Dive.tsx) pins a single ocean environment behind the Threshold’s native scroll area. Its progress runs from zero when the top of the Dive reaches the viewport to one at the return link’s final frame. The reading rail follows native scroll. The water uses measured curriculum landmarks so the opening, middle water and darker limits retain their timing as the lessons reflow. Its continuous positions reach .37 near Entering the Dive, .65 near Depth and Reach and .89 near Limits of Control. The surface rises from the upper third and passes out of view around the Depth chapter. Refraction falls away, a diffuse current crosses the middle water, and suspended particles rise at different apparent speeds. Scrolling upward reverses the same composition. The entrance and exit use normal document flow.
+The [Dive](src/apocachynthion/dive/Dive.tsx) pins one ocean environment behind the Threshold's native scroll area. Measured landmarks keep the surface crossing and return aligned with the lesson as it reflows. The dry workbench begins at 0. Approaching the end of preparation reaches .09, entering the Dive reaches .46, and the Depth study reaches .72. The hammer sections hold at .8. The return approaches .36 and settles at 0 by the completion line, before the hypothetical safety study. Scrolling upward reverses this lighting sequence.
 
 The [ocean renderer](src/apocachynthion/dive/ocean.ts) draws only on scroll, entry, resizing, or restoration. The canvas has a 524,288-pixel budget and uses the shared 300 ms selection interval to replace the CSS surface after the first draw. The CSS environment follows the same scroll position when WebGL is unavailable or lost. Reduced motion uses a still surface and a shorter, ordinarily scrolling passage. High-contrast mode uses ordinary content and controls.
 
-Open [the Dive](http://localhost:5174/#/systems/redactory?section=dive) in headless Playwright and capture the surface, the middle water and the return link. Scroll upward to compare the same positions in reverse. Repeat at phone width and under reduced motion. The browser regressions exercise direct access, section history, reverse scrolling and the no-WebGL fallback. [Dive browser checks](tests/apocachynthion.spec.ts)
+Open [the Dive](http://localhost:5174/#/systems/redactory?section=dive) in headless Playwright. Capture the workbench, the crossing at Entering the Dive, the darker Depth study and the ascent. Scroll upward to compare the same positions in reverse. Repeat at phone width and under reduced motion. [Dive browser checks](tests/apocachynthion.spec.ts)
 
 ### John’s first exercise
 
-[The illustrated lesson](src/apocachynthion/dive/JohnDive.tsx) follows the Academy room’s native scroll. The classroom and Dive views read the same narrative position. Intention, recognition, routing, stabilization and expression can be revisited in either direction. The release comparison reuses the hammer from John’s first route. Reduced motion shows each settled state immediately. The release comparison loops while visible, with 2.2 seconds of setup, 1.7 seconds for the strike and 3.6 seconds on the outcome. Pause and resume are available by keyboard or touch. Reduced motion uses manual stepping.
+[The illustrated lesson](src/apocachynthion/dive/JohnDive.tsx) follows the Academy room's native scroll. Two sticky figures track their stage lists. The drawing advances as a stage crosses 49 percent of the viewport height on desktop or 72 percent on phones, where the figure sits above the text. Reversing the scroll reverses the drawing and the active stage. Reduced motion provides the same explanations and a native selector for settled frames.
 
-The hammer pivots about the grip during the backswing, makes contact at 36 percent of the strike and seats the nail at 64 percent. Material and inquiry choices in the Depth and Reach study move the exercise marker independently.
+The manifestation layers a faint outline, wireframe, route and solid hammer. At the workbench the swing reaches the nail around 31 percent of the strike stage and seats it at 55 percent. Release fades the same hammer between 14 and 59 percent of the release stage, with the nail held at its seated position. The Depth control moves independently of the lesson’s scroll. The safety trajectories draw once on entry over the shared 650 ms settle. Reduced motion shows the complete paths.
 
-For local review, enter [John’s first route](http://localhost:5174/#/systems/redactory?section=dive&lesson=routing), read past expression and scroll back to intention. Compare the Shallow session with the stationary Deep Metal Anchor. Follow the strike and the two outcomes in the release comparison in both languages.
+For local review, open [Making the hammer](http://localhost:5174/#/systems/redactory?section=dive&lesson=routing), scroll from the outline to the solid tool, and reverse the same sequence. Follow the [strike and release](http://localhost:5174/#/systems/redactory?section=dive&lesson=strike) in both languages. Check the seated nail as the hammer vanishes. [Workbenches and reduced-motion regressions](tests/dive-curriculum.spec.ts) · [Illustration standards](APOCACHYNTHION_ILLUSTRATIONS.md)
 
 ### Existing surfaces
 

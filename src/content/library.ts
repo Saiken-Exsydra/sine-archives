@@ -1,6 +1,9 @@
 import type { Locale } from '../content';
 import type { AssetId } from '../images/publication';
 
+import english from './library/index-theorem/en.md?raw';
+import portuguese from './library/index-theorem/pt-br.md?raw';
+
 export const libraryPath = '/systems/redactory/library';
 export const foundationalId = 'index-theorem';
 
@@ -22,7 +25,23 @@ export interface LibraryPublication {
 }
 
 // Explicit publication boundary. Import only approved public Markdown editions as ?raw.
-export const publications: LibraryPublication[] = [];
+export const publications: LibraryPublication[] = [{
+  id: foundationalId,
+  editions: {
+    en: {
+      title: 'The Index Theorem',
+      description: 'On the Page, its Syntax, and the Language of Redactory',
+      attribution: 'The Apocachynthion · Foundational Studies',
+      markdown: english,
+    },
+    'pt-br': {
+      title: 'O Index Theorem',
+      description: 'Sobre a Página, sua Sintaxe e a linguagem de Redactory',
+      attribution: 'O Apocachynthion · Estudos fundamentais',
+      markdown: portuguese,
+    },
+  },
+}];
 
 export function fold(text: string) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

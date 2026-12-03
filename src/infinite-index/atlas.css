@@ -13,7 +13,7 @@
 .atlas .archive,.atlas .door {position:absolute;transform:translate(-50%,-50%);text-align:center;}
 .atlas .archive {left:50%; top:43%; margin:0; width:min(36vw,53vh); }
 .atlas .archive-seal {width:100%;height:auto;display:block;}
-.atlas .archive figcaption {font:italic 400 clamp(18px,1.7vw,29px)/1.1 Georgia,serif; letter-spacing:-.035em; margin-top:-1%; color:#f2e9d8;}
+.atlas .archive-label {font:italic 400 clamp(18px,1.7vw,29px)/1.1 Georgia,serif; letter-spacing:-.035em; margin-top:-1%; color:var(--sine-ivory);}
 .atlas .door {display:flex;flex-direction:column;align-items:center;padding:.2em .4em .6em;min-width:9em;}
 .atlas .door-0 {left:19%;top:48%;color:#c5dce4;}
 .atlas .door-1 {left:81%;top:43%;color:#eed6b1;}
@@ -50,7 +50,7 @@
   .atlas :is(h1,h2) {font-size:clamp(29px,8.5vw,47px);}
   .atlas .breadcrumb {font-size:9px;}
   .atlas .archive {width:min(68vw,30vh);left:50%;top:35%;}
-  .atlas .archive figcaption {font-size:18px;}
+  .atlas .archive-label {font-size:18px;}
   .atlas .door {min-width:0;}
   .atlas .door-0 {left:24%;top:61%;}
   .atlas .door-1 {left:76%;top:61%;}
@@ -86,4 +86,31 @@
   .atlas[data-embedded] .archive {width:min(24vw,44svh);}
   .atlas[data-embedded] .phenomenon {width:min(15vw,23svh);}
   .atlas[data-embedded] .system-name {font-size:24px;}
+}
+
+.atlas.archive-placeholder {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.archive-placeholder-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px 80px;
+  text-align: center;
+}
+.atlas.archive-placeholder h1 {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  text-wrap: balance;
+}
+.archive-placeholder-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  margin-block-start: 20px;
+  border-block-start: 1px solid var(--border);
+  color: var(--sine-platinum);
+  font: 1rem/1.25 Georgia, serif;
 }
