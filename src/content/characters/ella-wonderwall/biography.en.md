@@ -1,1 +1,3 @@
-The White Desert incident in Aurora left E’lla more guarded. During her recovery, she put much of her attention into making clothes and designing materials. What started as a private occupation became a practical line of work with light-responsive fabrics.
+After the White Desert incident in Aurora, E'lla spent much of her recovery making clothes. A piece of fabric could respond to light exactly as she intended. There was comfort in deciding for herself how much a stranger would see.
+
+That work has grown into a practice of her own at SiNE. The questions left by Project Kaleidoscope still reach into her family life, even on days when all she wants to settle is how a garment falls.

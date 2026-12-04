@@ -1,1 +1,3 @@
-Daniel cresceu no distrito das fornalhas de Kovansk, onde o pai inspecionava trabalhos em metal e a mãe servia como capelã. Depois de anos avaliando casos para Ardeatus, tornou-se uma figura central do Marta Chord, o acordo que permite transferir certos praticantes nascidos em Ardeatus para a custódia imperial.
+Daniel cresceu entre as fornalhas de Kovansk. O pai inspecionava peças de metal e a mãe era capelã. Entrou para o Covenant seguro do próprio discernimento. A morte de Marta Vesk o levou a desconfiar dessa certeza.
+
+De Sarn Pell, ele viaja entre os postos de custódia da fronteira e as casas de acolhimento imperiais. O acordo que leva o nome de Marta abre a fronteira a alguns praticantes nascidos em Ardeatus. Daniel participa da decisão sobre quem pode atravessá-la.

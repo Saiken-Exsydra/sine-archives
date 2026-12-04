@@ -1,3 +1,3 @@
-Hisui grew up in the harbor city of Tsukimiya. In her family, setting a table and keeping watch at it belong to the same education. A retainer is responsible for the safety of the people in her care.
+At home in Tsukimiya, Hisui learned to set a table and keep watch over the people seated at it. Her brother Renya stayed with the Shinzui household. Hisui went abroad as the family's Far Bloom, carrying the Abyssal Flower into a life for which her brother could never have left home.
 
-As the family's Far Bloom, she carried the Abyssal Flower beyond Hikari. She now serves a Wonderwall cadet household in Kalt'sen, attending to Ec'lesia.
+She now attends to Ec'lesia in Kalt'sen. She likes the quiet of this household. Stranger still, the Flower seems to share it.

@@ -1,10 +1,13 @@
 {
   "name": "Sai’ken Exsydra",
   "shortName": "Sai’ken",
-  "designation": "Edgerunner",
+  "designation": {
+    "en": "The Interval",
+    "pt-BR": "Edgerunner"
+  },
   "summary": {
-    "en": "Sai’ken grew up in the eastern borderlands of Ael’keth. He senses pressure just before an event becomes apparent, often moving before he can explain what alerted him.",
-    "pt-BR": "Sai’ken cresceu nas fronteiras orientais de Ael’keth. Ele sente uma pressão instantes antes que um acontecimento fique perceptível e muitas vezes se move antes de saber explicar o que o alertou."
+    "en": "Sai'ken often feels danger before he can account for it. In the Yalara household, the person he has been assigned to protect has become someone he cares for.",
+    "pt-BR": "Sai'ken costuma pressentir o perigo antes de conseguir explicá-lo. Na casa dos Yalara, a pessoa que recebeu ordens de proteger passou a ser alguém por quem sente afeto."
   },
   "hero": "saiken-exsydra-hero",
   "portrait": "saiken-exsydra-portrait",

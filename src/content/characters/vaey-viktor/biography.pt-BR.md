@@ -1,1 +1,3 @@
-Vaey veio de um distrito ribeirinho a nordeste de Kalt’sen e se formou na Igreja. Como avaliador de Obsidian, estudou casos em que uma Presence parecia responder a alguém. Aposentou-se após quarenta anos lunares de avaliações, conservando a reputação de sacerdote criterioso.
+Vaey veio de uma região ribeirinha a nordeste de Kalt'sen. Durante quarenta anos lunares, a Obsidian lhe confiou a tarefa de ouvir quem julgava ter recebido a resposta de uma Presença e discernir o que de fato acontecera. A aposentadoria pouco abalou essa confiança.
+
+Ainda hoje as pessoas lhe abrem a porta. Por meio de Meruel, Vaey vê quem cada uma poderia ter sido. O perigo começa quando decide que a vida que alguém levou ficou aquém da possibilidade que ele enxerga.

@@ -2,7 +2,10 @@
   "name": "Hisui Kirasagi",
   "shortName": "Hisui",
   "designation": "Far Bloom",
-  "summary": "Far from home, duty bloomed teeth.",
+  "summary": {
+    "en": "Hisui brings the habits of a Tsukimiya retainer to Ec'lesia's household in Kalt'sen. Here, for reasons she cannot explain, even the Abyssal Flower is quiet.",
+    "pt-BR": "Hisui trouxe de Tsukimiya os costumes com que hoje cuida da casa de Ec'lesia em Kalt'sen. Ali, por razões que ela desconhece, até a Abyssal Flower se aquieta."
+  },
   "hero": "hisui-kirasagi-hero",
   "portrait": "hisui-kirasagi-portrait",
   "focal": "45% 35%",
