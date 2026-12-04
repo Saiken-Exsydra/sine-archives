@@ -1,0 +1,84 @@
+{
+  "name": "Al’ithia Rae Wonderwall",
+  "shortName": "Al’ithia",
+  "designation": "Afterlight",
+  "summary": {
+    "en": "Petitioners know Al'ithia as the minister who hears them out. E'lla knows how swiftly that same woman can act when her daughter is threatened.",
+    "pt-BR": "Quem apresenta uma petição conhece a ministra que sabe ouvir. E'lla conhece a rapidez com que a mãe age quando a filha corre perigo."
+  },
+  "hero": "alithia-wonderwall-hero",
+  "portrait": "alithia-wonderwall-portrait",
+  "order": 30,
+  "overview": {
+    "age": {
+      "lunarYears": 89,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1529,
+      "approximate": true
+    },
+    "birthplace": {
+      "en": "Lu’mia (Athena Rae’s birth)",
+      "pt-BR": "Lu’mia (nascimento de Athena Rae)"
+    },
+    "heightCm": 175,
+    "residence": "Kalt’sen",
+    "nationality": [
+      {
+        "en": "Synesian",
+        "pt-BR": "sinesiana"
+      }
+    ],
+    "occupation": {
+      "en": "House representative at the Senate",
+      "pt-BR": "Representante da Casa no Senado"
+    },
+    "birthName": "Athena Rae",
+    "apparentAge": {
+      "en": "Early to mid-thirties",
+      "pt-BR": "Início a meados dos 30 anos"
+    }
+  },
+  "affiliations": [
+    {
+      "institution": "house-wonderwall",
+      "kind": "office",
+      "primary": true,
+      "role": {
+        "en": "House Minister of Wonderwall",
+        "pt-BR": "Ministra da Casa Wonderwall"
+      }
+    },
+    {
+      "institution": "house-wonderwall",
+      "kind": "blood-lineage",
+      "branch": "Rae"
+    }
+  ],
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "redactory",
+        "anchors": [
+          {
+            "type": "revelation",
+            "depth": "deep"
+          }
+        ],
+        "rank": "stylus",
+        "mark": 3
+      },
+      {
+        "kind": "exceptional",
+        "classification": {
+          "en": "Stable composite continuity",
+          "pt-BR": "Continuidade composta estável"
+        }
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ]
+}

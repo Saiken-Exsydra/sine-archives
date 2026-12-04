@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="175 65 910 1095" role="img" aria-labelledby="title desc">
+  <title id="title">House Engelmeyer — Gilded Edge Quill</title>
+  <desc id="desc">The House Engelmeyer Quill in the Tempered Spectrum, with an integral golden nib and sweeping spine, gold, steel, copper, oxblood and vermilion blades.</desc>
+  <path id="body" fill="#D3A35D" d="M 980 449 C 877.7 509.7 759.4 512 647 545 C 493.5 590.1 394.3 698.1 325 838 C 397.2 661.3 469.6 466.3 611 324 C 451 431.3 361 589 311 765 C 292 831.9 271.8 905.3 200 942 C 219 1001.6 212.3 1075.6 203 1135 L 261 982 A 22 22 0 1 1 271 986 L 210 1136 C 249.4 1083.2 293.3 1021.6 351 984 C 329.9 953.7 334 907 348 865 C 396 721 549.1 632 690 614 C 726 609.4 768.9 605.9 807 606 C 863.2 562.5 925.4 506.9 980 449 Z"/>
+  <path id="upper-gold" fill="#D3A35D" d="M 1035 90 C 809.2 186.7 567.1 328.6 462 573 C 549 460.6 684.6 388.3 811 344 C 866.7 254.7 945.4 156.3 1035 90 Z"/>
+  <path id="tempered-steel" fill="#9DA5AC" d="M 1058 230 C 895.1 402.1 651.2 402 498 589 C 613.9 497.1 769.1 483.5 903 442 C 960.1 373.5 1009.2 302.3 1058 230 Z"/>
+  <path id="molten-copper" fill="#B47750" d="M 980 449 C 877.7 509.7 759.4 512 647 545 C 568 568.2 508 628 461 673 C 543 636 600 609 690 614 C 726 609.4 768.9 605.9 807 606 C 863.2 562.5 925.4 506.9 980 449 Z"/>
+  <path id="deep-oxblood" fill="#642B32" d="M 825 632 C 682.7 669.5 541.2 652.2 431 774 C 507.4 724.1 607.4 717.2 705 720 C 744.9 693.3 786.1 663.7 825 632 Z"/>
+  <path id="ember-vermilion" fill="#B83F35" d="M 602 756 C 525.5 761 462.3 776.2 401 809 C 382.7 834 361.2 859 346 884 C 421.9 812.6 504.8 777 602 756 Z"/>
+</svg>

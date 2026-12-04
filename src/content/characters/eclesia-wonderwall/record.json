@@ -1,0 +1,71 @@
+{
+  "name": "Ec’lesia Yalara Wonderwall",
+  "shortName": "Ec’lesia",
+  "designation": "Stilllight",
+  "summary": {
+    "en": "Ec'lesia remembers names, welcomes questions and has a hard time telling someone she loves that they have asked too much of her.",
+    "pt-BR": "Ec'lesia guarda nomes, acolhe perguntas e tem dificuldade para dizer a alguém que ama que lhe pediu demais."
+  },
+  "hero": "eclesia-wonderwall-hero",
+  "portrait": "eclesia-wonderwall-portrait",
+  "order": 60,
+  "overview": {
+    "age": {
+      "lunarYears": 22,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1558,
+      "approximate": true
+    },
+    "birthplace": "Kalt’sen",
+    "heightCm": 162,
+    "residence": "Hora’veil",
+    "nationality": [
+      {
+        "en": "Synesian",
+        "pt-BR": "sinesiana"
+      }
+    ]
+  },
+  "affiliations": [
+    {
+      "institution": "house-wonderwall",
+      "kind": "membership",
+      "primary": true,
+      "branch": {
+        "en": "Yalara cadet branch",
+        "pt-BR": "Ramo cadete Yalara"
+      }
+    },
+    {
+      "institution": "academy-londrina",
+      "kind": "association",
+      "role": {
+        "en": "Academy formation",
+        "pt-BR": "Formação acadêmica"
+      }
+    }
+  ],
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "redactory",
+        "anchors": [
+          {
+            "type": "stilllight",
+            "depth": "abyssal"
+          }
+        ],
+        "training": {
+          "en": "Quill-level development under specialist restriction",
+          "pt-BR": "Formação em nível Quill sob restrição especializada"
+        },
+        "mark": 1
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Katherine Flarian",
+  "shortName": "Katherine",
+  "designation": {
+    "en": "World Nerve",
+    "pt-BR": "Nervo do Mundo"
+  },
+  "summary": {
+    "en": "Katherine investigates breaks in the order of events. Her body often gives her the first clue, leaving her to find the evidence another investigator could follow.",
+    "pt-BR": "Katherine investiga falhas na sequência dos acontecimentos. Muitas vezes o corpo lhe dá a primeira pista. Cabe a ela encontrar os indícios que outro investigador conseguiria seguir."
+  },
+  "hero": "katherine-flarian-hero",
+  "portrait": "katherine-flarian-portrait",
+  "order": 110,
+  "overview": {
+    "age": {
+      "lunarYears": 35,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1553,
+      "approximate": true
+    },
+    "birthplace": "Vel’hara",
+    "heightCm": 163,
+    "residence": "Kalt’sen",
+    "nationality": [
+      {
+        "en": "Ardeatan",
+        "pt-BR": "ardeatana"
+      }
+    ],
+    "occupation": {
+      "en": "Continuity Architect",
+      "pt-BR": "Arquiteta de Continuidade"
+    }
+  },
+  "dossier": [
+    "en"
+  ],
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "continuity",
+        "classification": {
+          "en": "Continuity-Sensitive",
+          "pt-BR": "Sensível à Continuidade"
+        },
+        "principle": {
+          "en": "Stability",
+          "pt-BR": "Estabilidade"
+        },
+        "abilities": [
+          {
+            "en": "Continuity Mapping",
+            "pt-BR": "Mapeamento de Continuidade"
+          }
+        ]
+      }
+    ]
+  },
+  "affiliations": [
+    {
+      "institution": "sine",
+      "kind": "employment",
+      "primary": true
+    }
+  ]
+}

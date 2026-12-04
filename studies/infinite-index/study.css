@@ -1,0 +1,47 @@
+.plate { position:relative; isolation:isolate; min-height:100svh; overflow:hidden; background:radial-gradient(ellipse at 54% 47%,#26262c 0,#191a20 27%,#101115 62%,#0c0d10 100%); --control:.18s; --selection:.3s; --ease:cubic-bezier(.22,.68,.22,1); }
+.plate.leaves { background:radial-gradient(ellipse at 33% 55%,#292622 0,#1d1b1b 26%,#111114 66%,#0c0d10 100%); }
+.plate.tide { background:radial-gradient(ellipse at 51% 58%,#21282d 0,#191d22 29%,#101115 67%); }
+.field { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.plate .masthead { position:relative; height:72px; margin:0 5%; border-color:#cdced82c; }
+.composition { position:relative; width:100%; height:calc(100svh - 72px); min-height:630px; max-height:1250px; }
+.inscription, .verb { font:500 10px/1.35 'Segoe UI',sans-serif; text-transform:uppercase; letter-spacing:.22em; color:#d5d0cb; }
+.inscription { position:absolute; top:5%; left:5%; z-index:2; }
+.inscription i { font-style:normal; margin:0 12px; opacity:.5; }
+.composition h1 { position:absolute; margin:0; font:400 clamp(48px,5.7vw,112px)/.98 Georgia,serif; letter-spacing:-.066em; z-index:1; }
+.composition h1 em { font-weight:400; color:#e0d9d0; }
+.sculpture { position:absolute; display:block; overflow:visible; pointer-events:none; }
+.entry { position:absolute; display:grid; grid-template-columns:auto auto; align-items:baseline; gap:4px 16px; min-height:44px; padding:7px 0; z-index:2; }
+.verb { grid-column:1/-1; font-size:10px; letter-spacing:.25em; color:#cabfae; }
+.name { font:400 clamp(30px,2.8vw,59px)/1.09 Georgia,serif; letter-spacing:-.05em; }
+.arrow { font:300 15px/1 'Segoe UI',sans-serif; color:#cac7c1; }
+.fold h1 { left:5%; top:13%; }
+.fold .sculpture { width:clamp(450px,54vw,950px); height:77%; left:50%; top:12%; transform:translateX(-50%); }
+.fold .e0 { left:12%; top:56%; } .fold .e1 { left:78%; top:37%; } .fold .e2 { left:68%; top:81%; }
+.leaves h1 { left:59%; top:17%; max-width:39%; }
+.leaves .sculpture { width:56%; height:93%; left:1%; top:4%; }
+.leaves .entry { left:59%; width:30%; grid-template-columns:1fr auto; border-top:1px solid #d6c9b943; padding-top:13px; }
+.leaves .e0 { top:37%; } .leaves .e1 { top:52%; } .leaves .e2 { top:67%; }
+.tide h1 { top:12%; width:100%; text-align:center; }
+.tide .sculpture { top:17%; left:-1%; width:102%; height:64%; }
+.tide .entry { top:79%; } .tide .e0 { left:17%; } .tide .e1 { left:46%; } .tide .e2 { left:74%; }
+@media(max-width:700px) {
+  .plate .masthead { margin:0 6%; height:58px; }
+  .composition { height:calc(100svh - 58px); min-height:640px; }
+  .inscription { top:4%; left:6%; font-size:9px; }
+  .composition h1 { font-size:clamp(39px,11.6vw,72px); }
+  .entry { gap:3px 7px; }
+  .name { font-size:clamp(25px,6.8vw,42px); }
+  .verb { font-size:9px; }
+  .arrow { font-size:12px; }
+  .fold h1 { top:12%; left:6%; }
+  .fold .sculpture { width:114%; height:52%; top:24%; }
+  .fold .e0 { left:7%; top:72%; } .fold .e1 { left:auto; right:6%; top:24%; } .fold .e2 { left:auto; right:10%; top:84%; }
+  .leaves h1 { left:6%; top:11%; max-width:90%; }
+  .leaves .sculpture { left:-22%; width:92%; height:72%; top:21%; }
+  .leaves .entry { left:58%; width:36%; }
+  .leaves .e0 { top:34%; } .leaves .e1 { top:50%; } .leaves .e2 { top:66%; }
+  .tide h1 { top:16%; }
+  .tide .sculpture { top:24%; left:-31%; width:162%; height:42%; }
+  .tide .entry { left:7%; right:7%; width:auto; grid-template-columns:48px 1fr auto; align-items:center; gap:12px; border-bottom:1px solid #cbd8e22d; }
+  .tide .verb { grid-column:auto; } .tide .e0 { top:65%; } .tide .e1 { top:75%; } .tide .e2 { top:85%; }
+}

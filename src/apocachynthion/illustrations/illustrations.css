@@ -1,0 +1,110 @@
+.academy-figure {
+  --figure-ink: #e3e9e9;
+  --figure-muted: #b3c0c2;
+  --figure-rule: #c4dadd36;
+  --figure-pearl: #c9e3e8;
+  --figure-amber: #e5bc80;
+  --figure-red: #e0a0a4;
+  --figure-water-light: #344a55;
+  --figure-water-mid: #152932;
+  --figure-water-dark: #081218;
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(.65rem, 2vw, 1.2rem);
+  border: 1px solid var(--figure-rule);
+  background: linear-gradient(145deg, #192124, #10171a 65%, #101518);
+  box-shadow: inset 0 1px #edf7fc0a, 0 18px 48px #0003;
+  color: var(--figure-ink);
+}
+
+.academy-figure-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin-block: .15rem .75rem;
+  font: 1.18rem/1.25 var(--academy-serif);
+}
+
+.academy-figure-indicator {
+  color: var(--figure-pearl);
+  font: 600 .7rem/1.4 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.academy-figure-caption {
+  margin-block-start: .8rem;
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--figure-rule);
+  color: var(--figure-muted);
+  font: .82rem/1.5 system-ui, sans-serif;
+}
+
+.academy-diagram { display: block; inline-size: 100%; block-size: auto; }
+.figure-rule, .figure-guide, .figure-water-surface, .figure-trajectory {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.figure-rule { stroke: currentColor; stroke-width: 1; }
+.figure-guide { stroke: var(--figure-pearl); stroke-width: 1; stroke-opacity: .26; stroke-dasharray: 4 6; }
+.figure-water-surface { stroke: var(--figure-pearl); stroke-width: 1.4; stroke-opacity: .7; }
+.figure-trajectory { stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.figure-trajectory--draw { vector-effect: none; }
+
+.academy-water-study {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--figure-rule);
+  block-size: clamp(16rem, 46vw, 21rem);
+  background: var(--figure-water-dark);
+}
+.academy-water-study .academy-diagram { position: absolute; inset: 0; block-size: 100%; }
+.figure-surface-label {
+  position: absolute;
+  inset-block-start: 3%;
+  inset-inline-start: 4%;
+  color: var(--figure-pearl);
+  text-transform: uppercase;
+  font: 600 .61rem/1.2 system-ui, sans-serif;
+  letter-spacing: .17em;
+}
+
+.figure-range {
+  display: grid;
+  gap: .2rem;
+  margin-block: .65rem 0;
+  font: .77rem/1.4 system-ui, sans-serif;
+}
+.figure-range label { color: var(--figure-muted); font-weight: 600; }
+.figure-range input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  margin: 0;
+  accent-color: var(--figure-pearl);
+  cursor: pointer;
+}
+.figure-range-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: .35rem;
+  color: var(--figure-muted);
+}
+
+.academy-figure :is(input, button, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .academy-figure {
+    --figure-rule: CanvasText;
+    --figure-pearl: CanvasText;
+    --figure-amber: CanvasText;
+    --figure-red: CanvasText;
+  }
+  .academy-water-fill { fill: Canvas; }
+  .figure-guide { stroke-opacity: .6; }
+}

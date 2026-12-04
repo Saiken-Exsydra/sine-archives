@@ -1,0 +1,71 @@
+{
+  "name": "Em’manuel Kael Wonderwall",
+  "shortName": "Em’manuel",
+  "designation": {
+    "en": "The Long Walk",
+    "pt-BR": "Archtype · Diretor-executivo da SiNE"
+  },
+  "summary": {
+    "en": "Em'manuel remembers the founding of SiNE as work he did alongside people he loved. He still directs the Company, and his family's safety still enters into his decisions.",
+    "pt-BR": "Em'manuel se lembra da fundação da SiNE como um trabalho que fez ao lado de pessoas que amava. Ainda dirige a Companhia, e a segurança da família ainda pesa em suas decisões."
+  },
+  "hero": "emmanuel-wonderwall-hero",
+  "portrait": "emmanuel-wonderwall-portrait",
+  "order": 90,
+  "overview": {
+    "age": {
+      "lunarYears": 1308,
+      "asOfImperialYear": 1568,
+      "approximate": true
+    },
+    "birth": {
+      "imperialYear": 995,
+      "approximate": true
+    },
+    "birthplace": {
+      "en": "Northern coastal region, pre-Empire",
+      "pt-BR": "Região costeira setentrional, anterior ao Império"
+    },
+    "heightCm": 190,
+    "residence": "Kalt’sen",
+    "nationality": [
+      {
+        "en": "Synesian",
+        "pt-BR": "sinesiana"
+      }
+    ]
+  },
+  "affiliations": [
+    {
+      "institution": "house-wonderwall",
+      "kind": "office",
+      "primary": true,
+      "role": "Wonderwall Seat"
+    },
+    {
+      "institution": "sine",
+      "kind": "office",
+      "role": {
+        "en": "Chief executive of SiNE",
+        "pt-BR": "Diretor-executivo da SiNE"
+      }
+    }
+  ],
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "redactory",
+        "anchors": [
+          {
+            "type": "spatial-coherence"
+          }
+        ],
+        "rank": "archtype",
+        "mark": "open"
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ]
+}

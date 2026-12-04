@@ -1,0 +1,68 @@
+{
+  "name": "Vaey Viktor",
+  "shortName": "Vaey",
+  "designation": {
+    "en": "Grave of Tomorrows",
+    "pt-BR": "Sepultura dos Amanhãs"
+  },
+  "summary": {
+    "en": "People remember Vaey as a priest who listened carefully. In retirement he still pays close attention, especially to the distance between the person before him and the person he believes they could have become.",
+    "pt-BR": "As pessoas se lembram de Vaey como um sacerdote que sabia ouvir. Mesmo aposentado, ele continua atento, sobretudo à distância entre quem está diante dele e quem acredita que essa pessoa poderia ter sido."
+  },
+  "hero": "vaey-viktor-hero",
+  "portrait": "vaey-viktor-portrait",
+  "order": 160,
+  "overview": {
+    "age": {
+      "lunarYears": 66,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1539,
+      "approximate": true
+    },
+    "birthplace": "Ube’lius",
+    "residence": "Kalt’sen",
+    "nationality": [
+      {
+        "en": "Synesian",
+        "pt-BR": "sinesiana"
+      }
+    ],
+    "occupation": {
+      "en": "Retired Obsidian Assessor-Priest",
+      "pt-BR": "Sacerdote Avaliador aposentado da Obsidian"
+    },
+    "height": {
+      "cm": 185,
+      "approximate": true
+    }
+  },
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "divination",
+        "classification": {
+          "en": "Crowned",
+          "pt-BR": "Coroado"
+        },
+        "alignment": "Meruel",
+        "domain": {
+          "en": "Measurement of Potential / Completion",
+          "pt-BR": "Mensuração do Potencial / Completude"
+        }
+      }
+    ]
+  },
+  "portraitFocal": "center top",
+  "dossier": [
+    "en"
+  ],
+  "affiliations": [
+    {
+      "institution": "obsidian",
+      "kind": "former-service",
+      "primary": true
+    }
+  ]
+}

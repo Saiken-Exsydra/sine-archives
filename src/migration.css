@@ -1,0 +1,27 @@
+.migration-page {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 48px 0 80px;
+  text-align: center;
+}
+
+.migration-page h1 {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  text-wrap: balance;
+}
+
+.migration-note {
+  color: var(--text-muted);
+  margin: .65rem auto 0;
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+
+.migration-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  margin-block-start: 20px;
+}

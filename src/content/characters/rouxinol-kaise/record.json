@@ -1,0 +1,72 @@
+{
+  "name": "Rouxinol Kaise",
+  "shortName": "Rouxinol",
+  "designation": {
+    "en": "Ghostglass",
+    "pt-BR": "Vidro Espectral"
+  },
+  "summary": {
+    "en": "Rouxinol learned what her two Anchors could do while taking work in Vel'hara. Her clients now hire a registered contractor whose education began well outside the Academy.",
+    "pt-BR": "Rouxinol descobriu o que suas duas Anchors podiam fazer enquanto aceitava trabalhos em Vel'hara. Hoje seus clientes contratam uma profissional registrada cuja formação começou longe da Academia."
+  },
+  "hero": "rouxinol-kaise-hero",
+  "portrait": "rouxinol-kaise-portrait",
+  "order": 130,
+  "overview": {
+    "age": {
+      "lunarYears": 27,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1556,
+      "approximate": true
+    },
+    "birthplace": "Vel’hara",
+    "heightCm": 189,
+    "residence": {
+      "en": "Hora’veil (no fixed address on file)",
+      "pt-BR": "Hora’veil (sem endereço fixo no registro)"
+    },
+    "nationality": [
+      {
+        "en": "Auroran",
+        "pt-BR": "aurorana"
+      }
+    ],
+    "occupation": {
+      "en": "Independent contractor",
+      "pt-BR": "Prestadora de serviços independente"
+    }
+  },
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "redactory",
+        "anchors": [
+          {
+            "type": "mirror",
+            "depth": "deep",
+            "rank": "stylus",
+            "reading": {
+              "en": "Confirmed",
+              "pt-BR": "Confirmada"
+            }
+          },
+          {
+            "type": "threshold",
+            "depth": "abyssal-review-pending",
+            "rank": "quill",
+            "reading": {
+              "en": "Confirmed",
+              "pt-BR": "Confirmada"
+            }
+          }
+        ],
+        "mark": 4
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ]
+}

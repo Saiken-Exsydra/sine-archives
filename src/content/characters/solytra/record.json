@@ -1,0 +1,71 @@
+{
+  "overview": {
+    "age": {
+      "lunarYears": 1296,
+      "asOfImperialYear": 1568,
+      "approximate": true
+    },
+    "livedAge": {
+      "lunarYears": 40,
+      "asOfImperialYear": 1568,
+      "approximate": true
+    },
+    "birth": {
+      "imperialYear": 1000,
+      "approximate": true,
+      "kind": "creation"
+    },
+    "creator": {
+      "en": "The All-Mother",
+      "pt-BR": "A Mãe de Todos"
+    },
+    "height": {
+      "cm": 150,
+      "approximate": true
+    },
+    "residence": {
+      "en": "Forests of the Central Region (no fixed residence)",
+      "pt-BR": "Florestas da Região Central (sem residência fixa)"
+    },
+    "livedAgeContext": {
+      "en": "accumulated wakefulness",
+      "pt-BR": "tempo acumulado em vigília"
+    }
+  },
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "elemental",
+        "classification": "Crownborn",
+        "domain": {
+          "en": "Crown-Wound Sympathy, Planetary Nature and Lunar Reflection",
+          "pt-BR": "Simpatia com a Ferida da Coroa, Natureza Planetária e Reflexo Lunar"
+        },
+        "authority": {
+          "en": "Wound Crown Authority",
+          "pt-BR": "Autoridade da Coroa Ferida"
+        },
+        "expression": {
+          "en": "The Mirror of the Wounded Crown",
+          "pt-BR": "O Espelho da Coroa Ferida"
+        }
+      }
+    ]
+  },
+  "name": "Sol’ytra",
+  "shortName": "Sol’ytra",
+  "designation": {
+    "en": "Crownborn Elemental",
+    "pt-BR": "Elemental Crownborn"
+  },
+  "summary": {
+    "en": "Sol'ytra moves between long sleeps in the Central forests and a waking life spent in Syr'lene's shadow. She carries the likeness of someone whose sacrifice she is still trying to understand.",
+    "pt-BR": "Sol'ytra alterna longos períodos de sono nas florestas centrais com uma vida desperta à sombra de Syr'lene. Carrega os traços de alguém cujo sacrifício ainda tenta compreender."
+  },
+  "hero": "solytra-hero",
+  "portrait": "solytra-portrait",
+  "dossier": [
+    "en"
+  ],
+  "order": 170
+}
