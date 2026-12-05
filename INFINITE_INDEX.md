@@ -23,7 +23,7 @@ Use the author's brief, governing Archive sources and the four Pearl Spectrum pr
 
 Develop in the website checkout on `experiment/react-systems`. Review Systems at `http://localhost:5174/?lang=en#/systems`. Use `lang=pt-br` for Portuguese and reserve `/__review/` for staged character editions. The production source is on `main`.
 
-Use the installed Node 22 environment, Vite, TypeScript, React 19, Motion and bundled headless Chromium. Test the local connection with `npm run test:live`. Run `npm run build` then `npm test` for the production bundle. Playwright intercepts requests to read the built files without a second server. Commits here require the branch prefix `[CF-Pages-Skip]`. Publication and canonical authoring are separate decisions.
+Use the installed Node 22 environment, Vite, TypeScript, React 19, Motion and bundled headless Chromium. Test the local connection with `npm run test:live`. Run `npm run build` then `npm test` for the production bundle. Playwright intercepts requests to read the built files without a second server. Use `[CF-Pages-Skip]` on `experiment/react-systems`. Cloudflare Pages deploys pushes to `main` automatically. Publication and canonical authoring are separate decisions.
 
 ## Navigation and reading records
 

@@ -1,6 +1,6 @@
 # SiNE Archives
 
-[SiNE Archives](https://www.sinearchives.org/) is a bilingual website for the characters, history, and systems of the SiNE setting. Develop on `experiment/react-systems`. Releases from `main` require explicit approval.
+[SiNE Archives](https://www.sinearchives.org/) is a bilingual website for the characters, history, and systems of the SiNE setting. Develop on `experiment/react-systems`. Cloudflare Pages builds every push to `main` and publishes successful builds.
 
 ## Direction
 
@@ -43,7 +43,7 @@ Run `npm run test:install` to install Playwright’s bundled Chromium. With the 
 
 The [SiNE Asset Pipeline](ASSET_PIPELINE.md) manages approved responsive imagery. Its [image delivery guide](ASSET_PIPELINE.md#image-delivery) covers ordinary illustrations, responsive slots, Motion environments, and preparing artwork for an imminent selection. A fresh clone includes the public derivatives needed to run and build the site.
 
-Open **SiNE Archives REPO** to work on the website. On the authoring workstation, the synchronized `The Archive/` folder sits beside `src/` and `public/`. The local setting `SINE_ARCHIVE_ROOT` points to `./The Archive`. The Archive stays private and outside Git and the website build. GitHub’s `main` branch is the source for production releases.
+Open **SiNE Archives REPO** to work on the website. On the authoring workstation, the synchronized `The Archive/` folder sits beside `src/` and `public/`. The local setting `SINE_ARCHIVE_ROOT` points to `./The Archive`. The Archive stays private and outside Git and the website build. GitHub’s `main` branch is the source for production releases. Use a merge commit without a deployment-skip prefix when landing changes there.
 
 The [archived website snapshot](https://github.com/Saiken-Exsydra/sine-archives/tree/archive/astro-main-2026-12-04) is preserved for historical reference. Its local checkout is named **SiNE Archives REPO - Outdated**. To read the archived Systems page without switching branches, run this from the website checkout.
 
