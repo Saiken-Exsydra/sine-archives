@@ -50,7 +50,7 @@ function ListeningRoom() {
               p.playing ? (pt ? 'Em reprodução' : 'Now playing') : p.audio.current?.dataset.recording
                 ? (pt ? 'Em pausa' : 'Paused') : (pt ? 'Canal pronto' : 'Channel ready')}</span></div>
           <div className="sound-art"><div className="sound-sleeve">
-            <PublicationImage asset={track.cover} alt="" fit="contain" sizes="(max-width: 720px) 100px, 230px" loading="eager"/>
+            <PublicationImage asset={track.cover} alt="" fit="contain" sizes="(max-width: 720px) 100px, (min-width: 2200px) 310px, 255px" loading="eager"/>
           </div></div>
           <div className="sound-notes">
             <small>{pt ? 'Cancao' : 'Song'} · {track.year}</small>
@@ -71,7 +71,7 @@ function ListeningRoom() {
             return <li key={entry.id}><button type="button" className="sound-row pearl-interaction" aria-current={selected || undefined}
               aria-label={(pause ? (pt ? 'Pausar' : 'Pause') : (pt ? 'Tocar' : 'Play')) + ' ' + entry.title} onClick={() => p.toggle(entry)}>
               <span className="sound-index">{selected ? <SoundIcon name={pause ? 'waveform' : 'play'} /> : String(i + 1).padStart(2, '0')}</span>
-              <PublicationImage className="sound-thumb" asset={entry.cover} alt="" sizes="48px" fit="cover" />
+              <PublicationImage className="sound-thumb" asset={entry.cover} alt="" sizes="auto, 64px" fit="cover" />
               <span className="sound-track-info"><strong className="pearl-text">{entry.title}</strong>
                 <small>{entry.artist ?? (pt ? 'Artista desconhecido' : 'Unknown artist')}</small></span>
               <span className="sound-mood">{entry.mood[locale]}</span><time>{clock(entry.duration)}</time>
