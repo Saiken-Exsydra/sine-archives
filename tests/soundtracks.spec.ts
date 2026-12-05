@@ -1,10 +1,12 @@
 import { test, expect } from './browser';
 
+test.use({ launchOptions: { args: ['--autoplay-policy=user-gesture-required'] } });
+
 test('the waveform, quick player and catalog control one recording across archive routes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?lang=en#/history');
   const audio = page.locator('audio');
-  await expect(audio).not.toHaveAttribute('src', /./);
+  await expect(audio).toHaveAttribute('src', /glass-server-archive\.mp3$/);
   const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
   await opener.hover();
   const quick = page.getByRole('region', { name: 'Quick player' });
@@ -13,7 +15,7 @@ test('the waveform, quick player and catalog control one recording across archiv
   await quick.getByRole('button', { name: 'Open catalog' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane.locator('.sound-row')).toHaveCount(7);
-  await expect(pane.getByRole('button', { name: 'Pause Sistera No 1' })).toHaveAttribute('aria-current', 'true');
+  await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toHaveAttribute('aria-current', 'true');
   await pane.getByRole('button', { name: 'Play Moonsick' }).click();
   await expect.poll(() => audio.evaluate(el => !el.paused && el.currentTime > 0)).toBe(true);
   await pane.getByRole('slider', { name: 'Seek position' }).fill('40');
@@ -89,29 +91,32 @@ test('leaving the waveform retracts the compact player and re-entry interrupts d
 test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?lang=en#/history');
+  const audio = page.locator('audio');
+  await expect(audio).toHaveAttribute('src', /glass-server-archive\.mp3$/);
+  expect(await audio.evaluate(el => el.paused)).toBe(true);
   const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
   await opener.click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
-  const audio = page.locator('audio');
+  await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toBeVisible();
   await page.keyboard.press('Space');
-  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(false);
+  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(true);
   await page.keyboard.press('ArrowRight');
   const list = pane.getByRole('list');
-  const tacet = list.getByRole('button', { name: /Tacet Lapis/ });
-  await expect(tacet).toHaveAttribute('aria-current', 'true');
-  await expect(pane.locator('[aria-live="polite"]')).toContainText('Tacet Lapis');
+  const next = list.getByRole('button', { name: /LEn'Ore iS HerE/ });
+  await expect(next).toHaveAttribute('aria-current', 'true');
+  await expect(pane.locator('[aria-live="polite"]')).toContainText("LEn'Ore iS HerE");
 
   const volume = pane.getByRole('slider', { name: 'Volume' });
   await volume.focus();
   await page.keyboard.press('ArrowLeft');
   await expect(volume).toHaveValue('19');
-  await expect(tacet).toHaveAttribute('aria-current', 'true');
+  await expect(next).toHaveAttribute('aria-current', 'true');
 
-  await tacet.focus();
+  await next.focus();
   await page.keyboard.press('ArrowUp');
-  const sistera = list.getByRole('button', { name: /Sistera No 1/ });
-  await expect(sistera).toBeFocused();
-  await expect(sistera).toHaveAttribute('aria-current', 'true');
+  const opening = list.getByRole('button', { name: /Glass Server Archive/ });
+  await expect(opening).toBeFocused();
+  await expect(opening).toHaveAttribute('aria-current', 'true');
   await page.keyboard.press('Space');
   await expect.poll(() => audio.evaluate(el => el.paused)).toBe(true);
   await page.keyboard.press('Escape');

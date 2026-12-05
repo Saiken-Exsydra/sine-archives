@@ -59,7 +59,7 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
     const file = new URL(route.request().url()).pathname.slice('/exhibit/'.length) || 'index.html';
     if (file === 'media/fixture.svg') return route.fulfill({contentType:'image/svg+xml',
       body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M2 2h28v28H2z"/></svg>'});
-    if (file.startsWith('media/')) return route.fulfill({path:path.resolve('public',file)});
+    if (file.startsWith('media/') || file.startsWith('music/tracks/')) return route.fulfill({path:path.resolve('public',file)});
     const asset = output.find(item => item.fileName === file)!;
     const body = asset.type === 'chunk' ? asset.code : asset.source;
     return route.fulfill({body:typeof body === 'string' ? body : Buffer.from(body),

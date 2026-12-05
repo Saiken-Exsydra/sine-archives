@@ -70,7 +70,7 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await index.getByRole('button', { name: 'Soundtracks', exact: true }).hover();
   const player = index.getByRole('region', { name: 'Quick player' });
   await player.getByRole('button', { name: 'Previous track' }).click();
-  await expect(player.getByText('Moonsick', { exact: true })).toBeVisible();
+  await expect(player.getByText('Wounded Crown Authority', { exact: true })).toBeVisible();
   expect(await left()).toBe(1440);
 
   await systems.getByText('Systems', { exact: true }).hover();

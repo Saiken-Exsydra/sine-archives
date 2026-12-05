@@ -18,17 +18,17 @@ export function SoundButton({ icon, label, action, primary }: { icon: Icon; labe
   </button>;
 }
 export function Playhead({ animated = false }: { animated?: boolean }) {
-  const { audio, track, startAt, cue } = usePlayer()!;
+  const { audio, track, cue } = usePlayer()!;
   const pt = useLocale() === 'pt-br';
   const reduced = useMotionPreference();
   const [position, setPosition] = useState(0);
   useLayoutEffect(() => {
     const element = audio.current!;
-    const update = () => setPosition(element.dataset.recording === track.id ? element.currentTime : startAt.current);
+    const update = () => setPosition(element.dataset.recording === track.id ? element.currentTime : 0);
     update();
     element.addEventListener('timeupdate', update);
     return () => element.removeEventListener('timeupdate', update);
-  }, [audio, track, startAt]);
+  }, [audio, track]);
   const slider = <input type="range" aria-label={pt ? 'Posição na faixa' : 'Seek position'} min="0" max={track.duration} step=".1"
     value={position} aria-valuetext={clock(position)} onChange={e => {
       const element = cue(track);
