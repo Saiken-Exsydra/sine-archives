@@ -51,8 +51,30 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await expect.poll(() => index.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
   const y = await page.evaluate(() => scrollY);
   const left = () => history.evaluate(el => el.getBoundingClientRect().left);
+  const systems = page.getByRole('button', { name: 'Show Systems' });
   const edge = page.getByRole('button', { name: 'Show History' });
-  await edge.hover();
+  for (const button of [systems, edge]) {
+    const bounds = (await button.boundingBox())!;
+    for (const offTargetY of [75, 825]) {
+      await page.mouse.move(bounds.x + bounds.width / 2, offTargetY);
+      await expect(page.locator('.domain-edge:hover')).toHaveCount(0);
+    }
+  }
+  await index.getByRole('button', { name: 'Soundtracks', exact: true }).hover();
+  const player = index.getByRole('region', { name: 'Quick player' });
+  await player.getByRole('button', { name: 'Previous track' }).click();
+  await expect(player.getByText('Moonsick', { exact: true })).toBeVisible();
+  expect(await left()).toBe(1440);
+
+  await systems.getByText('Systems', { exact: true }).hover();
+  await expect.poll(left).toBeGreaterThan(1520);
+  await expect(index).toHaveAttribute('data-domain', 'characters');
+  await systems.click();
+  await expect(index).toHaveAttribute('data-domain', 'systems');
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(left).toBeCloseTo(1440, 0);
+
+  await edge.getByText('History', { exact: true }).hover();
   await expect.poll(left).toBeLessThan(1360);
   await expect(index).toHaveAttribute('data-domain', 'characters');
   await page.mouse.move(720, 460);

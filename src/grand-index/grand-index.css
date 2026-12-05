@@ -41,7 +41,16 @@
 .timeline-strip li { display: grid; gap: 6px; max-width: 26ch; }
 .timeline-strip strong { font: 400 clamp(26px,3vw,48px)/1 Georgia,serif; color: var(--sine-pearl); }
 .timeline-strip span { line-height: 1.45; }
-.domain-edge { position: absolute; inset-block: 0; width: 8%; min-width: 44px; border: 0; padding: 0; background: transparent; color: var(--sine-pearl); cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; text-shadow: 0 1px 5px var(--bg); }
+.domain-edge {
+  --edge-target-width: clamp(44px, 4%, 96px);
+  --edge-inset: calc(4% - var(--edge-target-width) / 2);
+  position: absolute; inset-block: 0; margin-block: auto; block-size: max-content;
+  width: var(--edge-target-width); padding: 20px 0; border: 0; background: transparent;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
+  color: var(--sine-pearl); text-shadow: 0 1px 5px var(--bg); cursor: pointer;
+}
+.domain-edge.west { left: var(--edge-inset); }
+.domain-edge.east { right: var(--edge-inset); }
 .domain-room h2 > .pearl-text { --pearl-cover: 0%; }
 @media (min-width: 701px) {
   .domain-edge b.pearl-text {
@@ -52,8 +61,6 @@
 @media (forced-colors: active) {
   .domain-room h2 > .pearl-text { -webkit-text-fill-color: CanvasText; }
 }
-.domain-edge.west { left: 0; }
-.domain-edge.east { right: 0; }
 .domain-edge span { font: 24px Georgia,serif; }
 .domain-edge b { writing-mode: vertical-rl; font-weight: 500; }
 .domain-edge:focus-visible { outline: 2px solid var(--focus); outline-offset: -5px; }
@@ -98,7 +105,12 @@
   .history-exhibit::before { background: linear-gradient(0deg,var(--bg) 15%,rgba(16,17,21,.86) 42%,transparent 81%); }
   .timeline-strip { gap: 12px; margin: 18px 0; flex-direction: column; }
   .timeline-strip li { grid-template-columns: 64px 1fr; max-width: none; align-items: baseline; }
-  .domain-edge { inset-block: auto 16px; width: auto; min-height: 44px; flex-direction: row; padding: 0 var(--margin); gap: 9px; }
+  .domain-edge {
+    --edge-inset: 0px;
+    inset-block: auto 16px; margin-block: 0; block-size: auto;
+    width: auto; min-width: 44px; min-height: 44px;
+    flex-direction: row; padding: 0 var(--margin); gap: 9px;
+  }
   .domain-edge.east { flex-direction: row-reverse; }
   .domain-edge b { writing-mode: horizontal-tb; }
 }
