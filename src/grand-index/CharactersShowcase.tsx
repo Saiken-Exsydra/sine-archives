@@ -224,7 +224,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
     <button inert={!expanded || dossier} aria-hidden={!expanded || dossier} ref={trigger} className="registry-trigger examination-chrome pearl-interaction" aria-haspopup="dialog" aria-expanded={open && expanded}
       onClick={openRegistry}>
       <span className="registry-threshold-mark">
-        <i aria-hidden="true"/><span className="pearl-text">{pt ? 'Registro de indivíduos' : 'Registry of Individuals'}</span>
+        <i aria-hidden="true"/><span className="pearl-text">{domain}</span>
       </span>
     </button>
     <AnimatePresence custom={registryReveal.current} onExitComplete={() => {

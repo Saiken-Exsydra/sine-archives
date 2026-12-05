@@ -133,7 +133,7 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
   await expect(reading.getByRole('link', {name:/Study 2/})).toHaveAttribute('href', '#/characters/fixture-2');
   await expect.poll(scrollPosition).toBe(0);
   expect(await reading.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-  await page.getByRole('button', {name:'Registro de indivíduos'}).click();
+  await page.getByRole('button', {name:'Personagens', exact:true}).click();
   const selected = links.nth(3);
   await expect(selected).toBeFocused();
   await expect(selected).toBeInViewport({ ratio: 1 });

@@ -151,7 +151,7 @@
 .related-individual > span { position: relative; }
 .related-individual img { width: 40px; height: 54px; }
 .character-exhibit .registry-trigger {
-  --rest-offset: 0 6px; --assembly-delay: 145ms;
+  --rest-offset: 0 var(--registry-top); --assembly-delay: 145ms;
   position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; justify-content: center;
   bottom: var(--registry-floor); width: clamp(280px, 24vw, 360px); height: var(--registry-height);
   isolation: isolate; border: 0; padding: 0; background: transparent;
@@ -199,6 +199,7 @@
   .registry-trigger:has(.registry-threshold-mark:hover)::after { opacity: 1; }
 }
 .registry-trigger:focus-visible::after { opacity: 1; }
+.grand-index[data-examining=true] .registry-trigger:focus-visible { transition: none; }
 .registry-trigger:active::after { opacity: .62; }
 .registry-trigger:is([inert], [aria-expanded=true]) i::after { animation-play-state: paused; }
 @media (max-width: 700px) {

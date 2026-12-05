@@ -139,8 +139,28 @@ test('the featured name and artwork stay continuous across the threshold', async
   const examination = exhibit.locator('.character-caption');
   const firstWord = (caption: typeof featured) => caption.locator('h3 span').first();
   const start = (await firstWord(featured).boundingBox())!;
+  const trigger = page.getByRole('button', { name: 'Characters', exact: true });
+  await expect(trigger).toHaveCount(0);
   await entry.focus();
   await page.keyboard.press('Enter');
+  const entrance = await trigger.evaluate(button => {
+    const travel = button.getAnimations().find(animation =>
+      animation instanceof CSSTransition && animation.transitionProperty === 'translate')!;
+    const { delay, duration } = travel.effect!.getComputedTiming();
+    const elapsed = travel.currentTime;
+    const topAt = (time: number) => {
+      travel.currentTime = time;
+      return button.getBoundingClientRect().top;
+    };
+    const start = topAt(0);
+    const middle = topAt(delay + duration / 3);
+    const end = topAt(delay + duration - 1);
+    travel.currentTime = elapsed;
+    return { start, middle, end, floor: button.closest('.character-exhibit')!.getBoundingClientRect().bottom };
+  });
+  expect(entrance.start).toBeGreaterThanOrEqual(entrance.floor - 1);
+  expect(entrance.middle).toBeLessThan(entrance.floor - 24);
+  expect(entrance.middle).toBeGreaterThan(entrance.end + 8);
   await expect(examination).toHaveAttribute('data-identity-travelling', '');
   await expect(examination.locator('h1')).toBeFocused();
   await expect(exhibit.locator('.character-domain')).toHaveAttribute('inert', '');
@@ -220,7 +240,9 @@ test('Portuguese phone routes settle immediately in reduced motion and on direct
   await expect(page.locator('.character-exhibit')).toHaveAttribute('data-expanded', 'false');
   await page.getByRole('link', { name: 'Explorar personagens' }).click();
   await expect(page.locator('.character-caption')).not.toHaveAttribute('data-identity-travelling', '');
-  await expect(page.getByRole('button', { name: 'Registro de indivíduos' })).toHaveCSS('opacity', '1');
+  const trigger = page.getByRole('button', { name: 'Personagens', exact: true });
+  await expect(trigger).toHaveCSS('opacity', '1');
+  await expect(trigger).toHaveCSS('translate', 'none');
   await page.screenshot({ path: review + 'threshold-phone-reduced.png' });
   await page.setViewportSize({ width: 320, height: 680 });
   const back = (await page.getByRole('link', { name: 'Grande índice' }).boundingBox())!;

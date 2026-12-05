@@ -60,7 +60,7 @@ test('the English dossier opens in both interfaces and restores examination unde
   await expect(page.locator('#dossier-memória-2-2')).toHaveCount(1);
   await expect(page.locator('.dossier-scroll img, .dossier-scroll a[href^="javascript:"]')).toHaveCount(0);
   await expect(page.getByRole('tablist')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Registry of Individuals' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Characters', exact: true })).toHaveCount(0);
   const fullscreen = page.locator('.fullscreen-control');
   await fullscreen.click();
   await expect.poll(() => page.evaluate(()=>Boolean(document.fullscreenElement))).toBe(true);

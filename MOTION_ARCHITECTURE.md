@@ -120,7 +120,7 @@ Open [Al’ithia’s Overview](http://localhost:5174/#/characters/alithia-wonder
 
 Replay the section change at 2560 × 1080 and 5120 × 1440. Ultrawide examination sizes the illustration by viewport height and keeps it stationary while the reading territory extends inward. The illustration's horizontal edge fade follows the artwork when Complete Dossier moves it left. The obsidian backing remains in place.
 
-The upward Registry chevron and its localized label are visible at rest. The centered desktop target spans 280–360px by 66–80px. The phone target is 64px high, clears the bottom safe area and reserves space beneath the examination tabs. The chevron’s highlight varies in opacity over a 5.2-second cycle. Attention across the target strengthens the floor reflection over 180 ms, and direct hover or visible keyboard focus gives it its strongest reflection. Activation still opens the Registry. The highlight rests at a fixed intensity under reduced motion and pauses while the Registry or dossier is open.
+The upward chevron and its localized **Characters** label are visible at rest. The centered desktop target spans 280–360px by 66–80px. The phone target is 64px high, clears the bottom safe area and reserves space beneath the examination tabs. The chevron’s highlight varies in opacity over a 5.2-second cycle. Attention across the target strengthens the floor reflection over 180 ms, and direct hover or visible keyboard focus gives it its strongest reflection. Activation opens the Registry. The highlight rests at a fixed intensity under reduced motion and pauses while the Registry or dossier is open.
 
 Replay the threshold in Playwright over both Le’nore’s and Hisui’s artwork. Move the simulated pointer into the outer area, across the chevron, then away. Send Tab and Enter to open the Registry and Escape to return focus to the threshold. Check narrow or short layouts with a long name and confirm that the entire heading follows the reading territory. [Examination regressions](tests/examination.spec.ts) cover all four sections and an isolated long-name publication.
 
@@ -136,7 +136,9 @@ Open the [Grand Index](http://localhost:5174/#archive-index) in Playwright, choo
 | Index breadcrumb, arrows, featured note and entry | Withdraw over 180 ms | Reappear over 180 ms. The featured label waits until 380 ms to clear the returning name. |
 | Examination label, left navigation, return and top controls | 70–370 ms | Withdraw over 180 ms |
 | Reading panel | 235–535 ms on desktop and 280–580 ms on phones | Withdraws over 105 ms to clear the moving name |
-| Registry threshold | 145–445 ms | Withdraws over 180 ms |
+| Characters control | Rises from below the viewport and fades in from 145–445 ms | Lowers and fades over 180 ms |
+
+Watch the bottom edge when crossing from the Index at desktop and phone widths. The chevron, label and floor reflection rise together across the height of the target and its safe-area clearance. Visible keyboard focus settles the control immediately.
 
 The Grand Index supplies the featured record to the Characters exhibition. While the Characters room is visible, the gallery advances through the published registry every eight seconds and wraps to the beginning. Once the next portrait decodes, it dissolves over the fully visible current portrait in 650 ms. The featured label stays visible. The current caption holds for the first 300 ms. The entry link then switches to the incoming subject as the two captions crossfade in place over their own 300 ms interval. Only the incoming caption is exposed to assistive technology during the overlap. Both captions hold their natural positions. To replay, wait for a new portrait, then select Open Characters to see the name travel into the examination layout. The visible name, entry link and examination route continue to identify the current portrait until the new hero decodes. Selecting **Open Characters** uses the displayed record, and the shared movement follows its identity. An Index selection change alone does not start the examination transition.
 
@@ -146,7 +148,7 @@ Watch one gallery rotation at 2560 × 1080 or wider. Each gallery scene carries 
 
 ### Registry handoff
 
-Open [Characters](http://localhost:5174/#/characters/lenore-engelmeyer/biography) and activate **Registry of Individuals**. The native modal keeps the hero and reading surface mounted underneath. A single smoky backdrop fades in over the shared 300 ms selection interval as the glass panel rises over 480 ms. The grid and return control travel together. Escape, Return to record, Back, or selecting the current subject lowers the panel over 390 ms. Opening adds a same-URL history entry so Back and Forward can dismiss and reopen discovery.
+Open [Characters](http://localhost:5174/#/characters/lenore-engelmeyer/biography) and activate the bottom **Characters** control. The native modal keeps the hero and reading surface mounted underneath. A single smoky backdrop fades in over the shared 300 ms selection interval as the glass panel rises over 480 ms. The grid and return control travel together. Escape, Return to record, Back, or selecting the current subject lowers the panel over 390 ms. Opening adds a same-URL history entry so Back and Forward can dismiss and reopen discovery.
 
 [CharactersShowcase](src/grand-index/CharactersShowcase.tsx) stages only the intended hero and awaits the mounted image's responsive decode. The pending card and localized status acknowledge input during the wait. Another choice, dismissal or route departure invalidates the pending result. The requested record replaces the discovery history entry and opens Overview. The original record and section remain one Back away.
 

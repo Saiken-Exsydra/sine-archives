@@ -11,7 +11,7 @@ test('examination and glass discovery hand off to the decoded hero in the same e
   await expect(page.getByRole('tabpanel')).toContainText('169 cm');
   expect(await art.evaluate((el, previous) => el === previous, original)).toBe(true);
   await page.getByRole('tab',{name:'Biography'}).click();
-  const trigger = page.getByRole('button',{name:'Registry of Individuals'});
+  const trigger = page.getByRole('button',{name:'Characters',exact:true});
   await page.screenshot({path:review+'examination.png'});
   const box = await art.boundingBox();
   await trigger.click();
@@ -87,7 +87,7 @@ test.describe('touch browsing', () => {
   test('Portuguese discovery scrolls internally and keeps a cancelled section',async ({page})=>{
     await page.emulateMedia({ reducedMotion:'reduce' });
     await page.goto('/?lang=pt-br#/characters/lenore-engelmeyer/relations');
-    const trigger=page.getByRole('button',{name:'Registro de indivíduos'});
+    const trigger=page.getByRole('button',{name:'Personagens',exact:true});
     await expect(trigger.locator('.registry-threshold-mark > span')).toHaveCSS('opacity', '1');
     await expect.poll(() => trigger.locator('i').evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('none');
     await trigger.tap({position:{x:10,y:20}});
@@ -128,10 +128,10 @@ test('the examination threshold is visible at rest and responds across its activ
   for (const [id, width] of [['lenore-engelmeyer', 1440], ['hisui-kirasagi', 2560], ['hisui-kirasagi', 820]] as const) {
     await page.setViewportSize({width,height:900});
     await page.goto('/?lang=en#/characters/' + id);
-    const trigger = page.getByRole('button',{name:'Registry of Individuals'});
+    const trigger = page.getByRole('button',{name:'Characters',exact:true});
     const mark = trigger.locator('.registry-threshold-mark');
     await page.mouse.click(width - 10, 80);
-    await expect(mark.getByText('Registry of Individuals')).toHaveCSS('opacity','1');
+    await expect(mark.getByText('Characters',{exact:true})).toHaveCSS('opacity','1');
     await expect(mark.locator('i')).toBeVisible();
     await expect.poll(() => mark.locator('i').evaluate(el => getComputedStyle(el, '::after').animationDuration)).toBe('5.2s');
     const bounds = (await trigger.boundingBox())!;

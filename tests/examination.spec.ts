@@ -80,7 +80,7 @@ test('ultrawide examination keeps a height-sized hero and a bounded, keyboard-ac
   await expect(relations).toHaveAttribute('aria-selected', 'true');
   await expect(dossier).toBeFocused();
 
-  const registry = page.getByRole('button', { name: 'Registry of Individuals' });
+  const registry = page.getByRole('button', { name: 'Characters', exact: true });
   await registry.press('Enter');
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
