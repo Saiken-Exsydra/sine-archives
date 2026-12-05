@@ -193,10 +193,6 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
           }}
           loading={expanded || pending ? 'eager' : 'lazy'} fetchPriority={fetchPriority}
           style={{ '--focal': person.focal ?? 'center', '--mobile-focal': person.mobileFocal ?? person.focal ?? 'center' } as CSSProperties}
-          onLoad={({ currentTarget: image }) => {
-            // Reuse the browser-selected request for the CSS atmosphere.
-            image.parentElement?.style.setProperty('--ambient-image', `url("${image.currentSrc}")`);
-          }}
           onError={() => {
             if (hidden) setFailedPreloads(assets => new Set([...assets, person.art]));
             else if (person === character) setPresentation({ character, failed: true });

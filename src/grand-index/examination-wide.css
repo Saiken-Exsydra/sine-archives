@@ -16,29 +16,26 @@
     --dossier-start: calc(var(--wide-side) + var(--wide-stage) * .47);
   }
 
-  /* Each fade includes the obsidian behind the two feathered image layers. */
+  /* The incoming scene covers the full stage as the gallery dissolve settles. */
   .character-exhibit .character-artwork { background-color: var(--bg); }
 
-  /* An expanded color field from the same source, filtered before it is scaled. */
-  .character-exhibit .character-artwork:not([hidden])::before {
-    content: ''; position: absolute;
-    z-index: -3; top: 50%; left: 48%; inline-size: min(68rem, 56vw); block-size: 54%;
-    translate: -50% -50%; scale: 4.2 2.3;
-    background: var(--ambient-image, none) center / cover no-repeat;
-    filter: blur(26px) saturate(.64);
-    mask-image: radial-gradient(ellipse, black 8%, transparent 67%);
-    opacity: .64;
-  }
   /* Share the frame with the Characters preview so the threshold keeps its artwork. */
   .character-exhibit .scene-art {
-    /* The slot has a small margin for the authored object-position and edge fades. */
-    --wide-art-slot: calc(108dvh * var(--art-ratio));
+    --wide-art-width: calc(100dvh * var(--art-ratio));
+    --wide-art-slot: calc(var(--wide-art-width) * 1.08);
     inset-inline: calc(var(--wide-portrait) - var(--wide-art-slot) / 2
       + var(--wide-art-offset, var(--portrait-offset, 0) * .65dvh)) auto;
     inline-size: var(--wide-art-slot);
     object-fit: contain;
     object-position: var(--wide-art-focal, var(--focal));
-    mask-image: linear-gradient(90deg, transparent 5%, black 23% 63%, transparent 94%);
+    /* Fit the fade to the illustration within its wider positioning slot. */
+    mask-size: var(--wide-art-width) 100%;
+    mask-position: var(--wide-art-focal, var(--focal));
+    mask-repeat: no-repeat;
+    mask-image: linear-gradient(90deg,
+      transparent 2%, rgb(0 0 0 / .08) 7%, rgb(0 0 0 / .46) 14%,
+      rgb(0 0 0 / .92) 22%, black 27% 64%, rgb(0 0 0 / .9) 71%,
+      rgb(0 0 0 / .5) 81%, rgb(0 0 0 / .1) 92%, transparent 98%);
   }
   .character-exhibit[data-expanded=true] .character-lighting::after {
     mix-blend-mode: normal;

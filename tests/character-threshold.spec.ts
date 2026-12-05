@@ -36,9 +36,11 @@ test('retiring the old ultrawide gallery scene leaves the finished dissolve visu
   await expect(art).toHaveCount(2, { timeout: 12_000 });
   const next = await art.last().getAttribute('data-portrait');
   await expect.poll(() => art.last().evaluate((image: HTMLImageElement) =>
-    image.complete && image.naturalWidth > 0 &&
-    getComputedStyle(image.parentElement!, '::before').backgroundImage.includes(image.currentSrc)
+    image.complete && image.naturalWidth > 0
   )).toBe(true);
+  const incoming = art.last().locator('..');
+  await expect(incoming).toHaveCSS('background-color', 'rgb(16, 17, 21)');
+  expect(await incoming.evaluate(layer => getComputedStyle(layer, '::before').content)).toBe('none');
 
   // Hold both scenes at the fade's endpoint and compare the image with and without the old scene.
   const endpoint = await page.addStyleTag({ content: '.character-artwork + .character-artwork { opacity: 1 !important; }' });

@@ -118,7 +118,7 @@ Open the [examination replay](http://localhost:5174/#/characters/lenore-engelmey
 
 Open [Al’ithia’s Overview](http://localhost:5174/#/characters/alithia-wonderwall) and activate More details with a click or Enter. The native disclosure reveals the individual facts between the six standard particulars and the capability profiles. Its chevron turns over the shared 180 ms control interval and switches immediately in reduced motion. Check the reverse with Space and replay on a phone.
 
-Replay the section change at 2560 × 1080 and 5120 × 1440. Ultrawide examination sizes the sharp illustration by viewport height and keeps it stationary while the reading territory extends inward. The illustration and its ambient extension share the same fade during a record change. Complete Dossier moves the sharp illustration left with its existing timing, while the ambient field holds its position.
+Replay the section change at 2560 × 1080 and 5120 × 1440. Ultrawide examination sizes the illustration by viewport height and keeps it stationary while the reading territory extends inward. The illustration's horizontal edge fade follows the artwork when Complete Dossier moves it left. The obsidian backing remains in place.
 
 The upward Registry chevron and its localized label are visible at rest. The centered desktop target spans 280–360px by 66–80px. The phone target is 64px high, clears the bottom safe area and reserves space beneath the examination tabs. The chevron’s highlight varies in opacity over a 5.2-second cycle. Attention across the target strengthens the floor reflection over 180 ms, and direct hover or visible keyboard focus gives it its strongest reflection. Activation still opens the Registry. The highlight rests at a fixed intensity under reduced motion and pauses while the Registry or dossier is open.
 
@@ -142,7 +142,7 @@ The Grand Index supplies the featured record to the Characters exhibition. While
 
 Try the return again after selecting another Registry portrait. The Index restores its current featured selection. The outgoing portrait and identity hold until the featured image decodes, then dissolve into the featured composition over 300 ms. Index navigation and keyboard focus follow the route immediately. Direct examination links and reloads settle in place. Reduced motion removes travel and fades. Repeat on a phone and in Portuguese, then check keyboard focus and the name on a short viewport. [Threshold regressions](tests/character-threshold.spec.ts) capture the crossing in `test-results/react-review/`.
 
-Watch one gallery rotation at 2560 × 1080 or wider. The sharp illustration, ambient extension and underlying obsidian fade together over the gallery’s 650 ms interval. At the end of the dissolve the incoming scene already fills the stage, so clearing the old scene produces no visible change.
+Watch one gallery rotation at 2560 × 1080 or wider. Each gallery scene carries the illustration and its full-stage obsidian backing through the 650 ms dissolve. At the end of the dissolve the incoming scene already fills the stage, so clearing the old scene produces no visible change.
 
 ### Registry handoff
 

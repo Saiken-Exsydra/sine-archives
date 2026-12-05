@@ -31,17 +31,24 @@ test('ultrawide examination keeps a height-sized hero and a bounded, keyboard-ac
   for (const [width, height] of [[2560, 1080], [5120, 1440]]) {
     await page.setViewportSize({ width, height });
     await expect(hero).toHaveCSS('object-fit', 'contain');
-    await expect.poll(() => hero.evaluate((element: HTMLImageElement) =>
-      getComputedStyle(element.parentElement!, '::before').backgroundImage.includes(element.currentSrc)
-    )).toBe(true);
-    const image = await hero.evaluate((element: HTMLImageElement) => ({
-      height: element.clientHeight,
-      width: element.clientWidth,
-      fullHeightWidth: element.clientHeight * element.naturalWidth / element.naturalHeight,
-    }));
+    await expect(hero).toHaveCSS('mask-repeat', 'no-repeat');
+    const image = await hero.evaluate(async (element: HTMLImageElement) => {
+      await element.decode();
+      const style = getComputedStyle(element);
+      return {
+        height: element.clientHeight,
+        width: element.clientWidth,
+        fullHeightWidth: element.clientHeight * element.naturalWidth / element.naturalHeight,
+        maskWidth: parseFloat(style.maskSize),
+        maskPosition: style.maskPosition,
+        focalPoint: style.objectPosition,
+      };
+    });
     expect(image.height).toBe(height);
     expect(image.width).toBeGreaterThanOrEqual(image.fullHeightWidth);
     expect(image.width).toBeLessThan(image.fullHeightWidth * 1.1);
+    expect(Math.abs(image.maskWidth - image.fullHeightWidth)).toBeLessThan(2);
+    expect(image.maskPosition).toBe(image.focalPoint);
     const bounds = (await caption.boundingBox())!;
     expect(bounds.width).toBeLessThan(800);
     if (width === 5120) expect(width - bounds.x - bounds.width).toBeGreaterThan(850);
