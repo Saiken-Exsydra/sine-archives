@@ -1,0 +1,278 @@
+.dive-lesson {
+  --dive-rule: #d1e4e43b;
+  --dive-secondary: #ced8da;
+  --dive-sticky-top: clamp(5.15rem, 10dvh, 7.25rem);
+  color: var(--academy-highlight);
+}
+
+.dive-frame {
+  inline-size: min(74rem, calc(100% - 2 * var(--academy-gutter)));
+  margin-inline: auto;
+}
+.dive-lesson [data-dive-lesson] { scroll-margin-block-start: max(5.15rem, calc(env(safe-area-inset-top) + 4.5rem)); }
+.dive-lesson :is(h3, h4, [data-dive-focus]):focus { outline: none; }
+
+.dive-display {
+  margin: 0;
+  color: var(--academy-highlight);
+  font: 400 clamp(2.3rem, 4.75vw, 4.5rem)/1.02 var(--academy-serif);
+  letter-spacing: -.037em;
+  text-wrap: balance;
+}
+.dive-display--opening {
+  font-size: clamp(3.45rem, 6.6vw, 6.9rem);
+  text-wrap: initial;
+}
+.dive-prose p, .dive-note {
+  max-inline-size: 48ch;
+  margin: .85rem 0 0;
+  color: var(--dive-secondary);
+  font: 400 clamp(.97rem, 1.6vw, 1.15rem)/1.65 system-ui, sans-serif;
+  text-wrap: pretty;
+}
+.dive-prose > .dive-display + p,
+.dive-prose .dive-display--opening + p { margin-block-start: 1.15rem; }
+
+.dive-entry {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-block-size: min(100dvh, 58rem);
+  gap: 1.5rem;
+  padding-block: clamp(5.75rem, 11dvh, 8.5rem) clamp(1.8rem, 5dvh, 3.5rem);
+}
+.dive-entry-grid, .dive-depth {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6.8rem);
+}
+.dive-entry-grid {
+  grid-template-areas: 'intro bench' 'anchor bench';
+  row-gap: clamp(1.35rem, 3vw, 2.15rem);
+  align-items: start;
+}
+.dive-intro { grid-area: intro; align-self: end; }
+.dive-anchor { grid-area: anchor; }
+.dive-bench-figure { grid-area: bench; align-self: center; }
+.dive-bench-drawing { position: relative; }
+.dive-bench-drawing span {
+  position: absolute;
+  color: var(--figure-pearl);
+  font: 600 clamp(.55rem, 1.15vw, .68rem)/1.15 system-ui, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.dive-bench-nail { inset: auto auto 56% 54%; }
+.dive-bench-wood { inset: auto auto 37.25% 61%; }
+.dive-surface-approach { position: absolute; inset-block-start: 74%; }
+.dive-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1.1rem;
+  color: var(--academy-silver);
+  font: 600 .75rem/1.35 system-ui, sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.dive-eyebrow::before {
+  content: '';
+  inline-size: 1.9rem;
+  block-size: 1px;
+  background: var(--academy-silver);
+}
+.dive-anchor {
+  padding-block-start: 1.15rem;
+  border-block-start: 1px solid var(--dive-rule);
+}
+.dive-anchor h4 {
+  margin: 0;
+  font: 400 clamp(1.3rem, 2.4vw, 1.75rem)/1.18 var(--academy-serif);
+}
+.dive-anchor p { margin-block-start: .42rem; font-size: clamp(.91rem, 1.47vw, 1.03rem); }
+
+.dive-cue {
+  --arrow-size: 21px;
+  --arrow-angle: 90deg;
+  display: inline-grid;
+  align-self: end;
+  justify-self: center;
+  justify-items: center;
+  gap: .65rem;
+  min-block-size: 44px;
+  padding: .4rem .9rem;
+  color: var(--academy-platinum);
+  font: 600 .67rem/1.5 system-ui, sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.dive-entry-water, .dive-return {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-block-size: clamp(23rem, 60dvh, 34rem);
+  padding-block: clamp(3rem, 11dvh, 7rem);
+  text-align: center;
+}
+.dive-entry-water .dive-prose p, .dive-return .dive-prose p { margin-inline: auto; max-inline-size: 54ch; }
+.dive-entry-water .dive-prose p:last-child { color: #b6cbd0; font-size: .93rem; }
+
+.dive-passage {
+  border-block-start: 1px solid var(--dive-rule);
+  padding-block: clamp(2.7rem, 7.25dvh, 5.25rem);
+}
+
+.hammer-plate {
+  border: 1px solid var(--figure-rule);
+  background:
+    radial-gradient(ellipse at 54% 39%, #3d545d75, transparent 67%),
+    linear-gradient(#1c2c32, #101a1f);
+}
+.manifest-plate {
+  background:
+    radial-gradient(ellipse at 53% 42%, #395865a6, transparent 66%),
+    linear-gradient(150deg, #182b34, #0c171d 76%);
+}
+.hammer-guides { color: #a5bcc36b; }
+.hammer-blueprint { color: var(--figure-pearl); }
+.hammer-wire { stroke-width: 1.12; stroke-linecap: round; stroke-linejoin: round; }
+.hammer-dimension { opacity: .58; }
+.hammer-measure { color: #9ebfc8; }
+.hammer-route, .hammer-impact { color: var(--figure-pearl); }
+.hammer-shaded { fill: #688f9b; }
+
+.dive-sequence {
+  display: grid;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  grid-template-areas: 'steps figure';
+  align-items: start;
+  gap: clamp(2rem, 5.6vw, 5.3rem);
+  margin-block-start: clamp(1.55rem, 4.4vw, 3rem);
+}
+.dive-sequence-figure { grid-area: figure; }
+.dive-sequence--scroll .dive-sequence-figure {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: var(--dive-sticky-top);
+}
+.dive-beat-column { grid-area: steps; }
+.dive-sequence--scroll .dive-beat-column { padding-block-end: clamp(6rem, 17dvh, 10rem); }
+.dive-beats {
+  grid-area: steps;
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dive-beats li {
+  display: grid;
+  align-content: center;
+  border-block-start: 1px solid var(--dive-rule);
+  border-inline-start: 1px solid transparent;
+  padding: 1rem clamp(.85rem, 2vw, 1.55rem);
+}
+.dive-beats li:last-child { border-block-end: 1px solid var(--dive-rule); }
+.dive-sequence--scroll .dive-beats li { min-block-size: clamp(8rem, 24dvh, 13.25rem); }
+.dive-workbench .dive-sequence--scroll .dive-beats li { min-block-size: clamp(10rem, 29dvh, 16.5rem); }
+.dive-beats [data-current='true'] {
+  border-inline-start-color: var(--academy-platinum);
+  background: linear-gradient(105deg, #d4ecf010, transparent 78%);
+}
+.dive-beats h4 {
+  margin: 0;
+  color: var(--academy-highlight);
+  font: 400 clamp(1.23rem, 2.38vw, 1.72rem)/1.15 var(--academy-serif);
+}
+.dive-beats p {
+  max-inline-size: 36ch;
+  margin: .5rem 0 0;
+  color: var(--dive-secondary);
+  font: .97rem/1.55 system-ui, sans-serif;
+}
+.dive-stage-picker {
+  display: grid;
+  gap: .4rem;
+  margin-block-start: .75rem;
+  color: var(--figure-muted);
+  font: .77rem/1.3 system-ui, sans-serif;
+}
+.dive-stage-picker select {
+  min-block-size: 44px;
+  inline-size: 100%;
+  padding-inline: .55rem;
+  border: 1px solid var(--figure-rule);
+  border-radius: 0;
+  background: #10181c;
+  color: var(--figure-ink);
+  color-scheme: dark;
+}
+
+.dive-prose .dive-complete {
+  inline-size: fit-content;
+  margin-block-start: 1.65rem;
+  padding-block-start: .9rem;
+  border-block-start: 1px solid var(--dive-rule);
+  color: var(--academy-highlight);
+  font: italic 400 clamp(1.38rem, 2.8vw, 1.9rem)/1.2 var(--academy-serif);
+}
+.dive-safety {
+  border-block-start: 1px solid var(--dive-rule);
+  background: linear-gradient(170deg, #172026, #101519 75%, #111719);
+  padding-block: clamp(2.65rem, 6dvh, 5.25rem);
+}
+.dive-safety .dive-frame {
+  inline-size: min(55rem, calc(100% - 2 * var(--academy-gutter)));
+}
+.dive-safety .dive-outcomes-figure { margin-block-start: 1.65rem; }
+.dive-safety .dive-prose p { max-inline-size: 62ch; }
+.dive-safety .dive-note { max-inline-size: 66ch; font-size: .93rem; }
+.dive-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .56fr);
+  align-items: center;
+  gap: clamp(1.35rem, 6vw, 5.25rem);
+}
+.dive-reading-links a {
+  --arrow-size: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 44px;
+  padding: .6rem .25rem;
+  border-block-start: 1px solid var(--dive-rule);
+  font: 400 1.12rem/1.25 var(--academy-serif);
+}
+.dive-reading-links a:last-child { border-block-end: 1px solid var(--dive-rule); }
+
+@media (max-width: 760px) {
+  .dive-lesson { --dive-sticky-top: max(4.4rem, calc(env(safe-area-inset-top) + 4rem)); }
+  .dive-entry { min-block-size: 0; gap: 1.25rem; }
+  .dive-entry-grid, .dive-depth, .dive-reading { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .dive-entry-grid { grid-template-areas: 'intro' 'bench' 'anchor'; }
+  .dive-display--opening { font-size: clamp(3rem, 11vw, 5rem); }
+  .dive-prose p, .dive-note { max-inline-size: 60ch; }
+  .dive-entry-water, .dive-return { text-align: start; align-content: center; justify-items: start; }
+  .dive-entry-water .dive-prose p, .dive-return .dive-prose p { margin-inline: 0; }
+  .dive-sequence {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'figure' 'steps';
+    gap: 1rem;
+  }
+  .dive-sequence-figure .academy-diagram { max-block-size: 33dvh; }
+  .dive-sequence--scroll .dive-beat-column { padding-block-end: 0; }
+  .dive-beats li[data-dive-lesson] { scroll-margin-block-start: min(55dvh, 21rem); }
+  .dive-sequence--still .dive-beats li[data-dive-lesson] { scroll-margin-block-start: 5.15rem; }
+}
+@media (max-height: 590px) and (min-width: 761px) {
+  .dive-sequence-figure .academy-diagram { max-block-size: calc(100dvh - 11rem); min-block-size: 8rem; }
+}
+@media (forced-colors: active) {
+  .dive-lesson { --dive-rule: CanvasText; --dive-secondary: CanvasText; }
+  .hammer-blueprint, .hammer-guides, .hammer-measure { color: CanvasText; }
+  .hammer-metal path, .hammer-wood path, .hammer-nail path { stroke: CanvasText; }
+}

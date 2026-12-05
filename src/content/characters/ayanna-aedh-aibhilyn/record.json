@@ -1,0 +1,67 @@
+{
+  "name": "Ayanna Aedh d’Aibhilyn",
+  "shortName": "Ayanna",
+  "designation": {
+    "en": "First Glass",
+    "pt-BR": "Primeiro Vidro"
+  },
+  "summary": {
+    "en": "Ayanna can spot a fault in a machine while everyone else still sees it running. In Valerie she has begun asking equally precise questions about her own childhood.",
+    "pt-BR": "Ayanna percebe a falha de uma máquina que para os outros ainda funciona bem. Em Valerie, começou a fazer perguntas igualmente precisas sobre a própria infância."
+  },
+  "hero": "ayanna-aedh-aibhilyn-hero",
+  "portrait": "ayanna-aedh-aibhilyn-portrait",
+  "order": 40,
+  "overview": {
+    "age": {
+      "lunarYears": 24,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1557,
+      "approximate": true
+    },
+    "birthplace": "Valerie",
+    "heightCm": 167,
+    "residence": "Valerie",
+    "nationality": [
+      {
+        "en": "Auroran",
+        "pt-BR": "aurorana"
+      }
+    ],
+    "occupation": {
+      "en": "Junior research associate",
+      "pt-BR": "Pesquisadora associada júnior"
+    }
+  },
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "redactory",
+        "anchors": [
+          {
+            "type": "mechanism",
+            "depth": "deep",
+            "reading": {
+              "en": "Confirmed",
+              "pt-BR": "Confirmada"
+            }
+          }
+        ],
+        "rank": "quill",
+        "mark": 2
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ],
+  "affiliations": [
+    {
+      "institution": "lyrene-pharmaceuticals",
+      "kind": "employment",
+      "primary": true
+    }
+  ]
+}

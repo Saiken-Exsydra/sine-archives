@@ -1,0 +1,69 @@
+.academy-dive {
+  --dive-ocean-progress: 0;
+  position: relative;
+  isolation: isolate;
+  background: #10181c;
+}
+.dive-environment { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.dive-stage {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+  block-size: 100dvh;
+  background:
+    radial-gradient(ellipse at 45% 17%, #243944, #0b1721 49%, #050c14 92%);
+}
+.dive-water, .dive-seam, .dive-ocean { position: absolute; inset: 0; }
+.dive-water {
+  opacity: clamp(0, calc(1 - var(--dive-ocean-progress) * 1.23), 1);
+  background:
+    conic-gradient(from 162deg at 37% -4%, transparent 0deg, #aacbc633 8deg, transparent 15deg,
+      #82a5ae26 21deg, transparent 29deg, #8aabbc26 35deg, transparent 49deg),
+    radial-gradient(ellipse at 34% 4%, #62888f, #264652 29%, #0e202b 61%, #061019 90%);
+}
+.dive-water::before {
+  content: '';
+  position: absolute;
+  inset: -13% -6% 52%;
+  transform: skewY(-4deg) translateY(calc(-52% * var(--dive-ocean-progress)));
+  background:
+    repeating-radial-gradient(ellipse 84% 56% at 33% -12%, transparent 0 23px, #9db7b938 29px, #1b394b66 35px, transparent 48px),
+    repeating-radial-gradient(ellipse 77% 63% at 69% -18%, transparent 0 34px, #bdcfc530 40px, transparent 56px);
+  mask-image: radial-gradient(ellipse at 44% 19%, black 16%, #0008 46%, transparent 73%);
+}
+.dive-ocean {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--selection) var(--ease);
+}
+.dive-stage[data-dive-renderer='canvas'] .dive-ocean { opacity: 1; }
+.dive-seam {
+  opacity: clamp(0, calc(1 - var(--dive-ocean-progress) * 2.8), 1);
+  background:
+    radial-gradient(ellipse at 74% 18%, #4045494d, transparent 65%),
+    linear-gradient(160deg, #141516, #171d20 57%, #1b2a30 100%);
+}
+.dive-exit {
+  display: grid;
+  place-items: center;
+  min-height: min(26dvh, 240px);
+  padding: 1.5rem var(--academy-gutter) 3rem;
+}
+.dive-exit .academy-link {
+  padding-inline: 24px;
+  background: linear-gradient(90deg, transparent, #d7e2e340, transparent) center top / 100% 1px no-repeat;
+}
+.dive-exit .academy-link-label { font-size: clamp(1.16rem, 2vw, 1.7rem); }
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .dive-stage { position: relative; }
+  .dive-ocean { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-dive { background: linear-gradient(#171b1d, #101e26 34%, #101a20 75%, #171b1d); }
+}
+@media (forced-colors: active) {
+  .dive-environment { display: none; }
+}

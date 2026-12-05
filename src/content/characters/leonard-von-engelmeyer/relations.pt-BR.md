@@ -1,0 +1,1 @@
+A família de Leonard tem ascendência em comum com a Casa Imperial Engelmeyer. Sua condição de nobreza é ardeatana e independe dos ramos reconhecidos e da sucessão da Casa Imperial. Seu cargo de ensino é no Apocachynthion, em Kalt’sen. A atenção discreta que dedica aos alunos ajuda a explicar por que suas aulas são tão procuradas.

@@ -1,0 +1,141 @@
+.individual-registry {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: clip; color: var(--sine-pearl); background: transparent;
+}
+.individual-registry::backdrop { background: transparent; }
+.registry-glass { position: absolute; inset: 0; }
+.registry-smoke {
+  position: absolute; inset: 0; pointer-events: none; background: rgb(12 13 17 / .56);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .registry-smoke { background: rgb(12 13 17 / .40); backdrop-filter: blur(8px); }
+}
+.registry-panel {
+  --columns: 2;
+  --portrait-limit: 198px;
+  --portrait-gap: clamp(10px, 1.25vw, 22px);
+  --side-space: clamp(12px, 4vw, 64px);
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%; border-top: 1px solid var(--border);
+  padding-block-start: max(clamp(12px, 3.3dvh, 36px), env(safe-area-inset-top));
+  background:
+    linear-gradient(180deg, rgb(12 13 17 / .73), transparent clamp(110px, 24dvh, 250px), rgb(12 13 17 / .32) 70%, rgb(12 13 17 / .87)),
+    linear-gradient(105deg, rgb(18 19 25 / .12), rgb(12 13 17 / .32) 68%, rgb(12 13 17 / .47));
+}
+.registry-panel[inert] { pointer-events: none; }
+.registry-track {
+  min-width: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent;
+  padding-inline: max(var(--side-space), env(safe-area-inset-left)) max(var(--side-space), env(safe-area-inset-right));
+}
+.registry-grid {
+  position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--portrait-gap);
+  max-width: calc(var(--columns) * var(--portrait-limit) + (var(--columns) - 1) * var(--portrait-gap));
+  padding: 12px 0 18px; margin: 0 auto; list-style: none;
+}
+.registry-grid > li {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--portrait-gap)) / var(--columns));
+  min-width: 0;
+}
+.registry-portrait {
+  display: block; height: 100%; min-width: 0; position: relative;
+}
+.registry-card {
+  display: flex; flex-direction: column; height: 100%; position: relative; pointer-events: none;
+  padding: 2px 2px 0; border: 1px solid var(--border); color: var(--sine-pearl);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--sine-platinum) 10%, var(--bg)), var(--bg) 75%);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--bg) 65%, transparent);
+  transition: transform var(--control) var(--ease), border-color var(--control) var(--ease), box-shadow var(--control) var(--ease);
+}
+.registry-frame {
+  display: block; width: 100%; aspect-ratio: 2 / 3; position: relative;
+  background: color-mix(in srgb, var(--sine-platinum) 5%, var(--bg));
+}
+.registry-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.registry-caption {
+  flex: 1; display: grid; place-items: center; min-height: 44px;
+  padding: 7px clamp(6px, .75vw, 12px) 8px; text-align: center; overflow-wrap: anywhere;
+}
+.registry-name {
+  font: 400 clamp(16px, 1.28vw, 20px)/1.12 'Cormorant Garamond', Georgia, serif;
+  text-wrap: balance;
+}
+.registry-portrait[aria-current] .registry-card {
+  border-color: color-mix(in srgb, var(--accent-selected) 80%, transparent);
+}
+.registry-portrait[aria-current] .registry-card::after {
+  content: ''; position: absolute; inset: 0 auto auto 0; width: 26%; height: 1px;
+  background: var(--pearl-edge); pointer-events: none;
+}
+@media (hover: hover) {
+  .registry-portrait:hover { z-index: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .registry-portrait:is(:hover, [data-pending=true]) .registry-card {
+    transform: translateY(-5px) scale(1.018);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .registry-card { transition: none; }
+}
+.registry-portrait[data-pending=true] {
+  z-index: 1; --pearl-cover: 0%; --pearl-time: var(--selection);
+}
+/* Keep the upper portrait clear. Light catches the cut across the lower glass. */
+.registry-frame::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: var(--sine-pearl-spectrum);
+  mask-image: linear-gradient(163deg, transparent 74%, rgb(0 0 0 / .38) 74.4%,
+    rgb(0 0 0 / .13) 74.9%, transparent 95%), linear-gradient(black, black);
+  mask-size: 100% 100%, 100% 1px;
+  mask-position: center, bottom;
+  mask-repeat: no-repeat;
+  clip-path: inset(0 var(--pearl-cover) 0 0);
+  transition: clip-path var(--pearl-time) var(--ease);
+}
+.individual-registry :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.registry-portrait:focus-visible { z-index: 1; }
+.registry-footer {
+  position: relative; display: grid; justify-items: center; padding: 3px 0 max(5px, env(safe-area-inset-bottom));
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent 15%, var(--border) 50%, transparent 85%) 1;
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--sine-platinum) 7%, transparent), transparent 60%);
+}
+.registry-status:not(:empty) {
+  position: absolute; bottom: 100%; max-width: calc(100% - 2 * var(--side-space));
+  padding: 5px 10px; background: var(--bg); border: 1px solid var(--border);
+  font-size: 12px; color: var(--sine-platinum); text-align: center;
+}
+.registry-status:empty { position: absolute; }
+.registry-threshold {
+  min-width: min(240px, 80vw); min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 5px;
+  padding: 0 1em 5px; border: 0; background: transparent; color: var(--sine-platinum); cursor: pointer;
+  font: 600 10px/1.25 'DM Sans', sans-serif; letter-spacing: .13em; text-transform: uppercase;
+  transition: color var(--control) var(--ease);
+}
+.registry-threshold i {
+  width: 9px; height: 9px; border: solid currentColor; border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.registry-threshold:is(:hover, :focus-visible) { color: var(--sine-pearl); }
+.registry-threshold { --pearl-ink: var(--sine-platinum); }
+.individual-registry .registry-threshold:focus-visible { outline-offset: -3px; }
+@media (min-width: 570px) {
+  .registry-panel { --columns: 3; --portrait-limit: clamp(138px, 20dvh, 198px); }
+}
+@media (min-width: 740px) {
+  .registry-panel { --columns: 4; }
+}
+@media (min-width: 960px) {
+  .registry-panel { --columns: 5; }
+}
+@media (min-width: 1180px) {
+  .registry-panel { --columns: 6; }
+}
+@media (max-height: 480px) {
+  .registry-threshold { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .registry-portrait[aria-current] .registry-card { border-color: Highlight; }
+  .registry-portrait[aria-current] .registry-card::after { background: Highlight; forced-color-adjust: none; }
+}

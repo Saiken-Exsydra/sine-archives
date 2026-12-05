@@ -1,0 +1,70 @@
+{
+  "name": "Halk’en Orveth",
+  "shortName": "Halk’en",
+  "designation": {
+    "en": "Seven Red Hands",
+    "pt-BR": "Sete Mãos Rubras"
+  },
+  "summary": {
+    "en": "A priest of Obsidian, Halk'en knows what his voice can do to someone who hears an order. He keeps people close who have earned the right to question him.",
+    "pt-BR": "Sacerdote da Obsidian, Halk'en sabe o efeito de sua voz sobre quem recebe uma ordem. Mantém por perto pessoas que conquistaram o direito de questioná-lo."
+  },
+  "hero": "halken-orveth-hero",
+  "portrait": "halken-orveth-portrait",
+  "order": 100,
+  "overview": {
+    "age": {
+      "lunarYears": 399,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1393,
+      "approximate": true
+    },
+    "birthplace": "Black Mere",
+    "residence": {
+      "en": "Kalt’sen (variable)",
+      "pt-BR": "Kalt’sen (variável)"
+    },
+    "nationality": [
+      {
+        "en": "Synesian",
+        "pt-BR": "sinesiana"
+      }
+    ],
+    "occupation": {
+      "en": "Obsidian Rector-Ascendant",
+      "pt-BR": "Reitor-Ascendente da Obsidian"
+    },
+    "height": {
+      "cm": 190,
+      "approximate": true
+    }
+  },
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "divination",
+        "classification": {
+          "en": "Crowned",
+          "pt-BR": "Coroado"
+        },
+        "alignment": "Auctoriel",
+        "domain": {
+          "en": "Dominion",
+          "pt-BR": "Domínio"
+        }
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ],
+  "affiliations": [
+    {
+      "institution": "obsidian",
+      "kind": "membership",
+      "primary": true
+    }
+  ]
+}

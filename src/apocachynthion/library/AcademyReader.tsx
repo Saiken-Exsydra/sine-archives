@@ -1,0 +1,112 @@
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useIsPresent } from 'motion/react';
+import { useLocale } from '../../site';
+import { type LibraryEdition, libraryPath } from '../../content/library';
+import { parseDossier } from '../../grand-index/dossierDocument';
+import { PublicationImage, isAssetId } from '../../images/publication';
+import { academyDiagrams } from './diagrams';
+import './reader.css';
+
+export function AcademyReader({ documentId, edition }: { documentId: string; edition: LibraryEdition }) {
+  const pt = useLocale() === 'pt-br';
+  const present = useIsPresent();
+  const readerId = useId();
+  const headingPrefix = readerId + '-heading-';
+  const { body, headings } = useMemo(
+    () =>
+      parseDossier(edition.markdown, (source, alt) => {
+        const Diagram = academyDiagrams.get(source);
+        if (Diagram) return <Diagram />;
+        return isAssetId(source) ? (
+          <PublicationImage asset={source} sizes="min(90vw, 720px)" alt={alt} />
+        ) : (
+          alt
+        );
+      }, headingPrefix),
+    [edition, headingPrefix],
+  );
+  const manuscript = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState('');
+  const [expanded, setExpanded] = useState(false);
+  const contents = pt ? 'Sumário' : 'Contents';
+  const back = pt ? 'Voltar à Biblioteca' : 'Return to the Library';
+  const route = '#' + libraryPath + '/' + documentId;
+  const minimumDepth = Math.min(...headings.map(h => h.depth));
+
+  useEffect(() => {
+    const surface = manuscript.current?.closest('.academy-room');
+    if (!present || !surface || !headings.length) return;
+    const sections = headings.map(h => document.getElementById(headingPrefix + h.id));
+    function followLink() {
+      const [path, search] = location.hash.split('?');
+      if (path !== route) return;
+      const target = new URLSearchParams(search).get('heading');
+      const index = headings.findIndex((h, i) => h.id === target || target === 'section-' + (i + 1));
+      if (index < 0) return;
+      sections[index]?.focus({ preventScroll: true });
+      sections[index]?.scrollIntoView({ block: 'start' });
+    }
+    const update = () => {
+      const threshold = surface.getBoundingClientRect().top + Math.min(160, surface.clientHeight / 3);
+      let index = 0;
+      for (let i = 1; i < sections.length; i++) {
+        if ((sections[i]?.getBoundingClientRect().top ?? Infinity) > threshold) break;
+        index = i;
+      }
+      if (surface.scrollTop + surface.clientHeight >= surface.scrollHeight - 2) index = headings.length - 1;
+      setActive(headings[index].id);
+    };
+    followLink();
+    update();
+    surface.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('hashchange', followLink);
+    return () => {
+      surface.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('hashchange', followLink);
+    };
+  }, [headingPrefix, headings, present, route]);
+
+  return (
+    <article className="lib-reader" aria-labelledby={readerId + '-title'}>
+      <header className="manuscript-front">
+        <a className="manuscript-back" href={'#' + libraryPath}>← {back}</a>
+        <div className="manuscript-titleblock">
+          <p className="lib-label">{edition.attribution}</p>
+          <h2 id={readerId + '-title'} tabIndex={-1} data-academy-heading>{edition.title}</h2>
+          <p className="manuscript-subtitle">{edition.description}</p>
+        </div>
+        <PublicationImage className="manuscript-seal" asset="apocachynthion-emblem" alt="" sizes="200px" />
+      </header>
+      <div className="manuscript-layout">
+        {headings.length > 0 && (
+          <nav className="manuscript-contents" aria-label={contents}>
+            <strong className="lib-label">{contents}</strong>
+            <button className="lib-label" type="button" aria-expanded={expanded} aria-controls={readerId + '-links'}
+              onClick={() => setExpanded(!expanded)}>{contents}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button>
+            <ol id={readerId + '-links'} data-expanded={expanded}>
+              {headings.map((h, i) => (
+                <li key={h.id} style={{ paddingInlineStart: Math.min(h.depth - minimumDepth, 3) * .65 + 'em' }}>
+                  <a aria-current={h.id === active ? 'location' : undefined}
+                    href={route + '?heading=section-' + (i + 1)}
+                    onClick={(event) => {
+                      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                      setExpanded(false);
+                      if (event.currentTarget.hash !== location.hash) return;
+                      const target = document.getElementById(headingPrefix + h.id);
+                      target?.focus({ preventScroll: true });
+                      requestAnimationFrame(() => target?.scrollIntoView({ block: 'start' }));
+                    }}>{h.label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div ref={manuscript} className="manuscript-body">{body}
+          <footer><a className="manuscript-back" href={'#' + libraryPath}>← {back}</a></footer>
+        </div>
+      </div>
+    </article>
+  );
+}

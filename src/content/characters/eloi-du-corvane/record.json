@@ -1,0 +1,68 @@
+{
+  "name": "Éloi du Corvane",
+  "shortName": "Éloi",
+  "designation": {
+    "en": "Painter of the Night",
+    "pt-BR": "Pintor da Noite"
+  },
+  "summary": {
+    "en": "Éloi made his name painting rooms that seemed to miss their occupants. Grief has since given him a companion in the studio and made his work dangerous to those who see it.",
+    "pt-BR": "Éloi ganhou renome pintando cômodos que pareciam sentir falta de seus moradores. O luto lhe trouxe uma companhia no ateliê e tornou sua obra perigosa para quem a contempla."
+  },
+  "hero": "eloi-du-corvane-hero",
+  "portrait": "eloi-du-corvane-portrait",
+  "order": 80,
+  "overview": {
+    "age": {
+      "lunarYears": 31,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1554,
+      "approximate": true
+    },
+    "birthplace": "Aurora",
+    "heightCm": 165,
+    "residence": "Valerie",
+    "nationality": [
+      {
+        "en": "Auroran",
+        "pt-BR": "aurorana"
+      }
+    ],
+    "occupation": {
+      "en": "Painter",
+      "pt-BR": "Pintor"
+    }
+  },
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "divination",
+        "classification": {
+          "en": "Indexed Vessel",
+          "pt-BR": "Receptáculo Indexado"
+        },
+        "alignment": {
+          "en": "The Nevermore (non-Sovereign attractor)",
+          "pt-BR": "The Nevermore (atrator não Soberano)"
+        },
+        "domain": {
+          "en": "Grief, absence, finality, dread, non-return, raven-witness and painted night",
+          "pt-BR": "Luto, ausência, fim, pavor, não retorno, testemunho do corvo e noite pintada"
+        }
+      }
+    ]
+  },
+  "portraitFocal": "center top",
+  "dossier": [
+    "en"
+  ],
+  "affiliations": [
+    {
+      "institution": "corvane-family",
+      "kind": "family",
+      "primary": true
+    }
+  ]
+}

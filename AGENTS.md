@@ -1,31 +1,23 @@
-# Contributor instructions
+# SiNE Archives React Reconstruction
 
-SiNE Archives is a deployed Astro site. Make reviewable changes on a dedicated branch; preserve uncommitted work. Explain target files and purpose before editing. Use npm and the lockfile; adding packages requires approval of exact names.
+Develop the React edition of SiNE Archives on `experiment/react-systems`. Prefix commits on this branch with `[CF-Pages-Skip]`. Releases from `main` require explicit approval.
+Make React changes in this checkout (`React-Systems`). The sibling `../SiNE Archives REPO/` is a separate clone of the same repository. Read its local files for context. Use the Git command in the README to consult the preserved Astro snapshot.
+Read and follow the [Imperial Obsidian design philosophy](DESIGN_PHILOSOPHY.md) before changing the interface. For interface work, use the [four Pearl Spectrum precedents](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice) and their shared optical styles. Adapt the treatment to the component within the current task. Pearl Spectrum Phase V was cancelled. Dedicated Redactory and other Systems pages await a separate development request.
+For Academy diagrams, interactive figures and Library illustrations, follow the [Apocachynthion educational illustration standards](APOCACHYNTHION_ILLUSTRATIONS.md).
+For animation work, start with the [motion architecture and source map](MOTION_ARCHITECTURE.md). Reuse the global Motion provider and shared tokens. When changing the landing ripple, review both the WebGL crest and its CSS fallback against the same single-wave composition. Keep the timing score and replay instructions current when behavior changes.
+Find current logo masters and House specifications under `Artworks/Design Systems` in the configured Archive. Use the existing approved corporate copies in `src/art/` and the asset pipeline for new publication symbols. See README.md for digital palette roles.
+When introducing website imagery, consult the [SiNE Asset Pipeline](ASSET_PIPELINE.md) first. Use its approvals, profiles and shared React delivery API for publication imagery. Coordinate environment changes with decoded artwork and keep section navigation independent of the image lifecycle.
+Use the [Google Drive source folder](https://drive.google.com/drive/folders/1FE6HmV2ajz02Or79rc95Nyd-A8wmICrN) when extracting text for new designs. Check the original passage when revising an extract.
+Follow the [character publication workflow](CHARACTER_PUBLICATION.md) for new editions, retcon reconciliation, translation updates and freshness investigations. Treat investigation as read-only and prepare editions in a private copy outside this checkout. Read the Archive authoring standard and the current governing sources. Obtain explicit approval of the exact examination and Complete Dossier editions by language before promoting them or recording a reviewed revision. Obtain separate authorization before committing, pushing, deploying or editing canonical sources.
+Every new character entry must include an English Complete Dossier, which both interface languages open. Derive Overview, Biography, Abilities and Relations from the dossier and governing sources. Review the dossier alongside the examination and hold promotion until both have an approved edition.
+Preserve public canon and locale-specific wording. Use addressable routes, keyboard focus, full-motion transitions with reduced-motion support, and effect cleanup.
 
-The Astro workspace supports the current live site. Work on the full-site React reconstruction belongs in the [React successor branch](https://github.com/Saiken-Exsydra/sine-archives/tree/experiment/react-systems), checked out locally in `React-Systems/`. See [the README](README.md#transition-to-react) for the transition status.
+## Non-intrusive browser testing
 
-## Authorities
+This policy applies throughout SiNE Archives development and in every agent session.
 
-- [docs/architecture.md](docs/architecture.md): ownership, routes, lifecycle, and content pipeline.
-- [docs/design-system.md](docs/design-system.md): the single visual authority. Read it and target source before visual/motion edits; explain conflicts before changing the design.
-- [docs/content-workflow.md](docs/content-workflow.md): content, images, translations, and maintenance.
-- [docs/character-entry-model.md](docs/character-entry-model.md): public character authoring contract.
-- [docs/archive-cross-references.md](docs/archive-cross-references.md): reference syntax and integrity.
-
-## Invariants
-
-- `The Archive/` is canon. Do not invent lore, restyle its prose, rename fictional terms, or alter disclosure boundaries. Preserve slugs, anchors, frontmatter, collection names, and locales unless requested.
-- Keep Astro routes in `src/pages/`, layouts in `src/layouts/`, and reusable UI in `src/components/`. Preserve bespoke page families; refactor where ownership or actual duplication warrants it.
-- Use plain CSS and existing tokens. Route transition CSS belongs in `src/styles/transition-system.css`; page setup/teardown uses `window.registerPageInit`. Return cleanup for listeners, timers, observers, requests, and animation frames.
-- Public hierarchy diagrams use `mermaid`; raw alignment-sensitive maps use `diagram`. Ordinary code blocks remain ordinary code. See the design system for the black-stage treatment.
-- Do not hand-edit generated files (`dist/`, `.astro/`, `node_modules/`, `test-results/`, soundtrack metadata or extracted covers). Use their owning generators when needed.
-
-## Validation
-
-Run `npm run check` and `npm run build` after source changes. Run `npm run test:transitions` for navigation/lifecycle changes and `npm run test:characters` for character behavior. `npm test` runs every browser regression. Rebuild before testing the preview server. Inspect representative desktop/mobile routes, keyboard behavior, and reduced motion after frontend changes. Explain failed checks and fix patch-caused failures.
-
-## Deployment safety
-
-When the user says "commit and push", integrate the completed changes into `main` and push to `origin/main`, not only to a feature branch. Preserve unrelated work and use a normal push; do not force-push. This is the user's standing repository preference.
-
-Never deploy automatically. Changes to deployment, Cloudflare, DNS, secrets, credentials, or environment settings require separate explicit authorization. Treat `astro.config.mjs`, `public/_headers`, `public/robots.txt`, and package manifests carefully and explain why an edit is needed. Do not remove local authoring data or media merely because it is untracked.
+- Use Playwright with its bundled Chromium in headless mode for all automated browser testing, visual inspection, screenshot capture, responsive testing and regression testing. Drive the page programmatically in an isolated Playwright browser context.
+- Capture and directly inspect rendered screenshots for visual review. Where useful for a visual change, compare before-and-after screenshots at matching viewport sizes and page states, then refine the result.
+- Obtain explicit user permission before launching a default browser, Zen Browser, Microsoft Edge or any other visible browser window. Keep website testing headless. Never control the physical desktop, mouse, keyboard or active application windows for testing, or interrupt the user's normal computer use.
+- If headless automation is unavailable or fails, diagnose the cause and report any remaining limitation. Desktop interaction is unavailable as a fallback.
+- Use `http://localhost:5174` for live local review, including staged character editions under `/__review/`. Run `npm run test:install` to install the bundled Chromium and `npm run test:live` against the local server for a connection check and responsive screenshots. Run `npm run build` and `npm test` for regression validation. The regression tests load the built files without starting a server.

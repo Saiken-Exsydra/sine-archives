@@ -1,0 +1,71 @@
+{
+  "name": "E’lla Rae Wonderwall",
+  "shortName": "E’lla",
+  "designation": {
+    "en": "Ataraxia in Black",
+    "pt-BR": "Ataraxia em Preto"
+  },
+  "summary": {
+    "en": "E'lla designs fabrics whose response to light she can predict down to the fold. After the White Desert, choosing how she appears to others has come to mean a great deal to her.",
+    "pt-BR": "E'lla cria tecidos cuja reação à luz consegue prever até nas dobras. Desde o Deserto Branco, poder escolher como aparece aos olhos dos outros ganhou um peso especial para ela."
+  },
+  "hero": "ella-wonderwall-hero",
+  "portrait": "ella-wonderwall-portrait",
+  "order": 70,
+  "overview": {
+    "age": {
+      "lunarYears": 25,
+      "asOfImperialYear": 1568
+    },
+    "birth": {
+      "imperialYear": 1557,
+      "approximate": true
+    },
+    "birthplace": "Kalt’sen",
+    "heightCm": 170,
+    "residence": "Hora’veil",
+    "nationality": [
+      {
+        "en": "Synesian",
+        "pt-BR": "sinesiana"
+      }
+    ],
+    "occupation": {
+      "en": "Garment construction and material design",
+      "pt-BR": "Confecção de roupas e design de materiais"
+    }
+  },
+  "affiliations": [
+    {
+      "institution": "house-wonderwall",
+      "kind": "membership",
+      "primary": true,
+      "branch": {
+        "en": "Rae Continuance",
+        "pt-BR": "Continuância Rae"
+      }
+    },
+    {
+      "institution": "sine",
+      "kind": "association"
+    }
+  ],
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "redactory",
+        "anchors": [
+          {
+            "type": "light",
+            "depth": "abyssal"
+          }
+        ],
+        "rank": "quill",
+        "mark": 2
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ]
+}
