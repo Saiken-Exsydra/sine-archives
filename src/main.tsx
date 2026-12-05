@@ -9,6 +9,7 @@ import { getAppHash, subscribeToAppHash } from './apocachynthion/passage';
 import { parseLocation } from './navigation';
 import { useLocale } from './site';
 import { SoundProvider } from './soundtracks/Playback';
+import { SoundtrackToggle } from './soundtracks/SoundtrackControl';
 import { Soundtracks } from './soundtracks/Soundtracks';
 import './styles.css';
 
@@ -34,4 +35,4 @@ function App() {
       ? <SystemsEntrance academy={academy} publicationId={publicationId} archive={systemsArchive} placeholder={placeholder} /> : <Systems fromHome={visitedEntrance.current} />}</Suspense>;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><MotionProvider><SoundProvider><App /><Soundtracks /></SoundProvider></MotionProvider></StrictMode>);
+createRoot(document.getElementById('root')!).render(<StrictMode><MotionProvider><SoundProvider><App /><SoundtrackToggle floating /><Soundtracks /></SoundProvider></MotionProvider></StrictMode>);

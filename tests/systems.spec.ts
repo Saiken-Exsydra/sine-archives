@@ -211,7 +211,7 @@ test('work-in-progress routes show one keyboard-accessible return link in both l
       await page.goto(`/?lang=${locale}#/systems/${route}`);
       await expect(page.getByRole('heading', { level: 1, name: status })).toBeFocused();
       await expect(page.getByRole('banner')).toHaveCount(0);
-      await expect(page.getByRole('button')).toHaveCount(0);
+      await expect(page.getByRole('main').getByRole('button')).toHaveCount(0);
       await expect(page.getByRole('link')).toHaveCount(1);
       const link = page.getByRole('link', { name: back, exact: true });
       await expect(link).toHaveAttribute('href', '#archive-index');

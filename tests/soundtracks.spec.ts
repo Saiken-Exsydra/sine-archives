@@ -60,6 +60,9 @@ test('soundtracks can open over the registry without losing its scroll or the ex
   await page.goto('/#/characters/lenore-engelmeyer/abilities');
   await page.locator('.registry-trigger').click();
   const registry = page.getByRole('dialog', { name: 'Registry of Individuals' });
+  await registry.getByRole('button', { name: 'Pause soundtrack' }).click();
+  await expect(registry.getByRole('button', { name: 'Play soundtrack' })).toBeVisible();
+  expect(await page.locator('audio').evaluate(el => el.paused)).toBe(true);
   await registry.locator('.registry-track').evaluate(el => { el.scrollTop = 300; });
   const opener = registry.getByRole('button', { name: 'Soundtracks' });
   await opener.click();
