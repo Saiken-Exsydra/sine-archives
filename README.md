@@ -1,6 +1,6 @@
 # SiNE Archives
 
-[SiNE Archives](https://www.sinearchives.org/) is a bilingual website for the characters, history, and systems of the SiNE setting. Develop on `experiment/react-systems`. Cloudflare Pages builds every push to `main` and publishes successful builds.
+[SiNE Archives](https://www.sinearchives.org/) is a bilingual website for the characters, history, and systems of the SiNE setting. Develop and commit on `main`. Cloudflare Pages builds every push to `main` and publishes successful builds.
 
 ## Direction
 
@@ -43,12 +43,11 @@ Run `npm run test:install` to install Playwright’s bundled Chromium. With the 
 
 The [SiNE Asset Pipeline](ASSET_PIPELINE.md) manages approved responsive imagery. Its [image delivery guide](ASSET_PIPELINE.md#image-delivery) covers ordinary illustrations, responsive slots, Motion environments, and preparing artwork for an imminent selection. A fresh clone includes the public derivatives needed to run and build the site.
 
-Open **SiNE Archives REPO** to work on the website. On the authoring workstation, the synchronized `The Archive/` folder sits beside `src/` and `public/`. The local setting `SINE_ARCHIVE_ROOT` points to `./The Archive`. The Archive stays private and outside Git and the website build. GitHub’s `main` branch is the source for production releases. Use a merge commit without a deployment-skip prefix when landing changes there.
+Open **SiNE Archives REPO** to work on the website. On the authoring workstation, the synchronized `The Archive/` folder sits beside `src/` and `public/`. The local setting `SINE_ARCHIVE_ROOT` points to `./The Archive`. The Archive stays private and outside Git and the website build. Commit locally on `main` and follow the [chat approval workflow](AGENTS.md#publishing) before pushing to production.
 
-The [archived website snapshot](https://github.com/Saiken-Exsydra/sine-archives/tree/archive/astro-main-2026-12-04) is preserved for historical reference. Its local checkout is named **SiNE Archives REPO - Outdated**. To read the archived Systems page without switching branches, run this from the website checkout.
+The [archived Astro website snapshot](https://github.com/Saiken-Exsydra/sine-archives/tree/4a91322ee39aa573be8ca8c6ac792fc35d717a77) is preserved in the history of `main`. The separate local checkout is named **SiNE Archives REPO - Outdated**. To read the archived Systems page, run this from the website checkout.
 
 ```powershell
-git fetch origin archive/astro-main-2026-12-04
 git show 4a91322ee39aa573be8ca8c6ac792fc35d717a77:src/pages/systems/index.astro
 ```
 

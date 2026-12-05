@@ -200,7 +200,8 @@ Suggested flow:
 
 Before implementation, consult the **Redactory Codex**, **Redactor Life and Academy Codex**, **Schematic and Leaf Codex**, and governing Archive material. If the demonstration invents a teaching analogy, label it explicitly; do not present a fictional UI mechanism as a canonically real instrument without approval.
 
-**Deliverable:** A clickable prototype on a separate development branch or sandbox; no changes to the live site without authorization.  
+**Deliverable:** A clickable prototype for local review. Follow the [chat approval workflow](../../AGENTS.md#publishing) before pushing to the live site.
+
 **Exit test:** Someone unfamiliar with Redactory can interact once and learn a principle they could explain back.
 
 ---

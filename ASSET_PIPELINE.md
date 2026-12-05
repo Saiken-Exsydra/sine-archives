@@ -30,7 +30,7 @@ Verify the exact source against its approved checksum. The private Archive and a
 
    For a character, register the two images separately, e.g. `hisui-kirasagi-portrait` and `hisui-kirasagi-hero`. Replacing an illustration keeps its ID and requires approval of the new file’s hash. A changed file cannot silently inherit an earlier approval.
 4. Run `npm run assets:dry-run`, then `npm run assets:sync`. Review the inventory with `npm run assets:report`. If it lists obsolete files, inspect them and move confirmed obsolete copies outside `public/` before building. Generation never deletes publication files.
-5. Reference the ID in the appropriate component or character record. For a character draft, use the private preview in the [character publication guide](CHARACTER_PUBLICATION.md#validation-and-preview). Review the approved checkout with Playwright’s bundled headless Chromium. Run `npm run assets:test`, `npm run build` and `npm test`. After explicit Git authorization, commit the approvals, derivatives, manifest and consuming code together on the development branch with the required commit prefix.
+5. Reference the ID in the appropriate component or character record. For a character draft, use the private preview in the [character publication guide](CHARACTER_PUBLICATION.md#validation-and-preview). Review the approved checkout with Playwright’s bundled headless Chromium. Run `npm run assets:test`, `npm run build` and `npm test`. When asked to commit, include the approvals, derivatives, manifest and consuming code together on `main`. Follow the [chat approval workflow](AGENTS.md#publishing) before pushing.
 
 ## Generation and verification
 

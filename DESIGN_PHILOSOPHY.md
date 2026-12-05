@@ -96,7 +96,7 @@ On a phone, place the section choices within thumb reach above the Registry thre
 
 Choose techniques for visual fidelity, readability, accessibility, maintenance, browser compatibility, and performance. CSS custom properties and reusable React components can carry common treatments. Backdrop filters, procedural textures, pointer-responsive reflections, SVG displacement, and WebGL refraction or chromatic dispersion are available options. Keep ordinary components lightweight and use heavier optical effects only where they materially improve the experience. Provide readable fallbacks, keyboard access, touch support, and reduced-motion behavior. Clean up effects when their components unmount.
 
-Develop and refine Imperial Obsidian in the website checkout on `experiment/react-systems`. Keep component, material, and animation work within the scope of each author-directed task. Do not create a separate material lab, Experience Lab, experimental site, sandbox application, or branch for this design system.
+Develop and refine Imperial Obsidian in the website checkout on `main`. Follow the [publishing workflow](AGENTS.md#publishing). Keep component, material, and animation work within the scope of each author-directed task. Do not create a separate material lab, Experience Lab, experimental site, sandbox application, or branch for this design system.
 
 ## Established requirements and open decisions
 
