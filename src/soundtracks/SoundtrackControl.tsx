@@ -17,9 +17,10 @@ export function SoundButton({ icon, label, action, primary }: { icon: Icon; labe
     <SoundIcon name={icon} />
   </button>;
 }
-export function Playhead() {
+export function Playhead({ animated = false }: { animated?: boolean }) {
   const { audio, track, startAt, cue } = usePlayer()!;
   const pt = useLocale() === 'pt-br';
+  const reduced = useMotionPreference();
   const [position, setPosition] = useState(0);
   useLayoutEffect(() => {
     const element = audio.current!;
@@ -28,23 +29,29 @@ export function Playhead() {
     element.addEventListener('timeupdate', update);
     return () => element.removeEventListener('timeupdate', update);
   }, [audio, track, startAt]);
+  const slider = <input type="range" aria-label={pt ? 'Posição na faixa' : 'Seek position'} min="0" max={track.duration} step=".1"
+    value={position} aria-valuetext={clock(position)} onChange={e => {
+      const element = cue(track);
+      element.currentTime = Number(e.target.value);
+      setPosition(element.currentTime);
+    }}/>;
   return <div className="sound-playhead">
-    <input type="range" aria-label={pt ? 'Posição na faixa' : 'Seek position'} min="0" max={track.duration} step=".1"
-      value={position} aria-valuetext={clock(position)} onChange={e => {
-        const element = cue(track);
-        element.currentTime = Number(e.target.value);
-        setPosition(element.currentTime);
-      }}/>
-    <div><span>{clock(position)}</span><span>{clock(track.duration)}</span></div>
+    {animated ? <div className="sound-progress">
+      <m.span aria-hidden="true" initial={false} animate={{ scaleX: Math.min(1, position / track.duration) }}
+        transition={{ duration: reduced ? 0 : motionTokens.control, ease: motionTokens.ease }} />
+      {slider}
+    </div> : slider}
+    <div className="sound-playhead-time"><span>{clock(position)}</span><span>{clock(track.duration)}</span></div>
   </div>;
 }
-export function Transport() {
+export function Transport({ onSkip }: { onSkip?: (offset: -1 | 1) => void }) {
   const p = usePlayer()!;
   const pt = useLocale() === 'pt-br';
+  const skip = onSkip ?? p.skip;
   return <div className="sound-transport">
-    <SoundButton icon="previous" label={pt ? 'Faixa anterior' : 'Previous track'} action={() => p.skip(-1)} />
+    <SoundButton icon="previous" label={pt ? 'Faixa anterior' : 'Previous track'} action={() => skip(-1)} />
     <SoundButton primary icon={p.playing ? 'pause' : 'play'} label={p.playing ? (pt ? 'Pausar' : 'Pause') : (pt ? 'Tocar' : 'Play')} action={() => p.toggle()} />
-    <SoundButton icon="next" label={pt ? 'Próxima faixa' : 'Next track'} action={() => p.skip(1)} />
+    <SoundButton icon="next" label={pt ? 'Próxima faixa' : 'Next track'} action={() => skip(1)} />
   </div>;
 }
 export function Volume() {
