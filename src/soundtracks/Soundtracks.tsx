@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, domMax, LayoutGroup, LazyMotion, m, useIsPresent } from 'motion/react';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
@@ -31,7 +31,7 @@ function ListeningRoom() {
   const artist = track.artist ?? (pt ? 'Artista desconhecido' : 'Unknown artist');
   const album = track.album ?? (pt ? 'Álbum desconhecido' : 'Unknown album');
   const dialog = useRef<HTMLDialogElement>(null);
-  const close = useRef<HTMLButtonElement>(null);
+  const signature = useRef<HTMLDivElement>(null);
   // The shared hook also updates when the preference changes with the dialog open.
   const reduced = useMotionPreference();
   const present = useIsPresent();
@@ -41,10 +41,30 @@ function ListeningRoom() {
     setDirection(offset);
     p.skip(offset);
   }
+  function handleKeys(event: KeyboardEvent<HTMLDialogElement>) {
+    if (!present || event.defaultPrevented || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]')) return;
+    if (event.key === ' ' && !target.closest('button, a[href], summary')) {
+      event.preventDefault();
+      if (!event.repeat) p.toggle();
+      return;
+    }
+    const offset = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1
+      : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
+    if (!offset) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    skip(offset);
+    if (target.closest('.sound-row')) {
+      const next = (index + offset + recordings.length) % recordings.length;
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('.sound-row')[next]?.focus();
+    }
+  }
   useLayoutEffect(() => {
     const element = dialog.current!;
     element.showModal();
-    close.current?.focus({ preventScroll: true });
+    signature.current?.focus({ preventScroll: true });
     return () => element.close();
   }, []);
   useEffect(() => {
@@ -54,7 +74,7 @@ function ListeningRoom() {
     return () => { if (document.title === caption) document.title = previous; };
   }, [title]);
   return <m.dialog ref={dialog} className="sound-pane" aria-labelledby="sound-heading" layoutRoot layoutScroll
-    onCancel={e => { e.preventDefault(); closeSoundtracks(); }}>
+    onCancel={e => { e.preventDefault(); closeSoundtracks(); }} onKeyDown={handleKeys}>
     <m.div className="sound-backdrop" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
       exit={{ opacity: 0 }} transition={panelTiming} />
     <m.div className="sound-sheet" inert={!present}
@@ -62,11 +82,14 @@ function ListeningRoom() {
       animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
       exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .99 }} transition={panelTiming}>
       <header className="sound-mast">
-        <div className="sound-signature"><SoundIcon name="waveform" /><span>SiNE Archives</span></div>
-        <button className="sound-close" ref={close} onClick={closeSoundtracks} aria-label={pt ? 'Fechar trilhas sonoras' : 'Close soundtracks'}>
+        <div className="sound-signature" ref={signature} tabIndex={-1}><SoundIcon name="waveform" /><span>SiNE Archives</span></div>
+        <button className="sound-close" onClick={closeSoundtracks} aria-label={pt ? 'Fechar trilhas sonoras' : 'Close soundtracks'}>
           {pt ? 'Fechar' : 'Close'}
         </button>
       </header>
+      <div className="sound-announcement" aria-live="polite" aria-atomic="true">
+        {pt ? 'Faixa selecionada' : 'Selected track'}. {track.title}
+      </div>
       <div className="sound-layout">
         <section className="sound-deck" aria-label={pt ? 'Canal sonoro' : 'Sound channel'}>
           <div className="sound-deck-label"><span>{pt ? 'Canal sonoro' : 'Sound channel'}</span>
@@ -90,7 +113,7 @@ function ListeningRoom() {
             <h1 id="sound-heading">{title}</h1>
           </div>
           <div className="sound-list-label"><span>{recordings.length} {pt ? 'faixas' : 'tracks'}</span><span>{pt ? 'Duração' : 'Duration'}</span></div>
-          <LayoutGroup id="soundtrack-catalog"><m.ol className="sound-list" initial="closed" animate="open"
+          <LayoutGroup id="soundtrack-catalog"><m.ol className="sound-list" role="list" initial="closed" animate="open"
             variants={{ open: { transition: { staggerChildren: reduced ? 0 : .04 } } }}>
           {recordings.map((entry, i) => {
             const selected = track.id === entry.id;
@@ -98,25 +121,27 @@ function ListeningRoom() {
             return <m.li key={entry.id} variants={{ closed: reduced ? { opacity: 0 } : { opacity: 0, y: 8 },
               open: reduced ? { opacity: 1 } : { opacity: 1, y: 0 } }} transition={panelTiming}>
               <button type="button" className="sound-row pearl-interaction" aria-current={selected || undefined}
-              aria-label={(pause ? (pt ? 'Pausar' : 'Pause') : (pt ? 'Tocar' : 'Play')) + ' ' + entry.title} onClick={() => {
-                if (!selected) setDirection(i < index ? -1 : 1);
-                p.toggle(entry);
-              }}>
-              {selected && <>
-                <m.span className="sound-active-bg" aria-hidden="true" layoutId={reduced ? undefined : 'active-bg'} transition={{ layout: selectionSpring }} />
-                <m.span className="sound-active-indicator" aria-hidden="true" layoutId={reduced ? undefined : 'active-indicator'} transition={{ layout: selectionSpring }} />
-              </>}
-              <span className="sound-index" aria-hidden="true">
-                <AnimatePresence initial={false}>
-                  <m.span key={selected ? 'waveform' : 'number'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    {selected ? <span className="sound-wave" data-playing={pause}><SoundIcon name="waveform" /></span> : String(i + 1).padStart(2, '0')}
-                  </m.span>
-                </AnimatePresence>
-              </span>
-              <PublicationImage className="sound-thumb" asset={entry.cover} alt="" sizes="auto, 64px" fit="cover" />
-              <span className="sound-track-info"><strong className="pearl-text">{entry.title}</strong>
-                <small>{entry.artist ?? (pt ? 'Artista desconhecido' : 'Unknown artist')}</small></span>
-              <span className="sound-mood">{entry.mood[locale]}</span><time>{clock(entry.duration)}</time>
+                aria-label={(pause ? (pt ? 'Pausar' : 'Pause') : (pt ? 'Tocar' : 'Play')) + ' ' + entry.title}
+                aria-describedby={`sound-artist-${entry.id} sound-mood-${entry.id} sound-duration-${entry.id}`} onClick={() => {
+                  if (!selected) setDirection(i < index ? -1 : 1);
+                  p.toggle(entry);
+                }}>
+                {selected && <>
+                  <m.span className="sound-active-bg" aria-hidden="true" layoutId={reduced ? undefined : 'active-bg'} transition={{ layout: selectionSpring }} />
+                  <m.span className="sound-active-indicator" aria-hidden="true" layoutId={reduced ? undefined : 'active-indicator'} transition={{ layout: selectionSpring }} />
+                </>}
+                <span className="sound-index" aria-hidden="true">
+                  <AnimatePresence initial={false}>
+                    <m.span key={selected ? 'waveform' : 'number'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                      {selected ? <span className="sound-wave" data-playing={pause}><SoundIcon name="waveform" /></span> : String(i + 1).padStart(2, '0')}
+                    </m.span>
+                  </AnimatePresence>
+                </span>
+                <PublicationImage className="sound-thumb" asset={entry.cover} alt="" sizes="auto, 64px" fit="cover" />
+                <span className="sound-track-info"><strong className="pearl-text">{entry.title}</strong>
+                  <small id={`sound-artist-${entry.id}`}>{entry.artist ?? (pt ? 'Artista desconhecido' : 'Unknown artist')}</small></span>
+                <span className="sound-mood" id={`sound-mood-${entry.id}`}>{entry.mood[locale]}</span>
+                <time id={`sound-duration-${entry.id}`} dateTime={`PT${Math.floor(entry.duration)}S`}>{clock(entry.duration)}</time>
               </button>
             </m.li>;
           })}</m.ol></LayoutGroup>

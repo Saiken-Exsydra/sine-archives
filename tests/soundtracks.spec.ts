@@ -85,3 +85,56 @@ test('leaving the waveform retracts the compact player and re-entry interrupts d
   await page.mouse.move(20, 400);
   await expect(panel).toHaveCount(0);
 });
+
+test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=en#/history');
+  const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
+  await opener.click();
+  const pane = page.getByRole('dialog', { name: 'Soundtracks' });
+  const audio = page.locator('audio');
+  await page.keyboard.press('Space');
+  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(false);
+  await page.keyboard.press('ArrowRight');
+  const list = pane.getByRole('list');
+  const tacet = list.getByRole('button', { name: /Tacet Lapis/ });
+  await expect(tacet).toHaveAttribute('aria-current', 'true');
+  await expect(pane.locator('[aria-live="polite"]')).toContainText('Tacet Lapis');
+
+  const volume = pane.getByRole('slider', { name: 'Volume' });
+  await volume.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(volume).toHaveValue('19');
+  await expect(tacet).toHaveAttribute('aria-current', 'true');
+
+  await tacet.focus();
+  await page.keyboard.press('ArrowUp');
+  const sistera = list.getByRole('button', { name: /Sistera No 1/ });
+  await expect(sistera).toBeFocused();
+  await expect(sistera).toHaveAttribute('aria-current', 'true');
+  await page.keyboard.press('Space');
+  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(pane).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});
+
+test('the soundtrack reading column adapts to the panel and retains the selected notes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 2560, height: 1080 });
+  await page.goto('/?lang=en#/soundtracks');
+  const pane = page.getByRole('dialog', { name: 'Soundtracks' });
+  const notes = pane.getByRole('region', { name: 'Track details' });
+  const cardSummary = pane.locator('.sound-notes .sound-summary');
+  await expect(notes).toBeVisible();
+  await expect(cardSummary).toBeHidden();
+  await pane.getByRole('button', { name: 'Play Moonsick' }).click();
+  await expect(notes).toContainText('Cursed revelation');
+  await expect(pane.locator('.sound-notes h2')).toHaveText('Moonsick');
+  const summary = await notes.locator('.sound-summary').textContent();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(notes).toBeHidden();
+  await expect(cardSummary).toBeVisible();
+  await expect(cardSummary).toHaveText(summary!);
+  await expect.poll(() => pane.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+});

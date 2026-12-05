@@ -164,9 +164,13 @@ In Playwright, open an examination section in the isolated preview and choose Co
 
 ### Soundtrack pane
 
-The header waveform opens the catalog over the current reading surface. One audio element remains mounted across routes and panel transitions. The smoked glass descends 18px and fades in over the shared 300 ms selection interval. On dismissal it lifts 12px and fades over the same interval. Reduced motion settles immediately. Catalog selection uses the shared stationary Pearl Spectrum lettering and a persistent rail.
+The header waveform opens the catalog over the current reading surface. One audio element remains mounted across routes and panel transitions. Smoked glass fades over the shared 300 ms selection interval while the panel scales from 99% to its resting size. The blur is part of the glass layer and its radius stays fixed during the fade. Dismissal reverses both fades and releases native modal focus when they finish. The rows rise 8px with a 40 ms stagger.
 
-To replay, open an examination, hover or keyboard-focus the waveform, then select it. Start a recording and dismiss the pane with Escape. Reopen with browser Forward. Check the retained section, playhead, keyboard focus and mobile scroll, including from the Registry dialog.
+The current row shares its Pearl Spectrum rail and background wash with the incoming row through a spring with stiffness 500 and damping 40. Row numbers crossfade with the current waveform. Transport and row actions update playback immediately and give the title, credits and notes their direction. Text exits over 160 ms and enters over 350 ms with an 8px offset and a brief 6px blur. The cover begins its 300 ms crossfade once its replacement decodes. Adjacent covers have low-priority preload hints. A sampled cover tint fades around the sleeve. The progress fill eases with a horizontal transform.
+
+Reduced motion uses short opacity fades. The row rail and progress fill update immediately, and the waveform stays steady. The panel reads the live preference from the shared motion system.
+
+To replay, open an examination, hover or keyboard-focus the waveform, then select it. Use Space at the masthead, move both ways with the arrow keys, and jump several rows with a click. Check that arrows still adjust focused sliders. Resize across the 1,500px container threshold to see the notes move between the player and the details column. Dismiss with Escape and reopen with browser Forward. Check the retained section, playhead, focus and mobile scroll, including from the Registry dialog.
 
 Hover or keyboard-focus the waveform to replay the compact player opening. Its glass reveals downward over the 300 ms selection interval, centered on the waveform within the viewport edges. Reduced motion opens it immediately.
 
