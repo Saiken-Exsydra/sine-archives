@@ -136,12 +136,12 @@ export function Library({
     <section className="library">
       <div className="lib-inner">
         <header className="lib-mast">
-          <div>
-            <PublicationImage asset="apocachynthion-emblem" alt="" sizes={emblemSizes} loading="eager" />
-            <h1 tabIndex={-1} data-academy-heading={edition ? undefined : ''}>
-              {name}
-            </h1>
-          </div>
+          <h1 tabIndex={-1} data-academy-heading={edition ? undefined : ''}>
+            <a className="lib-home pearl-interaction" href={'#' + libraryPath} aria-current={documentId ? undefined : 'page'}>
+              <PublicationImage asset="apocachynthion-emblem" alt="" sizes={emblemSizes} loading="eager" />
+              <span className="pearl-text">{name}</span>
+            </a>
+          </h1>
           {navigation}
           <ArchiveUtilities compact />
         </header>

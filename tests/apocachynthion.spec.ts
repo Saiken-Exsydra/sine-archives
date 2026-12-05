@@ -62,7 +62,7 @@ test('Instruments enters from the left and the Library from the right, reversing
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeFocused();
     await expect(thresholdRoom).toHaveCount(0);
 
-    await page.getByRole('link', { name: 'Return to the Threshold' }).press('Enter');
+    await page.getByRole('link', { name: room === 'library' ? 'Back' : 'Return to the Threshold', exact: true }).press('Enter');
     await expect(page).toHaveURL(/#\/systems\/redactory$/);
     await expect.poll(async () => thresholdRoom.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(-incomingSign);
     await expect.poll(async () => adjacent.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(incomingSign);
@@ -192,7 +192,7 @@ test('direct rooms support both languages, narrow screens and reduced motion', a
   await expect(page.getByRole('heading', { name: 'The Library' })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'A Biblioteca' })).toBeVisible();
-  await page.getByRole('link', { name: 'Voltar ao Limiar' }).press('Enter');
+  await page.getByRole('link', { name: 'Voltar', exact: true }).press('Enter');
   await expect(page.getByRole('link', { name: 'Instrumentos de Redactory', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Biblioteca', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Grande índice', exact: true }).press('Enter');

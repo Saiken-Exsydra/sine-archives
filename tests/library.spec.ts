@@ -19,7 +19,7 @@ test('Library search and engraving retain their state across languages and histo
   await expect(page.locator('.lib-catalog li')).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'The Dive', exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Instruments of Redactory' })).toHaveCount(0);
-  await page.getByRole('link', { name: 'Return to the Threshold' }).press('Enter');
+  await page.getByRole('link', { name: 'Back', exact: true }).press('Enter');
   await page.getByRole('link', { name: /The Dive/ }).press('Enter');
   await expect(page.getByRole('heading', { name: 'The Dive', exact: true })).toBeFocused();
   await page.goBack();
@@ -45,13 +45,13 @@ test('the quill writes once per Library visit and rests through a language chang
   await page.goto('/?lang=pt-br#/systems/redactory/library');
   await checkVisit();
   await expect(ink).toHaveCSS('stroke-dashoffset', '0px');
-  await page.getByRole('link', { name: 'Voltar ao Limiar' }).click();
+  await page.getByRole('link', { name: 'Voltar', exact: true }).click();
   await page.getByRole('link', { name: 'Grande índice', exact: true }).click();
   await expect(ink).toHaveCount(0);
   await page.goBack();
   await page.goBack();
   await checkVisit();
-  await page.getByRole('link', { name: 'Voltar ao Limiar' }).click();
+  await page.getByRole('link', { name: 'Voltar', exact: true }).click();
   await page.getByRole('link', { name: 'Instrumentos de Redactory' }).click();
   const instruments = page.locator('[data-room=instruments][data-active=true]');
   await instruments.getByRole('link', { name: 'Voltar ao Limiar' }).click();
@@ -78,6 +78,12 @@ test('the read control opens each complete edition and contents links survive la
     await expect(reader.locator('h3').nth(3)).toBeFocused();
     await expect(page.locator('.locale-selector')).toHaveCount(0);
     await expect(reader.locator('h3').nth(3)).toContainText(locale === 'en' ? 'Why' : 'Por que');
+    const home = page.locator('#reading').getByRole('link', {
+      name: locale === 'en' ? 'The Library' : 'A Biblioteca', exact: true,
+    });
+    await home.locator('img').click();
+    await expect(page).toHaveURL(/library$/);
+    await expect(home).toHaveAttribute('aria-current', 'page');
   }
 });
 
@@ -124,8 +130,12 @@ test('library entry slides up from below and down on close', async ({ page }) =>
   await checkSlide(-1);
   await page.goForward();
   await checkSlide(1);
-  await incoming.getByRole('link', { name: 'Return to the Library' }).first().press('Enter');
+  const home = incoming.getByRole('link', { name: 'The Library', exact: true });
+  await home.focus();
+  await expect(home).toHaveCSS('outline-style', 'solid');
+  await home.press('Enter');
   await checkSlide(-1);
+  await expect(incoming.getByRole('heading', { name: 'The Library' })).toBeFocused();
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await incoming.getByRole('link', { name: 'Read publication' }).press('Enter');

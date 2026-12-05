@@ -11,7 +11,7 @@
   margin: auto;
 }
 .lib-mast,
-.lib-mast > div,
+.lib-home,
 .lib-mast nav,
 .plate-key,
 .plate-key span,
@@ -37,8 +37,11 @@
 .lib-mast .locale-selection {
   background: linear-gradient(var(--academy-silver),var(--academy-silver)) center 87% / 60% 1px no-repeat;
 }
-.lib-mast > div {
+.lib-home {
   gap: 16px;
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
 }
 .lib-mast img {
   width: 52px;
@@ -300,7 +303,7 @@
     grid-template-columns: 1fr auto;
     gap: 0 8px;
   }
-  .lib-mast > div:first-child { gap: 9px; }
+  .lib-home { gap: 9px; }
   .lib-mast .locale-selector { grid-area: 1 / 2; }
   .lib-mast nav { margin-left: 0; grid-column: 1 / -1; }
   .lib-mast .locale-option { padding-inline: 4px; font-size: 10px; }

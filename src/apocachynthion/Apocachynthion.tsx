@@ -24,7 +24,7 @@ const copy = {
     subtitle: 'An introduction to the art of routing reality.',
     dive: 'The Dive', descend: 'Descend to understand',
     instruments: 'Instruments of Redactory',
-    library: 'The Library', libraryLink: 'Library',
+    library: 'The Library', libraryLink: 'Library', libraryBack: 'Back',
     scrollCue: 'Scroll to descend',
     instrumentsNote: 'Follow the first hammer exercise in the Dive.',
     navigation: 'Explore the Apocachynthion',
@@ -34,7 +34,7 @@ const copy = {
     subtitle: 'Uma introdução à arte de rotear a realidade.',
     dive: 'O Dive', descend: 'Desça para entender',
     instruments: 'Instrumentos de Redactory',
-    library: 'A Biblioteca', libraryLink: 'Biblioteca',
+    library: 'A Biblioteca', libraryLink: 'Biblioteca', libraryBack: 'Voltar',
     scrollCue: 'Role para descer',
     instrumentsNote: 'Acompanhe o primeiro exercício com o martelo no Dive.',
     navigation: 'Explore o Apocachynthion',
@@ -148,7 +148,7 @@ function Chamber({ room, section, text, passage, reduced, publicationId }: {
     custom={passage} variants={slide} initial={reduced ? false : 'enter'} animate="visible" exit={reduced ? undefined : 'exit'}>
     {room === 'threshold' ? <Threshold text={text} active={active} reduced={reduced} surface={surface} /> : room === 'library' ? <Library name={text.library} documentId={publicationId} navigation={
       <nav aria-label={text.navigation}>
-        <PassageLink to="threshold" direction="left">{text.back}</PassageLink>
+        <PassageLink to="threshold" direction="left">{text.libraryBack}</PassageLink>
       </nav>}/> : <Instruments text={text} />}
   </m.div>;
 }
