@@ -82,14 +82,16 @@ export async function inventory({ records, dir, manifest }) {
   return { entries, obsolete };
 }
 
-export async function generate({ records, sources, root, dir, manifest, cache, dry = false, rebuild = false, log = console.log }) {
+export async function generate({ records, sources, root, soundtrackSources, dir, manifest, cache, dry = false, rebuild = false, log = console.log }) {
   validateRecords(records);
   if (!root) throw Error('Set SINE_ARCHIVE_ROOT or SINE_ARTWORKS to locate the local Artworks directory.');
   root = await fs.realpath(root);
+  const soundtrackRoot = records.some(record => record.soundtrackSource) ? await fs.realpath(soundtrackSources) : null;
+  const sourceRoots = soundtrackRoot ? [root, soundtrackRoot] : [root];
   for (const destination of [dir, manifest, cache]) {
     const physical = await physicalPath(path.resolve(destination));
-    if (!path.relative(physical, root) || inside(root, physical) || inside(physical, root))
-      throw Error('Processing destinations must be outside Artworks.');
+    if (sourceRoots.some(source => !path.relative(physical, source) || inside(source, physical) || inside(physical, source)))
+      throw Error('Processing destinations must be outside Artworks and the soundtrack source directory.');
   }
   let previous = {};
   try { previous = await readJSON(cache); }
@@ -97,7 +99,9 @@ export async function generate({ records, sources, root, dir, manifest, cache, d
   const next = {}, entries = {}, seen = new Set();
   for (const record of records) {
     const { id, profile, category } = record;
-    const file = await resolveSource(root, sources[id], id);
+    const file = record.soundtrackSource
+      ? await resolveSource(soundtrackRoot, record.soundtrackSource, id)
+      : await resolveSource(root, sources[id], id);
     const identity = (process.platform === 'win32' ? file.toLowerCase() : file) + ':' + profile;
     if (seen.has(identity)) throw Error('Duplicate source/profile: ' + id);
     seen.add(identity);

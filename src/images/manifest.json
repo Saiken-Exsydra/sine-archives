@@ -1222,5 +1222,417 @@
         "sha256": "3bc0d8b65149fa5e248f7dffbd2d66c6198771f5f82d48d03c39e3aa71fc6bea"
       }
     ]
+  },
+  "cover-glass-server-archive": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "fb6fededd5bfa6aa1a5cc22d5d984a8c0df1c9f4e27acbc526574a0180ac8e86",
+    "sourceBytes": 4594,
+    "sourceWidth": 360,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-glass-server-archive-96-fc6e3dd839602e3f.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 746,
+        "sha256": "fc6e3dd839602e3f9e774c285aef4ff8060a94ed22fa62c9a59963560880958e"
+      },
+      {
+        "file": "cover-glass-server-archive-320-30d47079364bc828.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 4122,
+        "sha256": "30d47079364bc828455b6d585dc5a4831af5f796ee393e9c1ed11027887ceefd"
+      },
+      {
+        "file": "cover-glass-server-archive-360-0b71779165e7113e.webp",
+        "width": 360,
+        "height": 360,
+        "bytes": 4282,
+        "sha256": "0b71779165e7113e6ca9aeb14610f3c40e78cebf73affe107c89a5c74feeca2d"
+      }
+    ]
+  },
+  "cover-lenore-is-here": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "b0428ab0e2cc5e4912abac014c4d2942984b948b2010858cd77e6cb5a1631cf3",
+    "sourceBytes": 3045280,
+    "sourceWidth": 1254,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-lenore-is-here-96-52fc8f15236ac2a0.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 3508,
+        "sha256": "52fc8f15236ac2a0ba8ef53974971233a8c4802d95f2e4cafaa3d73f590e2db2"
+      },
+      {
+        "file": "cover-lenore-is-here-320-4c3a69bc34614932.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 32914,
+        "sha256": "4c3a69bc3461493280a6a4234cee7ab98647372719f68f9883a7be6fe9e34891"
+      },
+      {
+        "file": "cover-lenore-is-here-640-099a803349407239.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 131434,
+        "sha256": "099a8033494072392a3cb77e78d2a25a7b3896ffaaff77019314501596e93e0d"
+      },
+      {
+        "file": "cover-lenore-is-here-960-21d2d06d8e9488a0.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 289648,
+        "sha256": "21d2d06d8e9488a06c2ba4eff73e665983c6da0b121a99eaf49de3404795095d"
+      }
+    ]
+  },
+  "cover-lenore": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "ea06b99e5e7c394f891704830282b5091ccc77ca2546ef9d3ce69ca4195c663f",
+    "sourceBytes": 3013955,
+    "sourceWidth": 1254,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-lenore-96-3ca8ef28611c2e8c.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 2676,
+        "sha256": "3ca8ef28611c2e8c119b556f09ff89cfc5f5f1b341397ebbbe88634f809b0b71"
+      },
+      {
+        "file": "cover-lenore-320-0194641d9dbd4993.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 26166,
+        "sha256": "0194641d9dbd499335495790e478793cf24e1d330c5e6d68516ef3abad46f2b8"
+      },
+      {
+        "file": "cover-lenore-640-f5628b90450cba96.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 113194,
+        "sha256": "f5628b90450cba9611f3ef06f37e3713bc971b0eb10fb18f973a3f79aec52b83"
+      },
+      {
+        "file": "cover-lenore-960-2d5f80ab1cb0649b.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 256790,
+        "sha256": "2d5f80ab1cb0649b8ed08cc294578a5be14207646609f62c45f52ebb3fafa2ee"
+      }
+    ]
+  },
+  "cover-moonsick": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "5fa5d8df6d1697709927415d35e997043634eb9c29ab2ef6b51ab0c9909c8059",
+    "sourceBytes": 2215367,
+    "sourceWidth": 1254,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-moonsick-96-db910de12783fca8.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 960,
+        "sha256": "db910de12783fca8220d32902fa7a1c31518f4cc46baadd6556e1e43db3e88ae"
+      },
+      {
+        "file": "cover-moonsick-320-d814bf6c18a40458.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 8236,
+        "sha256": "d814bf6c18a40458dfa4524a9a5fc10ea3f8cd00e664b8acc510bf77e86a4f26"
+      },
+      {
+        "file": "cover-moonsick-640-62ee638f5ce24750.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 41900,
+        "sha256": "62ee638f5ce247501bd7da8ef475cecb114403badae42358ac1f70d3c50935ce"
+      },
+      {
+        "file": "cover-moonsick-960-d1e148f78b18cd4d.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 113924,
+        "sha256": "d1e148f78b18cd4d1384c279d6a2cce4e296ce6a1aa5bec4f5f2e45848a852a5"
+      }
+    ]
+  },
+  "cover-sistera-no-1": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "8b881225e2ce144637320b53b9422fc1802a770d2e36a9c4c6f5adc36e284dae",
+    "sourceBytes": 2616741,
+    "sourceWidth": 1254,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-sistera-no-1-96-794696b53983d3f7.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 3150,
+        "sha256": "794696b53983d3f72cdcc62dec430e7ab57bd51b4b0453ba1c30e213fbfe0845"
+      },
+      {
+        "file": "cover-sistera-no-1-320-f2812c221ed2c50f.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 25658,
+        "sha256": "f2812c221ed2c50fa86041b0afdcad44c1a1f52b089a42d8651649cbef95327b"
+      },
+      {
+        "file": "cover-sistera-no-1-640-f4413335ab0d963b.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 94534,
+        "sha256": "f4413335ab0d963be42fab35b5000fbb9020cd14ee883340ababa91c40b2ef85"
+      },
+      {
+        "file": "cover-sistera-no-1-960-c09d7bad3ea19c90.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 200998,
+        "sha256": "c09d7bad3ea19c904262d07ab9cbd659c3eb3a22af5dca0baf35d99630155cd5"
+      }
+    ]
+  },
+  "cover-tacet-lapis": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "9f3666f5a07555678b74e8839d49cd28300d5591537aa77d8f8cc8b1656e9912",
+    "sourceBytes": 1986143,
+    "sourceWidth": 1254,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-tacet-lapis-96-f83af275db7ad453.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 1974,
+        "sha256": "f83af275db7ad453045e03274d95b070b24d7c4df2a99c29e56182a69835cf84"
+      },
+      {
+        "file": "cover-tacet-lapis-320-1ed1aee091cd16a9.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 14868,
+        "sha256": "1ed1aee091cd16a97675a78d46e9484306c379b090891cdd5781301ab3e9c465"
+      },
+      {
+        "file": "cover-tacet-lapis-640-1f01abb3c76823f8.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 52520,
+        "sha256": "1f01abb3c76823f8cef4fef5f8837add669190d0d65f0667d869e6167263f5aa"
+      },
+      {
+        "file": "cover-tacet-lapis-960-1a5f6fb3a0dd4c5b.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 105282,
+        "sha256": "1a5f6fb3a0dd4c5b7a1737708f797b598f8389519b29fe36643e5b49310d8af3"
+      }
+    ]
+  },
+  "cover-wounded-crown-authority": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "1c1dd2441f74076c9eaed40549e014633fb90a0a5e0df2c83c1697c269fd7c90",
+    "sourceBytes": 3000800,
+    "sourceWidth": 1254,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-wounded-crown-authority-96-f3ae6d033a8522d0.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 3942,
+        "sha256": "f3ae6d033a8522d0716998f0c19acd7e43fdf243e374e0ce88b11f3a6faaed2f"
+      },
+      {
+        "file": "cover-wounded-crown-authority-320-6dd2fd1c8d8d51b0.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 37822,
+        "sha256": "6dd2fd1c8d8d51b0c803fcd1f5fbd2795597ee7d04a0c8f81d7ffecbac75e011"
+      },
+      {
+        "file": "cover-wounded-crown-authority-640-766e2e94781314bd.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 141726,
+        "sha256": "766e2e94781314bd22ac6bd2f9182a5d26940fc926fe59c02e1013b7a1fbd639"
+      },
+      {
+        "file": "cover-wounded-crown-authority-960-dfd2577831f883ad.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 290580,
+        "sha256": "dfd2577831f883ad772709077c546a41e92ee2894cbed1a5f0922b70cdb17d84"
+      }
+    ]
+  },
+  "audio-waveform": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "bf88b017257c0c4d92cfdc95f0a7f438ce572bb4536f62fb9728424c5aa71f10",
+    "sourceBytes": 404,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-waveform-32-3158c07550699977.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 404,
+        "sha256": "3158c07550699977bb579b70854e6cdd6d86ad83efbe91cee4e09dc7281114f5"
+      }
+    ]
+  },
+  "audio-play": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "c00d8b1e051667b0b2fbee4eff9f543b49fca2f3b9e05c7c9e12eb62f2abadbe",
+    "sourceBytes": 317,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-play-32-f23b7b25cea8c6da.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 317,
+        "sha256": "f23b7b25cea8c6da8122035b1e30a237095f1f71486b46dbb7dfb07ac1a96dc4"
+      }
+    ]
+  },
+  "audio-pause": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "4bc64bd9a97e2cb3076a17e38defaebc951f140fa1eb3d3bdef72eb8bbe71c37",
+    "sourceBytes": 344,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-pause-32-fa76932e8a4d831f.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 344,
+        "sha256": "fa76932e8a4d831f0ed4259a4295860844e6e8c16c3eab8d89ee3635d21e4c62"
+      }
+    ]
+  },
+  "audio-previous": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "b011ff04fb6ed582113fe0c32bc2c617e36b5d7e81b8b56a4502fd6116608398",
+    "sourceBytes": 315,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-previous-32-35bd1ebc6f1b8f2a.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 315,
+        "sha256": "35bd1ebc6f1b8f2ab745d9038b90b462bef02c9a2a54d24ba11a1b7c34b116e5"
+      }
+    ]
+  },
+  "audio-next": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "2297a8875b27851d15ba3b7275cf1cde66906efce2859a1be383427cf05a7a3c",
+    "sourceBytes": 299,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-next-32-cbd4e9a5ecf12b64.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 299,
+        "sha256": "cbd4e9a5ecf12b64cad611be5a563634de4a51112d1e1058465b64bccc82296d"
+      }
+    ]
+  },
+  "audio-speaker-low": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "4896e22a2fb56a28d7488cba47c6431eb66c367188b43b13b7dccc66e6aedbb6",
+    "sourceBytes": 436,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-speaker-low-32-c5c9d15e7a956b13.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 436,
+        "sha256": "c5c9d15e7a956b13624cbd7be2b85bf13fa2f9ab1eb778307032a77271b2dd62"
+      }
+    ]
+  },
+  "audio-speaker-mute": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "562d85d34b15d6c20871e36b9f6f20bf6afe6129ce15cb254ffeb68a39a26a27",
+    "sourceBytes": 545,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-speaker-mute-32-ad15a77f1854a13c.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 545,
+        "sha256": "ad15a77f1854a13c438e9ec271d64ef54f5ffbe626f11cdabb7b6cc84fe70b13"
+      }
+    ]
+  },
+  "audio-waveform-slash": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "f3179941dae1a0951ebc3530c1a1e1ac1f3595187ee575e27d69409192e9c141",
+    "sourceBytes": 565,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-waveform-slash-32-613ddb9a3305e29e.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 565,
+        "sha256": "613ddb9a3305e29ed3424703a3d45d88eb988c43a0bd5b6bb2ed70e21536d35f"
+      }
+    ]
+  },
+  "audio-speaker-high": {
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approval": "3fdc020fb0c450f5960acb0dfae5df73994f28309fbd44924778a923f84446d2",
+    "sourceBytes": 538,
+    "sourceWidth": 32,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "audio-speaker-high-32-694486ad8d388d34.svg",
+        "width": 32,
+        "height": 32,
+        "bytes": 538,
+        "sha256": "694486ad8d388d34432ce701ba79111c8f36ea9ef226fe06ca74ba7eec7d4053"
+      }
+    ]
   }
 }

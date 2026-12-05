@@ -40,7 +40,7 @@ test('the English dossier opens in both interfaces and restores examination unde
   await page.goto(url + '/abilities');
   const hero = page.locator('.character-exhibit .scene-art');
   await hero.evaluate((el: HTMLImageElement) => el.decode());
-  const image = await hero.elementHandle();
+
   const original = await hero.boundingBox();
   const entry = page.getByRole('link',{name:'Complete Dossier', exact:true});
   const close = page.getByRole('link',{name:/^(Close Dossier|Fechar Dossiê)$/});
@@ -82,7 +82,11 @@ test('the English dossier opens in both interfaces and restores examination unde
   await expect(page.getByRole('tab',{name:'Abilities'})).toHaveAttribute('aria-selected','true');
   await page.goForward();
   await expect(reader.getByRole('heading',{name:'Record 12',exact:true})).toBeFocused();
-  await page.getByRole('link',{name:'Português (BR)'}).click();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await page.goto('/exhibit/?lang=pt-br#/characters/' + id + '/abilities');
+  const image = await hero.elementHandle();
+  await page.getByRole('link', { name: 'Dossiê completo', exact: true }).click();
+  await rail.getByRole('link', { name: 'Record 12', exact: true }).click();
   await expect(reader.getByRole('heading',{name:'Study edition'})).toBeVisible();
   await expect(reader.locator('article')).toHaveAttribute('lang','en');
   await expect(page.getByRole('navigation',{name:'Sumário'})).toBeVisible();
@@ -153,7 +157,8 @@ test('the English dossier opens in both interfaces and restores examination unde
   await page.goto('/exhibit/?lang=en#/characters/hisui-kirasagi/dossier');
   await expect(page.locator('.dossier-surface:not([inert]) .dossier-mast h1')).toHaveText('Hisui Kirasagi');
   await expect(reader.getByRole('heading')).toHaveText(['Study edition']);
-  await page.getByRole('link',{name:'Português (BR)'}).click();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  { const localized = new URL(page.url()); localized.searchParams.set('lang', 'pt-br'); await page.goto(localized.href); }
   await expect(page).toHaveURL(/lang=pt-br#\/characters\/hisui-kirasagi\/dossier$/);
   await expect(surface.locator('.dossier-mast')).toContainText('Texto em inglês');
   await expect(reader.locator('article')).toHaveAttribute('lang','en');

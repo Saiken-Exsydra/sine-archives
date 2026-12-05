@@ -1,17 +1,16 @@
 # SiNE Archives
 
-This checkout builds the React edition of SiNE Archives. Website development takes place on `experiment/react-systems`. Releases from `main` require explicit approval.
+[SiNE Archives](https://www.sinearchives.org/) is a bilingual website for the characters, history, and systems of the SiNE setting. Develop on `experiment/react-systems`. Releases from `main` require explicit approval.
 
 ## Direction
 
-The [Imperial Obsidian design philosophy](DESIGN_PHILOSOPHY.md) governs visual and interaction decisions for the React reconstruction. The [Pearl Spectrum guide](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice) records the four implemented surfaces and how to apply their principles in future interface work. The Grand Index Systems exhibition is part of Phase IV. Phase V was cancelled. The dedicated Redactory experience begins with the Apocachynthion Threshold.
+The [Imperial Obsidian design philosophy](DESIGN_PHILOSOPHY.md) governs visual and interaction decisions for the website. The [Pearl Spectrum guide](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice) records the four implemented surfaces and how to apply their principles in future interface work. The Grand Index Systems exhibition is part of Phase IV. Phase V was cancelled. The dedicated Redactory experience begins with the Apocachynthion Threshold.
 
-
-## Current React experience
+## Explore SiNE Archives
 
 The [Infinite Index roadmap and checkpoint record](INFINITE_INDEX.md) tracks the Nacre entrance at `#/systems`, its performance results and the Apocachynthion page handoff.
 
-This branch began as the **React Systems experiment**. Its present experience lets visitors explore Redactory, Divination, and Bloom in English or Brazilian Portuguese. Select Redactory in [Systems](http://localhost:5174/#/systems) to review the passage into [the Apocachynthion Threshold](http://localhost:5174/#/systems/redactory). The Dive begins below it, with Instruments to the left and the Library to the right. The existing [Anchor record](http://localhost:5174/#/systems/redactory/anchor) retains its direct URL.
+Explore Redactory, Divination, and Bloom in English or Brazilian Portuguese. Select Redactory in [Systems](http://localhost:5174/#/systems) to review the passage into [the Apocachynthion Threshold](http://localhost:5174/#/systems/redactory). The Dive begins below it, with Instruments to the left and the Library to the right. The existing [Anchor record](http://localhost:5174/#/systems/redactory/anchor) retains its direct URL.
 
 Visitors enter through Obsidian Awakening. A single ripple crosses the obsidian from the central emblem, followed by the wordmark, navigation and Index link. The Grand Index opens below the entrance with Characters at its center, Systems to the left and History to the right.
 
@@ -23,7 +22,7 @@ The private Dy’Aspora Archive contains the canonical dossiers and governing so
 
 ## Run locally
 
-On Windows, **Start-React-Systems.cmd** starts the local server. It installs dependencies on first use. If this checkout is already running, the launcher shows the server address and waits for a keypress. Open that address in your browser. The launcher reports a port conflict if another application owns port 5174.
+On Windows, **Start-SiNE-Archives.cmd** starts the local server. It installs dependencies on first use. If this checkout is already running, the launcher shows the server address and waits for a keypress. Open that address in your browser. The launcher reports a port conflict if another application owns port 5174.
 
 Use `http://localhost:5174` for all local review. Interface, motion and checked-in publication edits update through Vite. [Staged character editions](CHARACTER_PUBLICATION.md#validation-and-preview) open under `/__review/` on the same server. Reload that tab after staging a revision.
 
@@ -40,25 +39,20 @@ Edit components, navigation, and styles in `src/`. The six System Markdown recor
 
 Run `npm run test:install` to install Playwright’s bundled Chromium. With the local server running, `npm run test:live` verifies the connection and captures desktop and phone screenshots under `test-results/live-browser/`. Open those image files to inspect the rendered result. For regressions, run `npm run build` and then `npm test`. The regression suite loads the build directly into headless Chromium without opening a listening port. [Browser testing policy](AGENTS.md#non-intrusive-browser-testing)
 
-## Local workspace
+## Repository
 
-The [SiNE Asset Pipeline](ASSET_PIPELINE.md) manages approved responsive imagery. Its [React delivery guide](ASSET_PIPELINE.md#react-delivery) covers ordinary illustrations, responsive slots, Motion environments, and preparing artwork for an imminent selection. A fresh clone includes the public derivatives needed to run and build the site.
+The [SiNE Asset Pipeline](ASSET_PIPELINE.md) manages approved responsive imagery. Its [image delivery guide](ASSET_PIPELINE.md#image-delivery) covers ordinary illustrations, responsive slots, Motion environments, and preparing artwork for an imminent selection. A fresh clone includes the public derivatives needed to run and build the site.
 
-The two sibling folders are separate clones of `Saiken-Exsydra/sine-archives`. Open **React-Systems** to work on the successor.
+Open **React-Systems** to work on the website. GitHub’s `main` branch is the source for production releases.
 
-| Folder | Branch | Role |
-| --- | --- | --- |
-| `React-Systems/` | `experiment/react-systems` | Implement the React site in `src/` and validate its behavior in `tests/`. |
-| `../SiNE Archives REPO/` | [`archive/astro-main-2026-12-04`](https://github.com/Saiken-Exsydra/sine-archives/tree/archive/astro-main-2026-12-04) | Consult historical site material. |
-
-To read the archived Astro Systems page without switching either checkout, run this from the React folder.
+The [archived website snapshot](https://github.com/Saiken-Exsydra/sine-archives/tree/archive/astro-main-2026-12-04) is preserved for historical reference. Its local checkout is named **SiNE Archives REPO - Outdated**. To read the archived Systems page without switching branches, run this from the website checkout.
 
 ```powershell
 git fetch origin archive/astro-main-2026-12-04
 git show 4a91322ee39aa573be8ca8c6ac792fc35d717a77:src/pages/systems/index.astro
 ```
 
-The [Redactory asset inventory](Redactory%20Asset%20Production/Planning/Asset%20Inventory.md) and [production roadmap](Redactory%20Asset%20Production/Planning/SiNE_Redactory_Asset_Production_Roadmap.md) support the Experience Lab. The inventory links to local reference artwork in the sibling checkout. The React app keeps its own runtime illustrations in `src/art/`.
+The [Redactory asset inventory](Redactory%20Asset%20Production/Planning/Asset%20Inventory.md) and [production roadmap](Redactory%20Asset%20Production/Planning/SiNE_Redactory_Asset_Production_Roadmap.md) support the Experience Lab. The inventory links to reference artwork. The website keeps its runtime illustrations in `src/art/`.
 
 ## Archive index and visual identity
 
@@ -66,7 +60,7 @@ The root URL and `#/` open Obsidian Awakening. Move the pointer, touch the surfa
 
 `#archive-index` opens the exhibition directly. The ordered registry in `src/grand-index/domains.ts` pairs each independent showcase with its reading route. `#/systems` retains all three system records. `#/characters` expands the featured record in place and `#/history` opens two entries in the imperial chronology. The character summary follows the public Le’nore record. Classification and dates follow the [current dossier](https://drive.google.com/file/d/17Z3xRUi6Q8EOQuxfunQM7CXM2DTmXJDH/view) and [Timeline](https://drive.google.com/file/d/1BAVfjlo4wEWzo_htMq8sIX7kK9jwA92J/view).
 
-The [motion architecture](MOTION_ARCHITECTURE.md) documents the shared React motion system, the material renderer and the development replay URL. Keep the central seal, serif record titles, original illustrations and approved full-color marks when extending the index.
+The [motion architecture](MOTION_ARCHITECTURE.md) documents the shared motion system, the material renderer and the development replay URL. Keep the central seal, serif record titles, original illustrations and approved full-color marks when extending the index.
 
 | SVG paint inventory | Exact sRGB values |
 | --- | --- |
@@ -78,7 +72,7 @@ Primary type and character names use Pearl White. Pale Platinum supports labels 
 
 House Wonderwall’s structured specification, CSS palette and design brief reside under `Design Systems/House Wonderwall/`. They prescribe pearl dominance, restrained refraction and an Obsidian display field (`#101115`). The site borrows this field for legibility. The approved corporate SVGs retain their own optical gradients. The House’s interwoven quill and hidden W belong to Wonderwall material.
 
-The Characters exhibition discovers bilingual records in `src/content/characters/`. Each supplies its artwork, portrait, focal position and four reading sections. Le’nore is the featured record. Link to a record and section with a route such as `#/characters/hisui-kirasagi/abilities`.
+The Characters exhibition discovers bilingual records in `src/content/characters/`. Each supplies its artwork, portrait, focal position and four reading sections. The gallery opens with Le’nore and cycles through the public Registry. Link to a record and section with a route such as `#/characters/hisui-kirasagi/abilities`.
 
 The Complete Dossier opens in place from the link below the examination tabs. Both interfaces open the English edition, and the Portuguese reader labels the document “Texto em inglês”. Follow the generated contents or scroll the document. Close Dossier restores the section that opened it. To update an edition after an Archive change, use the [dossier refresh workflow](CHARACTER_PUBLICATION.md#refreshing-a-complete-dossier-from-the-archive).
 
@@ -95,3 +89,9 @@ Examination keeps one individual's hero and four reading sections in view. The b
 To exhibit an individual, start with [Adding a character](CHARACTER_PUBLICATION.md#adding-a-character). The agent prepares the bilingual record, provides one local review link and handles the Git steps when authorized. The grid follows the records' editorial order and wraps into two to six columns. Short rows center without stretching the cards. Each obsidian-glass card has a thin edge, a 2:3 portrait and an integrated caption that centers the full name in Pearl White at rest. The localized designation provides the link's accessible description when present. The full Pearl Spectrum catches the name and lower glass on hover, keyboard focus and pending selection, the current record carries a short pearlescent seam, and Ice Aqua outlines keyboard focus. Portraits use centered cover cropping. Set optional `portraitFocal` for an individual composition. The separate `focal` and `mobileFocal` values apply to the hero.
 
 Portraits mount on opening and use browser-managed lazy loading. The [64-record test](tests/registry-collection.spec.ts) exercises a finite collection at a nested static deployment base. All links stay in the DOM for keyboard navigation. Rendering cost therefore grows with the collection. Reassess with representative assets if the published catalogue grows substantially. See the [motion score](MOTION_ARCHITECTURE.md#characters-exhibition) for timing, history and image handoff.
+
+## Soundtracks
+
+Open [Soundtracks](http://localhost:5174/#/soundtracks) directly, or select the waveform in an archive header to browse over the current page. Hover the waveform or focus it with the keyboard for the compact player. Play starts the selected recording and repeats it while navigating. Escape, Close and browser Back return to the underlying page. A contextual link such as [Soundtracks over History](http://localhost:5174/?panel=soundtracks#/history) preserves its reading route.
+
+The catalog includes seven recordings with credits, track descriptions, and cover art. The opening selection is *Sistera No 1*. The player remembers track, volume and mute preferences, and restores the playhead after a reload in the same tab. The [soundtrack catalog](src/soundtracks/catalog.ts) pairs the MP3s with their registered publication covers.

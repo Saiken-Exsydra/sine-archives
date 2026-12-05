@@ -223,5 +223,126 @@
     "profile": "symbol",
     "approvedSha256": "3bc0d8b65149fa5e248f7dffbd2d66c6198771f5f82d48d03c39e3aa71fc6bea",
     "publishOriginalSvg": true
+  },
+  {
+    "id": "cover-glass-server-archive",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "e91ca6b0cfc1ee9e511f9d43efea2bb2a60a832e137b40d780adf7e2c1e8d549",
+    "soundtrackSource": "covers/cover-glass-server-archive.jpg"
+  },
+  {
+    "id": "cover-lenore-is-here",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "767cbf558c1851791eb1fbbaf2303d5c00b4cf857d7459b8e726faa1ae5f70b7",
+    "soundtrackSource": "covers/cover-lenore-is-here.png"
+  },
+  {
+    "id": "cover-lenore",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "2cf4753b1ce8b7a9f983cdaacd2a4ed66917d08f75ac9de5f94cadea82b86c46",
+    "soundtrackSource": "covers/cover-lenore.png"
+  },
+  {
+    "id": "cover-moonsick",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "c69f6b4017b3973a5c8fa4217c82ac48c73da044c5f7529b3a78f98ada1a3fa1",
+    "soundtrackSource": "covers/cover-moonsick.png"
+  },
+  {
+    "id": "cover-sistera-no-1",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "35665fa67bff79bb12804675c75b9facc1534763406cad9cce41f8d5a06db654",
+    "soundtrackSource": "covers/cover-sistera-no-1.png"
+  },
+  {
+    "id": "cover-tacet-lapis",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "dadc97df051260a917c687ac05a4ccbdb25e3c50f3237599a7d5e904938fcb46",
+    "soundtrackSource": "covers/cover-tacet-lapis.png"
+  },
+  {
+    "id": "cover-wounded-crown-authority",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "32481f0678070001c25e7b0a20350fc3176472b8703156d139e00359aa989583",
+    "soundtrackSource": "covers/cover-wounded-crown-authority.png"
+  },
+  {
+    "id": "audio-waveform",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "3158c07550699977bb579b70854e6cdd6d86ad83efbe91cee4e09dc7281114f5",
+    "soundtrackSource": "icons/audio-waveform.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-play",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "f23b7b25cea8c6da8122035b1e30a237095f1f71486b46dbb7dfb07ac1a96dc4",
+    "soundtrackSource": "icons/audio-play.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-pause",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "fa76932e8a4d831f0ed4259a4295860844e6e8c16c3eab8d89ee3635d21e4c62",
+    "soundtrackSource": "icons/audio-pause.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-previous",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "35bd1ebc6f1b8f2ab745d9038b90b462bef02c9a2a54d24ba11a1b7c34b116e5",
+    "soundtrackSource": "icons/audio-previous.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-next",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "cbd4e9a5ecf12b64cad611be5a563634de4a51112d1e1058465b64bccc82296d",
+    "soundtrackSource": "icons/audio-next.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-speaker-low",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "c5c9d15e7a956b13624cbd7be2b85bf13fa2f9ab1eb778307032a77271b2dd62",
+    "soundtrackSource": "icons/audio-speaker-low.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-speaker-mute",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "ad15a77f1854a13c438e9ec271d64ef54f5ffbe626f11cdabb7b6cc84fe70b13",
+    "soundtrackSource": "icons/audio-speaker-mute.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-waveform-slash",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "613ddb9a3305e29ed3424703a3d45d88eb988c43a0bd5b6bb2ed70e21536d35f",
+    "soundtrackSource": "icons/audio-waveform-slash.svg",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "audio-speaker-high",
+    "category": "soundtrack",
+    "profile": "symbol",
+    "approvedSha256": "694486ad8d388d34432ce701ba79111c8f36ea9ef226fe06ca74ba7eec7d4053",
+    "soundtrackSource": "icons/audio-speaker-high.svg",
+    "publishOriginalSvg": true
   }
 ]

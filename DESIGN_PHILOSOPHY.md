@@ -1,6 +1,6 @@
 # SiNE — Imperial Obsidian
 
-Imperial Obsidian governs the visual and interaction language of the SiNE Archives React reconstruction. Apply it to new work and to existing components as they come into scope. Individual implementation changes follow author-directed tasks.
+Imperial Obsidian governs the visual and interaction language of the SiNE Archives website. Apply it to new work and to existing components as they come into scope. Individual implementation changes follow author-directed tasks.
 
 ## Institutional character
 
@@ -11,11 +11,11 @@ The archive should feel like an exceptionally sophisticated institution in an ad
 | Role | Governing reference |
 | --- | --- |
 | SiNE corporate identity | The approved `SiNE-Principal-Logo.svg` and `SiNE-Circular-Emblem.svg` establish the corporate marks and their optical gradients. Use the approved runtime copies in `src/art/`. |
-| Imperial Obsidian interface | Use the dark architectural field and the optical materials described below. See the [React palette inventory and current digital roles](README.md#archive-index-and-visual-identity) for values and assignments already in use. |
+| Imperial Obsidian interface | Use the dark architectural field and the optical materials described below. See the [website palette inventory and digital roles](README.md#archive-index-and-visual-identity) for values and assignments already in use. |
 | Wonderwall Pearl Spectrum | Use approved tones and restrained iridescence for optical accents. The House specifications govern its palette, quill, and other House motifs. |
 | Subject and institution colors | Use the relevant identity specification where one exists. Keep contextual color cues local to their subject and preserve original artwork colors. |
 
-The logo masters and the [Design Systems index](<../SiNE Archives REPO/The Archive/Artworks/Design Systems/README.md>) are in the sibling checkout under `The Archive/Artworks/Design Systems/`. Consult the corporate masters and the Wonderwall [structured specification](<../SiNE Archives REPO/The Archive/Artworks/Design Systems/House Wonderwall/Wonderwall.json>), [CSS palette](<../SiNE Archives REPO/The Archive/Artworks/Design Systems/House Wonderwall/Wonderwall.css>), and [design brief](<../SiNE Archives REPO/The Archive/Artworks/Design Systems/House Wonderwall/Wonderwall.txt>) before adding or changing color tokens. Reuse an approved color when it meets the need. Pearl accents should support SiNE's identity and remain selective even where the two palettes share tones.
+Find the logo masters and Design Systems index under `Artworks/Design Systems/` in the configured private Archive. Consult the corporate masters and the structured specification, CSS palette, and design brief in `Artworks/Design Systems/House Wonderwall/` before adding or changing color tokens. Reuse an approved color when it meets the need. Pearl accents should support SiNE's identity and remain selective even where the two palettes share tones.
 
 Imperial Obsidian sets the material and lighting environment. The five approved Pearl Spectrum colors supply the digital palette. Pearl White anchors character names and reading values, Pale Platinum supports metadata, and Ice Aqua outlines visible keyboard focus. Soft Ivory also serves as the Redactory reading accent. [Shared digital tokens](src/styles.css)
 
@@ -96,10 +96,10 @@ On a phone, place the section choices within thumb reach above the Registry thre
 
 Choose techniques for visual fidelity, readability, accessibility, maintenance, browser compatibility, and performance. CSS custom properties and reusable React components can carry common treatments. Backdrop filters, procedural textures, pointer-responsive reflections, SVG displacement, and WebGL refraction or chromatic dispersion are available options. Keep ordinary components lightweight and use heavier optical effects only where they materially improve the experience. Provide readable fallbacks, keyboard access, touch support, and reduced-motion behavior. Clean up effects when their components unmount.
 
-Develop and refine Imperial Obsidian incrementally in the existing React reconstruction on `experiment/react-systems`. Keep component, material, and animation work within the scope of each author-directed task. Do not create a separate material lab, Experience Lab, experimental site, sandbox application, or branch for this design system.
+Develop and refine Imperial Obsidian in the website checkout on `experiment/react-systems`. Keep component, material, and animation work within the scope of each author-directed task. Do not create a separate material lab, Experience Lab, experimental site, sandbox application, or branch for this design system.
 
 ## Established requirements and open decisions
 
-**Established requirements** include square-cornered interface geometry, architectural and institutional elegance, an optical glass material language, respect for official palettes, restrained tactile feedback, accessibility, readability, performance, and incremental work in the React checkout.
+**Established requirements** include square-cornered interface geometry, architectural and institutional elegance, an optical glass material language, respect for official palettes, restrained tactile feedback, accessibility, readability, performance, and incremental work in the website checkout.
 
 **Open decisions** include material intensity, typefaces, optical treatments, accent distribution and timing for future components. Set these as individual experiences are developed.

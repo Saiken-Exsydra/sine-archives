@@ -256,7 +256,6 @@
   gap: 18px;
   text-align: center;
 }
-.academy-instruments .academy-inscription { margin: 0; font-weight: 400; }
 .academy-instruments .academy-title { font-size: clamp(2.45rem, 8vw, 6rem); line-height: 1; overflow-wrap: anywhere; }
 .academy-instruments .academy-subtitle {
   max-inline-size: 39ch;

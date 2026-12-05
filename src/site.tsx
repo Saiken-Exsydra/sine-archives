@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import { m } from 'motion/react';
+import { SoundtrackControl } from './soundtracks/SoundtrackControl';
 import logo from './art/SiNE-Principal-Logo.svg';
 import type { Locale } from './content';
 import { motionTokens, useMotionPreference } from './motion/system';
@@ -88,18 +89,25 @@ export function LanguageSelector({ compact = false }: { compact?: boolean } = {}
       : <m.span className="locale-selection" aria-hidden="true" initial={false} animate={selection}
           transition={{ duration: motionTokens.selection, ease: motionTokens.ease }} />)}
     {languages.map(language => <a key={language.locale} className="locale-option" href={localeUrl(language.locale).href}
-      aria-label={compact ? language.label : undefined} lang={language.lang} hrefLang={language.lang} aria-current={locale === language.locale ? 'true' : undefined}
-      onClick={event => selectLocale(event, language.locale)}>{compact ? language.lang.toUpperCase() : language.label}</a>)}
+      aria-label={language.label} lang={language.lang} hrefLang={language.lang} aria-current={locale === language.locale ? 'true' : undefined}
+      onClick={event => selectLocale(event, language.locale)}>
+      {!compact && <span className="locale-full">{language.label}</span>}
+      <span className={compact ? undefined : 'locale-short'}>{language.lang.toUpperCase()}</span>
+    </a>)}
   </div>;
 }
 
-export function HeaderContents({ controls }: { controls?: (languageSelector: ReactNode) => ReactNode }) {
-  const languageSelector = <LanguageSelector />;
+export function ArchiveUtilities({ language = false, compact = false }: { language?: boolean; compact?: boolean }) {
+  return <div className="sound-utilities"><SoundtrackControl/>{language && <LanguageSelector compact={compact}/>}</div>;
+}
+
+export function HeaderContents({ language = false, controls }: { language?: boolean; controls?: (utilities: ReactNode) => ReactNode }) {
+  const utilities = <ArchiveUtilities language={language} />;
   return <>
     <a className="wordmark" href="#/" aria-label="SiNE Archives">
       <img src={logo} width="772" height="346" alt="" />
     </a>
-    {controls ? controls(languageSelector) : languageSelector}
+    {controls ? controls(utilities) : utilities}
   </>;
 }
 export function Footer() {

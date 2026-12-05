@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react';
 import { m, useIsPresent } from 'motion/react';
+import { SoundtrackControl } from '../soundtracks/SoundtrackControl';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
@@ -19,7 +20,13 @@ function subscribe(callback: () => void) {
     window.removeEventListener(changed, callback);
   };
 }
-function registryOpen() { return history.state?.individualRegistry === location.href; }
+function registryOpen() {
+  const origin = history.state?.individualRegistry;
+  if (!origin) return false;
+  const url = new URL(location.href);
+  if (history.state?.soundtrackPane) url.searchParams.delete('panel');
+  return origin === url.href;
+}
 export function useRegistryOpen() { return useSyncExternalStore(subscribe, registryOpen); }
 export function openRegistry() {
   if (registryOpen()) return;
@@ -214,6 +221,7 @@ export function IndividualRegistry({ current, pending, position, onSelect, colle
           <button ref={close} type="button" className="registry-threshold pearl-interaction" onClick={dismissRegistry}>
             <span className="pearl-text">{pt ? 'Voltar ao registro' : 'Return to record'}</span><i aria-hidden="true"/>
           </button>
+          <SoundtrackControl/>
         </footer>
       </m.div>
     </m.div>

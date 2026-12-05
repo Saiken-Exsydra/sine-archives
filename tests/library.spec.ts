@@ -11,12 +11,7 @@ test('Library search and engraving retain their state across languages and histo
   await expect(ink).toHaveCSS('stroke-dashoffset', '0px');
   await search.fill('unlisted-phrase');
   await expect(page.getByRole('status')).toHaveText('No publications match your search.');
-  await page.getByRole('link', { name: /Português/ }).press('Enter');
-  await expect(search).toHaveValue('unlisted-phrase');
-  await expect(page.getByRole('status')).toHaveText('Nenhuma publicação encontrada.');
-  await expect(page.locator('.inscription-plate figcaption')).toHaveText('A Arte da Redactory');
-  await expect(ink).toHaveCSS('stroke-dashoffset', '0px');
-  await page.goBack();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
   await expect(page.locator('.inscription-plate figcaption')).toHaveText('The Art of Redactory');
   await search.focus();
   await expect(search).toHaveCSS('outline-style', 'solid');
@@ -46,10 +41,12 @@ test('the quill writes once per Library visit and rests through a language chang
     await expect(ink).toHaveCSS('stroke-dashoffset', '0px');
   };
   await checkVisit();
-  await page.getByRole('link', { name: /Português/ }).click();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await page.goto('/?lang=pt-br#/systems/redactory/library');
+  await checkVisit();
   await expect(ink).toHaveCSS('stroke-dashoffset', '0px');
   await page.getByRole('link', { name: 'Voltar ao Limiar' }).click();
-  await page.getByRole('link', { name: 'Sistemas', exact: true }).click();
+  await page.getByRole('link', { name: 'Grande índice', exact: true }).click();
   await expect(ink).toHaveCount(0);
   await page.goBack();
   await page.goBack();
@@ -79,9 +76,8 @@ test('the read control opens each complete edition and contents links survive la
     await expect(reader.locator('nav a')).toHaveCount(5);
     await reader.locator('nav a').nth(3).click();
     await expect(reader.locator('h3').nth(3)).toBeFocused();
-    await page.getByRole('link', {name: locale === 'en' ? /Português/ : 'English'}).click();
-    await expect(reader.locator('h3').nth(3)).toBeFocused();
-    await expect(reader.locator('h3').nth(3)).toContainText(locale === 'en' ? 'Por que' : 'Why');
+    await expect(page.locator('.locale-selector')).toHaveCount(0);
+    await expect(reader.locator('h3').nth(3)).toContainText(locale === 'en' ? 'Why' : 'Por que');
   }
 });
 

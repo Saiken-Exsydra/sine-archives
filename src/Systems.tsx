@@ -25,7 +25,7 @@ export default function Systems({ fromHome }: { fromHome: boolean }) {
     anchorHint: pt ? 'A rota conceitual mais estável de um Redactor.' : 'A Redactor’s most stable conceptual route.',
     anchorTitle: pt ? 'Um ponto de referência.' : 'A point of reference.',
     introduction: pt ? 'Visão geral' : 'Overview',
-    unknown: pt ? 'Este caminho ainda não faz parte do arquivo.' : 'This path is not part of the archive yet.',
+    unknown: pt ? 'Página não encontrada.' : 'Page not found.',
   };
   const reduced = useMotionPreference();
   const root = useRef<HTMLDivElement>(null);

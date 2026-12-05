@@ -101,7 +101,8 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
   await expect(page.locator('.character-caption h3')).toHaveText('Study 2');
   release();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Português (BR)' }).click();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  { const localized = new URL(page.url()); localized.searchParams.set('lang', 'pt-br'); await page.goto(localized.href); }
   await expect(page.locator('.character-rank')).toHaveText('Exemplo');
   await expect(page).toHaveURL(/\/exhibit\/\?lang=pt-br#\/characters\/fixture-2$/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(2400);

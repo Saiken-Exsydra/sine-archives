@@ -22,7 +22,7 @@ Keep diagrams lightweight and stop scroll or visibility effects on unmount. Revi
 
 ## Embedding a figure in a Library entry
 
-Register the finished React figure by a stable `diagram:` destination in [the Library diagram register](src/apocachynthion/library/diagrams.ts). The component reads the site locale and supplies its own labels and accessible description. Register figures that work independently of any particular lesson, with self-contained controls when needed.
+Register the finished figure by a stable `diagram:` destination in [the Library diagram register](src/apocachynthion/library/diagrams.ts). The component reads the site locale and supplies its own labels and accessible description. Register figures that work independently of any particular lesson, with self-contained controls when needed.
 
 On its own line in an approved manuscript, add a Markdown image with an edition-appropriate description and the registered destination.
 

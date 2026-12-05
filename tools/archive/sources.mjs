@@ -23,6 +23,10 @@ export function artworkRoot(env = process.env) {
   return env.SINE_ARTWORKS || (env.SINE_ARCHIVE_ROOT && path.join(env.SINE_ARCHIVE_ROOT, 'Artworks'));
 }
 
+export function soundtrackSourcesRoot(env = process.env) {
+  return env.SINE_SOUNDTRACK_SOURCES || path.resolve('.soundtrack-sources');
+}
+
 export function inside(root, target) {
   const relative = path.relative(root, target);
   return relative && relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative);

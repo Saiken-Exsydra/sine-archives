@@ -21,16 +21,22 @@ test('Systems opens the Threshold and the established Anchor URL still resolves'
   expect(errors).toEqual([]);
 });
 
-test('all three public systems can be selected without leaving the React app', async ({ page }) => {
+test('all three public systems can be selected without leaving the website', async ({ page }) => {
   await page.goto('/#/systems');
   for (const name of ['Divination', 'Bloom', 'Redactory']) {
     await page.locator('.door, .system-portal').filter({ hasText: name }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
     if (name === 'Redactory') await expect(page.locator('.academy-identity')).toBeVisible();
-    else await expect(page.locator('.reading-pane .body-copy')).not.toBeEmpty();
+    else {
+      await expect(page.getByRole('heading', { name })).toBeFocused();
+      await page.getByRole('link', { name: 'Read the record' }).click();
+      await expect(page).toHaveURL(`/#/systems/${name.toLowerCase()}`);
+      await page.goBack();
+      await page.getByRole('link', { name: 'Return to the Infinite Index' }).click();
+      await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
+    }
   }
   await page.goto('/#/systems/bloom/anchor');
-  await expect(page.getByText('This path is not part of the archive yet.')).toBeVisible();
+  await expect(page.getByText('Page not found.')).toBeVisible();
   await page.getByRole('link', { name: '← All systems', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Infinite Index');
 });
@@ -40,19 +46,11 @@ test('Portuguese content and locale switching preserve the selected path', async
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-br');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Um ponto de referência.');
   await expect(page.locator('.reading-pane .lead')).toContainText('Todo Redactor tem');
-  const english = page.getByRole('link', { name: /^English$/i });
-  const portuguese = page.getByRole('link', { name: /^Português \(BR\)$/i });
-  await expect(portuguese).toHaveAttribute('aria-current', 'true');
-  await portuguese.focus();
-  await page.keyboard.press('Shift+Tab');
-  await expect(english).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/lang=en#\/systems\/redactory\/anchor$/);
-  await expect(english).toBeFocused();
-  await expect(english).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await page.goto('/?lang=en#/systems/redactory/anchor');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('A point of reference.');
   await page.goBack();
-  await expect(portuguese).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Um ponto de referência.');
 });
 
@@ -151,8 +149,9 @@ test('archive index supports both locales, keyboard entry and direct record link
       await page.getByRole('link', { name, exact: true }).click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
       if (name === 'Redactory') {
-        await page.getByRole('link', { name: locale === 'en' ? 'Systems' : 'Sistemas', exact: true }).click();
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'en' ? 'The Infinite Index' : 'O Índice Infinito');
+        await page.getByRole('link', { name: locale === 'en' ? 'Grand Index' : 'Grande índice', exact: true }).click();
+        await expect(page.locator('#archive-index')).toBeFocused();
+        continue;
       }
       await page.getByRole('link', { name: 'SiNE Archives', exact: true }).click();
       await expect(home).toBeFocused();
@@ -167,15 +166,13 @@ test('archive index supports both locales, keyboard entry and direct record link
   }
 });
 
-test('the resting Index keeps its route and paused motion when switching language', async ({ page }) => {
+test('the resting Index keeps its route and paused motion when toggling motion', async ({ page }) => {
   await page.goto('/?lang=en#/systems');
   const room = page.locator('.nacre');
   await expect(room).toHaveAttribute('data-playing', 'true');
   await page.getByRole('button', { name: /Pause motion/ }).click();
-  await page.getByRole('link', { name: /Português \(BR\)/i }).click();
-  await expect(page).toHaveURL(/lang=pt-br#\/systems$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('O Índice Infinito');
-  await page.getByRole('button', { name: /Retomar movimento/ }).click();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await page.getByRole('button', { name: /Resume motion/ }).click();
   await expect(room).toHaveAttribute('data-playing', 'true');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(room).toHaveAttribute('data-ambient', 'still');
@@ -195,7 +192,7 @@ test('the Archive brightens and briefly accelerates its ribbons before opening i
   await expect.poll(rates).toEqual([1, 1]);
   await link.click();
   await expect(page).toHaveURL(/#\/systems\/archive$/);
-  await expect(page.getByRole('heading', { name: 'Work in Progress' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'The Archive' })).toBeFocused();
   await page.goBack();
   await expect(link).toBeFocused();
   await page.getByRole('button', { name: /Pause motion/ }).click();
@@ -208,7 +205,7 @@ test('the Archive has a bilingual direct route and reduced-motion keyboard acces
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/?lang=pt-br#/systems/archive');
-  await expect(page.getByRole('heading', { name: 'Em desenvolvimento' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'O Archive' })).toBeFocused();
   await page.getByRole('link', { name: 'Voltar ao Índice Infinito' }).press('Enter');
   const link = page.getByRole('link', { name: 'O Archive', exact: true });
   await expect(link).toBeFocused();
@@ -216,10 +213,12 @@ test('the Archive has a bilingual direct route and reduced-motion keyboard acces
   await expect(art).toHaveCSS('filter', 'brightness(1.5)');
   await expect(art.locator('.nacre-outer')).toHaveCSS('animation-name', 'none');
   await link.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Em desenvolvimento' })).toBeFocused();
-  await page.getByRole('link', { name: 'English' }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'O Archive' })).toBeFocused();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await page.goto('/?lang=en#/systems/archive');
   await expect(page).toHaveURL(/lang=en#\/systems\/archive$/);
-  await expect(page.getByRole('heading', { name: 'Work in Progress' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Archive' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open the Grand Index' })).toHaveAttribute('href', '#archive-index');
 });
 
 test('the Academy crescent reveals on attention and releases while the book and pen stay visible', async ({ page }) => {

@@ -57,6 +57,11 @@ h1:focus { outline: none; }
   background-color: var(--control-surface);
 }
 .locale-selector { position: relative; display: inline-flex; }
+.locale-short { display: none; }
+@media (max-width: 440px) {
+  :is(.academy-utilities,.examination-tools) .locale-full { display: none; }
+  :is(.academy-utilities,.examination-tools) .locale-short { display: inline; }
+}
 .locale-selection {
   position: absolute;
   inset-block: 0;

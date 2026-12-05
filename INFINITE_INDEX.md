@@ -1,10 +1,10 @@
 # The Infinite Index
 
-**Current checkpoint.** The author approved Phase X on 2026-12-01 for the revised scope. The normal Grand Index Systems room and the direct Systems entrance both use the approved Infinite Index. The next development task is the Apocachynthion / Redactory page.
+The Grand Index Systems room and the direct Systems entrance both use the Infinite Index. The author approved this scope on 2026-12-01.
 
-## Final acceptance and next page
+## Final acceptance and Academy entrance
 
-The Academy master emblem is the Redactory access point in the Grand Index. Its activation opens the current Redactory record directly. Scope for the next development phase is the Apocachynthion / Redactory page, with an academic visual character, silver details and charcoal-black surfaces. The author is still developing the page concept. A dedicated entry animation is deferred. Divination and Bloom retain their current illustrations and links until the author supplies their SVG masters.
+The Academy emblem opens the Apocachynthion Threshold from the Grand Index. The Academy uses a charcoal field with silver details. The Divination and Bloom illustrations open their named entries and link to their records.
 
 ### Performance review
 
@@ -19,23 +19,23 @@ A separate forty-round-trip desktop run kept 720 live DOM elements. Collected JS
 
 ## Working environment
 
-**Creative direction clarified by the author.** The Infinite Index is an original work for React. Use the author's brief, governing Archive sources and the four React Pearl Spectrum precedents for composition and interaction. The Astro checkout supplies historical context for the technical audit only. Its panels, layouts, assets and animation sequences are outside the design brief.
+Use the author's brief, governing Archive sources and the four Pearl Spectrum precedents for composition and interaction. The technical audit below records the historical renderer for comparison.
 
-Build in the React checkout on `experiment/react-systems` (audit revision `9acbd5f`). The existing Vite preview at `http://localhost:5174/?lang=en#/systems` identifies this checkout. Change the query to `lang=pt-br` for Portuguese. Use this server for isolated visual studies after approval. Reserve `/__review/` for staged character editions. The production reference is the Astro site on `main`. The README's Git command retrieved the committed Systems page from local main at `a6746af` while the sibling worktree was on another branch. That page includes localized system panels, examination links and addendums. Remote deployment parity was not tested.
+Develop in the website checkout on `experiment/react-systems`. Review Systems at `http://localhost:5174/?lang=en#/systems`. Use `lang=pt-br` for Portuguese and reserve `/__review/` for staged character editions. The production source is on `main`.
 
 Use the installed Node 22 environment, Vite, TypeScript, React 19, Motion and bundled headless Chromium. Test the local connection with `npm run test:live`. Run `npm run build` then `npm test` for the production bundle. Playwright intercepts requests to read the built files without a second server. Commits here require the branch prefix `[CF-Pages-Skip]`. Publication and canonical authoring are separate decisions.
 
-## What the replacement must preserve
+## Navigation and reading records
 
-The Grand Index exhibition in `src/grand-index/SystemsShowcase.tsx` already offers a Systems entrance and three direct record links. The lazy-loaded `src/Systems.tsx` owns several views. Only its index at `#/systems` is the intended replacement surface. The current desktop index pairs a display headline with three tall illustrated links. On the phone the three narrow links stay side by side below the headline. All three names are visible at rest in both captures.
+The Grand Index exhibition in `src/grand-index/SystemsShowcase.tsx` offers the Systems entrance and three destinations. `src/infinite-index/atlas.tsx` presents the Infinite Index. The lazy-loaded `src/Systems.tsx` presents the Divination, Bloom, and Anchor reading records.
 
-Preserve `#/systems/redactory`, `#/systems/divination`, `#/systems/bloom`, and `#/systems/redactory/anchor`, including direct visits, Back, breadcrumb returns, the unavailable-path message and focus on arrival. `src/navigation.ts` parses these routes. `src/content.ts` reads six checked-in Markdown editions, including the Anchor extract. `src/site.tsx` owns shared locale and header controls. The Grand Index exhibition, landing, character reader and existing Astro implementation are outside the redesign.
+Preserve `#/systems/redactory`, `#/systems/divination`, `#/systems/bloom`, and `#/systems/redactory/anchor`, including direct visits, Back, breadcrumb returns, the unavailable-path message and focus on arrival. `src/navigation.ts` parses these routes. `src/content.ts` reads six checked-in Markdown editions, including the Anchor extract. `src/site.tsx` owns shared locale and header controls.
 
-The current index and readers share persistent illustrated links, and GSAP Flip measures those elements across layout changes. When separating the index in Phase IV, keep the reader's route and focus behavior independent of the sculpture mounting or settling. Existing Systems tests assert portal-specific layout as well as navigation. Update the layout assertions for the new index while preserving the behavioral coverage and reader checks.
+The reading pages keep their illustrated links across layout changes. GSAP Flip measures those elements. Keep reading routes and focus behavior independent of the Index artwork.
 
 ## Sources and public interpretation
 
-The configured private Archive is the sibling checkout's **The Archive** directory. Reviewed the active Archive Codex under **Codices / Cosmology & Foundational Systems**. Under **Codices / Magic & Applied Systems**, consulted the Magic-System Architecture Map, Interface Doctrine, Redactory, Divination, Bloom, Resonance and Shores codices. Also consulted the Apocachynthion Codex under **Codices / Institutions & Organizations** and the root Canon Authoring Standard. The architecture map resolves which codex governs a mechanism. Institutional descriptions have their own knowledge boundaries. Resonance and Shores inform the interpretation privately.
+Use the configured private Archive for governing material. Reviewed the active Archive Codex under **Codices / Cosmology & Foundational Systems**. Under **Codices / Magic & Applied Systems**, consulted the Magic-System Architecture Map, Interface Doctrine, Redactory, Divination, Bloom, Resonance and Shores codices. Also consulted the Apocachynthion Codex under **Codices / Institutions & Organizations** and the root Canon Authoring Standard. The architecture map resolves which codex governs a mechanism. Institutional descriptions have their own knowledge boundaries. Resonance and Shores inform the interpretation privately.
 
 | Governing idea | Proposed visual interpretation, pending artistic approval |
 | --- | --- |
@@ -56,13 +56,13 @@ React should own route, locale and the currently attended destination. Keep fram
 
 ### What earlier renderers teach us
 
-* The React landing draws a single WebGL crest for 3.5 seconds, with a CSS fallback, a 1.25 pixel-density limit and an approximately 786,432-pixel budget. Its visibility, fallback and cleanup patterns transfer. Its short-lived workload gives little evidence about sustained idle cost.
-* The sibling Astro `components/systems/ArchiveSphere.astro` already caps drawing at 30 Hz and pixel density at 1.2, and observes visibility. Each draw still constructs radial gradients, searches candidate particle pairs and draws many additive strokes. Those are credible costs for a denser successor. No historical trace established which caused the reported slowdown.
+* The landing draws a single WebGL crest for 3.5 seconds, with a CSS fallback, a 1.25 pixel-density limit and an approximately 786,432-pixel budget. Its visibility, fallback and cleanup patterns transfer. Its short-lived workload gives little evidence about sustained idle cost.
+* The archived `src/components/systems/ArchiveSphere.astro` already caps drawing at 30 Hz and pixel density at 1.2, and observes visibility. Each draw still constructs radial gradients, searches candidate particle pairs and draws many additive strokes. Those are credible costs for a denser renderer. No historical trace established which caused the reported slowdown.
 * The sibling `scripts/observatory/archive-field.ts` seeds 90–210 points, prepares neighbor links on resize, limits density and suspends hidden work. Its resize path computes and sorts distances for each point. Reuse the principle of stable connectivity and bound resize work. The separate ink-flow canvas is another reason to count all active loops on a route.
 
 ## Measuring subsequent phases
 
-Phase I measurements from the existing React index on an AMD Ryzen 5 3600 workstation, Node 22.23.2 and bundled Chromium 148.0.7778.96. Values are medians of three runs. The long-gap count sums all three samples.
+Phase I measurements from the pre-Nacre index on an AMD Ryzen 5 3600 workstation, Node 22.23.2 and bundled Chromium 148.0.7778.96. Values are medians of three runs. The long-gap count sums all three samples.
 
 | Viewport | Local load (range) | 95th-percentile frame interval | Main-thread work per 3 s | Gaps over 33.4 ms |
 | --- | --- | --- | --- | --- |
@@ -122,13 +122,13 @@ The author identified the Pearl Fold as the nearest first study and supplied the
 | [Nacre](http://localhost:5174/studies/infinite-index/?study=nacre) | Two scales of folded filament enclose each other. The destinations sit at unequal heights around the sphere. Its folds are especially legible at phone size. |
 | [The Open Section](http://localhost:5174/studies/infinite-index/?study=section) | Interrupted layers reveal a second woven structure inside. This is the most architectural study and suggests a more literal interior. |
 
-The art in Redactory, Divination and Bloom belongs to the links. Pointer hover and keyboard focus expose still details of a selected route, the interference inside an overlap, and a pattern recurring along a Rootline. These details preview the artistic question for later animation phases. The public Systems route and the three destination readers continue to use the existing implementation.
+The art in Redactory, Divination and Bloom belongs to the links. Pointer hover and keyboard focus expose still details of a selected route, the interference inside an overlap, and a pattern recurring along a Rootline. These details preview the artistic question for later animation phases. The published Systems entrance uses Nacre, while the visual studies remain available for comparison.
 
 The new studies share `atlas.tsx`, `atlas-art.tsx` and `atlas.css` under `studies/infinite-index/`, selected through the existing study entry. Six directly reviewed captures, three paired comparisons and a detail of all three attention states are under `test-results/infinite-index/phase-ii-refinement/`. Desktop is 1440 × 900 and phone is emulated at 390 × 844. All six reported zero horizontal overflow and zero continuously running animations at rest. The SVG element counts were 685, 813 and 770 respectively, including lettering fragments, pathways and the three attention studies. These counts describe still compositions. Animated cost and actual phone hardware remain open. The selection decision rests with the author.
 
 ### Phase II review
 
-The studies run on the existing local server. Open each link at desktop or phone width. Switch language in the masthead. The system names lead to the existing React records and browser Back returns to the study. The ordinary Systems entrance continues to serve the approved public records.
+The studies run on the existing local server. Open each link at desktop or phone width. Switch language in the masthead. The system names lead to the public system records and browser Back returns to the study. The ordinary Systems entrance continues to serve the approved public records.
 
 | Study | Composition and tradeoff |
 | --- | --- |
@@ -140,12 +140,12 @@ Only the development entry and procedural study files under `studies/infinite-in
 
 Desktop and phone comparisons are saved under `test-results/infinite-index/phase-ii/` as `fold-pair.png`, `leaves-pair.png` and `tide-pair.png`, beside their original 1440 × 900 and 390 × 844 captures. Final visual review softened the Tide's cut ends and gave the Folios distinct lifted corners and gaps between gatherings. Checked both languages, keyboard activation and Back across 320, 390, 768 and 1440 pixel widths. Phone results use bundled Chromium emulation. Next decision belongs to the creative director.
 
-The local preview check, isolated study type check and React production build passed. All 53 existing browser regressions passed.
+The local preview check, isolated study type check and production build passed. All 53 existing browser regressions passed.
 
 | Phase | Deliverable for the creative director | Status |
 | --- | --- | --- |
 | I · Workspace and audit | Current route, source boundaries, reproducible baseline and proposed technique | Approved by author |
-| II · Composition | Two rounds of original React studies with desktop and phone captures | Approved by author. Nacre selected |
+| II · Composition | Two rounds of original interface studies with desktop and phone captures | Approved by author. Nacre selected |
 | III · Procedural core | Nacre sphere, manuscript current, matched still, recordings and performance comparison | Approved by author |
 | IV · Resting Index | Integrate bilingual, responsive, accessible destinations at the existing route | Approved by author |
 | V · Redactory | Apocachynthion emblem and crescent reveal | Retained for the Academy handoff |

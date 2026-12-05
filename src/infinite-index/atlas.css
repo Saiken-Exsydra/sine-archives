@@ -88,28 +88,33 @@
   .atlas[data-embedded] .system-name {font-size:24px;}
 }
 
-.atlas.archive-placeholder {
+.atlas.archive-entry-page {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
 }
-.archive-placeholder-main {
+.archive-entry-main {
   flex: 1;
   display: grid;
   place-items: center;
   padding: 48px 20px 80px;
   text-align: center;
 }
-.atlas.archive-placeholder h1 {
+.atlas.archive-entry-page h1 {
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   text-wrap: balance;
 }
-.archive-placeholder-back {
+.archive-entry-links {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-block-start: 20px;
+}
+.archive-entry-link {
   display: inline-flex;
   align-items: center;
   gap: .65em;
   min-height: 44px;
-  margin-block-start: 20px;
   border-block-start: 1px solid var(--border);
   color: var(--sine-platinum);
   font: 1rem/1.25 Georgia, serif;

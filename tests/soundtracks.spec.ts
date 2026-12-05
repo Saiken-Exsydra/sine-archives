@@ -1,0 +1,87 @@
+import { test, expect } from './browser';
+
+test('the waveform, quick player and catalog control one recording across archive routes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=en#/history');
+  const audio = page.locator('audio');
+  await expect(audio).not.toHaveAttribute('src', /./);
+  const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
+  await opener.hover();
+  const quick = page.getByRole('region', { name: 'Quick player' });
+  await quick.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(() => audio.evaluate(el => el.currentTime)).toBeGreaterThan(0);
+  await quick.getByRole('button', { name: 'Open catalog' }).click();
+  const pane = page.getByRole('dialog', { name: 'Soundtracks' });
+  await expect(pane.locator('.sound-row')).toHaveCount(7);
+  await expect(pane.getByRole('button', { name: 'Pause Sistera No 1' })).toHaveAttribute('aria-current', 'true');
+  await pane.getByRole('button', { name: 'Play Moonsick' }).click();
+  await expect.poll(() => audio.evaluate(el => !el.paused && el.currentTime > 0)).toBe(true);
+  await pane.getByRole('slider', { name: 'Seek position' }).fill('40');
+  await pane.getByRole('slider', { name: 'Volume' }).fill('43');
+  await pane.getByRole('button', { name: 'Mute', exact: true }).click();
+  await expect.poll(() => audio.evaluate(el => [el.volume, el.muted])).toEqual([.43, true]);
+  await page.keyboard.press('Escape');
+  await expect(pane).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  await expect(page).toHaveURL(/\?lang=en#\/history$/);
+  await page.goForward();
+  await expect(pane).toBeVisible();
+  await page.goBack();
+  await expect(pane).toHaveCount(0);
+  await page.getByRole('link', { name: 'SiNE Archives' }).click();
+  await expect.poll(() => audio.evaluate(el => el.dataset.recording === 'moonsick' && !el.paused && el.currentTime >= 40)).toBe(true);
+});
+
+test('a direct Portuguese soundtrack visit can recover from an unavailable recording and return home', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.route('**/music/tracks/tacet-lapis.mp3', route => route.abort());
+  await page.goto('/?lang=pt-br#/soundtracks');
+  const pane = page.getByRole('dialog', { name: 'Trilhas Sonoras' });
+  await expect(pane).toBeVisible();
+  await expect(pane).toBeInViewport();
+  expect(await pane.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+  await pane.getByRole('button', { name: 'Tocar Tacet Lapis' }).click();
+  await expect(pane.getByRole('status')).toHaveText('Áudio indisponível');
+  await pane.getByRole('button', { name: 'Próxima faixa' }).click();
+  await expect(pane.getByRole('status')).toHaveText('Em reprodução');
+  await expect(pane.getByRole('button', { name: 'Pausar Wounded Crown Authority' })).toHaveAttribute('aria-current', 'true');
+  await pane.getByRole('button', { name: 'Faixa anterior' }).click();
+  await expect(pane.getByRole('status')).toHaveText('Áudio indisponível');
+  await pane.getByRole('button', { name: 'Fechar trilhas sonoras' }).click();
+  await expect(pane).toHaveCount(0);
+  await expect(page).toHaveURL(/\?lang=pt-br#\/$/);
+});
+
+test('soundtracks can open over the registry without losing its scroll or the examination section', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/characters/lenore-engelmeyer/abilities');
+  await page.locator('.registry-trigger').click();
+  const registry = page.getByRole('dialog', { name: 'Registry of Individuals' });
+  await registry.locator('.registry-track').evaluate(el => { el.scrollTop = 300; });
+  const opener = registry.getByRole('button', { name: 'Soundtracks' });
+  await opener.click();
+  const pane = page.getByRole('dialog', { name: 'Soundtracks' });
+  await expect(pane).toBeVisible();
+  await pane.getByRole('button', { name: 'Close soundtracks' }).click();
+  await expect(pane).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  expect(await registry.locator('.registry-track').evaluate(el => el.scrollTop)).toBe(300);
+  await registry.getByRole('button', { name: 'Return to record' }).click();
+  await expect(registry).toHaveCount(0);
+  await expect(page).toHaveURL(/abilities$/);
+});
+
+test('leaving the waveform retracts the compact player and re-entry interrupts dismissal', async ({ page }) => {
+  await page.goto('/#/history');
+  const trigger = page.getByRole('button', { name: 'Soundtracks', exact: true });
+  const panel = page.locator('.sound-preview-inner');
+  await trigger.hover();
+  await expect(panel).toHaveCSS('opacity', '1');
+  await page.mouse.move(20, 400);
+  await expect.poll(() => panel.evaluate(el => Number(getComputedStyle(el).opacity)), { intervals: [16] }).toBeLessThan(1);
+  await trigger.hover();
+  await expect(panel).toHaveCSS('opacity', '1');
+  await page.mouse.move(20, 400);
+  await expect(panel).toHaveCount(0);
+});

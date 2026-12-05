@@ -19,7 +19,7 @@ test('the Systems emblem crosses into the Threshold and returns to its original 
   });
   await page.goto('/#/systems');
   const root = page.locator('html');
-  await expect(page.locator('[data-passage-ready]')).toHaveCount(1);
+  await expect(page.locator('.academy-family > [data-passage-ready]')).toHaveCount(1);
   await page.getByRole('button', { name: /Pause motion/ }).click();
   await page.getByRole('link', { name: 'Redactory', exact: true }).press('Enter');
   await expect(root).toHaveAttribute('data-test-passage', 'enter');
@@ -167,9 +167,8 @@ test('direct rooms support both languages, narrow screens and reduced motion', a
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
     }
   }
-  const english = page.getByRole('link', { name: 'English', exact: true });
-  await english.press('Enter');
-  await expect(english).toBeFocused();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await page.goto('/?lang=en#/systems/redactory/library');
   await expect(page).toHaveURL(/lang=en#\/systems\/redactory\/library$/);
   await expect(page.getByRole('heading', { name: 'The Library' })).toBeVisible();
   await page.goBack();
@@ -177,8 +176,36 @@ test('direct rooms support both languages, narrow screens and reduced motion', a
   await page.getByRole('link', { name: 'Voltar ao Limiar' }).press('Enter');
   await expect(page.getByRole('link', { name: 'Instrumentos de Redactory', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Biblioteca', exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Sistemas', exact: true }).press('Enter');
-  await expect(page.getByRole('heading', { name: 'O Índice Infinito' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Redactory', exact: true })).toBeFocused();
+  await page.getByRole('link', { name: 'Grande índice', exact: true }).press('Enter');
+  await expect(page).toHaveURL(/#archive-index$/);
+  await expect(page.locator('#archive-index')).toHaveAttribute('data-domain', 'systems');
   await expect(page.locator('html')).not.toHaveAttribute('data-academy-passage');
+});
+
+test('the embedded Infinite Index and the Grand Index return share reversed emblem endpoints', async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = update => {
+      const transition = start(update);
+      void transition.ready.then(() => {
+        const movement = document.getAnimations().find(animation =>
+          animation instanceof CSSAnimation && animation.animationName.includes('group-anim-academy-insignia'));
+        if (movement?.effect instanceof KeyframeEffect) {
+          const points = movement.effect.getKeyframes().map(frame => frame.transform);
+          document.documentElement.setAttribute('data-test-' + document.documentElement.dataset.academyPassage, JSON.stringify(points));
+        }
+      }).catch(() => {});
+      return transition;
+    };
+  });
+  await page.goto('/#archive-index');
+  await page.getByRole('button', { name: 'Show Systems' }).click();
+  await page.getByRole('link', { name: 'Redactory', exact: true }).click();
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-test-enter', /matrix/);
+  await expect(root).not.toHaveAttribute('data-academy-passage');
+  const points = JSON.parse((await root.getAttribute('data-test-enter'))!);
+  expect(points[0]).not.toEqual(points.at(-1));
+  await page.getByRole('link', { name: 'Grand Index', exact: true }).click();
+  await expect(root).toHaveAttribute('data-test-return', JSON.stringify(points.reverse()));
 });

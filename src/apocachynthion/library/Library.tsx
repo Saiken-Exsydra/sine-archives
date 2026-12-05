@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { LanguageSelector, useLocale } from '../../site';
+import { ArchiveUtilities, useLocale } from '../../site';
 import { PublicationImage } from '../../images/publication';
 import { AcademyReader } from './AcademyReader';
 import {
@@ -99,8 +99,8 @@ function Collection() {
               ? 'Nenhuma publicação encontrada.'
               : 'No publications match your search.'
             : pt
-              ? 'As primeiras publicações da coleção estão em preparação.'
-              : 'The first publications in this collection are in preparation.'}
+              ? 'Nenhuma publicação nesta coleção.'
+              : 'No publications in this collection.'}
         </p>
       )}
     </section>
@@ -132,7 +132,7 @@ export function Library({
             </h1>
           </div>
           {navigation}
-          <LanguageSelector compact />
+          <ArchiveUtilities compact />
         </header>
         {documentId ? (
           edition ? (
@@ -169,7 +169,7 @@ export function Library({
                     </a>
                   ) : (
                     <p className="lib-status">
-                      {pt ? 'Manuscrito em preparação' : 'Manuscript in preparation'}
+                      {pt ? 'Sem edição publicada' : 'No published edition'}
                     </p>
                   )}
                   <button

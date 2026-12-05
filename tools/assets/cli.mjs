@@ -1,7 +1,7 @@
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { generate, inventory } from './engine.mjs';
-import { artworkRoot, loadLocalEnvironment } from '../archive/sources.mjs';
+import { artworkRoot, loadLocalEnvironment, soundtrackSourcesRoot } from '../archive/sources.mjs';
 
 const cmd = process.argv[2];
 const dir = path.resolve('public/media');
@@ -27,7 +27,7 @@ async function main() {
   if (!['sync', 'dry-run', 'rebuild'].includes(cmd)) throw Error('Unknown asset command.');
   loadLocalEnvironment();
   const sources = await json('.asset-sources.local.json');
-  const run = () => generate({ ...options, root: artworkRoot(), sources, dry: cmd === 'dry-run', rebuild: cmd === 'rebuild' });
+  const run = () => generate({ ...options, root: artworkRoot(), soundtrackSources: soundtrackSourcesRoot(), sources, dry: cmd === 'dry-run', rebuild: cmd === 'rebuild' });
   if (cmd === 'dry-run') return run();
   await fs.mkdir(path.dirname(cache), { recursive: true });
   const lock = cache + '.lock';

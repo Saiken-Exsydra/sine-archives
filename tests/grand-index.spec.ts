@@ -17,6 +17,7 @@ test('the home viewport snaps in both directions and ends at the Grand Index', a
   await page.mouse.move(36, 260);
   await page.mouse.wheel(0, 600);
   await expect.poll(alignment).toEqual([0, 0, 0]);
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
   await page.mouse.wheel(0, 1000);
   await expect.poll(alignment).toEqual([0, 0, 0]);
 

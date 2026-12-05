@@ -28,9 +28,9 @@ export function subscribeToAppHash(notify: () => void) {
 
     const from = parseLocation(displayedHash);
     const to = parseLocation(next);
-    const isIndex = (route: ReturnType<typeof parseLocation>) => route.valid && !route.domain && !route.system && !route.home && !route.systemsArchive;
-    const entering = isIndex(from) && to.academy === 'threshold';
-    const returning = Boolean(from.academy) && isIndex(to);
+    const isIndex = (route: ReturnType<typeof parseLocation>) => route.valid && !route.domain && !route.system && !route.home && !route.systemsArchive && !route.placeholder;
+    const entering = (isIndex(from) || from.home) && to.academy === 'threshold';
+    const returning = Boolean(from.academy) && (isIndex(to) || next === '#archive-index');
     const commit = () => {
       displayedHash = next;
       notify();
@@ -42,7 +42,7 @@ export function subscribeToAppHash(notify: () => void) {
       return;
     }
 
-    const emblem = document.querySelector('.academy-family [data-passage-emblem]:not([hidden] *)');
+    const emblem = document.querySelector('[data-passage-emblem]:not([hidden] *, [inert] *)');
     const box = emblem?.getBoundingClientRect();
     const inView = box && box.top >= 0 && box.bottom <= window.innerHeight && box.width > 0;
     const ready = emblem instanceof HTMLImageElement ? emblem.complete && emblem.naturalWidth > 0

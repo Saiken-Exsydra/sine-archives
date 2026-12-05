@@ -3,6 +3,22 @@ import path from 'node:path';
 
 const review = 'test-results/react-review/';
 
+test('the gallery replaces the name in place and moves it when the record opens', async ({ page }) => {
+  await page.goto('/?lang=en#archive-index');
+  const entry = page.getByRole('link', { name: 'Open Characters' });
+  const caption = page.locator('.featured-caption');
+  const initial = await entry.getAttribute('href');
+  await expect(entry).not.toHaveAttribute('href', initial!, { timeout: 12000 });
+  const next = await entry.getAttribute('href');
+  expect(await caption.getAttribute('data-identity-travelling')).toBeNull();
+  const name = await caption.locator('h3').innerText();
+  await entry.click();
+  expect(new URL(page.url()).hash).toBe(next);
+  const examination = page.locator('.character-caption');
+  await expect(examination.locator('h3')).toHaveText(name);
+  await expect(examination).toHaveAttribute('data-identity-travelling', '');
+});
+
 test('the threshold follows a changing featured selection and opens the decoded portrait', async ({ page }, info) => {
   const { build } = await import('vite');
   const base = '/featured-fixture/';

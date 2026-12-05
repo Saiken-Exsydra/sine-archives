@@ -45,7 +45,7 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
     if (viewingCharacter) { window.scrollTo({top:0,behavior:'instant'}); return; }
     if (atIndex || restore) {
       shelf.current?.focus({ preventScroll: true });
-      shelf.current?.scrollIntoView({ block: 'start', behavior: restore ? 'instant' : 'auto' });
+      shelf.current?.scrollIntoView({ block: 'start', behavior: restore || document.documentElement.dataset.academyPassage ? 'instant' : 'auto' });
     } else if (returning) { window.scrollTo({ top: 0, behavior: 'instant' }); title.current?.focus({ preventScroll: true }); }
   }, [atIndex, returning, viewingCharacter]);
   useEffect(() => {
@@ -76,7 +76,7 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
   return <div className="archive-app archive-home" data-character-domain={viewingCharacter} data-depth="home" data-phase={phase} data-motion={ready ? 'settled' : phase}>
     <SkipLink inert={!ready} />
     {!viewingCharacter && <motion.header className="masthead home-masthead" inert={phase === 'dormant'} style={{ opacity: header, visibility: headerVisibility }}>
-      <HeaderContents controls={languageSelector => <motion.nav className="masthead-controls" aria-label={pt ? 'Navegação' : 'Navigation'} style={{ opacity: controls, visibility: controlsVisibility }}>{languageSelector}<Fullscreen /></motion.nav>} />
+      <HeaderContents language={phase !== 'exploration'} controls={languageSelector => <motion.nav className="masthead-controls" aria-label={pt ? 'Navegação' : 'Navigation'} style={{ opacity: controls, visibility: controlsVisibility }}>{languageSelector}<Fullscreen /></motion.nav>} />
     </motion.header>}
     <main id="reading" tabIndex={-1}>
       <section ref={hero} className="awakening-hero" aria-label="SiNE Archives">

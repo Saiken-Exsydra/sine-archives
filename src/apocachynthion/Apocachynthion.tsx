@@ -3,7 +3,7 @@ import { AnimatePresence, m, useIsPresent, type Variants } from 'motion/react';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { academyPath, divePath, type AcademyView, type DiveLessonId } from '../navigation';
-import { LanguageSelector, SkipLink, useLocale } from '../site';
+import { ArchiveUtilities, SkipLink, useLocale } from '../site';
 import { Library } from './library/Library';
 import { Dive } from './dive/Dive';
 import './apocachynthion.css';
@@ -20,25 +20,23 @@ const hrefs: Record<Room | 'dive', string> = {
 
 const copy = {
   en: {
-    name: 'The Apocachynthion', systems: 'Systems', back: 'Return to the Threshold',
+    name: 'The Apocachynthion', grandIndex: 'Grand Index', back: 'Return to the Threshold',
     subtitle: 'An introduction to the art of routing reality.',
     dive: 'The Dive', descend: 'Descend to understand',
     instruments: 'Instruments of Redactory',
     library: 'The Library', libraryLink: 'Library',
     scrollCue: 'Scroll to descend',
-    instrumentsStatus: 'Work in Progress',
-    instrumentsNote: 'This section is still in development and will open at a later date.',
+    instrumentsNote: 'Follow the first hammer exercise in the Dive.',
     navigation: 'Explore the Apocachynthion',
   },
   'pt-br': {
-    name: 'O Apocachynthion', systems: 'Sistemas', back: 'Voltar ao Limiar',
+    name: 'O Apocachynthion', grandIndex: 'Grande índice', back: 'Voltar ao Limiar',
     subtitle: 'Uma introdução à arte de rotear a realidade.',
     dive: 'O Dive', descend: 'Desça para entender',
     instruments: 'Instrumentos de Redactory',
     library: 'A Biblioteca', libraryLink: 'Biblioteca',
     scrollCue: 'Role para descer',
-    instrumentsStatus: 'Em desenvolvimento',
-    instrumentsNote: 'Esta seção ainda está em preparação e será aberta futuramente.',
+    instrumentsNote: 'Acompanhe o primeiro exercício com o martelo no Dive.',
     navigation: 'Explore o Apocachynthion',
   },
 };
@@ -98,10 +96,10 @@ function Threshold({ text, active, reduced, surface }: {
 function Instruments({ text }: { text: Copy }) {
   return <section className="academy-instruments" aria-labelledby="academy-instruments-title">
     <div className="academy-instruments-copy">
-      <h1 id="academy-instruments-title" className="academy-inscription" tabIndex={-1} data-academy-heading>{text.instruments}</h1>
-      <p className="academy-title">{text.instrumentsStatus}</p>
+      <h1 id="academy-instruments-title" className="academy-title" tabIndex={-1} data-academy-heading>{text.instruments}</h1>
       <p className="academy-subtitle">{text.instrumentsNote}</p>
       <nav aria-label={text.navigation}>
+        <PassageLink to="dive" direction="down">{text.dive}</PassageLink>
         <PassageLink to="threshold" direction="right">{text.back}</PassageLink>
       </nav>
     </div>
@@ -179,9 +177,9 @@ export function Apocachynthion({ view, publicationId }: { view: AcademyView; pub
   return <div className="academy" style={{ '--settle': motionTokens.settle + 's' } as CSSProperties}>
     <SkipLink />
     {room !== 'library' && <div className="academy-utilities">
-      <a className="academy-systems pearl-interaction" href="#/systems"><span className="academy-arrow" aria-hidden="true" />
-        <span className="pearl-text">{text.systems}</span></a>
-      <LanguageSelector />
+      <a className="academy-systems pearl-interaction" href="#archive-index"><span className="academy-arrow" aria-hidden="true" />
+        <span className="pearl-text">{text.grandIndex}</span></a>
+      <ArchiveUtilities />
     </div>}
     <main className="academy-stage">
       <AnimatePresence initial={false} custom={passage}>

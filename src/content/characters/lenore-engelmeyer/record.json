@@ -1,9 +1,12 @@
 {
   "name": "Le’nore Voren Engelmeyer",
   "shortName": "Le’nore",
-  "designation": "Quill · Mark 2",
+  "designation": {
+    "en": "Hunger in Silk",
+    "pt-BR": "Quill · Mark 2"
+  },
   "summary": {
-    "en": "Her kindness is real. So is what she keeps hungry.",
+    "en": "Le'nore takes genuine pleasure in the company of others. She is affectionate, gracious, and possessed of a hunger no less sincere than her kindness.",
     "pt-BR": "Sua gentileza é real. Assim como aquilo que ela mantém faminto."
   },
   "hero": "lenore-engelmeyer-hero",

@@ -116,7 +116,7 @@ export function AcademyEmblem({ active, shared }: { active: boolean; shared?: bo
         <use className="academy-crescent" href={src+'#crescent'}/>
       </g>
     </mask></defs>
-    <image href={src} width="1024" height="1024" mask={`url(#${mask})`}/>
+    <image onLoad={event => event.currentTarget.ownerSVGElement?.setAttribute('data-passage-ready', '')} href={src} width="1024" height="1024" mask={`url(#${mask})`}/>
   </svg>}</span>;
 }
 

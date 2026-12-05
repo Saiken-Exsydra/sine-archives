@@ -13,6 +13,23 @@ import './characters.css';
 import './examination.css';
 import './dossier.css';
 
+function FeaturedCaption({ character, hidden = false, outgoing = false, unavailable }: {
+  character: Character; hidden?: boolean; outgoing?: boolean; unavailable?: string;
+}) {
+  const locale = useLocale();
+  const pt = locale === 'pt-br';
+  return <div className={outgoing ? "featured-panel outgoing-caption" : "featured-panel featured-caption"} inert={hidden || outgoing} aria-hidden={hidden || outgoing}
+      tabIndex={outgoing ? undefined : 0} role={outgoing ? undefined : "region"} aria-labelledby={outgoing ? undefined : "featured-individual"}>
+      <p className="catalog-label index-chrome" id={outgoing ? undefined : "featured-individual"}>{pt ? 'Pessoa em destaque' : 'Featured individual'}</p>
+      <div className="featured-identity">
+        <CharacterName name={character.name}/>
+        <p className="featured-rank" data-identity-travel>{character.designation[locale]}</p>
+        {unavailable && <p role="status">{unavailable}</p>}
+      </div>
+      <p className="character-summary index-chrome">{character.summary[locale]}</p>
+    </div>;
+}
+
 export function CharactersShowcase({ route, featured }: { href: string; route?: CharacterRoute; featured: Character }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
@@ -43,6 +60,10 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
     setView({ expanded, returning: !expanded && view.expanded && pending });
   }
   const featuredPending = featuredHandoff && pending;
+  const [fadingTo, setFadingTo] = useState<Character>();
+  const gallery = !expanded && !featuredHandoff && !reduced;
+  const fadingOut = gallery && pending && fadingTo === requested;
+  const fadingIn = gallery && !pending && Boolean(previous);
   const incoming = useRef<HTMLImageElement>(null);
   const lastSection = useRef(requestedSection);
   const section = pending || !expanded ? lastSection.current : requestedSection;
@@ -50,6 +71,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
   useLayoutEffect(() => {
     if (!pending || !incoming.current) return;
     const controller = new AbortController();
+    let swapTimer: number | undefined;
     function settle(unavailable: boolean) {
       if (controller.signal.aborted || (!expanded && parseLocation(location.hash).domain === 'characters')) return;
       const reveal = intended && !unavailable && !reduced ? intended.reveal() : undefined;
@@ -63,9 +85,18 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       setPresentation({ character: requested, failed: unavailable,
         previous: reveal || failed || unavailable ? undefined : character });
     }
-    imageReady(incoming.current, controller.signal).then(() => settle(false), () => settle(true));
-    return () => controller.abort();
-  }, [requested, character, failed, pending, intended, expanded, reduced]);
+    imageReady(incoming.current, controller.signal).then(() => {
+      if (controller.signal.aborted) return;
+      if (!gallery || failed) { settle(false); return; }
+      setFadingTo(requested);
+      swapTimer = window.setTimeout(() => settle(false), motionTokens.selection * 1000);
+    }, () => settle(true));
+    return () => {
+      controller.abort();
+      window.clearTimeout(swapTimer);
+      setFadingTo(undefined);
+    };
+  }, [requested, character, failed, pending, intended, expanded, reduced, gallery]);
   const title = useRef<HTMLHeadingElement>(null);
   const caption = useRef<HTMLDivElement>(null);
   const identity = useRef<HTMLDivElement>(null);
@@ -116,14 +147,15 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
   if (pending) layers.push(requested);
   return <CharacterThreshold className="exhibition character-exhibit" expanded={expanded} reduced={reduced}
     subject={dossier || featuredHandoff || (expanded && pending) ? undefined : character.id}
+    data-gallery-fade={fadingOut ? 'out' : fadingIn ? 'in' : undefined}
     data-dossier={dossier} data-section={section} data-registry={open && expanded}
     data-featured-pending={featuredPending} data-featured-handoff={featuredHandoff}>
-    {layers.map(person => <m.img key={person.id} className="scene-art" {...imageProps(person.art, '100vw', '')}
+    {layers.map(person => <m.img key={person.id} className="scene-art" data-portrait={person.id} {...imageProps(person.art, '100vw', '')}
         ref={pending && person === requested ? incoming : undefined}
         loading={expanded || pending ? 'eager' : 'lazy'} fetchPriority={expanded ? 'high' : 'auto'}
         style={{ '--focal': person.focal ?? 'center', '--mobile-focal': person.mobileFocal ?? person.focal ?? 'center' } as CSSProperties}
-        initial={false} animate={{ opacity: pending && person === requested ? 0 : 1 }}
-        transition={{ duration: reduced || registryReveal.current || (pending && person === requested) ? 0 : motionTokens.selection, ease: motionTokens.ease }}
+        initial={false} animate={{ opacity: pending && person === requested && !fadingOut ? 0 : 1 }}
+        transition={{ duration: reduced || registryReveal.current || (pending && person === requested && !fadingOut) ? 0 : fadingOut || fadingIn ? motionTokens.settle : motionTokens.selection, ease: motionTokens.ease }}
         onError={() => { if (person === character) setPresentation({ character, failed: true }); }}
         onAnimationComplete={() => {
           if (person === character && previous) setPresentation(current =>
@@ -140,16 +172,9 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       </div>
       <ExaminationReading active={expanded} character={examined} section={section} locale={locale}/>
     </div>
-    <div className="featured-caption" inert={expanded || featuredPending} aria-hidden={expanded || featuredPending}
-      tabIndex={0} role="region" aria-labelledby="featured-individual">
-      <p className="catalog-label index-chrome" id="featured-individual">{pt ? 'Pessoa em destaque' : 'Featured individual'}</p>
-      <div className="featured-identity">
-        <CharacterName name={character.name}/>
-        <p className="featured-rank" data-identity-travel>{character.designation[locale]}</p>
-        {!expanded && !featuredPending && failed && <p role="status">{unavailable}</p>}
-      </div>
-      <p className="character-summary index-chrome">{character.summary[locale]}</p>
-    </div>
+    {fadingIn && previous && <FeaturedCaption character={previous} outgoing/>}
+    <FeaturedCaption character={character} hidden={expanded || featuredPending}
+      unavailable={!expanded && !featuredPending && failed ? unavailable : undefined}/>
     <div className="character-domain index-chrome" inert={expanded} aria-hidden={expanded}>
       <h2><span className="pearl-text">{domain}</span></h2>
       <a className="domain-entry pearl-interaction" href={characterHref(character.id)}><span className="pearl-text">{pt ? 'Explorar personagens' : 'Open Characters'}</span> <span aria-hidden="true">↗</span></a>

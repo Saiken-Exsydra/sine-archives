@@ -1,6 +1,6 @@
 # SiNE Asset Pipeline
 
-The Archive owns the originals. Sharp prepares publication copies. Git distributes them with the React branch. React chooses an image for the reader’s viewport.
+The Archive owns the canonical originals. Sharp prepares publication copies. The website ships the approved variants and selects an image sized for the reader’s viewport.
 
 ## First-time setup
 
@@ -11,7 +11,7 @@ Only the person generating artwork needs two additional files at the project roo
 1. Copy `.env.example` to `.env.local`. Set `SINE_ARCHIVE_ROOT` to the Dy’Aspora Archive root. The artwork pipeline uses its **Artworks** directory. An explicit `SINE_ARTWORKS` still works by itself and takes precedence when both variables are set. Quote the values and keep them private. See the [publication recovery procedure](CHARACTER_PUBLICATION.md#private-source-mappings-and-recovery).
 2. Transfer the private `.asset-sources.local.json` mapping from your artwork workstation, or create it using exact filenames relative to Artworks. Each approved ID needs one entry. JSON strings support Unicode and apostrophes. Forward slashes work on Windows.
 
-The first eight registrations match standard portrait and hero image blobs from the Astro site’s committed `main`. Verify the exact source against the approved checksum. The private Archive and artwork directory can live anywhere the workstation can access.
+Verify the exact source against its approved checksum. The private Archive and artwork directory can live anywhere the workstation can access.
 
 ## Publish or replace an illustration
 
@@ -30,7 +30,7 @@ The first eight registrations match standard portrait and hero image blobs from 
 
    For a character, register the two images separately, e.g. `hisui-kirasagi-portrait` and `hisui-kirasagi-hero`. Replacing an illustration keeps its ID and requires approval of the new file’s hash. A changed file cannot silently inherit an earlier approval.
 4. Run `npm run assets:dry-run`, then `npm run assets:sync`. Review the inventory with `npm run assets:report`. If it lists obsolete files, inspect them and move confirmed obsolete copies outside `public/` before building. Generation never deletes publication files.
-5. Reference the ID in the appropriate component or character record. For a character draft, use the private preview in the [character publication guide](CHARACTER_PUBLICATION.md#validation-and-preview). Review the approved checkout with Playwright’s bundled headless Chromium. Run `npm run assets:test`, `npm run build` and `npm test`. After explicit Git authorization, commit the approvals, derivatives, manifest and consuming code together on the React branch with the required commit prefix.
+5. Reference the ID in the appropriate component or character record. For a character draft, use the private preview in the [character publication guide](CHARACTER_PUBLICATION.md#validation-and-preview). Review the approved checkout with Playwright’s bundled headless Chromium. Run `npm run assets:test`, `npm run build` and `npm test`. After explicit Git authorization, commit the approvals, derivatives, manifest and consuming code together on the development branch with the required commit prefix.
 
 ## Generation and verification
 
@@ -49,9 +49,9 @@ The engine processes one image and one width at a time. PNG, JPEG and WebP input
 
 Each file in `public/media/` carries its stable ID, width and a derivative content-hash suffix. The public [manifest](src/images/manifest.json) holds delivery metadata and integrity information. Source filenames and absolute paths stay local. A cache in `.asset-pipeline/` fingerprints the approval, profile, engine and Sharp versions. Even cache hits verify output integrity. A writer lock prevents simultaneous syncs. New files are written atomically and the manifest switches only after all sets succeed. A failed sync can leave unreferenced copies; the inventory lists them for manual review. For a stale lock after interruption, confirm no sync is running before removing `.asset-pipeline/cache.json.lock`.
 
-## React delivery
+## Image delivery
 
-Use the [shared React API](src/images/publication.tsx) wherever a domain displays published artwork. Choose a stable registration ID and a processing profile for the intended display slot. Commit the approval, manifest and generated public files together. The browser needs only the manifest and public derivatives. Public URLs resolve against Vite’s build-time base, including a path such as `/archive/`. Ordinary installs, tests, builds and static deployments require no Archive, source map, private environment or generation cache.
+Use the [shared image API](src/images/publication.tsx) wherever a domain displays published artwork. Choose a stable registration ID and a processing profile for the intended display slot. Commit the approval, manifest and generated public files together. The browser needs only the manifest and public derivatives. Public URLs resolve against Vite’s build-time base, including a path such as `/archive/`. Ordinary installs, tests, builds and static deployments require no Archive, source map, private environment or generation cache.
 
 | API | Use |
 | --- | --- |
@@ -107,6 +107,10 @@ Phase II sampled a cold direct Characters visit per viewport on Windows using Ch
 
 Each cold visit requested one hero and the two visible portraits. The initial layout-shift observer recorded zero entries in both samples through portrait readiness. A separate desktop run against the development server issued a responsive preload hint, awaited preparation and presented Hisui with one 1920w transfer. Cache state, candidate selection and timing vary by browser and connection. These measurements establish a delivery baseline. A before-and-after page-load comparison would require comparable runs of both versions.
 
-If sync reports a missing source, verify the root and exact private mapping. For an approval mismatch, inspect the artwork before replacing the checksum. If check fails on a fresh clone, restore the committed file or ask the artwork workstation to regenerate it. Preserve existing runtime artwork during gradual migration. Review generated files before committing and keep canonical collections and local cache files out of Git.
+If sync reports a missing source, verify the root and exact private mapping. For an approval mismatch, inspect the artwork before replacing the checksum. If check fails on a fresh clone, restore the committed file or ask the artwork workstation to regenerate it. Review generated files before committing and keep canonical collections and local cache files out of Git.
 
 Revisit storage when binary history materially slows clones or CI, or publication needs independent releases and cache controls. Content-addressed filenames and the centralized delivery base allow a future object store or CDN to serve identical variants. No external hosting is needed today.
+
+### Soundtrack publication sources
+
+Soundtrack registrations use `soundtrackSource` paths relative to the private `.soundtrack-sources/` directory. Restore the covers and control SVGs from an access-controlled backup, using the paths and hashes in [approved.json](tools/assets/approved.json). Set `SINE_SOUNDTRACK_SOURCES` in `.env.local` if those originals are stored elsewhere. The `Glass Server Archive` cover is the JPEG embedded in its MP3. The site builds and serves the checked-in derivatives. The private originals are needed for source checks and regeneration.

@@ -8,5 +8,5 @@ export default defineConfig({
   resolve: { preserveSymlinks: true },
   build: { rollupOptions: { preserveSymlinks: true } },
   server: { ...localServer, fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**',
-    '**/.asset-sources.local.json', '**/.character-sources.local.json', '**/.asset-pipeline/**'] } },
+    '**/.asset-sources.local.json', '**/.character-sources.local.json', '**/.asset-pipeline/**', '**/.soundtrack-sources/**'] } },
 });

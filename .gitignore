@@ -9,4 +9,5 @@ playwright-report/
 !.env.example
 .asset-pipeline/
 .asset-sources.local.json
+.soundtrack-sources/
 .character-sources.local.json

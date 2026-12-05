@@ -10,16 +10,17 @@ export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curricul
 
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | DiveLessonId;
 
-export type Location = { publicationId?: string; characterId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; systemsArchive?: true };
+export type Location = { publicationId?: string; characterId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; systemsArchive?: true; placeholder?: 'divination' | 'bloom' };
 export function parseLocation(hash: string): Location {
   // A dossier can carry one document-local heading inside its hash route.
   const routeHash = hash.replace(/(\/dossier)\?heading=[^#]*$/, '$1');
   const path = routeHash.replace(/^#/, '').replace(/\/$/, '') || '/';
-  if (path === '/' || path === 'archive-index') return { home: true, system: null, anchor: false, valid: true };
+  if (path === '/' || path === 'archive-index' || path === '/soundtracks') return { home: true, system: null, anchor: false, valid: true };
   const character = path.match(/^\/characters(?:\/([a-z0-9-]+)(?:\/([a-z]+))?)?$/);
   if (character) return { domain: 'characters', characterId: character[1], section: character[2], home: false, system: null, anchor: false, valid: true };
   if (path === '/history') return { domain: 'history', home: false, system: null, anchor: false, valid: true };
   if (path === '/systems') return { home: false, system: null, anchor: false, valid: true };
+  if (path === '/systems/divination/threshold' || path === '/systems/bloom/threshold') return { home: false, system: null, anchor: false, valid: true, placeholder: path.includes('/divination/') ? 'divination' : 'bloom' };
   if (path === systemsArchivePath) return { home: false, system: null, anchor: false, valid: true, systemsArchive: true };
   const publication = path.match(/^\/systems\/redactory\/library\/([a-z0-9-]+)(?:\?heading=[^#]*)?$/);
   if (publication) return { home: false, system: 'redactory', anchor: false, valid: true, academy: 'library', publicationId: publication[1] };

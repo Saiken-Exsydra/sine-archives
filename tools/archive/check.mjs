@@ -1,7 +1,7 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, realpath } from 'node:fs/promises';
 import { publicationId } from '../../src/content/character-publication.ts';
 import { readCharacterPublication } from '../content/characters.mjs';
-import { checkDossierSources, loadLocalEnvironment, readSourceMap, verifyArtworkSources } from './sources.mjs';
+import { checkDossierSources, loadLocalEnvironment, readSourceMap, resolveSource, soundtrackSourcesRoot, verifyArtworkSources } from './sources.mjs';
 import { overviewEvidence } from './overview-evidence.mjs';
 
 try {
@@ -33,7 +33,13 @@ try {
 
   if (!requested.length) {
     const artwork = JSON.parse(await readFile(new URL('../assets/approved.json', import.meta.url), 'utf8'));
-    await verifyArtworkSources({ artwork: artwork.map(({ id }) => id), assetSources: await readSourceMap('.asset-sources.local.json') });
+    const archiveIds = artwork.filter(record => !record.soundtrackSource).map(record => record.id);
+    await verifyArtworkSources({ artwork: archiveIds, assetSources: await readSourceMap('.asset-sources.local.json') });
+    const soundtrack = artwork.filter(record => record.soundtrackSource);
+    if (soundtrack.length) {
+      const root = await realpath(soundtrackSourcesRoot());
+      for (const { id, soundtrackSource } of soundtrack) await resolveSource(root, soundtrackSource, id);
+    }
     console.log(`Resolved ${artwork.length} artwork sources. Use assets:dry-run to verify their approved bytes.`);
   }
 } catch (error) {
