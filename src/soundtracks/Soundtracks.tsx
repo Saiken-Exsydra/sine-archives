@@ -8,6 +8,8 @@ import { clock, usePlayer } from './Playback';
 import { Playhead, SoundIcon, Transport, Volume } from './SoundtrackControl';
 import { closeSoundtracks, useSoundtracksOpen } from './location';
 
+const coverSizes = '(max-width: 720px) 100px, (min-width: 2150px) 380px, 255px';
+
 function ListeningRoom() {
   const p = usePlayer()!;
   const { track } = p;
@@ -50,7 +52,7 @@ function ListeningRoom() {
               p.playing ? (pt ? 'Em reprodução' : 'Now playing') : p.audio.current?.dataset.recording
                 ? (pt ? 'Em pausa' : 'Paused') : (pt ? 'Canal pronto' : 'Channel ready')}</span></div>
           <div className="sound-art"><div className="sound-sleeve">
-            <PublicationImage asset={track.cover} alt="" fit="contain" sizes="(max-width: 720px) 100px, (min-width: 2200px) 310px, 255px" loading="eager"/>
+            <PublicationImage asset={track.cover} alt="" fit="contain" sizes={coverSizes} loading="eager"/>
           </div></div>
           <div className="sound-notes">
             <small>{pt ? 'Cancao' : 'Song'} · {track.year}</small>
@@ -77,6 +79,17 @@ function ListeningRoom() {
               <span className="sound-mood">{entry.mood[locale]}</span><time>{clock(entry.duration)}</time>
             </button></li>;
           })}</ol>
+        </section>
+        <section className="sound-details" aria-labelledby="sound-details-heading">
+          <h2 id="sound-details-heading">{pt ? 'Detalhes da faixa' : 'Track details'}</h2>
+          <p className="sound-summary">{track.summary[locale]}</p>
+          <dl>
+            <div><dt>{pt ? 'Artista' : 'Artist'}</dt><dd>{artist}</dd></div>
+            <div><dt>{pt ? 'Álbum' : 'Album'}</dt><dd>{album}</dd></div>
+            <div><dt>{pt ? 'Ano' : 'Year'}</dt><dd>{track.year}</dd></div>
+            <div><dt>{pt ? 'Registro' : 'Record'}</dt><dd>{track.subtitle[locale]}</dd></div>
+            <div><dt>{pt ? 'Atmosfera' : 'Mood'}</dt><dd className="sound-description">{track.mood[locale]}</dd></div>
+          </dl>
         </section>
       </div>
     </div>
