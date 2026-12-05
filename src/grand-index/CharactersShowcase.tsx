@@ -4,7 +4,7 @@ import { useLocale } from '../site';
 import { imageProps, imageReady } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { parseLocation } from '../navigation';
-import { characterHref, type Character, type CharacterRoute } from './characters';
+import { characterHref, characters, type Character, type CharacterRoute } from './characters';
 import { IndividualRegistry, dismissRegistry, openRegistry, selectRegistryCharacter, useRegistryOpen, type RegistryPosition } from './IndividualRegistry';
 import { ExaminationNavigation, ExaminationReading } from './Examination';
 import { DossierSurface } from './DossierSurface';
@@ -12,6 +12,10 @@ import { CharacterName, CharacterThreshold } from './CharacterThreshold';
 import './characters.css';
 import './examination.css';
 import './dossier.css';
+import './examination-wide.css';
+
+const registryPreloads = new Set([...characters.slice(0, 3), ...characters.slice(-3)]);
+const wideExamination = '(min-width: 1000px) and (min-aspect-ratio: 2/1)';
 
 function FeaturedCaption({ character, hidden = false, outgoing = false, unavailable }: {
   character: Character; hidden?: boolean; outgoing?: boolean; unavailable?: string;
@@ -40,11 +44,16 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
   const registryPosition = useRef<RegistryPosition | null>(null);
   const registryReveal = useRef<string[] | undefined>(undefined);
   const [selection, setSelection] = useState<{ person: Character; reveal: () => string[] | undefined }>();
+  const [anticipated, setAnticipated] = useState<Character>();
+  const [failedPreloads, setFailedPreloads] = useState<ReadonlySet<Character['art']>>(() => new Set());
   const intended = open ? selection : undefined;
   const requested = intended?.person ?? route?.character ?? featured;
   useLayoutEffect(() => {
-    if (!open) setSelection(undefined);
-    else registryReveal.current = undefined;
+    if (open) registryReveal.current = undefined;
+    else {
+      setSelection(undefined);
+      setAnticipated(undefined);
+    }
   }, [open]);
   const requestedSection = intended ? 'overview' : route?.section ?? 'overview';
   const [presentation, setPresentation] = useState<{
@@ -64,12 +73,13 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
   const gallery = !expanded && !featuredHandoff && !reduced;
   const fadingOut = gallery && pending && fadingTo === requested;
   const fadingIn = gallery && !pending && Boolean(previous);
-  const incoming = useRef<HTMLImageElement>(null);
+  const images = useRef(new Map<string, HTMLImageElement>());
   const lastSection = useRef(requestedSection);
   const section = pending || !expanded ? lastSection.current : requestedSection;
   useLayoutEffect(() => { lastSection.current = section; }, [section]);
   useLayoutEffect(() => {
-    if (!pending || !incoming.current) return;
+    const incoming = images.current.get(requested.id);
+    if (!pending || !incoming) return;
     const controller = new AbortController();
     let swapTimer: number | undefined;
     function settle(unavailable: boolean) {
@@ -85,7 +95,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       setPresentation({ character: requested, failed: unavailable,
         previous: reveal || failed || unavailable ? undefined : character });
     }
-    imageReady(incoming.current, controller.signal).then(() => {
+    imageReady(incoming, controller.signal).then(() => {
       if (controller.signal.aborted) return;
       if (!gallery || failed) { settle(false); return; }
       setFadingTo(requested);
@@ -141,26 +151,58 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
   const domain = pt ? 'Personagens' : 'Characters';
   const examined = featuredHandoff && previous ? previous : character;
   const unavailable = pt ? 'Ilustração indisponível.' : 'Artwork unavailable.';
-  const layers = [];
+  const layers: Character[] = [];
   if (previous && previous !== requested) layers.push(previous);
   if (!failed) layers.push(character);
   if (pending) layers.push(requested);
+  const shown = new Set(layers);
+  if (expanded) {
+    // Keep the exact responsive element mounted when its layer becomes visible.
+    const staged = new Set([character.art, ...layers.map(person => person.art)]);
+    for (const person of anticipated ? [...registryPreloads, anticipated] : registryPreloads) {
+      if (staged.has(person.art) || failedPreloads.has(person.art)) continue;
+      staged.add(person.art);
+      layers.push(person);
+    }
+  }
   return <CharacterThreshold className="exhibition character-exhibit" expanded={expanded} reduced={reduced}
     subject={dossier || featuredHandoff || (expanded && pending) ? undefined : character.id}
     data-gallery-fade={fadingOut ? 'out' : fadingIn ? 'in' : undefined}
     data-dossier={dossier} data-section={section} data-registry={open && expanded}
     data-featured-pending={featuredPending} data-featured-handoff={featuredHandoff}>
-    {layers.map(person => <m.img key={person.id} className="scene-art" data-portrait={person.id} {...imageProps(person.art, '100vw', '')}
-        ref={pending && person === requested ? incoming : undefined}
-        loading={expanded || pending ? 'eager' : 'lazy'} fetchPriority={expanded ? 'high' : 'auto'}
-        style={{ '--focal': person.focal ?? 'center', '--mobile-focal': person.mobileFocal ?? person.focal ?? 'center' } as CSSProperties}
-        initial={false} animate={{ opacity: pending && person === requested && !fadingOut ? 0 : 1 }}
-        transition={{ duration: reduced || registryReveal.current || (pending && person === requested && !fadingOut) ? 0 : fadingOut || fadingIn ? motionTokens.settle : motionTokens.selection, ease: motionTokens.ease }}
-        onError={() => { if (person === character) setPresentation({ character, failed: true }); }}
-        onAnimationComplete={() => {
-          if (person === character && previous) setPresentation(current =>
-            current === presentation ? { character } : current);
-        }}/>)}
+    {layers.map(person => {
+      const hidden = !shown.has(person);
+      const fetchPriority = !hidden && expanded ? 'high' : hidden && person !== anticipated ? 'low' : 'auto';
+      const image = imageProps(person.art, '100vw', '');
+      const ratio = image.width / image.height;
+      return <m.div key={person.id} hidden={hidden} className="character-artwork" aria-hidden="true"
+          style={{ '--art-ratio': ratio } as CSSProperties}
+          initial={false} animate={{ opacity: pending && person === requested && !fadingOut ? 0 : 1 }}
+          transition={{ duration: reduced || registryReveal.current || (pending && person === requested && !fadingOut) ? 0 : fadingOut || fadingIn ? motionTokens.settle : motionTokens.selection, ease: motionTokens.ease }}
+          onAnimationComplete={() => {
+            if (person === character && previous) setPresentation(current =>
+              current === presentation ? { character } : current);
+          }}>
+        <img hidden={hidden} className={hidden ? undefined : 'scene-art'}
+          data-portrait={hidden ? undefined : person.id} {...image}
+          sizes={wideExamination + ' ' + (ratio * 100) + 'dvh, ' + image.sizes}
+          ref={image => {
+            if (!image) return;
+            images.current.set(person.id, image);
+            return () => { images.current.delete(person.id); };
+          }}
+          loading={expanded || pending ? 'eager' : 'lazy'} fetchPriority={fetchPriority}
+          style={{ '--focal': person.focal ?? 'center', '--mobile-focal': person.mobileFocal ?? person.focal ?? 'center' } as CSSProperties}
+          onLoad={({ currentTarget: image }) => {
+            // Reuse the browser-selected request for the CSS atmosphere.
+            image.parentElement?.style.setProperty('--ambient-image', `url("${image.currentSrc}")`);
+          }}
+          onError={() => {
+            if (hidden) setFailedPreloads(assets => new Set([...assets, person.art]));
+            else if (person === character) setPresentation({ character, failed: true });
+          }}/>
+      </m.div>;
+    })}
     <div className="character-lighting" aria-hidden="true"/>
     <ExaminationNavigation inert={!expanded || dossier} entryRef={dossierEntry} character={examined} section={section} locale={locale}/>
     <div className="character-caption" ref={caption} inert={!expanded || dossier} aria-hidden={!expanded || dossier}>
@@ -194,6 +236,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       trigger.current?.focus({ preventScroll: true });
     }}>
       {route && open && <IndividualRegistry key="registry" current={character} pending={intended?.person} position={registryPosition}
+        onAnticipate={person => { if (!registryPreloads.has(person)) setAnticipated(person); }}
         onSelect={(person, reveal) => {
           if (person === character) { setSelection(undefined); dismissRegistry(); return; }
           setSelection(current => current?.person === person ? current : { person, reveal });

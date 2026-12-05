@@ -123,10 +123,11 @@ function browseCards(event: KeyboardEvent<HTMLUListElement>, scroller: HTMLDivEl
   }
 }
 
-export function IndividualRegistry({ current, pending, position, onSelect, collection = characters }: {
+export function IndividualRegistry({ current, pending, position, onSelect, onAnticipate, collection = characters }: {
   current: Character; pending?: Character; collection?: readonly Character[];
   position: RefObject<RegistryPosition | null>;
   onSelect: (character: Character, reveal: () => string[] | undefined) => void;
+  onAnticipate: (character: Character) => void;
 }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
@@ -190,10 +191,14 @@ export function IndividualRegistry({ current, pending, position, onSelect, colle
             {collection.map(person => {
               const designation = person.designation[locale];
               const description = id + '-' + person.id;
+              const warm = () => { if (person.art !== current.art) onAnticipate(person); };
               return <li key={person.id}>
                 <a href={characterHref(person.id)} className="registry-portrait pearl-interaction" aria-label={person.name}
                   aria-current={current.id === person.id ? 'true' : undefined}
                   aria-describedby={designation ? description : undefined}
+                  onPointerEnter={event => { if (event.pointerType !== 'touch') warm(); }}
+                  onFocus={event => { if (event.currentTarget.matches(':focus-visible')) warm(); }}
+                  onPointerDown={event => { if (event.pointerType === 'touch') warm(); }}
                   data-pending={pending?.id === person.id} onClick={event => {
                     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                     event.preventDefault();

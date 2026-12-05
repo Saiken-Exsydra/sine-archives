@@ -8,7 +8,7 @@ function territoryGeometry(caption: Element) {
   const live = '.examination-content:not([inert])';
   const elements = caption.querySelectorAll([
     'h1', 'h3', '.character-rank', '.examination-reading', live,
-    ...['.personal-particulars > div:first-child dt', '.archival-insignia', '.examination-passage h4',
+    ...['.overview-particulars > .personal-particulars > div:first-child dt', '.archival-insignia', '.examination-passage h4',
       '.examination-passage p'].map(selector => live + ' ' + selector),
   ].join(','));
   const box = caption.getBoundingClientRect();
@@ -17,6 +17,178 @@ function territoryGeometry(caption: Element) {
 }
 
 const viewports = [[1440, 900], [2400, 900], [390, 844]];
+
+test('ultrawide examination keeps a height-sized hero and a bounded, keyboard-accessible reading surface', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/?lang=en#/characters/alithia-wonderwall');
+  const hero = page.locator('.character-exhibit .scene-art');
+  const caption = page.locator('.character-caption');
+  await expect(hero).toHaveCSS('object-fit', 'cover');
+  await hero.evaluate((image: HTMLImageElement) => image.decode());
+  const original = await hero.elementHandle();
+
+  for (const [width, height] of [[2560, 1080], [5120, 1440]]) {
+    await page.setViewportSize({ width, height });
+    await expect(hero).toHaveCSS('object-fit', 'contain');
+    await expect.poll(() => hero.evaluate((element: HTMLImageElement) =>
+      getComputedStyle(element.parentElement!, '::before').backgroundImage.includes(element.currentSrc)
+    )).toBe(true);
+    const image = await hero.evaluate((element: HTMLImageElement) => ({
+      height: element.clientHeight,
+      width: element.clientWidth,
+      fullHeightWidth: element.clientHeight * element.naturalWidth / element.naturalHeight,
+    }));
+    expect(image.height).toBe(height);
+    expect(image.width).toBeGreaterThanOrEqual(image.fullHeightWidth);
+    expect(image.width).toBeLessThan(image.fullHeightWidth * 1.1);
+    const bounds = (await caption.boundingBox())!;
+    expect(bounds.width).toBeLessThan(800);
+    if (width === 5120) expect(width - bounds.x - bounds.width).toBeGreaterThan(850);
+  }
+  expect(await hero.evaluate((element, initial) => element === initial, original)).toBe(true);
+
+  await page.setViewportSize({ width: 1366, height: 350 });
+  const overview = page.getByRole('tab', { name: 'Overview' });
+  const relations = page.getByRole('tab', { name: 'Relations' });
+  await overview.focus();
+  await page.keyboard.press('End');
+  await expect(relations).toHaveAttribute('aria-selected', 'true');
+  await expect(relations).toBeFocused();
+  await expect(relations).toBeInViewport();
+  const reader = page.getByRole('tabpanel');
+  await reader.focus();
+  await page.keyboard.press('End');
+  await expect.poll(() => reader.evaluate(element => {
+    const scroll = element.closest('.character-caption[data-scroll-all]') ?? element;
+    return scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop;
+  })).toBeLessThanOrEqual(1);
+
+  const dossier = page.getByRole('link', { name: 'Complete Dossier' });
+  await dossier.click();
+  const close = page.getByRole('link', { name: 'Close Dossier' });
+  await expect(close).toBeFocused();
+  await expect(page.locator('.dossier-scroll article')).toBeVisible();
+  await close.press('Enter');
+  await expect(relations).toHaveAttribute('aria-selected', 'true');
+  await expect(dossier).toBeFocused();
+
+  const registry = page.getByRole('button', { name: 'Registry of Individuals' });
+  await registry.press('Enter');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(registry).toBeFocused();
+});
+
+test('six standard facts precede optional personal details and independent capabilities', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [locale, viewport, labels, extra, control] of [
+    ['en', { width: 1440, height: 900 },
+      ['Age in IY 1568', 'Born', 'Birthplace', 'Height', 'Residence', 'Nationality'],
+      ['Apparent age', 'Occupation', 'Birth name'], 'More details'],
+    ['pt-br', { width: 390, height: 844 },
+      ['Idade no AI 1568', 'Nascimento', 'Naturalidade', 'Altura', 'Residência', 'Nacionalidade'],
+      ['Idade aparente', 'Ocupação', 'Nome de nascimento'], 'Mais detalhes'],
+  ] as const) {
+    await page.setViewportSize(viewport);
+    await page.goto('/?lang=' + locale + '#/characters/alithia-wonderwall');
+    const panel = page.getByRole('tabpanel');
+    const standard = panel.locator('.overview-particulars > .personal-particulars dt');
+    const details = panel.locator('.overview-details');
+    const toggle = details.locator('summary');
+    const additional = details.locator('dl');
+    const capabilities = panel.getByRole('list', { name: 'Redactory' });
+    await expect(standard).toHaveText([...labels]);
+    await expect(toggle).toHaveText(control);
+    await expect(additional).toBeHidden();
+    await expect(capabilities).toBeVisible();
+
+    await toggle.press('Enter');
+    await expect(toggle).toBeFocused();
+    await expect(additional).toBeVisible();
+    await expect(additional.locator('dt')).toHaveText([...extra]);
+    const capabilityList = await capabilities.elementHandle();
+    expect(await details.evaluate((el, list) =>
+      Boolean(el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING), capabilityList)).toBe(true);
+    await toggle.press('Space');
+    await expect(additional).toBeHidden();
+    await expect(standard).toHaveText([...labels]);
+  }
+
+  await page.goto('/?lang=en#/characters/emmanuel-wonderwall');
+  await expect(page.getByRole('tabpanel').locator('.personal-particulars dt')).toHaveCount(6);
+  await expect(page.locator('.overview-details')).toHaveCount(0);
+  await expect(page.getByRole('list', { name: 'Redactory' })).toBeVisible();
+});
+
+test('standard Overview fields share columns as the reading panel resizes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=en#/characters/emmanuel-wonderwall');
+  const facts = page.locator('.overview-particulars > .personal-particulars');
+  await expect(facts.locator('dt')).toHaveText(['Age in IY 1568', 'Born', 'Birthplace', 'Height', 'Residence', 'Nationality']);
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, columns] of [[2400, 3], [1440, 3], [820, 2], [390, 2], [260, 1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cells = await facts.locator(':scope > div').evaluateAll(elements => elements.map(element => {
+      const { x, y, width } = element.getBoundingClientRect();
+      const value = element.querySelector('dd')!;
+      return { x, y, width, overflow: value.scrollWidth - value.clientWidth };
+    }));
+    const firstRow = cells.slice(0, columns);
+    expect(new Set(cells.map(cell => cell.x)).size).toBe(columns);
+    for (const [index, cell] of cells.entries()) {
+      const track = firstRow[index % columns];
+      expect(cell.x).toBeCloseTo(track.x, 1);
+      expect(cell.width).toBeCloseTo(track.width, 1);
+      expect(cell.y).toBeCloseTo(cells[index - index % columns].y, 1);
+      expect(cell.overflow).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test('classification groups follow the Overview columns as their fields and panel width change', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=en#/characters/lenore-engelmeyer');
+  const panel = page.getByRole('tabpanel');
+  const standard = panel.locator('.overview-particulars > .personal-particulars > div');
+  const redactory = panel.getByRole('list', { name: 'Redactory' }).locator('li');
+  const bloom = panel.getByRole('list', { name: 'Bloom' }).locator('li');
+  await expect(redactory).toHaveCount(6);
+  await expect(bloom).toHaveCount(2);
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, columns] of [[1440, 3], [820, 2], [390, 2], [260, 1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const tracks = await standard.evaluateAll((cells, count) => cells.slice(0, count).map(cell => {
+      const {left, right} = cell.getBoundingClientRect();
+      return {left, right};
+    }), columns);
+    for (const group of [redactory, bloom]) {
+      const cells = await group.evaluateAll(items => items.map(item => {
+        const {left, right} = item.getBoundingClientRect();
+        return {left, right, overflow: item.scrollWidth - item.clientWidth};
+      }));
+      for (const [index, cell] of cells.entries()) {
+        expect(cell.left).toBeCloseTo(tracks[index % columns].left, 1);
+        expect(cell.overflow).toBeLessThanOrEqual(1);
+      }
+      expect(cells.at(-1)!.right).toBeCloseTo(tracks.at(-1)!.right, 1);
+    }
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?lang=en#/characters/rouxinol-kaise');
+  const anchors = panel.locator('.anchor-inscriptions > .archival-insignia');
+  await expect(anchors).toHaveCount(2);
+  await expect(anchors.first().locator('strong')).toHaveText(['Mirror', 'Deep Anchor', 'Stylus', 'Confirmed']);
+  await expect(anchors.last().locator('strong')).toHaveText(['Threshold', 'Abyssal review pending', 'Quill', 'Confirmed']);
+  const first = (await anchors.first().boundingBox())!;
+  const last = (await anchors.last().boundingBox())!;
+  expect(last.x).toBeCloseTo(first.x, 1);
+  expect(last.width).toBeCloseTo(first.width, 1);
+  expect(last.y).toBeGreaterThan(first.y + first.height);
+});
+
 test('disclosures reveal one stationary Pearl Spectrum across portraits and input modes', async ({ page }) => {
   const pearl = 'rgb(248, 247, 244)';
   const aqua = 'rgb(189, 238, 240)';

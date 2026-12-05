@@ -2,21 +2,22 @@
 .archive-home[data-character-domain=true] .awakening-hero { display: none; }
 .archive-home[data-character-domain=true] .grand-index { touch-action: auto; }
 .character-exhibit.exhibition { overflow: clip; padding: 0; }
+.character-artwork { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
 .character-exhibit .scene-art { object-position: var(--focal); }
 /* Stage wide art beside the reading column. Carry the same crop into examination. */
 @media (min-width:701px) {
   .character-exhibit .scene-art {
-    left: calc(var(--portrait-offset, 0%) - 6%);
+    left: calc((var(--portrait-offset, 0) - 6) * 1%);
     mask-image: linear-gradient(to right, black 76%, transparent 100%);
   }
-  .scene-art[data-portrait=hisui-kirasagi] { --portrait-offset: -9%; }
-  .scene-art[data-portrait=alithia-wonderwall] { --portrait-offset: -6%; }
-  .scene-art[data-portrait=ayanna-aedh-aibhilyn] { --portrait-offset: -8%; }
-  .scene-art[data-portrait=ella-wonderwall] { --portrait-offset: -4%; }
-  .scene-art[data-portrait=eloi-du-corvane] { --portrait-offset: -6%; }
-  .scene-art[data-portrait=halken-orveth] { --portrait-offset: -7%; }
-  .scene-art[data-portrait=rouxinol-kaise] { --portrait-offset: -12%; }
-  .scene-art[data-portrait=saiken-exsydra] { --portrait-offset: -6%; }
+  .scene-art[data-portrait=hisui-kirasagi] { --portrait-offset: -9; }
+  .scene-art[data-portrait=alithia-wonderwall] { --portrait-offset: -6; }
+  .scene-art[data-portrait=ayanna-aedh-aibhilyn] { --portrait-offset: -8; }
+  .scene-art[data-portrait=ella-wonderwall] { --portrait-offset: -4; }
+  .scene-art[data-portrait=eloi-du-corvane] { --portrait-offset: -6; }
+  .scene-art[data-portrait=halken-orveth] { --portrait-offset: -7; }
+  .scene-art[data-portrait=rouxinol-kaise] { --portrait-offset: -12; }
+  .scene-art[data-portrait=saiken-exsydra] { --portrait-offset: -6; }
 }
 /* Portrait screens have horizontal crop room. Center these faces above the caption. */
 .scene-art[data-portrait=alithia-wonderwall] { --phone-frame: 48% center; }

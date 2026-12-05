@@ -47,7 +47,7 @@ export function fold(text: string) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
-export function catalog(locale: Locale) {
+function indexCatalog(locale: Locale) {
   return publications
     .flatMap((publication) => {
       const edition = publication.editions[locale];
@@ -66,4 +66,14 @@ export function catalog(locale: Locale) {
       return [{ id: publication.id, edition, search }];
     })
     .sort((a, b) => a.edition.title.localeCompare(b.edition.title, locale));
+}
+
+const catalogs = new Map<Locale, ReturnType<typeof indexCatalog>>();
+
+export function catalog(locale: Locale) {
+  const indexed = catalogs.get(locale);
+  if (indexed) return indexed;
+  const entries = indexCatalog(locale);
+  catalogs.set(locale, entries);
+  return entries;
 }

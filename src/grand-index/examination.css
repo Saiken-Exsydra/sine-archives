@@ -64,20 +64,50 @@
   scrollbar-color: var(--scroll-thumb) transparent; position: relative; margin-top: clamp(14px, 3dvh, 36px);
   border-top: 1px solid var(--border); padding: 0 clamp(8px, 1vw, 16px) 0 0;
 }
-.examination-content { padding-block: 16px; }
+.examination-content { container: examination / inline-size; padding-block: 16px; }
 .examination-content[inert] { position: absolute; inset: 0 clamp(8px, 1vw, 16px) auto 0; pointer-events: none; }
-.personal-particulars { display: flex; flex-wrap: wrap; gap: 18px 14px; margin: 0; }
-.personal-particulars > div {
+.personal-particulars { gap: 18px 14px; margin: 0; }
+.overview-particulars > .personal-particulars, .archival-insignia {
+  display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 14px;
+}
+@container examination (16rem <= width < 28rem) {
+  .overview-particulars > .personal-particulars, .archival-insignia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archival-insignia > :last-child:nth-child(2n + 1) { grid-column: span 2; }
+}
+@container examination (min-width: 28rem) {
+  .overview-particulars > .personal-particulars, .archival-insignia { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .archival-insignia > :last-child:nth-child(3n + 1) { grid-column: span 3; }
+  .archival-insignia > :last-child:nth-child(3n + 2) { grid-column: span 2; }
+}
+.personal-particulars dd, .archival-insignia strong { margin: 0; color: var(--sine-pearl); font: 400 clamp(18px, 1.45vw, 26px)/1.2 'Cormorant Garamond', Georgia, serif; }
+.overview-details { margin-top: 6px; }
+.overview-details > summary {
+  display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; padding-inline-end: 8px;
+  list-style: none; cursor: pointer; color: var(--sine-platinum); --pearl-ink: var(--sine-platinum);
+}
+.overview-details > summary::-webkit-details-marker { display: none; }
+.overview-details > summary .exam-label { margin: 0; }
+.overview-details > summary::after {
+  content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg); transition: transform var(--control) var(--ease);
+}
+.overview-details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.overview-details > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.overview-details > .personal-particulars { display: flex; flex-wrap: wrap; padding-block: 6px 20px; }
+.overview-details > .personal-particulars > div {
   flex: 1 1 auto; inline-size: max-content;
   min-inline-size: min(100%, 8rem); max-inline-size: 100%;
 }
-.personal-particulars dd, .archival-insignia strong { margin: 0; color: var(--sine-pearl); font: 400 clamp(18px, 1.45vw, 26px)/1.2 'Cormorant Garamond', Georgia, serif; }
-.archival-insignia { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; margin: 0; padding: 0; }
-.personal-particulars:not(:empty) + :is(.archival-insignia, .capability-profiles) { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.archival-insignia { row-gap: 8px; list-style: none; margin: 0; padding: 0; }
+.overview-particulars + :is(.archival-insignia, .capability-profiles) { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.overview-particulars:has(.overview-details) + :is(.archival-insignia, .capability-profiles) { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .overview-details > summary::after { transition: none; }
+}
 .personal-particulars > div, .archival-insignia li { overflow-wrap: anywhere; }
 .capability-profiles > :not(:first-child) { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-.anchor-inscriptions { display: grid; gap: 12px 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
-.anchor-inscriptions > ul { align-content: start; }
+.anchor-inscriptions { display: grid; gap: 12px; }
+.anchor-inscriptions > ul + ul { padding-top: 12px; border-top: 1px solid var(--border); }
 .character-exhibit[data-section=overview] :is(.examination-reading, .character-caption[data-scroll-all]) { scrollbar-width: none; }
 .character-exhibit[data-section=overview] :is(.examination-reading, .character-caption[data-scroll-all])::-webkit-scrollbar { display: none; }
 .overview-end { height: 1px; }
@@ -91,9 +121,8 @@
   transform: translateY(-12px) rotate(45deg); filter: drop-shadow(0 1px 2px black);
 }
 .character-caption:not([data-scroll-all]) .overview-scroll-cue::after { transform: translateY(-14px) rotate(45deg); }
-.archival-insignia li { min-width: min(100%, 92px); max-width: 100%; }
-.archival-insignia li:has(summary) { min-inline-size: min(100%, 8.25rem); }
-.archival-insignia :is(summary,li > div) { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+.archival-insignia > li { min-inline-size: 0; }
+.archival-insignia :is(summary,li > div) { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; }
 .archival-insignia summary {
   position: relative; cursor: pointer; min-height: 44px; list-style: none;
   transition: background-color var(--control) var(--ease);
@@ -103,7 +132,7 @@
   height: 2px; mask-image: linear-gradient(transparent, black 55%);
 }
 .archival-insignia summary::after {
-  content: '+'; align-self: flex-end; margin: 0 3px .1em auto; font: 16px/1.2 Georgia, serif; color: var(--sine-pearl);
+  content: '+'; align-self: flex-end; margin: 0 3px .1em 0; font: 16px/1.2 Georgia, serif; color: var(--sine-pearl);
 }
 .archival-insignia details[open] summary {
   background-color: var(--wash-selected);

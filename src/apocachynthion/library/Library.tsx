@@ -1,6 +1,7 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArchiveUtilities, useLocale } from '../../site';
-import { PublicationImage } from '../../images/publication';
+import type { Locale } from '../../content';
+import { preloadImage, PublicationImage } from '../../images/publication';
 import { AcademyReader } from './AcademyReader';
 import {
   catalog,
@@ -12,13 +13,23 @@ import {
 import { InscriptionPlate } from './InscriptionPlate';
 import './library.css';
 
+const emblemSizes = '56px';
+const illustrationSizes = '96px';
+
+export function preloadLibrary(locale: Locale) {
+  preloadImage('apocachynthion-emblem', emblemSizes, 'low');
+  for (const { edition } of catalog(locale).slice(0, 3)) {
+    if (edition.illustration) preloadImage(edition.illustration.asset, illustrationSizes, 'low');
+  }
+}
+
 function Collection() {
   const locale = useLocale();
   const pt = locale === 'pt-br';
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('');
   const [initial, setInitial] = useState('');
-  const entries = useMemo(() => catalog(locale), [locale]);
+  const entries = catalog(locale);
   const subjects = new Map(entries.flatMap(({ edition }) => Object.entries(edition.subjects ?? {})));
   const letters = [...new Set(entries.map(({ edition }) => fold(edition.title).charAt(0).toUpperCase()))];
   const terms = fold(query.trim()).split(/\s+/);
@@ -79,7 +90,7 @@ function Collection() {
         <ul>
           {results.map(({ id, edition: e }) => (
             <li key={id}>
-              {e.illustration && <PublicationImage {...e.illustration} sizes="96px" />}
+              {e.illustration && <PublicationImage {...e.illustration} sizes={illustrationSizes} />}
               <div>
                 <h3>
                   <a href={'#' + libraryPath + '/' + id}>{e.title}</a>
@@ -126,7 +137,7 @@ export function Library({
       <div className="lib-inner">
         <header className="lib-mast">
           <div>
-            <PublicationImage asset="apocachynthion-emblem" alt="" sizes="56px" loading="eager" />
+            <PublicationImage asset="apocachynthion-emblem" alt="" sizes={emblemSizes} loading="eager" />
             <h1 tabIndex={-1} data-academy-heading={edition ? undefined : ''}>
               {name}
             </h1>

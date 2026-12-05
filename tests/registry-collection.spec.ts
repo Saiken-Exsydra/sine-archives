@@ -65,9 +65,13 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
     return route.fulfill({body:typeof body === 'string' ? body : Buffer.from(body),
       contentType:file.endsWith('.html')?'text/html':file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':undefined});
   });
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/hisui-kirasagi-hero-*.webp', async route => { await gate; await route.fallback(); });
+  const request = page.waitForRequest('**/hisui-kirasagi-hero-*.webp');
   await page.setViewportSize({width:2400,height:900});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/exhibit/#/characters');
+  await page.goto('/exhibit/#/characters', { waitUntil: 'domcontentloaded' });
   await page.locator('.registry-trigger').click();
   const links = page.locator('.registry-portrait');
   await expect(links).toHaveCount(64);
@@ -90,12 +94,8 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
   await page.keyboard.press('Home');
   await expect(links.first()).toBeFocused();
   expect(await track.evaluate(el=>el.scrollTop)).toBeLessThan(8);
-  let release!: () => void;
-  const gate = new Promise<void>(resolve => { release = resolve; });
-  await page.route('**/hisui-kirasagi-hero-*.webp', async route => { await gate; await route.fallback(); });
-  const request = page.waitForRequest('**/hisui-kirasagi-hero-*.webp');
-  await links.nth(1).click();
   await request;
+  await links.nth(1).click();
   await links.nth(2).click();
   await expect(page).toHaveURL(/fixture-2$/);
   await expect(page.locator('.character-caption h3')).toHaveText('Study 2');

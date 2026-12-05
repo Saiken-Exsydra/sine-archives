@@ -67,7 +67,11 @@ test('resolves affiliations, insignia, structured facts and the English dossier'
   const { featuredCharacter: person, institutions, insignia } = f.load();
   assert.equal(person.designation['pt-br'], 'Exemplo');
   assert.deepEqual(person.facts.birth, { imperialYear: 1557, approximate: true });
-  assert.deepEqual(person.overview.map(([, value]) => value['pt-br']), ['c. AI 1557']);
+  assert.deepEqual(person.overview.standard.map(([label, value]) => [label['pt-br'], value['pt-br']]), [
+    ['Idade', 'Sem registro'], ['Nascimento', 'c. AI 1557'], ['Naturalidade', 'Sem registro'],
+    ['Altura', 'Sem registro'], ['Residência', 'Sem registro'], ['Nacionalidade', 'Sem registro'],
+  ]);
+  assert.deepEqual(person.overview.details, []);
   assert.deepEqual(person.abilities.en[0].link, { label: 'Bloom', href: '#/systems/bloom' });
   assert.equal(person.classifications.redactory, undefined);
   assert.equal(institutions.get('demo-household').emblem, undefined);
@@ -131,6 +135,7 @@ test('loads one bilingual fact record with historical dates, multiple ages and a
       referenceImperialYear: 1127,
       age: { lunarYears: 1296, asOfImperialYear: 1127, approximate: true },
       livedAge: { lunarYears: 40, asOfImperialYear: 1127, approximate: true },
+      apparentAge: { en: 'About thirty', 'pt-BR': 'Cerca de trinta' },
       birth: { imperialYear: 559, approximate: true, kind: 'creation' },
       height: { cm: [150.5, 152], approximate: true },
       nationality: [{ en: 'Ardeatan', 'pt-BR': 'ardeatana' }, { en: 'Synesian', 'pt-BR': 'sinesiana' }],
@@ -138,8 +143,13 @@ test('loads one bilingual fact record with historical dates, multiple ages and a
     classifications: { profiles },
   });
   const person = f.load().featuredCharacter;
-  assert.deepEqual(person.overview.map(([, value]) => value['pt-br']), [
-    'AI 1127', 'c. 1.296 anos lunares', 'c. 40 anos lunares', 'c. AI 559', 'c. 150,5–152 cm', 'ardeatana e sinesiana',
+  assert.deepEqual(person.overview.standard.map(([label, value]) => [label['pt-br'], value['pt-br']]), [
+    ['Idade cronológica no AI 1127', 'c. 1.296 anos lunares'], ['Criação', 'c. AI 559'], ['Naturalidade', 'Sem registro'],
+    ['Altura', 'c. 150,5–152 cm'], ['Residência', 'Sem registro'], ['Nacionalidade', 'ardeatana e sinesiana'],
+  ]);
+  assert.deepEqual(person.overview.details.map(([label, value]) => [label['pt-br'], value['pt-br']]), [
+    ['Data do registro', 'AI 1127'], ['Idade vivida no AI 1127', 'c. 40 anos lunares'],
+    ['Idade aparente', 'Cerca de trinta'],
   ]);
   assert.deepEqual(person.classifications.profiles, profiles);
   profiles[0].rank = 'stylus';
@@ -150,5 +160,10 @@ test('loads one bilingual fact record with historical dates, multiple ages and a
     featured: true, overview: { age: { status: 'undefined' }, origin: 'The Stars' },
     classifications: { profiles: [] },
   });
-  assert.deepEqual(f.load().featuredCharacter.overview.map(([, value]) => value.en), ['Undefined', 'The Stars']);
+  const overview = f.load().featuredCharacter.overview;
+  assert.deepEqual(overview.standard.map(([label, value]) => [label.en, value.en]), [
+    ['Age', 'Undefined'], ['Born', 'Unknown'], ['Birthplace', 'Unknown'],
+    ['Height', 'Unknown'], ['Residence', 'Unknown'], ['Nationality', 'Unknown'],
+  ]);
+  assert.deepEqual(overview.details.map(([label, value]) => [label.en, value.en]), [['Origin', 'The Stars']]);
 });

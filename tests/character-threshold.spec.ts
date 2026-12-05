@@ -19,6 +19,43 @@ test('the gallery replaces the name in place and moves it when the record opens'
   await expect(examination).toHaveAttribute('data-identity-travelling', '');
 });
 
+test('retiring the old ultrawide gallery scene leaves the finished dissolve visually identical', async ({ page }) => {
+  await page.setViewportSize({ width: 2560, height: 1080 });
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    const waitForGallery = new Promise<void>(resolve => {
+      document.addEventListener('release-gallery', () => resolve(), { once: true });
+    });
+    HTMLImageElement.prototype.decode = async function () {
+      await decode.call(this);
+      if (this.matches('.character-artwork + .character-artwork > .scene-art')) await waitForGallery;
+    };
+  });
+  await page.goto('/?lang=en#archive-index');
+  const art = page.locator('.character-exhibit .scene-art');
+  await expect(art).toHaveCount(2, { timeout: 12_000 });
+  const next = await art.last().getAttribute('data-portrait');
+  await expect.poll(() => art.last().evaluate((image: HTMLImageElement) =>
+    image.complete && image.naturalWidth > 0 &&
+    getComputedStyle(image.parentElement!, '::before').backgroundImage.includes(image.currentSrc)
+  )).toBe(true);
+
+  // Hold both scenes at the fade's endpoint and compare the image with and without the old scene.
+  const endpoint = await page.addStyleTag({ content: '.character-artwork + .character-artwork { opacity: 1 !important; }' });
+  const clip = { x: 0, y: 216, width: 2560, height: 120 };
+  const withOutgoing = await page.screenshot({ clip });
+  const outgoing = art.first().locator('..');
+  await outgoing.evaluate(layer => { layer.style.visibility = 'hidden'; });
+  const withoutOutgoing = await page.screenshot({ clip });
+  expect(withOutgoing.equals(withoutOutgoing)).toBe(true);
+
+  await outgoing.evaluate(layer => layer.style.removeProperty('visibility'));
+  await endpoint.evaluate(style => style.remove());
+  await page.evaluate(() => document.dispatchEvent(new Event('release-gallery')));
+  await expect(art).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Open Characters' })).toHaveAttribute('href', '#/characters/' + next);
+});
+
 test('the threshold follows a changing featured selection and opens the decoded portrait', async ({ page }, info) => {
   const { build } = await import('vite');
   const base = '/featured-fixture/';
@@ -160,7 +197,7 @@ test('a returning visitor sees the previous subject until the featured hero is d
   await expect(exhibit.locator('.character-identity h3')).toHaveText('Hisui Kirasagi');
   await expect(exhibit.locator('.character-identity h3')).toHaveCSS('opacity', '1');
   await expect(exhibit.locator('.featured-identity h3')).toHaveCSS('opacity', '0');
-  await expect(exhibit.locator('.scene-art').first()).toHaveCSS('opacity', '1');
+  await expect(exhibit.locator('.scene-art').first().locator('..')).toHaveCSS('opacity', '1');
   await page.evaluate(() => document.dispatchEvent(new Event('release-featured')));
   await expect(exhibit).toHaveAttribute('data-featured-handoff', 'true');
   await page.screenshot({ path: review + 'threshold-featured-handoff.png' });
