@@ -20,9 +20,9 @@ export function imageProps(id: AssetId, sizes: string, alt: string) {
   };
 }
 
-export function preloadImage(id: AssetId, sizes: string) {
+export function preloadImage(id: AssetId, sizes: string, fetchPriority?: ImgHTMLAttributes<HTMLImageElement>['fetchPriority']) {
   const { src, srcSet } = imageProps(id, sizes, '');
-  preload(src, { as: 'image', imageSrcSet: srcSet, imageSizes: sizes });
+  preload(src, { as: 'image', imageSrcSet: srcSet, imageSizes: sizes, fetchPriority });
 }
 
 /** Wait for the browser-selected candidate on the element that will be revealed. */

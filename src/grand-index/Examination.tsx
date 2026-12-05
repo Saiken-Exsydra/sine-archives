@@ -41,6 +41,7 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
           event.preventDefault();
           const tab = document.getElementById('tab-' + sections[target]);
           tab?.focus({ preventScroll: true });
+          tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
           tab?.click();
         }}>{sectionNames[item][locale]}</a>)}
     </div>
@@ -56,6 +57,11 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
   </div>;
 }
 
+function Particulars({ facts, locale }: { facts: Props['character']['overview']['standard']; locale: Locale }) {
+  return <dl className="personal-particulars">{facts.map(([label, value]) =>
+    <div key={label.en}><dt className="exam-label">{label[locale]}</dt><dd>{value[locale]}</dd></div>)}</dl>;
+}
+
 function ReadingContent({ character, section, locale }: Props) {
   const present = useIsPresent();
   const reduced = useMotionPreference();
@@ -63,8 +69,15 @@ function ReadingContent({ character, section, locale }: Props) {
     initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, transition: { duration: reduced ? 0 : motionTokens.control } }}
     transition={{ duration: reduced ? 0 : motionTokens.selection, ease: motionTokens.ease }}>
-    {section === 'overview' && <dl className="personal-particulars">{character.overview.map(([label, value]) =>
-      <div key={label.en}><dt className="exam-label">{label[locale]}</dt><dd>{value[locale]}</dd></div>)}</dl>}
+    {section === 'overview' && <div className="overview-particulars">
+      <Particulars facts={character.overview.standard} locale={locale}/>
+      {character.overview.details.length > 0 && <details className="overview-details">
+        <summary className="pearl-interaction">
+          <span className="exam-label pearl-text">{locale === 'en' ? 'More details' : 'Mais detalhes'}</span>
+        </summary>
+        <Particulars facts={character.overview.details} locale={locale}/>
+      </details>}
+    </div>}
     {(section === 'overview' || section === 'abilities') && <ArchivalInsignia character={character} locale={locale}/>}
     {section !== 'overview' && character[section][locale].map((passage, index) =>
       <div className="examination-passage" key={index}>

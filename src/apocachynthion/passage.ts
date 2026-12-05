@@ -1,6 +1,7 @@
 import { flushSync } from 'react-dom';
 import { prefersReducedMotion, subscribeToMotionPreference } from '../motion/system';
 import { parseLocation } from '../navigation';
+import { LoadedAcademy, loadAcademy } from './loadAcademy';
 
 let displayedHash = window.location.hash;
 
@@ -57,9 +58,13 @@ export function subscribeToAppHash(notify: () => void) {
 
     destination = next;
     root.dataset.academyPassage = shared ? entering ? 'enter' : 'return' : 'recede';
-    const active = document.startViewTransition(() => {
+    const update = () => {
       if (window.location.hash === next && displayedHash !== next) flushSync(commit);
-    });
+    };
+    // A fast activation can reach the shared passage before the Systems preload finishes.
+    const active = document.startViewTransition(entering && !LoadedAcademy
+      ? async () => { await loadAcademy().catch(() => {}); update(); }
+      : update);
     passage = active;
     // Skipping a capture rejects ready even when the route update succeeds.
     void active.ready.catch(() => {});

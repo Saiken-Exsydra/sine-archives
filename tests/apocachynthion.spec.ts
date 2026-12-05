@@ -17,11 +17,19 @@ test('the Systems emblem crosses into the Threshold and returns to its original 
       return crossing;
     };
   });
+  const academyChunk = /\/assets\/Apocachynthion-.*\.js$/;
+  let releaseAcademy!: () => void;
+  const ready = new Promise<void>(resolve => { releaseAcademy = resolve; });
+  await page.route(academyChunk, async route => { await ready; await route.fallback(); });
+  const academy = page.waitForRequest(academyChunk);
   await page.goto('/#/systems');
+  await academy;
   const root = page.locator('html');
   await expect(page.locator('.academy-family > [data-passage-ready]')).toHaveCount(1);
   await page.getByRole('button', { name: /Pause motion/ }).click();
   await page.getByRole('link', { name: 'Redactory', exact: true }).press('Enter');
+  await expect(root).toHaveAttribute('data-academy-passage', 'enter');
+  releaseAcademy();
   await expect(root).toHaveAttribute('data-test-passage', 'enter');
   await expect(page.getByRole('heading', { name: 'Redactory', exact: true })).toBeFocused();
   await expect(root).not.toHaveAttribute('data-academy-passage');
@@ -63,10 +71,21 @@ test('Instruments enters from the left and the Library from the right, reversing
 });
 
 test('the Dive scrolls within the Threshold and restores the linked section in history', async ({ page }) => {
+  await page.addInitScript(() => {
+    const getProgramParameter = WebGLRenderingContext.prototype.getProgramParameter;
+    WebGLRenderingContext.prototype.getProgramParameter = function (program, parameter) {
+      if (this.canvas instanceof HTMLCanvasElement && this.canvas.classList.contains('dive-ocean')) {
+        this.canvas.dataset.testOceanPrepared = '';
+      }
+      return getProgramParameter.call(this, program, parameter);
+    };
+  });
   await page.goto(`/${threshold}`);
   const surface = page.locator('.academy-room');
   const dive = page.getByRole('heading', { name: 'The Dive', exact: true });
   const thresholdHeight = await surface.locator('.academy-chamber').evaluate(el => el.clientHeight);
+  await expect(dive).not.toBeInViewport();
+  await expect(page.locator('.dive-ocean')).toHaveAttribute('data-test-ocean-prepared', '');
   await surface.hover({ position: { x: 250, y: 250 } });
   await page.mouse.wheel(0, thresholdHeight);
   await expect(dive).toBeInViewport();

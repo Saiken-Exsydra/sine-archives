@@ -187,7 +187,7 @@ test.describe('mobile portrait reveal', () => {
     let release!: () => void;
     const delay = new Promise<void>(resolve => { release = resolve; });
     await page.route('**/media/vaey-viktor-hero-*.webp', async route => { await delay; await route.fallback(); });
-    await page.goto('/#/characters/lenore-engelmeyer');
+    await page.goto('/#/characters/lenore-engelmeyer', { waitUntil: 'domcontentloaded' });
     await page.locator('.registry-trigger').tap();
     await expect(page.locator('.registry-panel')).toHaveCSS('transform', 'none');
     await page.evaluate(() => document.fonts.ready);

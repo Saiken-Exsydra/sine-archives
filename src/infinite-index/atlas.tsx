@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { ArchiveUtilities, SkipLink, useLocale } from '../site';
 import { systemsArchivePath } from '../navigation';
 import logo from '../art/SiNE-Principal-Logo.svg';
+import { loadAcademy } from '../apocachynthion/loadAcademy';
 import { AcademyEmblem, ArchiveSeal, ManuscriptField, Phenomenon, type Edition } from './atlas-art';
 import './atlas.css';
 import { NacreRoutes, NacreSky, NacreSphere, useNacreClock } from './nacre';
@@ -19,6 +20,9 @@ export function Atlas({edition, published = false, embedded = false, active = tr
   const bloom = useRef<HTMLAnchorElement>(null);
   const archive = useRef<HTMLAnchorElement>(null);
   const archiveName = pt ? 'O Archive' : 'The Archive';
+  useEffect(() => {
+    if (active && (published || embedded)) void loadAcademy().catch(() => {});
+  }, [active, published, embedded]);
   useLayoutEffect(() => {
     if (published && active) {
       const target = returnFocus === 'archive' ? archive : returnFocus === 'redactory' ? redactory : returnFocus === 'divination' ? divination : returnFocus === 'bloom' ? bloom : title;

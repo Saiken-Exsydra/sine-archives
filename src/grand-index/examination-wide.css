@@ -1,0 +1,104 @@
+/* Keep this media condition aligned with the responsive hero image's sizes. */
+@media (min-width: 1000px) and (min-aspect-ratio: 2/1) {
+  .grand-index {
+    --wide-stage: min(100vw, max(68rem, 205dvh + 10rem), 192rem);
+    --wide-side: calc((100vw - var(--wide-stage)) / 2);
+    --wide-edge: calc(var(--wide-side) + clamp(24px, var(--wide-stage) * .042, 96px));
+    --wide-portrait: calc(var(--wide-side) + var(--wide-stage) * .405);
+    --wide-measure: clamp(21rem, var(--wide-stage) * .33, 46rem);
+  }
+
+  .grand-index .masthead.examination-tools { inset-inline: var(--wide-edge); }
+
+  .character-exhibit[data-expanded=true] {
+    --wide-reader-start: calc(100% - var(--wide-edge) - var(--wide-measure) - var(--wide-prose-extension));
+    --wide-prose-extension: clamp(28px, var(--wide-stage) * .035, 80px);
+    --dossier-start: calc(var(--wide-side) + var(--wide-stage) * .47);
+  }
+
+  /* Each fade includes the obsidian behind the two feathered image layers. */
+  .character-exhibit .character-artwork { background-color: var(--bg); }
+
+  /* An expanded color field from the same source, filtered before it is scaled. */
+  .character-exhibit .character-artwork:not([hidden])::before {
+    content: ''; position: absolute;
+    z-index: -3; top: 50%; left: 48%; inline-size: min(68rem, 56vw); block-size: 54%;
+    translate: -50% -50%; scale: 4.2 2.3;
+    background: var(--ambient-image, none) center / cover no-repeat;
+    filter: blur(26px) saturate(.64);
+    mask-image: radial-gradient(ellipse, black 8%, transparent 67%);
+    opacity: .64;
+  }
+  /* Share the frame with the Characters preview so the threshold keeps its artwork. */
+  .character-exhibit .scene-art {
+    /* The slot has a small margin for the authored object-position and edge fades. */
+    --wide-art-slot: calc(108dvh * var(--art-ratio));
+    inset-inline: calc(var(--wide-portrait) - var(--wide-art-slot) / 2
+      + var(--wide-art-offset, var(--portrait-offset, 0) * .65dvh)) auto;
+    inline-size: var(--wide-art-slot);
+    object-fit: contain;
+    object-position: var(--wide-art-focal, var(--focal));
+    mask-image: linear-gradient(90deg, transparent 5%, black 23% 63%, transparent 94%);
+  }
+  .character-exhibit[data-expanded=true] .character-lighting::after {
+    mix-blend-mode: normal;
+    background: linear-gradient(90deg,
+      var(--bg), rgb(16 17 21 / .63) calc(var(--wide-side) + 2%),
+      transparent calc(var(--wide-portrait) - 17dvh),
+      transparent calc(var(--wide-portrait) + 19dvh),
+      rgb(16 17 21 / .72) calc(var(--wide-reader-start) - 2rem),
+      rgb(16 17 21 / .91) calc(var(--wide-reader-start) + 3rem),
+      rgb(16 17 21 / .96) calc(100% - var(--wide-side)), var(--bg));
+  }
+  .character-exhibit.exhibition[data-expanded=true]::after {
+    background: linear-gradient(180deg, var(--bg), transparent 9% 83%, rgb(16 17 21 / .72));
+  }
+
+  .character-exhibit[data-expanded=true] .examination-nav {
+    inset-inline-start: var(--wide-edge);
+    width: clamp(13.5rem, var(--wide-stage) * .105, 15rem);
+  }
+  .character-exhibit[data-expanded=true] .affiliation-insignia strong {
+    font-size: clamp(1.125rem, 2.5dvh, 1.5rem);
+  }
+  .character-exhibit[data-expanded=true] .character-caption {
+    --overview-width: var(--wide-measure);
+    inset-inline-end: var(--wide-edge);
+    top: clamp(68px, 13dvh, 170px);
+  }
+  .character-exhibit[data-expanded=true]:not([data-section=overview]) .character-caption {
+    --reading-extension: var(--wide-prose-extension);
+  }
+  .character-exhibit[data-expanded=true] .character-caption h3 {
+    font-size: clamp(32px, min(11.5cqi, 8dvh), 82px);
+  }
+  .character-exhibit[data-expanded=true] :is(.personal-particulars dd, .archival-insignia strong) {
+    font-size: clamp(1.125rem, 2.7dvh, 1.625rem);
+  }
+  .character-exhibit[data-expanded=true] .examination-passage p {
+    font-size: clamp(1rem, 1.92dvh, 1.25rem);
+  }
+  .character-exhibit[data-expanded=true] .examination-passage h4 {
+    font-size: clamp(1.375rem, 3dvh, 1.875rem);
+  }
+
+  .character-exhibit[data-expanded=true][data-dossier=true] .scene-art {
+    translate: calc(-1 * clamp(32px, 14dvh, 190px)) 0;
+  }
+  .character-exhibit[data-expanded=true] .dossier-close-station { inset-inline-start: var(--wide-edge); }
+  .character-exhibit[data-expanded=true] .dossier-surface {
+    padding-inline-end: calc(var(--wide-side) + var(--dossier-gutter-end));
+  }
+}
+
+@media (min-width: 1000px) and (min-aspect-ratio: 2/1) and (max-height: 560px) {
+  .character-exhibit[data-expanded=true] .character-caption { top: 54px; }
+  .character-exhibit[data-expanded=true] .character-caption h3 { margin-block: 4px; }
+  .character-exhibit[data-expanded=true] .examination-nav {
+    bottom: max(4dvh, 10px);
+    max-height: calc(100% - 66px - max(4dvh, 10px));
+    overflow: auto;
+  }
+  .character-exhibit[data-expanded=true] .examination-nav [role=tablist] { flex: none; overflow: visible; }
+  .character-exhibit[data-expanded=true] .affiliation-insignia { margin-block-end: 12px; }
+}

@@ -1,9 +1,14 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { use, useLayoutEffect, useRef, useState } from 'react';
 import { prepareImage } from '../images/publication';
 import { ArchiveEntry } from '../infinite-index/ArchiveEntry';
 import { Atlas } from '../infinite-index/atlas';
 import type { AcademyView } from '../navigation';
-import { Apocachynthion } from './Apocachynthion';
+import { LoadedAcademy, loadAcademy } from './loadAcademy';
+
+function AcademyRoom(props: { view: AcademyView; publicationId?: string }) {
+  const Academy = LoadedAcademy ?? use(loadAcademy());
+  return <Academy {...props} />;
+}
 
 export default function SystemsEntrance({ academy, publicationId, archive, placeholder }: { academy?: AcademyView; publicationId?: string; archive?: boolean; placeholder?: 'divination' | 'bloom' }) {
   const destination = placeholder ?? (archive ? 'archive' : academy ? 'redactory' : undefined);
@@ -42,7 +47,7 @@ export default function SystemsEntrance({ academy, publicationId, archive, place
     {(index || hasIndex) && <div ref={indexSurface} hidden={!index}>
       <Atlas edition="nacre" published active={index} returnFocus={returnFocus.current} />
     </div>}
-    {academy && <Apocachynthion view={academy} publicationId={publicationId} />}
+    {academy && <AcademyRoom view={academy} publicationId={publicationId} />}
     {(archive || placeholder) && <ArchiveEntry subject={placeholder} />}
   </div>;
 }

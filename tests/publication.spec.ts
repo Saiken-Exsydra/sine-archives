@@ -3,6 +3,9 @@ import type { Page } from '@playwright/test';
 
 const hero = '.character-exhibit .scene-art';
 const hisui = '**/media/hisui-kirasagi-hero-*.webp';
+const priorityHeroes = [
+  'lenore-engelmeyer', 'hisui-kirasagi', 'alithia-wonderwall', 'syralene', 'vaey-viktor', 'solytra',
+];
 
 async function sectionGeometry(page: Page) {
   const art = page.locator(hero);
@@ -26,7 +29,7 @@ for (const [width, height, dpr, heroWidth, portraitWidth] of [
 ]) {
   test.describe(`publication at ${width}px and DPR ${dpr}`, () => {
     test.use({ viewport: { width, height }, deviceScaleFactor: dpr });
-    test('requests one candidate per slot and keeps the environment across all tabs', async ({ page }) => {
+    test('preloads one responsive candidate per priority hero and keeps the environment across all tabs', async ({ page }) => {
       const files: string[] = [];
       page.on('request', request => {
         if (request.url().includes('/media/')) files.push(request.url().split('/').pop()!);
@@ -34,6 +37,8 @@ for (const [width, height, dpr, heroWidth, portraitWidth] of [
       await page.goto('/#/characters');
       const art = page.locator(hero);
       await art.evaluate((img: HTMLImageElement) => img.decode());
+      const heroFiles = () => files.filter(file => file.includes('-hero-'));
+      await expect.poll(() => heroFiles().map(file => file.split('-hero-')[0]).sort()).toEqual([...priorityHeroes].sort());
       const quill = page.locator('.affiliation-insignia img');
       await expect(quill).toHaveCount(1);
       await quill.evaluate((img: HTMLImageElement) => img.decode());
@@ -52,11 +57,41 @@ for (const [width, height, dpr, heroWidth, portraitWidth] of [
       expect(geometry.source).toContain('hero-' + heroWidth + '-');
       expect(geometry.fit).toBe('cover');
       expect(geometry.position).toBe(width > 700 ? '42% 28%' : '39% 20%');
-      expect(files.filter(file => file.includes('-hero-'))).toHaveLength(1);
+      expect(heroFiles().every(file => file.includes('hero-' + heroWidth + '-'))).toBe(true);
       expect(new Set(files).size).toBe(files.length);
     });
   });
 }
+
+test('middle records preload on hover or keyboard focus and reuse the warmed hero on selection', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', request => {
+    if (request.url().includes('-hero-')) requests.push(request.url());
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#/characters');
+  await page.locator('.registry-trigger').click();
+  await expect(page.locator('.registry-panel')).toHaveCSS('transform', 'none');
+  expect(requests.every(url => priorityHeroes.some(id => url.includes(id + '-hero-')))).toBe(true);
+
+  const ayanna = page.getByRole('link', { name: /Ayanna Aedh/ });
+  const hover = page.waitForResponse('**/media/ayanna-aedh-aibhilyn-hero-*.webp');
+  await ayanna.hover();
+  await (await hover).finished();
+
+  const focus = page.waitForResponse('**/media/daniel-degurechaff-hero-*.webp');
+  await ayanna.press('ArrowRight');
+  await (await focus).finished();
+  const daniel = page.getByRole('link', { name: 'Daniel Degurechaff' });
+  await expect(daniel).toBeFocused();
+  const warmed = await page.locator('img[hidden][src*="daniel-degurechaff-hero-"]').elementHandle();
+  await expect(page).toHaveURL(/#\/characters$/);
+  await daniel.press('Enter');
+  await expect(page).toHaveURL(/daniel-degurechaff$/);
+  await expect(page.locator(hero)).toHaveCount(1);
+  expect(await page.locator(hero).evaluate((image, initial) => image === initial, warmed)).toBe(true);
+  expect(requests.filter(url => url.includes('daniel-degurechaff-hero-'))).toHaveLength(1);
+});
 
 test('keeps the presented subject through network and decode waits and releases the outgoing layer', async ({ page }) => {
   let release!: () => void;
@@ -71,17 +106,18 @@ test('keeps the presented subject through network and decode waits and releases 
       }
     };
   });
-  await page.goto('/#/characters');
-  await page.locator(hero).evaluate((img: HTMLImageElement) => img.decode());
   const requested = page.waitForRequest(hisui);
+  await page.goto('/#/characters', { waitUntil: 'domcontentloaded' });
+  await page.locator(hero).evaluate((img: HTMLImageElement) => img.decode());
+  await requested;
   await page.locator('.registry-trigger').click();
   await page.getByRole('link', { name: 'Hisui Kirasagi' }).click();
-  await requested;
   const name = page.locator('.character-caption h3');
   await expect(name).toHaveText('Le’nore Voren Engelmeyer');
   await expect(page).toHaveTitle('Le’nore Voren Engelmeyer · SiNE Archives');
-  await expect(page.locator(hero).first()).toHaveCSS('opacity', '1');
-  await expect(page.locator(hero).last()).toHaveCSS('opacity', '0');
+  const scenes = page.locator(hero).locator('..');
+  await expect(scenes.first()).toHaveCSS('opacity', '1');
+  await expect(scenes.last()).toHaveCSS('opacity', '0');
   release();
   await page.waitForFunction(() => 'releaseDecode' in window);
   await expect(name).toHaveText('Le’nore Voren Engelmeyer');
@@ -89,7 +125,7 @@ test('keeps the presented subject through network and decode waits and releases 
   await page.evaluate(() => (window as any).releaseDecode());
   await expect(name).toHaveText('Hisui Kirasagi');
   await expect(page.locator(hero)).toHaveCount(1);
-  await expect(page.locator(hero)).toHaveCSS('opacity', '1');
+  await expect(scenes).toHaveCSS('opacity', '1');
 });
 
 test('back and leaving the exhibition supersede a pending selection', async ({ page }) => {
@@ -146,7 +182,8 @@ test('a resize during decode waits for the newly selected hero variant', async (
   await page.evaluate(() => Array.from((window as any).gates.values() as Iterable<() => void>)[1]());
   await expect(page.locator('.character-caption h3')).toHaveText('Hisui Kirasagi');
   await expect(page.locator(hero)).toHaveCount(1);
-  expect(await page.locator(hero).evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('hero-2560-');
+  // The 900px-tall ultrawide frame requests a candidate for the rendered width.
+  expect(await page.locator(hero).evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('hero-1920-');
 });
 
 test('failed selected and direct heroes leave a readable localized record', async ({ page }) => {

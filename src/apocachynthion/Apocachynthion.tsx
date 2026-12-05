@@ -1,10 +1,10 @@
-import { useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { AnimatePresence, m, useIsPresent, type Variants } from 'motion/react';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { academyPath, divePath, type AcademyView, type DiveLessonId } from '../navigation';
 import { ArchiveUtilities, SkipLink, useLocale } from '../site';
-import { Library } from './library/Library';
+import { Library, preloadLibrary } from './library/Library';
 import { Dive } from './dive/Dive';
 import './apocachynthion.css';
 
@@ -154,7 +154,8 @@ function Chamber({ room, section, text, passage, reduced, publicationId }: {
 }
 
 export function Apocachynthion({ view, publicationId }: { view: AcademyView; publicationId?: string }) {
-  const text = copy[useLocale()];
+  const locale = useLocale();
+  const text = copy[locale];
   const reduced = useMotionPreference();
   const section = view === 'instruments' || view === 'library' ? 'threshold' : view;
   const room = view === 'instruments' || view === 'library' ? view : 'threshold';
@@ -170,6 +171,9 @@ export function Apocachynthion({ view, publicationId }: { view: AcademyView; pub
   };
 
   useLayoutEffect(() => { previous.current = room; }, [room]);
+  useEffect(() => {
+    if (room === 'threshold') preloadLibrary(locale);
+  }, [room, locale]);
   useLayoutEffect(() => {
     document.title = view === 'threshold' ? `Redactory · ${text.name}` : `${text[room === 'threshold' ? 'dive' : room]} · Redactory`;
   }, [view, room, text]);

@@ -29,6 +29,12 @@ export function Dive({ title, scrollCue, returnLink, active, reduced, surface }:
     let attempted = false;
     let renderer: ReturnType<typeof createOcean> = null;
 
+    function prepareOcean() {
+      if (attempted) return;
+      attempted = true;
+      renderer = createOcean(painting);
+    }
+
     function paint() {
       frame = 0;
       const width = view.clientWidth;
@@ -52,13 +58,8 @@ export function Dive({ title, scrollCue, returnLink, active, reduced, surface }:
       const ocean = to ? from.light + (to.light - from.light) * (distanceNow - from.top) / (to.top - from.top) : 0;
       const resized = width !== lastWidth || height !== lastHeight;
       const moved = ocean !== lastOcean;
-      if (!attempted) {
-        attempted = true;
-        renderer = createOcean(painting);
-        renderer?.resize(width, height);
-      } else if (resized) {
-        renderer?.resize(width, height);
-      }
+      prepareOcean();
+      if (resized) renderer?.resize(width, height);
       if (moved) passage.style.setProperty('--dive-ocean-progress', String(ocean));
       if (renderer && (moved || resized)) {
         renderer.draw(ocean);
@@ -88,6 +89,8 @@ export function Dive({ title, scrollCue, returnLink, active, reduced, surface }:
     function restoreContext() {
       attempted = false;
       lastOcean = -1;
+      lastWidth = 0;
+      lastHeight = 0;
       schedule();
     }
 
@@ -108,8 +111,14 @@ export function Dive({ title, scrollCue, returnLink, active, reduced, surface }:
     document.addEventListener('visibilitychange', schedule);
     painting.addEventListener('webglcontextlost', loseContext);
     painting.addEventListener('webglcontextrestored', restoreContext);
+    // Compile offscreen so entering the Dive only needs to size and draw the canvas.
+    const warm = () => { if (!document.hidden) prepareOcean(); };
+    const idle = typeof window.requestIdleCallback === 'function';
+    const warmup = idle ? window.requestIdleCallback(warm, { timeout: 400 }) : window.setTimeout(warm, 100);
 
     return () => {
+      if (idle) window.cancelIdleCallback(warmup);
+      else window.clearTimeout(warmup);
       cancelAnimationFrame(frame);
       observer.disconnect();
       resize.disconnect();

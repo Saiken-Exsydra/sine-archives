@@ -171,6 +171,7 @@ type Institution = Omit<z.infer<typeof institution>, 'emblem'> & { emblem?: Asse
 type SymbolRecord = { name: Localized; insignia?: AssetId };
 interface Passage { title?: string; text: string; link?: { href: string; label: string } }
 type DossierLoader = () => Promise<string>;
+type OverviewFact = [label: Copy, value: Copy];
 export type Character = Omit<RecordData, 'hero' | 'portrait' | 'overview' | 'designation' | 'summary' | 'dossier'> & {
   id: string;
   art: AssetId;
@@ -178,7 +179,7 @@ export type Character = Omit<RecordData, 'hero' | 'portrait' | 'overview' | 'des
   designation: Copy;
   summary: Copy;
   facts: RecordData['overview'];
-  overview: [Copy, Copy][];
+  overview: { standard: OverviewFact[]; details: OverviewFact[] };
   dossier?: DossierLoader;
 } & Record<ProseSection, Record<Locale, Passage[]>>;
 
@@ -244,11 +245,8 @@ function readPassages(raw: string | undefined, file: string): Passage[] {
 }
 
 function overviewFacts(overview: RecordData['overview']): Character['overview'] {
-  const { age, livedAge, birth, referenceImperialYear, height, heightCm, residence, nationality, aliases } = overview;
-  const facts: Character['overview'] = [];
-  const add = (label: Copy, value: Localized | undefined) => {
-    if (value !== undefined) facts.push([label, localize(value)]);
-  };
+  const { age, livedAge, birth, birthplace, referenceImperialYear, height, heightCm, residence, nationality, aliases } = overview;
+  const unknown = copy('Unknown', 'Sem registro');
   const enNumber = new Intl.NumberFormat('en');
   const ptNumber = new Intl.NumberFormat('pt-BR');
   const asOf = (label: Copy, year?: number) => year === undefined ? label
@@ -259,45 +257,59 @@ function overviewFacts(overview: RecordData['overview']): Character['overview'] 
     return copy(`${prefix}${enNumber.format(lunarYears)} lunar years` + (context ? ` (${context.en})` : ''),
       `${prefix}${ptNumber.format(lunarYears)} anos lunares` + (context ? ` (${context['pt-br']})` : ''));
   };
-  if (referenceImperialYear !== undefined) facts.push([
-    copy('Record date', 'Data do registro'), copy(`IY ${referenceImperialYear}`, `AI ${referenceImperialYear}`),
-  ]);
+  const ageLabel = livedAge ? copy('Chronological age', 'Idade cronológica') : copy('Age', 'Idade');
+  let ageFact: OverviewFact = [ageLabel, unknown];
   if (age) {
-    const label = livedAge ? copy('Chronological age', 'Idade cronológica') : copy('Age', 'Idade');
-    if ('status' in age) facts.push([label, copy('Undefined', 'Indefinida')]);
-    else facts.push([asOf(label, age.asOfImperialYear), 'wording' in age ? localize(age.wording) : years(age, overview.ageContext)]);
+    ageFact = 'status' in age ? [ageLabel, copy('Undefined', 'Indefinida')]
+      : [asOf(ageLabel, age.asOfImperialYear), 'wording' in age ? localize(age.wording) : years(age, overview.ageContext)];
   }
-  if (livedAge) facts.push([asOf(copy('Lived age', 'Idade vivida'), livedAge.asOfImperialYear), years(livedAge, overview.livedAgeContext)]);
-  add(copy('Apparent age', 'Idade aparente'), overview.apparentAge);
+  const birthLabel = birth?.kind === 'creation' ? copy('Created', 'Criação') : copy('Born', 'Nascimento');
+  let birthValue = unknown;
   if (birth) {
     const prefix = birth.approximate ? 'c. ' : '';
-    facts.push([birth.kind === 'creation' ? copy('Created', 'Criação') : copy('Born', 'Nascimento'),
-      birth.date ? localize(birth.date) : copy(`${prefix}IY ${birth.imperialYear}`, `${prefix}AI ${birth.imperialYear}`)]);
+    birthValue = birth.date ? localize(birth.date) : copy(`${prefix}IY ${birth.imperialYear}`, `${prefix}AI ${birth.imperialYear}`);
   }
-  add(copy('Birthplace', 'Naturalidade'), overview.birthplace);
-  add(copy('Origin', 'Origem'), overview.origin);
-  add(copy('Creator', 'Criação por'), overview.creator);
   const cm = height?.cm ?? heightCm;
+  let heightValue = unknown;
   if (cm !== undefined) {
     const prefix = height?.approximate ? 'c. ' : '';
     const measure = (format: Intl.NumberFormat) =>
       `${prefix}${(Array.isArray(cm) ? cm : [cm]).map(value => format.format(value)).join('–')} cm`;
     const context = height?.context && localize(height.context);
-    facts.push([copy('Height', 'Altura'), copy(
+    heightValue = copy(
       measure(enNumber) + (context ? ` (${context.en})` : ''),
       measure(ptNumber) + (context ? ` (${context['pt-br']})` : ''),
-    )]);
+    );
   }
-  if (residence) facts.push([copy('Residence', 'Residência'), Array.isArray(residence) ? localizeList(residence) : localize(residence)]);
-  add(copy('Location', 'Localização'), overview.location);
-  if (nationality) facts.push([copy('Nationality', 'Nacionalidade'), localizeList(nationality)]);
-  add(copy('Occupation', 'Ocupação'), overview.occupation);
-  add(copy('Birth name', 'Nome de nascimento'), overview.birthName);
-  add(copy('Former name', 'Nome anterior'), overview.formerName);
-  add(copy('Formal name', 'Nome formal'), overview.formalName);
-  if (aliases) facts.push([copy('Aliases', 'Nomes alternativos'), localizeList(aliases)]);
-  add(copy('State', 'Estado'), overview.state);
-  return facts;
+  const residenceValue = Array.isArray(residence) ? localizeList(residence) : residence ? localize(residence) : unknown;
+  const standard: OverviewFact[] = [
+    ageFact,
+    [birthLabel, birthValue],
+    [copy('Birthplace', 'Naturalidade'), birthplace ? localize(birthplace) : unknown],
+    [copy('Height', 'Altura'), heightValue],
+    [copy('Residence', 'Residência'), residenceValue],
+    [copy('Nationality', 'Nacionalidade'), nationality ? localizeList(nationality) : unknown],
+  ];
+
+  const details: OverviewFact[] = [];
+  const addDetail = (label: Copy, value: Localized | undefined) => {
+    if (value !== undefined) details.push([label, localize(value)]);
+  };
+  if (referenceImperialYear !== undefined) details.push([
+    copy('Record date', 'Data do registro'), copy(`IY ${referenceImperialYear}`, `AI ${referenceImperialYear}`),
+  ]);
+  if (livedAge) details.push([asOf(copy('Lived age', 'Idade vivida'), livedAge.asOfImperialYear), years(livedAge, overview.livedAgeContext)]);
+  addDetail(copy('Apparent age', 'Idade aparente'), overview.apparentAge);
+  addDetail(copy('Origin', 'Origem'), overview.origin);
+  addDetail(copy('Creator', 'Criação por'), overview.creator);
+  addDetail(copy('Location', 'Localização'), overview.location);
+  addDetail(copy('Occupation', 'Ocupação'), overview.occupation);
+  addDetail(copy('Birth name', 'Nome de nascimento'), overview.birthName);
+  addDetail(copy('Former name', 'Nome anterior'), overview.formerName);
+  addDetail(copy('Formal name', 'Nome formal'), overview.formalName);
+  if (aliases) details.push([copy('Aliases', 'Nomes alternativos'), localizeList(aliases)]);
+  addDetail(copy('State', 'Estado'), overview.state);
+  return { standard, details };
 }
 
 export function loadCharacterPublication(
