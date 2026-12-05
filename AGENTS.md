@@ -1,7 +1,7 @@
 # SiNE Archives
 
 Develop the SiNE Archives website on `experiment/react-systems`. Prefix commits on this branch with `[CF-Pages-Skip]`. Releases from `main` require explicit approval.
-Make website changes in this checkout (`React-Systems`). Use the configured private Archive for canonical sources. The [README](README.md#repository) identifies the preserved website snapshot for historical reference.
+Make website changes in this checkout (`SiNE Archives REPO`). Use the configured private Archive for canonical sources. On the authoring workstation, `The Archive/` sits beside the website source and is excluded from Git, the local web server, and the public build. The [README](README.md#repository) identifies the preserved website snapshot for historical reference.
 Read and follow the [Imperial Obsidian design philosophy](DESIGN_PHILOSOPHY.md) before changing the interface. For interface work, use the [four Pearl Spectrum precedents](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice) and their shared optical styles. Adapt the treatment to the component within the current task. Pearl Spectrum Phase V was cancelled. Treat changes to individual Systems pages as separate feature requests.
 For Academy diagrams, interactive figures and Library illustrations, follow the [Apocachynthion educational illustration standards](APOCACHYNTHION_ILLUSTRATIONS.md).
 For animation work, start with the [motion architecture and source map](MOTION_ARCHITECTURE.md). Reuse the global Motion provider and shared tokens. When changing the landing ripple, review both the WebGL crest and its CSS fallback against the same single-wave composition. Keep the timing score and replay instructions current when behavior changes.

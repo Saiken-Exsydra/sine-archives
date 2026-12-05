@@ -8,7 +8,7 @@ For development, builds, tests and deployment, install Node.js 22.18 or later an
 
 Only the person generating artwork needs two additional files at the project root. Both are ignored by Git.
 
-1. Copy `.env.example` to `.env.local`. Set `SINE_ARCHIVE_ROOT` to the Dy’Aspora Archive root. The artwork pipeline uses its **Artworks** directory. An explicit `SINE_ARTWORKS` still works by itself and takes precedence when both variables are set. Quote the values and keep them private. See the [publication recovery procedure](CHARACTER_PUBLICATION.md#private-source-mappings-and-recovery).
+1. Copy `.env.example` to `.env.local`. Use `SINE_ARCHIVE_ROOT="./The Archive"` for the synchronized folder at the checkout root, or set the absolute path to the Archive if it lives elsewhere. The artwork pipeline uses its **Artworks** directory. An explicit `SINE_ARTWORKS` still works by itself and takes precedence when both variables are set. Quote the values and keep them private. See the [publication recovery procedure](CHARACTER_PUBLICATION.md#private-source-mappings-and-recovery).
 2. Transfer the private `.asset-sources.local.json` mapping from your artwork workstation, or create it using exact filenames relative to Artworks. Each approved ID needs one entry. JSON strings support Unicode and apostrophes. Forward slashes work on Windows.
 
 Verify the exact source against its approved checksum. The private Archive and artwork directory can live anywhere the workstation can access.

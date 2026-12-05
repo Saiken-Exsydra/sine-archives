@@ -43,7 +43,7 @@ Run `npm run test:install` to install Playwright’s bundled Chromium. With the 
 
 The [SiNE Asset Pipeline](ASSET_PIPELINE.md) manages approved responsive imagery. Its [image delivery guide](ASSET_PIPELINE.md#image-delivery) covers ordinary illustrations, responsive slots, Motion environments, and preparing artwork for an imminent selection. A fresh clone includes the public derivatives needed to run and build the site.
 
-Open **React-Systems** to work on the website. GitHub’s `main` branch is the source for production releases.
+Open **SiNE Archives REPO** to work on the website. On the authoring workstation, the synchronized `The Archive/` folder sits beside `src/` and `public/`. The local setting `SINE_ARCHIVE_ROOT` points to `./The Archive`. The Archive stays private and outside Git and the website build. GitHub’s `main` branch is the source for production releases.
 
 The [archived website snapshot](https://github.com/Saiken-Exsydra/sine-archives/tree/archive/astro-main-2026-12-04) is preserved for historical reference. Its local checkout is named **SiNE Archives REPO - Outdated**. To read the archived Systems page without switching branches, run this from the website checkout.
 
