@@ -7,7 +7,7 @@ test('examination and glass discovery hand off to the decoded hero in the same e
   await page.goto('/#archive-index');
   const art = page.locator('.character-exhibit .scene-art');
   const original = await art.elementHandle();
-  await page.getByRole('link',{name:'Open Characters'}).click();
+  await page.getByRole('link', { name: 'Characters', exact: true }).click();
   await expect(page.getByRole('tabpanel')).toContainText('169 cm');
   expect(await art.evaluate((el, previous) => el === previous, original)).toBe(true);
   await page.getByRole('tab',{name:'Biography'}).click();

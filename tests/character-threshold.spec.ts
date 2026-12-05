@@ -5,7 +5,7 @@ const review = 'test-results/react-review/';
 
 test('the gallery replaces the name in place and moves it when the record opens', async ({ page }) => {
   await page.goto('/?lang=en#archive-index');
-  const entry = page.getByRole('link', { name: 'Open Characters' });
+  const entry = page.getByRole('link', { name: 'Characters', exact: true });
   const caption = page.locator('.featured-caption');
   const initial = await entry.getAttribute('href');
   await expect(entry).not.toHaveAttribute('href', initial!, { timeout: 12000 });
@@ -55,7 +55,7 @@ test('retiring the old ultrawide gallery scene leaves the finished dissolve visu
   await endpoint.evaluate(style => style.remove());
   await page.evaluate(() => document.dispatchEvent(new Event('release-gallery')));
   await expect(art).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'Open Characters' })).toHaveAttribute('href', '#/characters/' + next);
+  await expect(page.getByRole('link', { name: 'Characters', exact: true })).toHaveAttribute('href', '#/characters/' + next);
 });
 
 test('the threshold follows a changing featured selection and opens the decoded portrait', async ({ page }, info) => {
@@ -92,7 +92,7 @@ test('the threshold follows a changing featured selection and opens the decoded 
   const art = page.locator('.character-exhibit .scene-art');
   const featured = page.locator('.featured-caption');
   const examination = page.locator('.character-caption');
-  const entry = page.getByRole('link', { name: 'Open Characters' });
+  const entry = page.getByRole('link', { name: 'Characters', exact: true });
   const back = page.getByRole('link', { name: 'Grand Index' });
 
   await expect(entry).toHaveAttribute('href', '#/characters/lenore-engelmeyer');
@@ -133,7 +133,7 @@ test('the featured name and artwork stay continuous across the threshold', async
   const original = await art.elementHandle();
   const initialCrop = await art.evaluate(el => getComputedStyle(el).objectPosition);
   const initialBox = await art.boundingBox();
-  const entry = page.getByRole('link', { name: 'Open Characters' });
+  const entry = page.getByRole('link', { name: 'Characters', exact: true });
   const back = page.getByRole('link', { name: 'Grand Index' });
   const featured = exhibit.locator('.featured-caption');
   const examination = exhibit.locator('.character-caption');
@@ -238,7 +238,7 @@ test('Portuguese phone routes settle immediately in reduced motion and on direct
   await page.getByRole('link', { name: 'Grande índice' }).click();
   await expect(page.locator('.featured-caption')).not.toHaveAttribute('data-identity-travelling', '');
   await expect(page.locator('.character-exhibit')).toHaveAttribute('data-expanded', 'false');
-  await page.getByRole('link', { name: 'Explorar personagens' }).click();
+  await page.getByRole('link', { name: 'Personagens', exact: true }).click();
   await expect(page.locator('.character-caption')).not.toHaveAttribute('data-identity-travelling', '');
   const trigger = page.getByRole('button', { name: 'Personagens', exact: true });
   await expect(trigger).toHaveCSS('opacity', '1');

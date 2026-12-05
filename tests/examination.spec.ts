@@ -435,7 +435,7 @@ test('long Unicode identities wrap within the examination and dossier reading te
   await page.goto('/identity/?lang=en#archive-index');
   const featured = page.locator('.featured-caption');
   await expect(featured.locator('h3')).toHaveText(name);
-  await page.getByRole('link', { name: 'Open Characters' }).click();
+  await page.getByRole('link', { name: 'Characters', exact: true }).click();
   await expect(caption).toHaveAttribute('data-identity-travelling', '');
   expect(await heading.evaluate(el => el.getAnimations().length)).toBe(1);
   await expect(caption).toHaveCSS('clip-path', /^inset\(/);

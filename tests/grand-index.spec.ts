@@ -49,6 +49,13 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await expect(index).toBeFocused();
   await expect(index).toBeInViewport({ ratio: .99 });
   await expect.poll(() => index.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
+  const characters = page.getByRole('link', { name: 'Characters', exact: true });
+  const inscription = characters.locator('.pearl-text');
+  await expect(inscription).toHaveCSS('background-size', '100% 100%, 100% 100%');
+  await characters.hover();
+  await expect(inscription).toHaveCSS('background-size', '0% 100%, 100% 100%');
+  await page.mouse.move(720, 460);
+  await expect(inscription).toHaveCSS('background-size', '100% 100%, 100% 100%');
   const y = await page.evaluate(() => scrollY);
   const left = () => history.evaluate(el => el.getBoundingClientRect().left);
   const systems = page.getByRole('button', { name: 'Show Systems' });
@@ -83,7 +90,7 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await edge.click();
   await expect.poll(left).toBeCloseTo(0, 0);
   expect(await page.evaluate(() => scrollY)).toBe(y);
-  await expect(page.getByRole('link', { name: 'Open Characters' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Characters', exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: 'Open History' }).click();
   await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeFocused();
   await expect(page.locator('footer')).toBeVisible();
@@ -124,7 +131,11 @@ test('phone swipe, reduced motion and direct domain entries', async ({ page }) =
   await expect(page.locator('.domain-track')).toHaveCSS('transition-duration', '0s');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.keyboard.press('ArrowLeft');
-  await page.getByRole('link', { name: 'Explorar personagens' }).click();
+  const characters = page.getByRole('link', { name: 'Personagens', exact: true });
+  await characters.focus();
+  await expect(characters).toHaveCSS('outline-style', 'solid');
+  await expect(characters.locator('.pearl-text')).toHaveCSS('transition-duration', '0s');
+  await characters.press('Enter');
   await expect(page.getByRole('heading', { name: 'Personagens' })).toBeFocused();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Le’nore Voren Engelmeyer' })).toBeVisible();

@@ -84,14 +84,16 @@
 .character-exhibit :is(h3, [data-identity-travel]) { transform-origin: top left; }
 :is(.character-rank, .featured-rank) { margin: 5px 0; color: var(--sine-platinum); }
 .character-summary { margin: 20px 0 0; max-width: 29ch; color: var(--sine-platinum); font: 400 clamp(16px,1.45vw,23px)/1.45 Georgia,serif; }
-.character-domain { --rest-offset: 0 8px; position: absolute; bottom: 8%; right: var(--margin); display: flex; align-items: center; gap: 24px; }
-.character-exhibit .character-domain h2 { font-size: clamp(23px,2vw,36px); letter-spacing: -.025em; }
-.character-domain .domain-entry {
-  margin: 0; min-height: 54px; padding: 0 24px; gap: 28px;
-  background: linear-gradient(115deg, color-mix(in srgb, var(--sine-platinum) 8%, transparent), transparent 55%), color-mix(in srgb, var(--bg) 76%, transparent);
-  border: 1px solid var(--border);
-  transition: background-color var(--control) var(--ease), box-shadow var(--control) var(--ease), border-color var(--control) var(--ease);
+.character-exhibit .character-domain {
+  --rest-offset: 0 8px;
+  position: absolute; bottom: 8%; right: var(--margin);
+  font-size: clamp(23px,2vw,36px); letter-spacing: -.025em;
 }
+.character-domain a {
+  display: flex; align-items: center; gap: clamp(10px,1.2vw,18px);
+  min-height: 54px; padding-inline: 8px;
+}
+.character-domain [aria-hidden] { color: var(--sine-platinum); font: 400 18px/1 'DM Sans', sans-serif; }
 .character-caption h1.catalog-label { font: 500 11px/1.5 'DM Sans',sans-serif; letter-spacing: .18em; }
 .character-exhibit :focus-visible:not(h1) { outline: 2px solid var(--focus); outline-offset: -2px; }
 .system-reference { display: inline-block; color: var(--sine-pearl); border-bottom: 1px solid var(--border); margin-bottom: 8px; }
@@ -106,19 +108,14 @@
   }
   .featured-panel h3 { font-size: clamp(35px,8vw,52px); margin: 6px 0; }
   .character-summary { margin-top: 8px; }
-  .character-domain { bottom: 75px; gap: 14px; }
-  .character-exhibit .character-domain h2 { font-size: 23px; }
-  .character-domain .domain-entry { min-height: 48px; padding: 0 14px; gap: 12px; }
+  .character-exhibit .character-domain { bottom: 75px; }
+  .character-domain a { min-height: 48px; }
 }
 @media (max-height:560px) {
   .character-exhibit.exhibition { --caption-bottom: 145px; }
 }
 @media (min-width:701px) and (max-height:560px) {
   .featured-panel { top: max(26%, calc(var(--folio-top) + 32px)); }
-}
-@media (max-width:360px) {
-  .character-domain { gap: 8px; }
-  .character-domain .domain-entry { gap: 8px; padding-inline: 8px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .character-exhibit *, .character-exhibit *::after { transition-duration: 0s !important; animation: none !important; }

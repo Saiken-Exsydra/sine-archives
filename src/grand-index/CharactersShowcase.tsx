@@ -213,10 +213,12 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
     {fadingIn && previous && <FeaturedCaption character={previous} outgoing/>}
     <FeaturedCaption character={character} hidden={expanded || featuredPending}
       unavailable={!expanded && !featuredPending && failed ? unavailable : undefined}/>
-    <div className="character-domain index-chrome" inert={expanded} aria-hidden={expanded}>
-      <h2><span className="pearl-text">{domain}</span></h2>
-      <a className="domain-entry pearl-interaction" href={characterHref(character.id)}><span className="pearl-text">{pt ? 'Explorar personagens' : 'Open Characters'}</span> <span aria-hidden="true">↗</span></a>
-    </div>
+    <h2 className="character-domain index-chrome" inert={expanded} aria-hidden={expanded}>
+      <a className="pearl-interaction" href={characterHref(character.id)}>
+        <span className="pearl-text">{domain}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </h2>
     <AnimatePresence initial={false}>
       {dossier && edition && <DossierSurface key={character.id} character={character} section={section} locale={locale}
         load={edition} closeRef={dossierClose}/>}
