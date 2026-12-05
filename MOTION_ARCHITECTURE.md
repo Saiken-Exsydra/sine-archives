@@ -164,7 +164,7 @@ In Playwright, open an examination section in the isolated preview and choose Co
 
 ### Soundtrack pane
 
-The header waveform opens the catalog over the current reading surface. One audio element remains mounted across routes and panel transitions. Smoked glass fades over the shared 300 ms selection interval while the panel scales from 99% to its resting size. The blur is part of the glass layer and its radius stays fixed during the fade. Dismissal reverses both fades and releases native modal focus when they finish. The rows rise 8px with a 40 ms stagger.
+The header waveform opens the catalog over the current reading surface. One audio element remains mounted across routes and panel transitions. Smoked glass fades over the shared 300 ms selection interval while the panel scales from 99% to its resting size. Its blur radius stays fixed during the fade. On large canvases a bounded region of glass fades into the obsidian field around it. Dismissal reverses both fades and releases native modal focus when they finish. The rows rise 8px with a 40 ms stagger.
 
 The current row shares its Pearl Spectrum rail and background wash with the incoming row through a spring with stiffness 500 and damping 40. Row numbers crossfade with the current waveform. Transport and row actions update playback immediately and give the title, credits and notes their direction. Text exits over 160 ms and enters over 350 ms with an 8px offset and a brief 6px blur. The cover begins its 300 ms crossfade once its replacement decodes. Adjacent covers have low-priority preload hints. A sampled cover tint fades around the sleeve. The progress fill eases with a horizontal transform.
 

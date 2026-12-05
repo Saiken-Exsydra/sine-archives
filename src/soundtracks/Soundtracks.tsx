@@ -75,6 +75,8 @@ function ListeningRoom() {
   }, [title]);
   return <m.dialog ref={dialog} className="sound-pane" aria-labelledby="sound-heading" layoutRoot layoutScroll
     onCancel={e => { e.preventDefault(); closeSoundtracks(); }} onKeyDown={handleKeys}>
+    <m.div className="sound-diffusion" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }} transition={panelTiming} />
     <m.div className="sound-backdrop" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
       exit={{ opacity: 0 }} transition={panelTiming} />
     <m.div className="sound-sheet" inert={!present}
