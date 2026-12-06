@@ -22,6 +22,12 @@ html:has(.archive-home[data-character-domain='false'])::-webkit-scrollbar { disp
   inset-inline: var(--gutter);
   border-bottom: 0;
 }
+.home-masthead .wordmark {
+  opacity: var(--wordmark-opacity, 0); visibility: var(--wordmark-visibility, hidden);
+}
+.home-masthead :is(.locale-selector, .fullscreen-control) {
+  opacity: var(--masthead-controls-opacity, 0); visibility: var(--masthead-controls-visibility, hidden);
+}
 .awakening-hero {
   --emblem-size: clamp(100px, min(9.4vw, 19vh), 180px);
   position: relative; isolation: isolate;

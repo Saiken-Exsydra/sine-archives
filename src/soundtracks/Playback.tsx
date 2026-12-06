@@ -7,7 +7,6 @@ function usePlayback() {
   const audio = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState(openingTrack);
   const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
   const [volume, setVolume] = useState(0.2);
   const [muted, setMuted] = useState(false);
@@ -61,7 +60,7 @@ function usePlayback() {
     });
     return () => { activation.abort(); request.current++; element.pause(); };
   }, [play]);
-  return { audio, track, cue, playing, setPlaying, started, setStarted, failed, setFailed, volume, setVolume, muted, setMuted, toggle, skip };
+  return { audio, track, cue, playing, setPlaying, failed, setFailed, volume, setVolume, muted, setMuted, toggle, skip };
 }
 type Player = ReturnType<typeof usePlayback>;
 const Playback = createContext<Player | null>(null);
@@ -70,10 +69,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const player = usePlayback();
   const syncPlaying = () => player.setPlaying(!player.audio.current!.paused);
   return <Playback.Provider value={player}>
-    <audio ref={player.audio} loop preload="none" onPlay={() => {
-      player.setStarted(true);
-      syncPlaying();
-    }} onPlaying={syncPlaying} onPause={syncPlaying} onEmptied={syncPlaying}
+    <audio ref={player.audio} loop preload="none" onPlay={syncPlaying} onPlaying={syncPlaying}
+      onPause={syncPlaying} onEmptied={syncPlaying}
       onError={() => { player.setPlaying(false); player.setFailed(true); }}/>
     {children}
   </Playback.Provider>;

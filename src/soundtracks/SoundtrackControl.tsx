@@ -17,26 +17,6 @@ export function SoundButton({ icon, label, action, primary }: { icon: Icon; labe
     <SoundIcon name={icon} />
   </button>;
 }
-export function SoundtrackToggle({ floating = false }: { floating?: boolean }) {
-  const p = usePlayer();
-  const pt = useLocale() === 'pt-br';
-  if (!p?.started) return null;
-  const action = p.playing ? (pt ? 'Pausar' : 'Pause') : (pt ? 'Tocar' : 'Play');
-  const label = pt ? `${action} trilha sonora` : `${action} soundtrack`;
-  const toggle = <button type="button" className="sound-toggle"
-    aria-label={label} title={label} onClick={() => p.toggle()}>
-    <SoundIcon name={p.playing ? 'pause' : 'play'} />{floating && <span>{action}</span>}
-  </button>;
-  if (!floating) return toggle;
-  const playerLabel = pt ? 'Abrir player de trilhas sonoras' : 'Open soundtrack player';
-  return <div className="sound-toggle-floating">
-    {toggle}
-    <button type="button" className="sound-toggle" aria-haspopup="dialog" aria-label={playerLabel} title={playerLabel}
-      onClick={event => { event.currentTarget.focus({ preventScroll: true }); openSoundtracks(); }}>
-      <SoundIcon name="waveform" />
-    </button>
-  </div>;
-}
 export function Playhead({ animated = false }: { animated?: boolean }) {
   const { audio, track, cue } = usePlayer()!;
   const pt = useLocale() === 'pt-br';

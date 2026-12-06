@@ -76,7 +76,7 @@ For local review, open [Making the hammer](http://localhost:5174/#/systems/redac
 | Emblem rises | 0.4–1.6 s |
 | ARCHIVES appears | 0.8–2.1 s |
 | Institutional motto appears | 1.65-2.55 s |
-| Masthead appears | 1.7–2.9 s |
+| Masthead wordmark appears | 1.7–2.9 s |
 | Language and fullscreen controls appear | 2.0–3.2 s |
 | Index link appears | 2.7–3.5 s |
 
@@ -84,7 +84,7 @@ At 3.5 s the interface is manifested and the canvas unmounts. Scrolling 22% of t
 
 The homepage uses native vertical scroll snap for the entrance and Grand Index. Both sections follow the dynamic viewport height. If a viewport resize displaces an already aligned Grand Index, the existing scroll observer restores its position immediately. The document ends at the Grand Index, and its horizontal domain track uses that same height throughout selection. On short displays, exhibit text and links can scroll within their own regions. Use Playwright to scroll down and back up, then resize the viewport or toggle page fullscreen with the Grand Index in view to check that the current section stays aligned.
 
-Keyboard input releases the controls before the browser processes the original keystroke. Dormant visitors using assistive technology can activate “Open the archive.” Reduced motion gives immediate access, skips the canvas, disables the pulse and uses immediate index scrolling. Direct routes also bypass the introduction.
+The Soundtracks waveform is available from page load. Keyboard input releases the remaining controls before the browser processes the original keystroke. Dormant visitors using assistive technology can activate “Open the archive.” Reduced motion gives immediate access, skips the canvas, disables the pulse and uses immediate index scrolling. Direct routes also bypass the introduction.
 
 A completed or intentionally skipped introduction sets `sine.awakening.v1` in session storage. An interrupted introduction can replay on refresh. When storage is unavailable, the current document remembers completion during navigation. For a fresh development preview, navigate to the [replay route](http://localhost:5174/?replay=1#/) from a Playwright page. The development build consumes the query parameter on load.
 

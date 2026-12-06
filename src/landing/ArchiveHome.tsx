@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { motionTokens } from '../motion/system';
-import { cubicBezier, m as motion, useMotionValue, useTransform, type MotionValue } from 'motion/react';
+import { cubicBezier, m as motion, useMotionValue, useTransform, type MotionStyle, type MotionValue } from 'motion/react';
 import { Fullscreen } from './Fullscreen';
 import type { CharacterRoute } from '../grand-index/characters';
 import { GrandIndex } from '../grand-index/GrandIndex';
@@ -31,10 +31,11 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
   const wordY = useTransform(word, [0,1], [12,0]);
   const motto = useTrack(time, score.motto);
   const mottoY = useTransform(motto, [0, 1], [5, 0]);
-  const header = useTrack(time, score.header);
+  const wordmark = useTrack(time, score.header);
   const controls = useTrack(time, score.controls);
-  const headerVisibility = useTransform(header, value => value > 0 ? 'visible' : 'hidden');
-  const controlsVisibility = useTransform(controls, value => value > 0 ? 'visible' : 'hidden');
+  const controlsOpacity = useTransform(() => wordmark.get() * controls.get());
+  const wordmarkVisibility = useTransform(wordmark, value => value > 0 ? 'visible' : 'hidden');
+  const controlsVisibility = useTransform(controlsOpacity, value => value > 0 ? 'visible' : 'hidden');
   const index = useTrack(time, score.index);
 
   const viewingCharacter = Boolean(character);
@@ -75,8 +76,11 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
 
   return <div className="archive-app archive-home" data-character-domain={viewingCharacter} data-depth="home" data-phase={phase} data-motion={ready ? 'settled' : phase}>
     <SkipLink inert={!ready} />
-    {!viewingCharacter && <motion.header className="masthead home-masthead" inert={phase === 'dormant'} style={{ opacity: header, visibility: headerVisibility }}>
-      <HeaderContents language={phase !== 'exploration'} controls={languageSelector => <motion.nav className="masthead-controls" aria-label={pt ? 'Navegação' : 'Navigation'} style={{ opacity: controls, visibility: controlsVisibility }}>{languageSelector}<Fullscreen /></motion.nav>} />
+    {!viewingCharacter && <motion.header className="masthead home-masthead" style={{
+      '--wordmark-opacity': wordmark, '--wordmark-visibility': wordmarkVisibility,
+      '--masthead-controls-opacity': controlsOpacity, '--masthead-controls-visibility': controlsVisibility,
+    } as MotionStyle}>
+      <HeaderContents language={phase !== 'exploration'} controls={utilities => <nav className="masthead-controls" aria-label={pt ? 'Navegação' : 'Navigation'}>{utilities}<Fullscreen /></nav>} />
     </motion.header>}
     <main id="reading" tabIndex={-1}>
       <section ref={hero} className="awakening-hero" aria-label="SiNE Archives">

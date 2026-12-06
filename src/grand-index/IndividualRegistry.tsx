@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react';
 import { m, useIsPresent } from 'motion/react';
-import { SoundtrackControl, SoundtrackToggle } from '../soundtracks/SoundtrackControl';
+import { SoundtrackControl } from '../soundtracks/SoundtrackControl';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
@@ -226,7 +226,6 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
           <button ref={close} type="button" className="registry-threshold pearl-interaction" onClick={dismissRegistry}>
             <span className="pearl-text">{pt ? 'Voltar ao registro' : 'Return to record'}</span><i aria-hidden="true"/>
           </button>
-          <SoundtrackToggle />
           <SoundtrackControl/>
         </footer>
       </m.div>

@@ -36,7 +36,7 @@ test('a single impact drives the material and the ordered reveal', async ({ page
   await page.clock.runFor(650);
   expect(await page.locator('.archive-title').evaluate(el => Number(getComputedStyle(el).opacity))).toBeGreaterThan(.5);
   await expect(page.locator('.archive-motto')).toHaveCSS('opacity', '0');
-  await expect(page.locator('.home-masthead')).toHaveCSS('opacity','0');
+  await expect(page.locator('.home-masthead .wordmark')).toHaveCSS('opacity','0');
   await page.screenshot({ path: images + '/04-wordmark.png' });
   await page.clock.runFor(1000);
   await expect(page.locator('.index-indicator')).toHaveCSS('opacity','0');
