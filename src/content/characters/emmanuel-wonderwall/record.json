@@ -26,7 +26,9 @@
       "en": "Northern coastal region, pre-Empire",
       "pt-BR": "Região costeira setentrional, anterior ao Império"
     },
-    "heightCm": 190,
+    "height": {
+      "cm": 190
+    },
     "residence": "Kalt’sen",
     "nationality": [
       {

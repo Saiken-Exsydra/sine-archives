@@ -1,5 +1,5 @@
 import { characters, featuredCharacter, type Character } from '../content/characters';
-import { proseSections } from '../content/character-publication';
+import { proseSections } from '../content/character-model';
 
 export { characters, featuredCharacter, type Character };
 export const sections = ['overview', ...proseSections] as const;

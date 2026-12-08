@@ -57,7 +57,7 @@
   padding: 7px clamp(6px, .75vw, 12px) 8px; text-align: center; overflow-wrap: anywhere;
 }
 .registry-name {
-  font: 400 clamp(16px, 1.28vw, 20px)/1.12 'Cormorant Garamond', Georgia, serif;
+  font: 400 clamp(16px, 1.28vw, 20px)/1.12 var(--font-serif);
   text-wrap: balance;
 }
 .registry-portrait[aria-current] .registry-card {
@@ -110,7 +110,7 @@
 .registry-threshold {
   min-width: min(240px, 80vw); min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 5px;
   padding: 0 1em 5px; border: 0; background: transparent; color: var(--sine-platinum); cursor: pointer;
-  font: 600 10px/1.25 'DM Sans', sans-serif; letter-spacing: .13em; text-transform: uppercase;
+  font: 600 10px/1.25 var(--font-sans); letter-spacing: .13em; text-transform: uppercase;
   transition: color var(--control) var(--ease);
 }
 .registry-threshold i {

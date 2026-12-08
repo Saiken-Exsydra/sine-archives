@@ -45,7 +45,7 @@ export default function SystemsEntrance({ academy, publicationId, archive, place
 
   return <div className="academy-family">
     {(index || hasIndex) && <div ref={indexSurface} hidden={!index}>
-      <Atlas edition="nacre" published active={index} returnFocus={returnFocus.current} />
+      <Atlas published active={index} returnFocus={returnFocus.current} />
     </div>}
     {academy && <AcademyRoom view={academy} publicationId={publicationId} />}
     {(archive || placeholder) && <ArchiveEntry subject={placeholder} />}

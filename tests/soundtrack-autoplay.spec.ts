@@ -17,7 +17,7 @@ test('the header player controls entry playback during the landing reveal', asyn
   await expect(opening).toHaveAttribute('aria-current', 'true');
   await expect(player.getByRole('slider', { name: 'Volume' })).toHaveValue('20');
   await opening.click();
-  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(true);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   await player.getByRole('button', { name: 'Play Moonsick' }).click();
   await expect(player.getByRole('button', { name: 'Pause Moonsick' })).toHaveAttribute('aria-current', 'true');
   await expect(audio).toHaveCount(1);
@@ -32,12 +32,12 @@ test('each entry starts Glass Server Archive at 20% volume when autoplay is allo
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   const opening = pane.getByRole('button', { name: 'Pause Glass Server Archive' });
   await expect(opening).toBeVisible();
-  expect(await audio.evaluate(el => [el.volume, el.muted])).toEqual([.2, false]);
+  expect(await audio.evaluate((el: HTMLAudioElement) => [el.volume, el.muted])).toEqual([.2, false]);
   await pane.getByRole('button', { name: 'Play Moonsick' }).click();
   await pane.getByRole('slider', { name: 'Volume' }).fill('43');
   await pane.getByRole('button', { name: 'Mute', exact: true }).click();
 
   await page.reload();
   await expect(opening).toBeVisible();
-  expect(await audio.evaluate(el => [el.volume, el.muted])).toEqual([.2, false]);
+  expect(await audio.evaluate((el: HTMLAudioElement) => [el.volume, el.muted])).toEqual([.2, false]);
 });

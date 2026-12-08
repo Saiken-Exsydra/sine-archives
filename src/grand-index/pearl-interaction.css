@@ -1,20 +1,20 @@
 /* Opt-in character controls share a stationary spectrum. Only its cover moves. */
-.pearl-interaction, .examination-tools :is(.locale-option, .fullscreen-control) {
+.pearl-interaction, .examination-tools .fullscreen-control {
   --pearl-cover: 100%;
   --pearl-time: var(--control);
 }
 @media (hover: hover) {
-  :is(.pearl-interaction, .examination-tools :is(.locale-option, .fullscreen-control)):hover {
+  :is(.pearl-interaction, .examination-tools .fullscreen-control):hover {
     --pearl-cover: 0%;
     --pearl-time: var(--selection);
   }
 }
-:is(.pearl-interaction, .examination-tools :is(.locale-option, .fullscreen-control)):is(:focus-visible, :active) {
+:is(.pearl-interaction, .examination-tools .fullscreen-control):is(:focus-visible, :active) {
   --pearl-cover: 0%;
   --pearl-time: var(--selection);
 }
 :where(.archival-insignia summary, .examination-nav [role=tab], .dossier-control,
-  .related-individual > span, .examination-tools :is(.locale-option, .fullscreen-control))::before {
+  .related-individual > span, .examination-tools .fullscreen-control)::before {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -37,17 +37,17 @@
     transition: background-size var(--pearl-time) var(--ease);
   }
 }
-.examination-tools :is(.locale-option, .fullscreen-control) { position: relative; isolation: isolate; }
-.examination-tools :is(.locale-option, .fullscreen-control)::before {
+.examination-tools .fullscreen-control { position: relative; isolation: isolate; }
+.examination-tools .fullscreen-control::before {
   inset: 0; height: auto; opacity: .19; z-index: -1;
   --pearl-falloff: linear-gradient(155deg, transparent 12%, black);
 }
 /* A broad surface needs a soft leading edge as the light crosses the artwork. */
-.examination-nav [role=tab]::before, .examination-tools :is(.locale-option, .fullscreen-control)::before {
+.examination-nav [role=tab]::before, .examination-tools .fullscreen-control::before {
   mask-image: var(--pearl-falloff);
 }
 @supports (mask-composite: intersect) {
-  .examination-nav [role=tab]::before, .examination-tools :is(.locale-option, .fullscreen-control)::before {
+  .examination-nav [role=tab]::before, .examination-tools .fullscreen-control::before {
     clip-path: none;
     mask-image: var(--pearl-falloff), linear-gradient(90deg, black 42%, transparent 58%);
     mask-size: 100% 100%, 240% 100%;
@@ -57,15 +57,14 @@
     transition: mask-position var(--pearl-time) var(--ease);
   }
 }
-.examination-tools :is(.locale-option, .fullscreen-control):is(:hover, :focus-visible, :active) {
-  color: var(--sine-pearl); background-color: transparent; box-shadow: none;
+.examination-tools .fullscreen-control:is(:hover, :focus-visible, :active) {
+  color: var(--sine-pearl); background-color: var(--control-surface); box-shadow: none;
 }
-.examination-tools .fullscreen-control:is(:hover, :focus-visible, :active) { background-color: var(--control-surface); }
-.examination-tools .locale-selection, .examination-tools .fullscreen-control[aria-pressed=true] {
+.examination-tools .fullscreen-control[aria-pressed=true] {
   background: linear-gradient(var(--sine-pearl) 0 0) bottom / 100% 1px no-repeat, var(--wash-selected);
 }
 @media (prefers-reduced-motion: reduce) {
-  .pearl-interaction, .examination-tools :is(.locale-option, .fullscreen-control) { --pearl-time: 0s !important; }
+  .pearl-interaction, .examination-tools .fullscreen-control { --pearl-time: 0s !important; }
 }
 @media (forced-colors: active) {
   .pearl-text { background: none; -webkit-text-fill-color: LinkText; }

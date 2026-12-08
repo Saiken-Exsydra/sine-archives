@@ -1,6 +1,7 @@
-import { getAnchor, getSystems, type Locale } from '../content';
+import type { Locale, SystemId } from '../content';
+import { anchorExcerpts, systemSummaries } from '../content/system-excerpts';
 import { insignia, institutions, type Character } from '../content/characters';
-import { localize, localizeList, type Localized } from '../content/character-publication';
+import { localize, localizeList, type Localized } from '../content/character-model';
 import { PublicationImage, type AssetId } from '../images/publication';
 
 type Affiliation = NonNullable<Character['affiliations']>[number];
@@ -81,21 +82,21 @@ const profileFields = {
 function capabilitySystem(kind: Profile['kind'], locale: Locale): Inscription {
   const name = localize(profileNames[kind])[locale];
   const label = locale === 'pt-br' ? 'Capacidade' : 'Capability';
-  const system = getSystems(locale).find(entry => entry.id === kind);
-  return symbol('systems', kind, label, locale, system?.summary, system && '#/systems/' + system.id)
+  const summary = Object.hasOwn(systemSummaries, kind) ? systemSummaries[kind as SystemId][locale] : undefined;
+  return symbol('systems', kind, label, locale, summary, summary && '#/systems/' + kind)
     ?? { key: kind, label, value: name };
 }
 
 function RedactoryInscription({ profile, locale }: { profile: RedactoryProfile; locale: Locale }) {
   const pt = locale === 'pt-br';
-  const definition = getAnchor(locale);
+  const definition = anchorExcerpts[locale];
   const href = '#/systems/redactory/anchor';
   const rank = (id?: string) => symbol('redactorRanks', id, pt ? 'Posto de Redactor' : 'Redactor rank', locale);
   const add = (key: string, en: string, br: string, value?: Localized): Inscription | undefined =>
     value === undefined ? undefined : { key, label: pt ? br : en, value: localize(value)[locale] };
   const anchorRows = (profile.anchors ?? []).map(anchor => [
     symbol('anchorTypes', anchor.type, pt ? 'Tipo de Anchor' : 'Anchor type', locale, definition.definition, href),
-    symbol('anchorDepths', anchor.depth, pt ? 'Profundidade da Anchor' : 'Anchor depth', locale, definition.measures[0], href),
+    symbol('anchorDepths', anchor.depth, pt ? 'Profundidade da Anchor' : 'Anchor depth', locale, definition.depth, href),
     rank(anchor.rank),
     add('reading', 'Anchor reading', 'Leitura da Anchor', anchor.reading),
   ].filter(item => item !== undefined));
@@ -132,34 +133,11 @@ function CapabilityInscription({ profile, locale }: { profile: Profile; locale: 
 }
 
 export function ArchivalInsignia({ character, locale }: { character: Character; locale: Locale }) {
-  const data = character.classifications;
-  if (!data) return null;
-  if (data.profiles) return data.profiles.length ? <div className="capability-profiles">
-    {data.profiles.map((profile, index) => <CapabilityInscription key={index} profile={profile} locale={locale}/>)}
-  </div> : null;
-  const pt = locale === 'pt-br';
-  const systems = getSystems(locale);
-  const rows: Inscription[] = [];
-  function add(group: SymbolGroup,
-    id: string | undefined, label: string, detail?: string, href?: string) {
-    const row = symbol(group, id, label, locale, detail, href);
-    if (row) rows.push(row);
-  }
-  for (const { system, kind } of data.systems ?? []) {
-    const record = systems.find(entry => entry.id === system);
-    add('systems', system, kind === 'capability' ? (pt ? 'Capacidade' : 'Capability') : (pt ? 'Afiliação' : 'Affiliation'),
-      record?.summary, record && '#/systems/' + record.id);
-  }
-  const red = data.redactory;
-  if (red?.anchor) {
-    const anchor = getAnchor(locale);
-    add('anchorTypes', red.anchor.type, pt ? 'Tipo de Anchor' : 'Anchor type', anchor.definition, '#/systems/redactory/anchor');
-    add('anchorDepths', red.anchor.depth, pt ? 'Profundidade da Anchor' : 'Anchor depth', anchor.measures[0], '#/systems/redactory/anchor');
-  }
-  add('redactorRanks', red?.rank, pt ? 'Posto de Redactor' : 'Redactor rank');
-  if (red?.mark !== undefined) rows.push({ key: 'mark', label: 'Mark', value: String(red.mark) });
-  for (const id of data.other ?? []) add('other', id, pt ? 'Classificação' : 'Classification');
-  return <Inscriptions rows={rows} label={pt ? 'Classificações' : 'Classifications'} locale={locale}/>;
+  const profiles = character.classifications?.profiles;
+  if (!profiles?.length) return null;
+  return <div className="capability-profiles">
+    {profiles.map((profile, index) => <CapabilityInscription key={index} profile={profile} locale={locale}/>)}
+  </div>;
 }
 
 function Inscriptions({ rows, label, locale }: { rows: Inscription[]; label: string; locale: Locale }) {

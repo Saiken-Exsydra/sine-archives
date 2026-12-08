@@ -52,7 +52,7 @@ test('retiring the old ultrawide gallery scene leaves the finished dissolve visu
   expect(withOutgoing.equals(withoutOutgoing)).toBe(true);
 
   await outgoing.evaluate(layer => layer.style.removeProperty('visibility'));
-  await endpoint.evaluate(style => style.remove());
+  await endpoint.evaluate(style => (style as Element).remove());
   await page.evaluate(() => document.dispatchEvent(new Event('release-gallery')));
   await expect(art).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'Characters', exact: true })).toHaveAttribute('href', '#/characters/' + next);
@@ -66,7 +66,9 @@ test('the threshold follows a changing featured selection and opens the decoded 
     base, logLevel: 'silent', publicDir: false,
     build: { outDir, cssCodeSplit: false, rollupOptions: { input: path.resolve('tests/fixtures/featured.tsx') } },
   });
-  const output = (Array.isArray(result) ? result[0] : result).output;
+  const bundle = Array.isArray(result) ? result[0] : result;
+  if (!('output' in bundle)) throw new Error('Expected RollupOutput');
+  const output = bundle.output;
   const entryFile = output.find(asset => asset.type === 'chunk' && asset.isEntry)!.fileName;
   const stylesheet = output.find(asset => asset.fileName.endsWith('.css'))!.fileName;
   await page.route('**' + base + '**', route => {
@@ -146,7 +148,9 @@ test('the featured name and artwork stay continuous across the threshold', async
   const entrance = await trigger.evaluate(button => {
     const travel = button.getAnimations().find(animation =>
       animation instanceof CSSTransition && animation.transitionProperty === 'translate')!;
-    const { delay, duration } = travel.effect!.getComputedTiming();
+    const timing = travel.effect!.getComputedTiming();
+    const delay = Number(timing.delay ?? 0);
+    const duration = Number(timing.duration ?? 0);
     const elapsed = travel.currentTime;
     const topAt = (time: number) => {
       travel.currentTime = time;

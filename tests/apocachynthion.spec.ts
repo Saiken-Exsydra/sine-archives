@@ -146,7 +146,7 @@ test('the Dive progresses and reverses with native scroll, then settles under re
 test('the Dive can be scrolled and exited when its canvas is unavailable', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (type: string, options?: unknown) {
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: unknown) {
       return type === 'webgl' && this.classList.contains('dive-ocean') ? null : Reflect.apply(original, this, [type, options]);
     } as typeof original;
   });

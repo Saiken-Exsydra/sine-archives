@@ -17,11 +17,11 @@
 .index-folio { position: absolute; z-index: 1; top: var(--folio-top); left: var(--margin); }
 .index-folio span { margin: 0 .7em; opacity: .55; }
 .catalog-label, .character-rank, .featured-rank, .domain-entry, .domain-edge {
-  font: 500 clamp(10px, .78vw, 13px)/1.55 'DM Sans', 'Segoe UI', sans-serif;
+  font: 500 clamp(10px, .78vw, 13px)/1.55 var(--font-sans);
   letter-spacing: .16em; text-transform: uppercase;
 }
 .catalog-label { margin: 0; color: var(--sine-platinum); }
-.exhibition h2, .exhibition h3, .record-page h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; }
+.exhibition h2, .exhibition h3, .record-page h2 { font-family: var(--font-serif); font-weight: 400; }
 .exhibition h2 { margin: 0; font-size: clamp(60px, 7.6vw, 136px); line-height: 1; letter-spacing: -.045em; }
 .domain-entry { display: inline-flex; align-items: center; gap: 1.8em; min-height: 44px; margin-top: 14px; color: var(--sine-pearl); border-bottom: 1px solid var(--border); }
 .domain-entry [aria-hidden] { font-size: 18px; color: var(--sine-platinum); }
@@ -124,7 +124,6 @@
 }
 @media (max-width: 360px) {
   .examination-tools .masthead-controls { gap: 6px; }
-  .examination-tools .locale-option { padding-inline: 6px; font-size: 10px; letter-spacing: .06em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .domain-track, .grand-index .index-chrome, .grand-index .examination-chrome { transition: none; }

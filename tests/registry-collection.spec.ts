@@ -20,7 +20,7 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
   await writeFile(registryFile, JSON.stringify(institutions));
   const symbolsFile = path.join(root, 'src/content/classifications.json');
   const symbols = JSON.parse(await readFile(symbolsFile, 'utf8'));
-  symbols.other.study = { name: 'Example classification', insignia: 'fixture-symbol' };
+  symbols.systems.divination.insignia = 'fixture-symbol';
   await writeFile(symbolsFile, JSON.stringify(symbols));
   const manifestFile = path.join(root, 'src/images/manifest.json');
   const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
@@ -44,7 +44,7 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
           { institution: 'house-wonderwall', kind: 'membership', primary: true },
           { institution: 'company', kind: 'employment' }, { institution: 'order', kind: 'association' },
         ],
-        classifications: { systems: [{ system: 'divination', kind: 'affiliation' }], other: ['study'] },
+        classifications: { profiles: [{ kind: 'divination', classification: { en: 'Study', 'pt-BR': 'Estudo' } }] },
         relationships: [{ character: 'fixture-2', kind: 'family' }],
       }),
     }));
@@ -54,7 +54,9 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
     root, configFile: path.resolve('vite.config.ts'), base:'/exhibit/',
     publicDir:false, logLevel:'silent', build:{write:false},
   });
-  const output = (Array.isArray(result) ? result[0] : result).output;
+  const bundle = Array.isArray(result) ? result[0] : result;
+  if (!('output' in bundle)) throw new Error('Expected RollupOutput');
+  const output = bundle.output;
   await page.route('**/exhibit/**', async route => {
     const file = new URL(route.request().url()).pathname.slice('/exhibit/'.length) || 'index.html';
     if (file === 'media/fixture.svg') return route.fulfill({contentType:'image/svg+xml',
@@ -115,7 +117,7 @@ test('a static subdirectory build discovers 64 records and supersedes a delayed 
   await expect(page.getByRole('tabpanel')).not.toContainText('Example company');
   await expect(page.getByRole('tabpanel')).not.toContainText('Example order');
   await expect(page.locator('.affiliation-insignia:visible')).toHaveCount(1);
-  await expect(page.locator('.archival-insignia')).toContainText('AfiliaçãoDivinação');
+  await expect(page.locator('.archival-insignia')).toContainText('CapacidadeDivinação');
   const symbol = page.locator('.archival-insignia img');
   await symbol.evaluate((img: HTMLImageElement) => img.decode());
   await page.setViewportSize({width:320, height:568});

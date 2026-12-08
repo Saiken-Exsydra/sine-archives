@@ -22,7 +22,9 @@
       "approximate": true
     },
     "birthplace": "Ael’keth",
-    "heightCm": 180,
+    "height": {
+      "cm": 180
+    },
     "residence": "Kalt’sen",
     "nationality": [
       {

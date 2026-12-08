@@ -1,9 +1,29 @@
 import { z } from 'zod/mini';
 import type { Locale } from '../content';
 import type { AssetId } from '../images/publication';
+import {
+  fail,
+  localize,
+  localizeList,
+  overviewFacts,
+  proseSections,
+  publicationId,
+  readPassages,
+  type Character,
+  type ClassificationGroup,
+  type DossierLoader,
+  type Institution,
+  type Language,
+  type Localized,
+  type Passage,
+  type ProseSection,
+  type SymbolRecord,
+} from './character-model.ts';
+
+export { localize, localizeList, proseSections, publicationId };
+export type { Character, Localized };
 
 const text = z.string().check(z.trim(), z.minLength(1));
-export const publicationId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const slug = z.string().check(z.regex(publicationId, 'Use a lowercase hyphenated identifier'));
 const count = z.int().check(z.nonnegative());
 const parseOptions = { error: z.locales.en().localeError };
@@ -82,13 +102,6 @@ const capabilityProfiles = z.array(z.discriminatedUnion('kind', [
     state: z.optional(localized),
   }),
 ]));
-type Language = 'en' | 'pt-BR';
-export type Localized = z.infer<typeof localized>;
-type Copy = Record<Locale, string>;
-
-export const proseSections = ['biography', 'abilities', 'relations'] as const;
-type ProseSection = typeof proseSections[number];
-const systemRoutes = ['redactory', 'divination', 'bloom'] as const;
 
 const institution = z.strictObject({
   name: localized,
@@ -133,7 +146,6 @@ const characterRecord = z.strictObject({
     birthplace: z.optional(localized),
     origin: z.optional(localized),
     creator: z.optional(localized),
-    heightCm: z.optional(positive),
     height: z.optional(height),
     residence: z.optional(z.union([localized, localizedList])),
     location: z.optional(localized),
@@ -154,50 +166,12 @@ const characterRecord = z.strictObject({
   }))),
   relationships: z.optional(z.array(z.strictObject({ character: slug, kind: slug }))),
   classifications: z.optional(z.strictObject({
-    systems: z.optional(z.array(z.strictObject({ system: slug, kind: z.enum(['capability', 'affiliation']) }))),
-    redactory: z.optional(z.strictObject({
-      anchor: z.optional(z.strictObject({ type: z.optional(slug), depth: z.optional(slug) })),
-      rank: z.optional(slug),
-      mark: z.optional(count),
-    })),
-    other: z.optional(z.array(slug)),
     profiles: z.optional(capabilityProfiles),
   })),
   dossier: z.optional(z.tuple([z.literal('en')])),
 });
 
-type RecordData = z.infer<typeof characterRecord>;
-type Institution = Omit<z.infer<typeof institution>, 'emblem'> & { emblem?: AssetId };
-type SymbolRecord = { name: Localized; insignia?: AssetId };
-interface Passage { title?: string; text: string; link?: { href: string; label: string } }
-type DossierLoader = () => Promise<string>;
-type OverviewFact = [label: Copy, value: Copy];
-export type Character = Omit<RecordData, 'hero' | 'portrait' | 'overview' | 'designation' | 'summary' | 'dossier'> & {
-  id: string;
-  art: AssetId;
-  portrait: AssetId;
-  designation: Copy;
-  summary: Copy;
-  facts: RecordData['overview'];
-  overview: { standard: OverviewFact[]; details: OverviewFact[] };
-  dossier?: DossierLoader;
-} & Record<ProseSection, Record<Locale, Passage[]>>;
-
-const copy = (en: string, pt: string): Copy => ({ en, 'pt-br': pt });
-export function localize(value: Localized): Copy {
-  return typeof value === 'string' ? copy(value, value) : copy(value.en, value['pt-BR']);
-}
-export function localizeList(values: Localized[]): Copy {
-  const entries = values.map(localize);
-  return copy(
-    new Intl.ListFormat('en').format(entries.map(value => value.en)),
-    new Intl.ListFormat('pt-BR').format(entries.map(value => value['pt-br'])),
-  );
-}
-
-function fail(file: string, message: string): never {
-  throw new Error(`${file}: ${message}`);
-}
+export type ValidatedCharacter = Character & Record<ProseSection, Record<Locale, Passage[]>>;
 
 function parse<T>(schema: z.ZodMiniType<T>, raw: string | undefined, file: string): T {
   if (raw === undefined) fail(file, 'Missing required file');
@@ -210,106 +184,6 @@ function parse<T>(schema: z.ZodMiniType<T>, raw: string | undefined, file: strin
       [issue.path.join('.'), issue.message].filter(Boolean).join(': ')).join('\n  '));
   }
   return result.data;
-}
-
-function readPassages(raw: string | undefined, file: string): Passage[] {
-  if (!raw?.trim()) fail(file, 'Missing or empty prose');
-  const passages: Passage[] = [];
-  let title: string | undefined;
-  for (const block of raw.trim().split(/\r?\n[\t ]*\r?\n(?:[\t ]*\r?\n)*/)) {
-    const link = /^\[([^\]\n]+)\]\(#\/systems\/([a-z-]+)\)$/.exec(block.trim());
-    if (link) {
-      const previous = passages.at(-1);
-      if (title || !previous || previous.link || !systemRoutes.some(id => id === link[2])) {
-        fail(file, 'Place one link to a published system after its paragraph');
-      }
-      previous.link = { label: link[1], href: '#/systems/' + link[2] };
-      continue;
-    }
-    const heading = /^##[\t ]+(\S[^\r\n]*)(?:\r?\n|$)/.exec(block);
-    if (heading) {
-      if (title) fail(file, 'Give each heading a paragraph');
-      title = heading[1].trim();
-    }
-    const paragraph = block.slice(heading?.[0].length ?? 0).trim();
-    if (!paragraph && heading) continue;
-    const invalidBlock = /^\s*(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|\x60{3}|~~~|>|<|!?(?:\[.*\]\())/m;
-    if (!paragraph || invalidBlock.test(paragraph)) {
-      fail(file, 'Use paragraphs, optional ## headings, and standalone system links');
-    }
-    passages.push({ title, text: paragraph.replace(/\s*\r?\n\s*/g, ' ') });
-    title = undefined;
-  }
-  if (title) fail(file, 'Give each heading a paragraph');
-  return passages;
-}
-
-function overviewFacts(overview: RecordData['overview']): Character['overview'] {
-  const { age, livedAge, birth, birthplace, referenceImperialYear, height, heightCm, residence, nationality, aliases } = overview;
-  const unknown = copy('Unknown', 'Sem registro');
-  const enNumber = new Intl.NumberFormat('en');
-  const ptNumber = new Intl.NumberFormat('pt-BR');
-  const asOf = (label: Copy, year?: number) => year === undefined ? label
-    : copy(`${label.en} in IY ${year}`, `${label['pt-br']} no AI ${year}`);
-  const years = ({ lunarYears, approximate }: z.infer<typeof datedAge>, qualification?: Localized) => {
-    const prefix = approximate ? 'c. ' : '';
-    const context = qualification === undefined ? undefined : localize(qualification);
-    return copy(`${prefix}${enNumber.format(lunarYears)} lunar years` + (context ? ` (${context.en})` : ''),
-      `${prefix}${ptNumber.format(lunarYears)} anos lunares` + (context ? ` (${context['pt-br']})` : ''));
-  };
-  const ageLabel = livedAge ? copy('Chronological age', 'Idade cronológica') : copy('Age', 'Idade');
-  let ageFact: OverviewFact = [ageLabel, unknown];
-  if (age) {
-    ageFact = 'status' in age ? [ageLabel, copy('Undefined', 'Indefinida')]
-      : [asOf(ageLabel, age.asOfImperialYear), 'wording' in age ? localize(age.wording) : years(age, overview.ageContext)];
-  }
-  const birthLabel = birth?.kind === 'creation' ? copy('Created', 'Criação') : copy('Born', 'Nascimento');
-  let birthValue = unknown;
-  if (birth) {
-    const prefix = birth.approximate ? 'c. ' : '';
-    birthValue = birth.date ? localize(birth.date) : copy(`${prefix}IY ${birth.imperialYear}`, `${prefix}AI ${birth.imperialYear}`);
-  }
-  const cm = height?.cm ?? heightCm;
-  let heightValue = unknown;
-  if (cm !== undefined) {
-    const prefix = height?.approximate ? 'c. ' : '';
-    const measure = (format: Intl.NumberFormat) =>
-      `${prefix}${(Array.isArray(cm) ? cm : [cm]).map(value => format.format(value)).join('–')} cm`;
-    const context = height?.context && localize(height.context);
-    heightValue = copy(
-      measure(enNumber) + (context ? ` (${context.en})` : ''),
-      measure(ptNumber) + (context ? ` (${context['pt-br']})` : ''),
-    );
-  }
-  const residenceValue = Array.isArray(residence) ? localizeList(residence) : residence ? localize(residence) : unknown;
-  const standard: OverviewFact[] = [
-    ageFact,
-    [birthLabel, birthValue],
-    [copy('Birthplace', 'Naturalidade'), birthplace ? localize(birthplace) : unknown],
-    [copy('Height', 'Altura'), heightValue],
-    [copy('Residence', 'Residência'), residenceValue],
-    [copy('Nationality', 'Nacionalidade'), nationality ? localizeList(nationality) : unknown],
-  ];
-
-  const details: OverviewFact[] = [];
-  const addDetail = (label: Copy, value: Localized | undefined) => {
-    if (value !== undefined) details.push([label, localize(value)]);
-  };
-  if (referenceImperialYear !== undefined) details.push([
-    copy('Record date', 'Data do registro'), copy(`IY ${referenceImperialYear}`, `AI ${referenceImperialYear}`),
-  ]);
-  if (livedAge) details.push([asOf(copy('Lived age', 'Idade vivida'), livedAge.asOfImperialYear), years(livedAge, overview.livedAgeContext)]);
-  addDetail(copy('Apparent age', 'Idade aparente'), overview.apparentAge);
-  addDetail(copy('Origin', 'Origem'), overview.origin);
-  addDetail(copy('Creator', 'Criação por'), overview.creator);
-  addDetail(copy('Location', 'Localização'), overview.location);
-  addDetail(copy('Occupation', 'Ocupação'), overview.occupation);
-  addDetail(copy('Birth name', 'Nome de nascimento'), overview.birthName);
-  addDetail(copy('Former name', 'Nome anterior'), overview.formerName);
-  addDetail(copy('Formal name', 'Nome formal'), overview.formalName);
-  if (aliases) details.push([copy('Aliases', 'Nomes alternativos'), localizeList(aliases)]);
-  addDetail(copy('State', 'Estado'), overview.state);
-  return { standard, details };
 }
 
 export function loadCharacterPublication(
@@ -338,8 +212,8 @@ export function loadCharacterPublication(
   }
   const classificationFile = './classifications.json';
   const classifications = parse(classificationRegistry, files[classificationFile], classificationFile);
-  const insignia = new Map<keyof typeof classifications, ReadonlyMap<string, SymbolRecord>>();
-  for (const group of Object.keys(classifications) as (keyof typeof classifications)[]) {
+  const insignia = new Map<ClassificationGroup, ReadonlyMap<string, SymbolRecord>>();
+  for (const group of Object.keys(classifications) as ClassificationGroup[]) {
     const entries = new Map<string, SymbolRecord>();
     for (const [id, { name, insignia }] of Object.entries(classifications[group])) {
       entries.set(id, {
@@ -358,7 +232,7 @@ export function loadCharacterPublication(
     if (!publicationId.test(match[1])) fail(file, 'Use a lowercase hyphenated character directory name');
     ids.add(match[1]);
   }
-  const characters: Character[] = [];
+  const characters: ValidatedCharacter[] = [];
   for (const id of ids) {
     const folder = './characters/' + id;
     const file = folder + '/record.json';
@@ -371,12 +245,10 @@ export function loadCharacterPublication(
     for (const { character } of record.relationships ?? []) {
       if (character === id || !ids.has(character)) fail(file, `Relationship must reference another published character ("${character}")`);
     }
-    if (overview.height && overview.heightCm !== undefined) fail(file, 'Use one height field');
     if (Array.isArray(overview.height?.cm) && overview.height.cm[0] > overview.height.cm[1]) {
       fail(file, 'Height range must run from lowest to highest');
     }
-    const { systems, redactory, other, profiles } = record.classifications ?? {};
-    if (profiles && (systems || redactory || other)) fail(file, 'Use either capability profiles or legacy classifications');
+    const profiles = record.classifications?.profiles;
     const redactors = profiles?.filter(profile => profile.kind === 'redactory') ?? [];
     const anchors = redactors.flatMap(profile => profile.anchors ?? []);
     for (const profile of redactors) {
@@ -385,11 +257,9 @@ export function loadCharacterPublication(
       if (types.length > 1 && profile.rank) fail(file, 'Put rank on each Anchor in a multi-Anchor profile');
     }
     const references = {
-      systems: systems?.map(entry => entry.system) ?? [],
-      anchorTypes: [redactory?.anchor?.type, ...anchors.map(entry => entry.type)],
-      anchorDepths: [redactory?.anchor?.depth, ...anchors.map(entry => entry.depth)],
-      redactorRanks: [redactory?.rank, ...redactors.map(profile => profile.rank), ...anchors.map(entry => entry.rank)],
-      other: other ?? [],
+      anchorTypes: anchors.map(entry => entry.type),
+      anchorDepths: anchors.map(entry => entry.depth),
+      redactorRanks: [...redactors.map(profile => profile.rank), ...anchors.map(entry => entry.rank)],
     };
     for (const group of Object.keys(references) as (keyof typeof references)[]) {
       for (const value of references[group]) {
@@ -405,7 +275,11 @@ export function loadCharacterPublication(
       const article = `${folder}/${section}.${language}.md`;
       return readPassages(files[article], article);
     };
-    const prose = (section: ProseSection) => ({ en: read(section, 'en'), 'pt-br': read(section, 'pt-BR') });
+    const proseMap = {
+      biography: { en: read('biography', 'en'), 'pt-br': read('biography', 'pt-BR') },
+      abilities: { en: read('abilities', 'en'), 'pt-br': read('abilities', 'pt-BR') },
+      relations: { en: read('relations', 'en'), 'pt-br': read('relations', 'pt-BR') },
+    };
     characters.push({
       ...record,
       id,
@@ -415,9 +289,9 @@ export function loadCharacterPublication(
       summary: localize(summary),
       facts: overview,
       overview: overviewFacts(overview),
-      biography: prose('biography'),
-      abilities: prose('abilities'),
-      relations: prose('relations'),
+      ...proseMap,
+      peekProse: (section, locale) => proseMap[section][locale],
+      loadProse: (section, locale) => Promise.resolve(proseMap[section][locale]),
       dossier: loadDossier,
     });
   }

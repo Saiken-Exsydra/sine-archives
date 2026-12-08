@@ -53,6 +53,16 @@ test('reports exact dossier revisions and resolves Unicode files after relocatio
   assert.equal(options.characterSources.lea.reviewedSha256, initial.sha256);
 });
 
+async function tryJunction(target, destination) {
+  try {
+    await symlink(target, destination, 'junction');
+    return true;
+  } catch (error) {
+    if (error && (error.code === 'EPERM' || error.code === 'EACCES')) return false;
+    throw error;
+  }
+}
+
 test('keeps the legacy artwork override and rejects unsafe or broken mappings', async t => {
   const { options, root, source, temp } = await fixture(t);
   assert.equal(artworkRoot(options.env), path.join(root, 'Artworks'));
@@ -66,12 +76,14 @@ test('keeps the legacy artwork override and rejects unsafe or broken mappings', 
   options.characterSources.lea.source = source.replace('Léa', 'Missing');
   assert.match((await checkDossierSources(options))[0].reason, /Source could not be resolved/);
   options.characterSources.lea.source = source;
-  await symlink(legacy, path.join(root, 'Characters', 'outside'), 'junction');
-  options.characterSources.lea.source = 'Characters/outside/' + options.assetSources.study.replaceAll('\\', '/');
-  assert.match((await checkDossierSources(options))[0].reason, /Source resolves outside/);
-  await symlink(path.join(root, 'Characters'), path.join(legacy, 'outside'), 'junction');
-  options.assetSources.study = 'outside/' + path.basename(source);
-  await assert.rejects(verifyArtworkSources(options), /study artwork: Source resolves outside/);
+  if (await tryJunction(legacy, path.join(root, 'Characters', 'outside'))) {
+    options.characterSources.lea.source = 'Characters/outside/' + options.assetSources.study.replaceAll('\\', '/');
+    assert.match((await checkDossierSources(options))[0].reason, /Source resolves outside/);
+  }
+  if (await tryJunction(path.join(root, 'Characters'), path.join(legacy, 'outside'))) {
+    options.assetSources.study = 'outside/' + path.basename(source);
+    await assert.rejects(verifyArtworkSources(options), /study artwork: Source resolves outside/);
+  }
 });
 
 test('reports unavailable and pending dossiers together, without requiring artwork for targeted checks', async t => {
@@ -135,10 +147,12 @@ test('stages the original English dossier bytes only in a private site', async t
 
 test('only an explicitly promoted edition changes the ordinary build', async t => {
   const { options, root, source, temp } = await fixture(t);
-  const app = path.join(temp, 'site');
+  const cacheRoot = path.resolve('node_modules/.cache');
+  await mkdir(cacheRoot, { recursive: true });
+  const app = await mkdtemp(path.join(cacheRoot, 'sine-archive-site-'));
+  t.after(() => rm(app, { recursive: true, force: true }));
   await cp('src', path.join(app, 'src'), { recursive: true });
   await cp('index.html', path.join(app, 'index.html'));
-  await symlink(path.resolve('node_modules'), path.join(app, 'node_modules'), 'junction');
   const folder = path.join(app, 'src/content/characters/lenore-engelmeyer');
   const publication = path.join(folder, 'biography.en.md');
   const original = await readFile(publication, 'utf8');

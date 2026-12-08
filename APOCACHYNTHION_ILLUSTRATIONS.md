@@ -36,4 +36,4 @@ The reader also supports `diagram:dive-outcomes` and `diagram:inscription`. Stan
 
 [The Dive](http://localhost:5174/#/systems/redactory?section=dive) follows a single exercise from the workbench through entry, Depth, manifestation, release and return. The later trajectory comparison is hypothetical. Water and drafting geometry visualize relations described by the lesson. They serve as teaching models, with Depth bands scaled for legibility.
 
-Editorial grounding comes from *The Redactory Codex* I.1, III, IV.1, V and IX, *The Redactor Life and Academy Codex* III and IV, *The Script and Leaf Codex* I, *The Interface Doctrine*, and the published Index Theorem. The private Archive’s root and Codices READMEs establish source priority. The Master Development Questionnaire records the development history.
+Editorial grounding comes from *The Redactory Codex* I.1, III, IV.1, V and IX, *The Redactor Life and Academy Codex* III and IV, *The Script and Leaf Codex* I, *The Interface Doctrine*, and the published Index Theorem. The private Archive’s root and Codices READMEs establish source priority.

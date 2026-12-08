@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore, type Ref } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type Ref } from 'react';
 import { AnimatePresence, m, useIsPresent } from 'motion/react';
 import type { Locale } from '../content';
+import { proseSections, type Passage } from '../content/character-model';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { characterHref, characters, sections, sectionNames, type CharacterRoute } from './characters';
@@ -65,6 +66,17 @@ function Particulars({ facts, locale }: { facts: Props['character']['overview'][
 function ReadingContent({ character, section, locale }: Props) {
   const present = useIsPresent();
   const reduced = useMotionPreference();
+  const [passages, setPassages] = useState<Passage[] | undefined>(() =>
+    section === 'overview' ? undefined : character.peekProse(section, locale),
+  );
+  useEffect(() => {
+    if (section === 'overview') return;
+    const cached = character.peekProse(section, locale);
+    if (cached) { setPassages(cached); return; }
+    let cancelled = false;
+    void character.loadProse(section, locale).then(loaded => { if (!cancelled) setPassages(loaded); });
+    return () => { cancelled = true; };
+  }, [character, section, locale]);
   return <m.div className="examination-content" inert={!present} aria-hidden={!present}
     initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, transition: { duration: reduced ? 0 : motionTokens.control } }}
@@ -79,7 +91,7 @@ function ReadingContent({ character, section, locale }: Props) {
       </details>}
     </div>}
     {(section === 'overview' || section === 'abilities') && <ArchivalInsignia character={character} locale={locale}/>}
-    {section !== 'overview' && character[section][locale].map((passage, index) =>
+    {section !== 'overview' && passages?.map((passage, index) =>
       <div className="examination-passage" key={index}>
         {passage.title && <h4>{passage.title}</h4>}<p>{passage.text}</p>
         {passage.link && <a className="system-reference pearl-interaction pearl-text" href={passage.link.href}>{passage.link.label} ↗</a>}
@@ -99,6 +111,10 @@ export function ExaminationReading({ active, ...props }: Props & { active: boole
   const panel = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [moreBelow, setMoreBelow] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    for (const section of proseSections) void props.character.loadProse(section, props.locale).catch(() => {});
+  }, [active, props.character, props.locale]);
   useLayoutEffect(() => {
     if (!active || props.section !== 'overview' || !end.current) return;
     const observer = new IntersectionObserver(([entry]) => setMoreBelow(!entry.isIntersecting));

@@ -83,7 +83,7 @@ test('examination and glass discovery hand off to the decoded hero in the same e
 });
 
 test.describe('touch browsing', () => {
-  test.use({hasTouch:true, viewport:{width:360,height:640}, reducedMotion:'reduce'});
+  test.use({hasTouch:true, viewport:{width:360,height:640}, contextOptions:{reducedMotion:'reduce'}});
   test('Portuguese discovery scrolls internally and keeps a cancelled section',async ({page})=>{
     await page.emulateMedia({ reducedMotion:'reduce' });
     await page.goto('/?lang=pt-br#/characters/lenore-engelmeyer/relations');
@@ -181,7 +181,7 @@ test('Back and resize during the handoff restore the originating record and rele
 
 test.describe('mobile portrait reveal', () => {
   const viewport = { width: 390, height: 640 };
-  test.use({ hasTouch: true, viewport, reducedMotion: 'no-preference' });
+  test.use({ hasTouch: true, viewport, contextOptions: { reducedMotion: 'no-preference' } });
 
   test('the portrait reveal starts at the visible part of a scrolled phone card', async ({ page }) => {
     let release!: () => void;

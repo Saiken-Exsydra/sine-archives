@@ -60,7 +60,7 @@ test('a single impact drives the material and the ordered reveal', async ({ page
 test('the material falls back and the archive completes without WebGL', async ({ page }) => {
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function(type: string, ...args: unknown[]) {
+    HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
       if (type.startsWith('webgl')) return null;
       return Reflect.apply(getContext,this,[type,...args]);
     } as typeof getContext;
@@ -79,7 +79,7 @@ test('context loss, restoration and a live motion preference change share the sa
   await move(page);
   const surface = page.locator('.obsidian');
   await expect(surface).toHaveAttribute('data-renderer','webgl');
-  await page.locator('canvas').evaluate(canvas => {
+  await page.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
     const extension = canvas.getContext('webgl')!.getExtension('WEBGL_lose_context')!;
     canvas.addEventListener('webglcontextlost', () => setTimeout(() => extension.restoreContext(), 350), {once:true});
     extension.loseContext();

@@ -117,7 +117,7 @@ test('six standard facts precede optional personal details and independent capab
     await expect(additional.locator('dt')).toHaveText([...extra]);
     const capabilityList = await capabilities.elementHandle();
     expect(await details.evaluate((el, list) =>
-      Boolean(el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING), capabilityList)).toBe(true);
+      Boolean(list && (el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING)), capabilityList)).toBe(true);
     await toggle.press('Space');
     await expect(additional).toBeHidden();
     await expect(standard).toHaveText([...labels]);
@@ -212,7 +212,7 @@ test('disclosures reveal one stationary Pearl Spectrum across portraits and inpu
     await expect(capability.locator('strong')).toHaveCSS('color', pearl);
     await expect.poll(edge).toBe('inset(0px 100% 0px 0px)');
     // Layout coordinates exclude the independent entrance travel of the reading panel.
-    const layout = () => capability.evaluate(el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]);
+    const layout = () => capability.evaluate((el: HTMLElement) => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]);
     const restingLayout = await layout();
     await capability.hover();
     await expect.poll(edge).toBe('inset(0px 0% 0px 0px)');
@@ -337,7 +337,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     const initial = await caption.evaluate(territoryGeometry);
     const tabs = page.getByRole('tab');
     for (const index of [1, 0, 2, 3, 0]) {
-      await tabs.nth(index).evaluate(el => el.click());
+      await tabs.nth(index).evaluate((el: HTMLElement) => el.click());
       await expect(tabs.nth(index)).toHaveAttribute('aria-selected', 'true');
       for (let frame = 0; frame < 3; frame++) {
         await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));

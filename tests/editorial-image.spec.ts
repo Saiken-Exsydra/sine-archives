@@ -7,6 +7,7 @@ test('an isolated editorial diagram uses the delivery API at a nested deployment
   const file = 'diagram.svg';
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80"><path d="M40 40h240" stroke="black"/></svg>';
   const result = await build({
+    configFile: false, esbuild: { jsx: 'automatic' },
     base: '/collection/', logLevel: 'silent', publicDir: false,
     build: { write: false, rollupOptions: { input: path.resolve('tests/fixtures/editorial.tsx') } },
     plugins: [{ name: 'isolated-editorial-manifest', enforce: 'pre', load(id) {
@@ -15,7 +16,9 @@ test('an isolated editorial diagram uses the delivery API at a nested deployment
       }
     } }],
   });
-  const chunk = (Array.isArray(result) ? result[0] : result).output.find(entry => entry.type === 'chunk')!;
+  const bundle = Array.isArray(result) ? result[0] : result;
+  if (!('output' in bundle)) throw new Error('Expected RollupOutput');
+  const chunk = bundle.output.find(entry => entry.type === 'chunk')!;
   const requests: string[] = [];
   await page.route('**/collection/**', async route => {
     const pathname = new URL(route.request().url()).pathname;

@@ -22,7 +22,9 @@
       "en": "Lu’mia (Athena Rae’s birth)",
       "pt-BR": "Lu’mia (nascimento de Athena Rae)"
     },
-    "heightCm": 175,
+    "height": {
+      "cm": 175
+    },
     "residence": "Kalt’sen",
     "nationality": [
       {

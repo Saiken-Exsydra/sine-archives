@@ -59,7 +59,7 @@ test('resolves affiliations, insignia, structured facts and the English dossier'
       { institution: 'demo-household', kind: 'service', primary: true },
     ],
     relationships: [{ character: 'friend', kind: 'family' }],
-    classifications: { systems: [{ system: 'bloom', kind: 'capability' }] },
+    classifications: { profiles: [{ kind: 'bloom', inheritance: 'Example Flower' }] },
   });
   const file = './characters/subject/dossier.en.md';
   f.dossiers[file] = async () => '# Public dossier';
@@ -73,7 +73,7 @@ test('resolves affiliations, insignia, structured facts and the English dossier'
   ]);
   assert.deepEqual(person.overview.details, []);
   assert.deepEqual(person.abilities.en[0].link, { label: 'Bloom', href: '#/systems/bloom' });
-  assert.equal(person.classifications.redactory, undefined);
+  assert.equal(person.classifications.profiles[0].kind, 'bloom');
   assert.equal(institutions.get('demo-household').emblem, undefined);
   assert.equal(institutions.get('demo-house').emblem, 'demo-symbol');
   assert.equal(insignia.get('systems').get('bloom').insignia, 'demo-symbol');
@@ -95,7 +95,7 @@ test('rejects publication errors with the affected record or file', () => {
     [{ affiliations: [{ institution: 'missing', kind: 'service' }] }, /record.json: Unknown affiliation institution/],
     [{ affiliations: [ { institution: 'demo-house', kind: 'membership', primary: true },
       { institution: 'demo-household', kind: 'service', primary: true } ] }, /record.json: Select at most one primary affiliation/],
-    [{ classifications: { redactory: { anchor: { depth: 'bloom' } } } }, /record.json: Unknown anchorDepths classification/],
+    [{ classifications: { profiles: [{ kind: 'redactory', anchors: [{ type: 'bloom', depth: 'bloom' }] }] } }, /record.json: Unknown anchorTypes classification/],
   ];
   for (const [overrides, error] of cases) {
     f.register('subject', { featured: true, ...overrides });

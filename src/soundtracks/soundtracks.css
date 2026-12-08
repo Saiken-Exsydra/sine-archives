@@ -1,6 +1,6 @@
 .sound-access, .sound-pane {
   --control: .18s; --selection: .3s; --ease: cubic-bezier(.22,.68,.22,1);
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
 }
 .sound-access { position: relative; flex: none; z-index: 3; }
 .sound-utilities { display: flex; align-items: center; gap: clamp(6px,1vw,14px); }
@@ -22,7 +22,7 @@
 .sound-preview-title img { width: 48px; height: 48px; object-fit: cover; }
 .sound-preview-title strong { display: block; font: 19px/1.2 Georgia,serif; }
 .sound-preview small, .sound-pane small, .sound-deck-label, .sound-list-label, .sound-signature, .sound-close, .sound-browse {
-  font: 600 10px/1.4 'DM Sans','Segoe UI',sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--sine-platinum);
+  font: 600 10px/1.4 var(--font-sans); text-transform: uppercase; letter-spacing: .14em; color: var(--sine-platinum);
 }
 .sound-preview-title small { display: block; margin-bottom: 5px; }
 .sound-browse { margin-top: 12px; width: 100%; padding: 9px 11px; }
@@ -165,7 +165,7 @@ html:has(.sound-pane[open]) { overflow: hidden; }
   .sound-details dl { margin: 0; }
   .sound-details dl > div { border-top: 1px solid var(--border); padding-block: .8em; }
   .sound-details dt {
-    font: 600 10px/1.4 'DM Sans','Segoe UI',sans-serif; text-transform: uppercase;
+    font: 600 10px/1.4 var(--font-sans); text-transform: uppercase;
     letter-spacing: .14em; color: var(--sine-platinum);
   }
   .sound-details dd { margin: 5px 0 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }

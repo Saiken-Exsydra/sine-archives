@@ -60,7 +60,7 @@ export function SkipLink({ inert = false }: { inert?: boolean }) {
     e.preventDefault(); document.getElementById('reading')?.focus();
   }}>{pt ? 'Ir para o conteúdo' : 'Skip to content'}</a>;
 }
-export function LanguageSelector({ compact = false }: { compact?: boolean } = {}) {
+export function LanguageSelector() {
   const locale = useLocale();
   const reduced = useMotionPreference();
   const selector = useRef<HTMLDivElement>(null);
@@ -91,14 +91,14 @@ export function LanguageSelector({ compact = false }: { compact?: boolean } = {}
     {languages.map(language => <a key={language.locale} className="locale-option" href={localeUrl(language.locale).href}
       aria-label={language.label} lang={language.lang} hrefLang={language.lang} aria-current={locale === language.locale ? 'true' : undefined}
       onClick={event => selectLocale(event, language.locale)}>
-      {!compact && <span className="locale-full">{language.label}</span>}
-      <span className={compact ? undefined : 'locale-short'}>{language.lang.toUpperCase()}</span>
+      <span className="locale-full">{language.label}</span>
+      <span className="locale-short">{language.lang.toUpperCase()}</span>
     </a>)}
   </div>;
 }
 
-export function ArchiveUtilities({ language = false, compact = false }: { language?: boolean; compact?: boolean }) {
-  return <div className="sound-utilities"><SoundtrackControl/>{language && <LanguageSelector compact={compact}/>}</div>;
+export function ArchiveUtilities({ language = false }: { language?: boolean }) {
+  return <div className="sound-utilities"><SoundtrackControl/>{language && <LanguageSelector/>}</div>;
 }
 
 export function HeaderContents({ language = false, controls }: { language?: boolean; controls?: (utilities: ReactNode) => ReactNode }) {

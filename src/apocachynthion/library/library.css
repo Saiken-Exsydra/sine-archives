@@ -25,18 +25,6 @@
   padding: 0;
 }
 .lib-mast nav { margin-left: auto; }
-.lib-mast .locale-selector {
-  background: transparent;
-  border-color: transparent;
-  gap: 0;
-}
-.lib-mast .locale-option {
-  border: 0;
-  padding-inline: 9px;
-}
-.lib-mast .locale-selection {
-  background: linear-gradient(var(--academy-silver),var(--academy-silver)) center 87% / 60% 1px no-repeat;
-}
 .lib-home {
   gap: 16px;
   width: fit-content;
@@ -304,9 +292,7 @@
     gap: 0 8px;
   }
   .lib-home { gap: 9px; }
-  .lib-mast .locale-selector { grid-area: 1 / 2; }
   .lib-mast nav { margin-left: 0; grid-column: 1 / -1; }
-  .lib-mast .locale-option { padding-inline: 4px; font-size: 10px; }
   .lib-feature {
     grid-template-columns: 1fr;
     padding: 28px 0;

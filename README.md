@@ -37,7 +37,7 @@ npm run dev
 
 Edit components, navigation, and styles in `src/`. The six System Markdown records in `src/content/en/` and `src/content/pt-br/` supply the Systems study. Character editions live in `src/content/characters/`. Bundled artwork lives in `src/art/` and responsive publication derivatives in `public/media/`.
 
-Run `npm run test:install` to install Playwright’s bundled Chromium. With the local server running, `npm run test:live` verifies the connection and captures desktop and phone screenshots under `test-results/live-browser/`. Open those image files to inspect the rendered result. For regressions, run `npm run build` and then `npm test`. The regression suite loads the build directly into headless Chromium without opening a listening port. [Browser testing policy](AGENTS.md#non-intrusive-browser-testing)
+Run `npm run test:install` to install Playwright’s bundled Chromium. With the local server running, `npm run test:live` verifies the connection and captures desktop and phone screenshots under `test-results/live-browser/`. Open those image files to inspect the rendered result. For full validation, run `npm run verify` (build, type checks across `src/`, `tests/`, and `studies/`, and unit tests) and `npm test` (headless Chromium regressions against `dist/`). Run `npm run clean:test-results` to clear local capture artifacts. [Browser testing policy](AGENTS.md#non-intrusive-browser-testing) · [Architecture & route map](docs/ARCHITECTURE.md)
 
 ## Repository
 
@@ -51,7 +51,7 @@ The [archived Astro website snapshot](https://github.com/Saiken-Exsydra/sine-arc
 git show 4a91322ee39aa573be8ca8c6ac792fc35d717a77:src/pages/systems/index.astro
 ```
 
-The [Redactory asset inventory](Redactory%20Asset%20Production/Planning/Asset%20Inventory.md) and [production roadmap](Redactory%20Asset%20Production/Planning/SiNE_Redactory_Asset_Production_Roadmap.md) support the Experience Lab. The inventory links to reference artwork. The website keeps its runtime illustrations in `src/art/`.
+The website keeps its bundled runtime illustrations in `src/art/` (`ardeatus.webp`, `bloom.webp`, `divination.webp`, `redactory.webp`, and the two corporate SVG marks) and its approved publication derivatives in `public/media/`.
 
 ## Archive index and visual identity
 
@@ -69,7 +69,7 @@ The [motion architecture](MOTION_ARCHITECTURE.md) documents the shared motion sy
 
 Primary type and character names use Pearl White. Pale Platinum supports labels and Ice Aqua marks keyboard focus. The character examination uses a shared, white-led five-stop spectrum for disclosure edges, tab reflections and selected pieces of interactive lettering. The Registry extends the reflection into portrait lettering and the lower glass bevel. Systems reading cues use ivory, lilac and aqua to distinguish their subjects. These cues carry no lore meaning. [Digital palette](src/styles.css) · [Character interaction replay](MOTION_ARCHITECTURE.md#individual-examination)
 
-House Wonderwall’s structured specification, CSS palette and design brief reside under `Design Systems/House Wonderwall/`. They prescribe pearl dominance, restrained refraction and an Obsidian display field (`#101115`). The site borrows this field for legibility. The approved corporate SVGs retain their own optical gradients. The House’s interwoven quill and hidden W belong to Wonderwall material.
+House Wonderwall’s structured specification, CSS palette and design brief reside under `Artworks/Design Systems/House Wonderwall/`. They prescribe pearl dominance, restrained refraction and an Obsidian display field (`#101115`). The site borrows this field for legibility. The approved corporate SVGs retain their own optical gradients. The House’s interwoven quill and hidden W belong to Wonderwall material.
 
 The Characters exhibition discovers bilingual records in `src/content/characters/`. Each supplies its artwork, portrait, focal position and four reading sections. The gallery opens with Le’nore and cycles through the public Registry. Link to a record and section with a route such as `#/characters/hisui-kirasagi/abilities`.
 

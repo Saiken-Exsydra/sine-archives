@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Field, Sculpture, type Study } from './geometry';
 import { Atlas } from '../../src/infinite-index/atlas';
+import { StudyAtlas } from './study-atlas';
 import { MotionProvider } from '../../src/motion/system';
 import { LanguageSelector, useLocale } from '../../src/site';
 import logo from '../../src/art/SiNE-Principal-Logo.svg';
@@ -15,7 +16,8 @@ function App() {
   const locale = useLocale(), pt = locale === 'pt-br';
   const base = '/?lang=' + locale;
   useLayoutEffect(() => { document.documentElement.lang = locale; }, [locale]);
-  if (requested === 'engraving' || requested === 'nacre' || requested === 'section') return <Atlas edition={requested}/>;
+  if (requested === 'nacre') return <Atlas/>;
+  if (requested === 'engraving' || requested === 'section') return <StudyAtlas edition={requested}/>;
   return <div className={'plate ' + study}>
     <Field study={study}/>
     <header className="masthead"><a href={base + '#/'} className="wordmark" aria-label="SiNE Archives">

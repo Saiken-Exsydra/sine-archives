@@ -21,11 +21,11 @@ export const recordings: Recording[] = [
     },
     "mood": {
       "en": "Archive ambient",
-      "pt-br": "Ambientacao de arquivo"
+      "pt-br": "Ambientação de arquivo"
     },
     "summary": {
       "en": "Cataloged as its own single release, with colder archive-facing atmosphere and isolated placement in the registry.",
-      "pt-br": "Catalogada como single proprio, com atmosfera mais fria voltada ao arquivo e colocacao isolada no registro."
+      "pt-br": "Catalogada como single próprio, com atmosfera mais fria voltada ao arquivo e colocação isolada no registro."
     },
     "year": "1127"
   },
@@ -42,11 +42,11 @@ export const recordings: Recording[] = [
     },
     "mood": {
       "en": "Signal intrusion",
-      "pt-br": "Intrusao de sinal"
+      "pt-br": "Intrusão de sinal"
     },
     "summary": {
       "en": "A volatile Lenore recording indexed from the recovered upload set, paired with its dedicated eclipse cover.",
-      "pt-br": "Uma gravacao volatil de Lenore indexada do conjunto recuperado, pareada com sua capa de eclipse dedicada."
+      "pt-br": "Uma gravação volátil de Lenore indexada do conjunto recuperado, pareada com sua capa de eclipse dedicada."
     },
     "year": "1127"
   },
@@ -63,7 +63,7 @@ export const recordings: Recording[] = [
     },
     "mood": {
       "en": "Veiled presence",
-      "pt-br": "Presenca velada"
+      "pt-br": "Presença velada"
     },
     "summary": {
       "en": "A compact Lenore theme from the recovered upload set, cataloged with its matching archive cover.",
@@ -84,11 +84,11 @@ export const recordings: Recording[] = [
     },
     "mood": {
       "en": "Cursed revelation",
-      "pt-br": "Revelacao maldita"
+      "pt-br": "Revelação maldita"
     },
     "summary": {
       "en": "A song for the Quiet Moon layer: red rivers, distant attention, and the invitation behind Le'nore's final question.",
-      "pt-br": "Uma cancao para a camada da Quiet Moon: rios vermelhos, atencao distante e o convite por tras da pergunta final de Le'nore."
+      "pt-br": "Uma canção para a camada da Quiet Moon: rios vermelhos, atenção distante e o convite por trás da pergunta final de Le'nore."
     },
     "year": "1127"
   },
@@ -105,11 +105,11 @@ export const recordings: Recording[] = [
     },
     "mood": {
       "en": "Recorded piece",
-      "pt-br": "Peca gravada"
+      "pt-br": "Peça gravada"
     },
     "summary": {
       "en": "A Wonderwall piece of light, inheritance, and old grief made tender: the sound of a family trying to turn miracle into something human enough to love.",
-      "pt-br": "Uma peca Wonderwall de luz, heranca e luto antigo tornado terno: o som de uma familia tentando transformar milagre em algo humano o bastante para amar."
+      "pt-br": "Uma peça Wonderwall de luz, herança e luto antigo tornado terno: o som de uma família tentando transformar milagre em algo humano o bastante para amar."
     },
     "year": "1127"
   },
@@ -122,7 +122,7 @@ export const recordings: Recording[] = [
     "cover": "cover-tacet-lapis",
     "subtitle": {
       "en": "Stone in silence",
-      "pt-br": "Pedra em silencio"
+      "pt-br": "Pedra em silêncio"
     },
     "mood": {
       "en": "Low-lit lament",
@@ -130,7 +130,7 @@ export const recordings: Recording[] = [
     },
     "summary": {
       "en": "Recovered from an old jukebox, carrying the hush of dust, dim glass, and a room that forgot its own name before the music did.",
-      "pt-br": "Recuperada de uma jukebox antiga, carregando o silencio de poeira, vidro fosco e um comodo que esqueceu o proprio nome antes que a musica esquecesse."
+      "pt-br": "Recuperada de uma jukebox antiga, carregando o silêncio de poeira, vidro fosco e um cômodo que esqueceu o próprio nome antes que a música esquecesse."
     },
     "year": "1127"
   },
@@ -151,7 +151,7 @@ export const recordings: Recording[] = [
     },
     "summary": {
       "en": "A recovered recording cataloged with the Wounded Crown cover, carrying the pressure of ritual authority and fracture.",
-      "pt-br": "Uma gravacao recuperada catalogada com a capa Wounded Crown, carregando a pressao de autoridade ritual e fratura."
+      "pt-br": "Uma gravação recuperada catalogada com a capa Wounded Crown, carregando a pressão de autoridade ritual e fratura."
     },
     "year": "1127"
   }

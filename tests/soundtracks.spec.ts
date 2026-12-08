@@ -11,17 +11,17 @@ test('the waveform, quick player and catalog control one recording across archiv
   await opener.hover();
   const quick = page.getByRole('region', { name: 'Quick player' });
   await quick.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(() => audio.evaluate(el => el.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0);
   await quick.getByRole('button', { name: 'Open catalog' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane.locator('.sound-row')).toHaveCount(7);
   await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toHaveAttribute('aria-current', 'true');
   await pane.getByRole('button', { name: 'Play Moonsick' }).click();
-  await expect.poll(() => audio.evaluate(el => !el.paused && el.currentTime > 0)).toBe(true);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => !el.paused && el.currentTime > 0)).toBe(true);
   await pane.getByRole('slider', { name: 'Seek position' }).fill('40');
   await pane.getByRole('slider', { name: 'Volume' }).fill('43');
   await pane.getByRole('button', { name: 'Mute', exact: true }).click();
-  await expect.poll(() => audio.evaluate(el => [el.volume, el.muted])).toEqual([.43, true]);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => [el.volume, el.muted])).toEqual([.43, true]);
   await page.keyboard.press('Escape');
   await expect(pane).toHaveCount(0);
   await expect(opener).toBeFocused();
@@ -31,7 +31,7 @@ test('the waveform, quick player and catalog control one recording across archiv
   await page.goBack();
   await expect(pane).toHaveCount(0);
   await page.getByRole('link', { name: 'SiNE Archives' }).click();
-  await expect.poll(() => audio.evaluate(el => el.dataset.recording === 'moonsick' && !el.paused && el.currentTime >= 40)).toBe(true);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.dataset.recording === 'moonsick' && !el.paused && el.currentTime >= 40)).toBe(true);
 });
 
 test('a direct Portuguese soundtrack visit can recover from an unavailable recording and return home', async ({ page }) => {
@@ -66,7 +66,7 @@ test('soundtracks can open over the registry without losing its scroll or the ex
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane).toBeVisible();
   await pane.getByRole('button', { name: 'Pause Glass Server Archive' }).click();
-  await expect.poll(() => page.locator('audio').evaluate(el => el.paused)).toBe(true);
+  await expect.poll(() => page.locator('audio').evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   await pane.getByRole('button', { name: 'Close soundtracks' }).click();
   await expect(pane).toHaveCount(0);
   await expect(opener).toBeFocused();
@@ -95,13 +95,13 @@ test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ 
   await page.goto('/?lang=en#/history');
   const audio = page.locator('audio');
   await expect(audio).toHaveAttribute('src', /glass-server-archive\.mp3$/);
-  expect(await audio.evaluate(el => el.paused)).toBe(true);
+  expect(await audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
   await opener.click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toBeVisible();
   await page.keyboard.press('Space');
-  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(true);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   await page.keyboard.press('ArrowRight');
   const list = pane.getByRole('list');
   const next = list.getByRole('button', { name: /LEn'Ore iS HerE/ });
@@ -120,7 +120,7 @@ test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ 
   await expect(opening).toBeFocused();
   await expect(opening).toHaveAttribute('aria-current', 'true');
   await page.keyboard.press('Space');
-  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(true);
+  await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   await page.keyboard.press('Escape');
   await expect(pane).toHaveCount(0);
   await expect(opener).toBeFocused();

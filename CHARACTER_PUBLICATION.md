@@ -105,7 +105,7 @@ The [dossier regression](tests/dossier.spec.ts) builds a separate English specim
 ```
 
 - A name, label or summary that is identical in both languages can use one string. For localized copy use the `en` and `pt-BR` pair. Names and short names are shared.
-- Add public facts to `overview` in one place. Supported fields are `age` with `lunarYears` and `asOfImperialYear`, `birth` with `imperialYear` and optional `approximate`, `birthplace`, `heightCm` and `residence`. The renderer supplies localized labels, year notation and units.
+- Add public facts to `overview` in one place. Supported fields include `age` (with `lunarYears` and `asOfImperialYear`, `status: "undefined"`, or `wording`), `birth` (`imperialYear` and optional `approximate` / `date` / `kind`), `birthplace`, `height` (`{ "cm": 169 }` or range `[min, max]` with optional `approximate` and `context`), and `residence`. The renderer supplies localized labels, year notation and units.
 - Use `order` to place a record in the Registry. Lower numbers come first. Ties and records without an explicit order sort by ID. Set `"featured": true` on exactly one record across the collection.
 - To direct the artwork crop, use CSS object-position strings in `focal`, `mobileFocal` or `portraitFocal`. The hero and portrait default to center, and mobile inherits the desktop hero position when omitted.
 - Use `relationships` for a structured connection to another published character, for example `{ "character": "published-character-id", "kind": "family" }`. For people without a published record, keep approved mentions in Relations prose.
@@ -122,9 +122,7 @@ The Empire has fifteen Imperial Houses. Their official heraldic symbols are Hous
 
 Use [classifications.json](src/content/classifications.json) for reusable public names and optional `insignia` asset IDs with the `symbol` profile. The Archive’s `Artworks/Concepts & Systems/` contains the system logos and the Shallow, Deep and Abyssal Anchor symbols. Register each approved artwork against the classification it represents.
 
-- `classifications.systems` entries pair a `system` ID with `kind` set to `capability` or `affiliation`.
-- `classifications.redactory` can carry `anchor.type`, `anchor.depth`, `rank` and a numerical `mark`. Each represents a separate public fact. Omit any field that has no approved value and omit the whole block when inapplicable.
-- `classifications.other` can reference other approved labels in the `other` registry. Reference IDs from their matching groups.
+- `classifications.profiles` holds an array of typed capability profiles (`kind`: `redactory`, `divination`, `bloom`, `elemental`, `continuity`, or `exceptional`). Redactory profiles reference `anchorTypes`, `anchorDepths`, and `redactorRanks` from `classifications.json`; omit fields with no approved value and omit the block when inapplicable.
 
 ## Private source mappings and recovery
 

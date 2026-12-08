@@ -143,7 +143,7 @@ export function Library({
             </a>
           </h1>
           {navigation}
-          <ArchiveUtilities compact />
+          <ArchiveUtilities />
         </header>
         {documentId ? (
           edition ? (

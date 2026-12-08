@@ -25,7 +25,9 @@
       "approximate": true
     },
     "birthplace": "Drevholt",
-    "heightCm": 169,
+    "height": {
+      "cm": 169
+    },
     "residence": "Vel’hara",
     "nationality": [
       {

@@ -1,0 +1,46 @@
+# SiNE Archives — Architecture & Route Map
+
+Quick technical reference for routes, React entry components, content sources, typography, bundled assets, and Windows tooling caveats.
+
+## Route & Component Map
+
+All routes are parsed by [src/navigation.ts](../src/navigation.ts) and dispatched by [src/main.tsx](../src/main.tsx). Interface language is controlled by `?lang=en` or `?lang=pt-br` (URLs and `src/content/pt-br/` use lowercase `pt-br`; character prose filenames and JSON keys use `pt-BR`).
+
+| Hash route | Entry component | Content / data source | Status |
+| --- | --- | --- | --- |
+| `#/` (root) | `ArchiveHome` (`src/landing/ArchiveHome.tsx`) | `src/landing/` (Obsidian Awakening WebGL + CSS fallback) | Live |
+| `#archive-index` | `ArchiveHome` → `GrandIndex` (`src/grand-index/GrandIndex.tsx`) | `src/grand-index/domains.ts` | Live |
+| `#/soundtracks` (or `?panel=soundtracks`) | `Soundtracks` → lazy `ListeningRoom` (`src/soundtracks/ListeningRoom.tsx`) | `src/soundtracks/catalog.ts`, `public/music/tracks/` | Live |
+| `#/characters` | `ArchiveHome` → `CharactersShowcase` (`src/grand-index/CharactersShowcase.tsx`) | `src/content/characters.ts` (metadata eager; prose & dossiers lazy) | Live |
+| `#/characters/<id>` / `<section>` | `CharactersShowcase` → `Examination` (`src/grand-index/Examination.tsx`) | `src/content/characters/<id>/record.json` + lazy `{biography,abilities,relations}.{en,pt-BR}.md` | Live |
+| `#/characters/<id>/dossier` | `CharactersShowcase` → `DossierSurface` (`src/grand-index/DossierSurface.tsx`) | Lazy `dossier.en.md` + lazy `dossierDocument.tsx` (`marked`) | Live |
+| `#/history` | `DomainPage` (`src/grand-index/DomainPage.tsx`) | `src/grand-index/HistoryShowcase.tsx` | Live |
+| `#/systems` | `SystemsEntrance` → `Atlas` (`src/infinite-index/atlas.tsx`) | `src/infinite-index/nacre.tsx` | Live |
+| `#/systems/archive` | `SystemsEntrance` → `ArchiveEntry` (`src/infinite-index/ArchiveEntry.tsx`) | Bilingual placeholder entry | Placeholder / WIP |
+| `#/systems/redactory` | `SystemsEntrance` → lazy `Apocachynthion` (`src/apocachynthion/Apocachynthion.tsx`) | Threshold, Instruments, Dive, Library | Live |
+| `#/systems/redactory?section=dive` (`&lesson=<id>`) | `Apocachynthion` → `Dive` (`src/apocachynthion/dive/`) | `src/apocachynthion/dive/curriculum.ts`, `lesson-copy.ts` | Live |
+| `#/systems/redactory/instruments` | `Apocachynthion` → Instruments room | `src/apocachynthion/Apocachynthion.tsx` | Live |
+| `#/systems/redactory/library` (`/<pub-id>`) | `Apocachynthion` → `Library` / `AcademyReader` (`src/apocachynthion/library/`) | `src/content/library.ts` | Live |
+| `#/systems/redactory/anchor` | Lazy `Systems` (`src/Systems.tsx`) | `src/content.ts` (`redactorySystem.md` excerpt) | Live |
+| `#/systems/divination` / `#/systems/divination/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/divinationSystem.md` | Threshold WIP; record live |
+| `#/systems/bloom` / `#/systems/bloom/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/bloom.md` | Threshold WIP; record live |
+| `/__review/` (dev server only) | Loopback character preview plugin (`tools/content/review-preview.mjs`) | Staged private site outside repo | Dev-only |
+| `/studies/infinite-index/` (dev server only) | `studies/infinite-index/study.tsx` + `study-atlas.tsx` | Procedural comparison studies (`fold`, `leaves`, `tide`, `engraving`, `nacre`, `section`) | Dev-only |
+
+## Typography & Bundled Assets
+
+- **Font stacks (`src/styles.css`):** Standardized on system stacks via CSS custom properties `--font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif` and `--font-serif: Georgia, 'Times New Roman', serif` (the Apocachynthion Academy defines `--academy-serif` locally). No external web fonts are loaded.
+- **Bundled `src/art/` assets:**
+  - Approved corporate SVGs: `SiNE-Circular-Emblem.svg`, `SiNE-Principal-Logo.svg`.
+  - Bundled WebPs awaiting Archive source approval for migration to the asset pipeline: `ardeatus.webp` (History), `bloom.webp`, `divination.webp`, and `redactory.webp` (Systems portals).
+- **Publication derivatives:** Managed via `tools/assets/approved.json` → `public/media/` + `src/images/manifest.json` and rendered through `PublicationImage` (`src/images/publication.tsx`).
+
+## Key Scripts & Windows PowerShell Caveats
+
+- **PowerShell execution policy:** On Windows machines where `npm.ps1` is blocked by execution policy, invoke `npm.cmd` (or `node` directly) instead of `npm`.
+- **Verification commands:**
+  - `npm run verify` — runs `assets:check`, `content:check`, `tsc --noEmit` (both `tsconfig.json` and `tsconfig.tests.json`), `vite build`, `content:test`, `assets:test`, and `archive:test`.
+  - `npm test` — runs the headless Chromium Playwright regression suite against `dist/` (no local server required).
+  - `npm run test:live` — connection check and responsive screenshots against `http://localhost:5174`.
+  - `npm run clean:test-results` — clears `test-results/` to reclaim disk space.
+- **`archive:test` in restricted Windows sandboxes:** `tools/archive/sources.test.mjs` uses `node_modules/.cache/` for the isolated Vite build test (no junction required) and skips only the optional junction-escape sub-assertions if `symlink(..., 'junction')` returns `EPERM`.
