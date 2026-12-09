@@ -344,5 +344,65 @@
     "approvedSha256": "694486ad8d388d34432ce701ba79111c8f36ea9ef226fe06ca74ba7eec7d4053",
     "soundtrackSource": "icons/audio-speaker-high.svg",
     "publishOriginalSvg": true
+  },
+  {
+    "id": "history-skyphons-time",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "2c864ce507f705acb814baac914b15d77506cb7278e9dc5923c3a567126189eb"
+  },
+  {
+    "id": "history-church-vigil",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "1a3074b5a2eade24f73edd54795d6ce0ba1fdbaeee4d8ca8a4626b4c872bb377"
+  },
+  {
+    "id": "history-apocachynthion",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "b25ea6197e2a23ef252c4cf5774d8d911338e898e43b7f1d1ddf37602b9cf665"
+  },
+  {
+    "id": "history-ardeatus",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "a5ab644d959520fec61ce3101f9e81a42567b3028e0e24730a2f5210f48c68a2"
+  },
+  {
+    "id": "history-stasis",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "59ade79783b094dab8af27660f1680675a03fcb5b166750417d95ba012d64e3f"
+  },
+  {
+    "id": "history-thornwall",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "0eed7d006e5276c1171ab9d77bb2ab6932764a982319ca7c8a4a22cf3a6a9196"
+  },
+  {
+    "id": "history-sine",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "981df8a591f9f7fc17ca8096dfd9e7463898bf71bb0385efea904d0a3ce4784a"
+  },
+  {
+    "id": "history-clepsydra",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "9ed1b4647ffc2d159dae97b9df8703b27787a884ed4d71b05f0c21a7f1710bbd"
+  },
+  {
+    "id": "history-hourglass",
+    "category": "history",
+    "profile": "illustration",
+    "approvedSha256": "a367a43c49a09f6175deb6ddd8729bc3cf465d5abc634549650406700e034c21"
+  },
+  {
+    "id": "history-grand-index",
+    "category": "history",
+    "profile": "background",
+    "approvedSha256": "1ddbba9726bfee2ff4edbda6a1dae7fe26eb00f764eda5ba2e65e0b3b703e37f"
   }
 ]

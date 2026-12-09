@@ -10,7 +10,7 @@ export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curricul
 
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | DiveLessonId;
 
-export type Location = { publicationId?: string; characterId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; systemsArchive?: true; placeholder?: 'divination' | 'bloom' };
+export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; systemsArchive?: true; placeholder?: 'divination' | 'bloom' };
 export function parseLocation(hash: string): Location {
   // A dossier can carry one document-local heading inside its hash route.
   const routeHash = hash.replace(/(\/dossier)\?heading=[^#]*$/, '$1');
@@ -18,7 +18,8 @@ export function parseLocation(hash: string): Location {
   if (path === '/' || path === 'archive-index' || path === '/soundtracks') return { home: true, system: null, anchor: false, valid: true };
   const character = path.match(/^\/characters(?:\/([a-z0-9-]+)(?:\/([a-z]+))?)?$/);
   if (character) return { domain: 'characters', characterId: character[1], section: character[2], home: false, system: null, anchor: false, valid: true };
-  if (path === '/history') return { domain: 'history', home: false, system: null, anchor: false, valid: true };
+  const history = path.match(/^\/history(?:\/([a-z0-9-]+))?(?:\?era=([a-z0-9-]+))?$/);
+  if (history) return { domain: 'history', historyEventId: history[1], historyEraId: history[2], home: false, system: null, anchor: false, valid: true };
   if (path === '/systems') return { home: false, system: null, anchor: false, valid: true };
   const placeholder = path.match(/^\/systems\/(divination|bloom)(?:\/threshold)?$/)?.[1];
   if (placeholder === 'divination' || placeholder === 'bloom') return { home: false, system: null, anchor: false, valid: true, placeholder };

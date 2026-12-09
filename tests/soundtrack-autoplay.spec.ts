@@ -11,6 +11,7 @@ test('the header player controls entry playback during the landing reveal', asyn
   await expect(open).toHaveAttribute('data-playing', 'true');
   await expect(page.locator('.sound-toggle-floating')).toHaveCount(0);
   await open.click();
+  await page.getByRole('region', { name: 'Quick player' }).getByRole('button', { name: 'Open catalog' }).click();
   const player = page.getByRole('dialog', { name: 'Soundtracks' });
   const audio = page.locator('audio');
   const opening = player.getByRole('button', { name: 'Pause Glass Server Archive' });

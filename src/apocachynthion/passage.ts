@@ -19,6 +19,7 @@ export function subscribeToAppHash(notify: () => void) {
     passage = undefined;
     destination = undefined;
     delete root.dataset.academyPassage;
+    delete root.dataset.historyPassage;
   }
 
   function changed() {
@@ -30,16 +31,41 @@ export function subscribeToAppHash(notify: () => void) {
     const from = parseLocation(displayedHash);
     const to = parseLocation(next);
     const isIndex = (route: ReturnType<typeof parseLocation>) => route.valid && !route.domain && !route.system && !route.home && !route.systemsArchive && !route.placeholder;
-    const entering = (isIndex(from) || from.home) && to.academy === 'threshold';
-    const returning = Boolean(from.academy) && (isIndex(to) || next === '#archive-index');
+    const enteringAcademy = (isIndex(from) || from.home) && to.academy === 'threshold';
+    const returningAcademy = Boolean(from.academy) && (isIndex(to) || next === '#archive-index');
+    const enteringHistory = from.home && to.domain === 'history';
+    const returningHistory = from.domain === 'history' && (next === '#archive-index' || to.home);
     const commit = () => {
       displayedHash = next;
       notify();
     };
 
-    if ((!entering && !returning) || !document.startViewTransition || document.hidden
-      || prefersReducedMotion()) {
+    if ((!enteringAcademy && !returningAcademy && !enteringHistory && !returningHistory)
+      || !document.startViewTransition || document.hidden || prefersReducedMotion()) {
       commit();
+      return;
+    }
+
+    if (enteringHistory || returningHistory) {
+      const title = document.querySelector('[data-history-title]:not([hidden] *, [inert] *)');
+      const box = title?.getBoundingClientRect();
+      const inView = Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.width > 0);
+      if (enteringHistory && !inView) {
+        commit();
+        return;
+      }
+      destination = next;
+      const sharedReturn = returningHistory && next === '#archive-index' && inView;
+      root.dataset.historyPassage = enteringHistory ? 'enter' : sharedReturn ? 'return' : 'recede';
+      const update = () => {
+        if (window.location.hash === next && displayedHash !== next) flushSync(commit);
+      };
+      const active = document.startViewTransition(update);
+      passage = active;
+      void active.ready.catch(() => {});
+      void active.finished.catch(() => {}).finally(() => {
+        if (passage === active) cancelPassage();
+      });
       return;
     }
 
@@ -51,18 +77,18 @@ export function subscribeToAppHash(notify: () => void) {
 
     // Navigation still works if there is no decoded, visible emblem to carry across.
     const shared = Boolean(inView && ready);
-    if (entering && !shared) {
+    if (enteringAcademy && !shared) {
       commit();
       return;
     }
 
     destination = next;
-    root.dataset.academyPassage = shared ? entering ? 'enter' : 'return' : 'recede';
+    root.dataset.academyPassage = shared ? enteringAcademy ? 'enter' : 'return' : 'recede';
     const update = () => {
       if (window.location.hash === next && displayedHash !== next) flushSync(commit);
     };
     // A fast activation can reach the shared passage before the Systems preload finishes.
-    const active = document.startViewTransition(entering && !LoadedAcademy
+    const active = document.startViewTransition(enteringAcademy && !LoadedAcademy
       ? async () => { await loadAcademy().catch(() => {}); update(); }
       : update);
     passage = active;

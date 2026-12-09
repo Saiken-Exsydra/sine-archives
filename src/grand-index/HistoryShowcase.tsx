@@ -1,17 +1,89 @@
-import scene from '../art/ardeatus.webp';
+import { type CSSProperties } from 'react';
+import { PublicationImage } from '../images/publication';
+import { HISTORY_ERAS, type EraId } from '../history/timeline';
 import { useLocale } from '../site';
-import { chronology } from './records';
+
+const ERA_YEAR_LABELS: Record<EraId, string> = {
+  'before-fracture': 'Pre-0',
+  'fracture-shore': 'IY 0',
+  'coalition-famine': 'IY 742',
+  'imperial-founding': 'IY 1025',
+  'industry-continuance': 'IY 1249',
+  'glass-lattice': 'IY 1404',
+  'long-green': 'IY 1496–1568',
+};
 
 export function HistoryShowcase({ href }: { href: string }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
-  return <div className="exhibition history-exhibit">
-    <img className="scene-art" src={scene} width="1600" height="873" alt="" decoding="async"/>
-    <div className="history-caption">
-      <p className="catalog-label">{pt ? 'Cronologia imperial' : 'Imperial chronology'}</p>
-      <h2><span className="pearl-text">{pt ? 'História' : 'History'}</span></h2>
-      <ol className="timeline-strip">{chronology.map(event => <li key={event.year}><strong>{event.year}</strong><span>{event.title[locale]}</span></li>)}</ol>
-      <a className="domain-entry pearl-interaction" href={href}><span className="pearl-text">{pt ? 'Explorar história' : 'Open History'}</span> <span aria-hidden="true">↗</span></a>
+
+  return (
+    <div className="exhibition history-exhibit">
+      <PublicationImage
+        asset="history-grand-index"
+        alt=""
+        className="scene-art"
+        sizes="100vw"
+        fit="cover"
+        focalPoint="50% 42%"
+        loading="eager"
+      />
+
+      <div className="history-stage-grid">
+        <div className="history-hero">
+          <p className="history-eyebrow catalog-label">
+            {pt ? 'Cronologia imperial · IY 0 — 1568' : 'Imperial chronology · IY 0 — 1568'}
+          </p>
+
+          <a className="history-title-link pearl-interaction" href={href}>
+            <h2 className="history-title">
+              <span className="pearl-text history-title-mark" data-history-title="">
+                {pt ? 'História' : 'History'}
+              </span>
+            </h2>
+          </a>
+
+          <span className="history-hero-rule" aria-hidden="true" />
+
+          <p className="history-subtext">
+            From the Twelvefold Fracture of the Moon to the Long Green of 1568 — seven eras of crowns, compacts, and surviving records.
+          </p>
+
+          <a className="domain-entry history-entry pearl-interaction" href={href}>
+            <span className="pearl-text">{pt ? 'Explorar cronologia' : 'Enter Chronology'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <nav
+          className="history-era-ledger"
+          aria-label={pt ? 'Eras da cronologia imperial' : 'Imperial chronology eras'}
+        >
+          <div className="history-era-axis" aria-hidden="true" />
+          <ol className="history-era-list">
+            {HISTORY_ERAS.map(era => (
+              <li
+                key={era.id}
+                className="history-era-item"
+                style={{ '--era-stop-accent': era.atmosphere.accent } as CSSProperties}
+              >
+                <a
+                  className="history-era-stop"
+                  href={`${href}?era=${era.id}`}
+                  aria-label={`Era ${era.roman}: ${era.label} (${era.span})`}
+                >
+                  <span className="history-era-reveal" aria-hidden="true">
+                    <span className="history-era-reveal-roman">Era {era.roman}</span>
+                    <span className="history-era-reveal-name">{era.label}</span>
+                  </span>
+                  <span className="history-era-tick" aria-hidden="true" />
+                  <span className="history-era-year">{ERA_YEAR_LABELS[era.id]}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
     </div>
-  </div>;
+  );
 }

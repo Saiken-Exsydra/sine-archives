@@ -67,10 +67,11 @@ test('edge previews expose the adjacent room and continue into a selection', asy
       await expect(page.locator('.domain-edge:hover')).toHaveCount(0);
     }
   }
-  await index.getByRole('button', { name: 'Soundtracks', exact: true }).hover();
+  await index.getByRole('button', { name: 'Soundtracks', exact: true }).click();
   const player = index.getByRole('region', { name: 'Quick player' });
   await player.getByRole('button', { name: 'Previous track' }).click();
   await expect(player.getByText('Wounded Crown Authority', { exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
   expect(await left()).toBe(1440);
 
   await systems.getByText('Systems', { exact: true }).hover();
@@ -91,7 +92,7 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await expect.poll(left).toBeCloseTo(0, 0);
   expect(await page.evaluate(() => scrollY)).toBe(y);
   await expect(page.getByRole('link', { name: 'Characters', exact: true })).toHaveCount(0);
-  await page.getByRole('link', { name: 'Open History' }).click();
+  await page.getByRole('link', { name: 'Enter Chronology' }).click();
   await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeFocused();
   await expect(page.locator('footer')).toBeVisible();
   await page.goBack();

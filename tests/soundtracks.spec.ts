@@ -8,9 +8,9 @@ test('the waveform, quick player and catalog control one recording across archiv
   const audio = page.locator('audio');
   await expect(audio).toHaveAttribute('src', /glass-server-archive\.mp3$/);
   const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
-  await opener.hover();
+  await opener.click();
   const quick = page.getByRole('region', { name: 'Quick player' });
-  await quick.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(quick.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0);
   await quick.getByRole('button', { name: 'Open catalog' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
@@ -30,7 +30,7 @@ test('the waveform, quick player and catalog control one recording across archiv
   await expect(pane).toBeVisible();
   await page.goBack();
   await expect(pane).toHaveCount(0);
-  await page.getByRole('link', { name: 'SiNE Archives' }).click();
+  await page.getByRole('link', { name: /Grand Index/i }).click();
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.dataset.recording === 'moonsick' && !el.paused && el.currentTime >= 40)).toBe(true);
 });
 
@@ -63,6 +63,7 @@ test('soundtracks can open over the registry without losing its scroll or the ex
   await registry.locator('.registry-track').evaluate(el => { el.scrollTop = 300; });
   const opener = registry.getByRole('button', { name: 'Soundtracks' });
   await opener.click();
+  await registry.getByRole('region', { name: 'Quick player' }).getByRole('button', { name: 'Open catalog' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane).toBeVisible();
   await pane.getByRole('button', { name: 'Pause Glass Server Archive' }).click();
@@ -76,17 +77,23 @@ test('soundtracks can open over the registry without losing its scroll or the ex
   await expect(page).toHaveURL(/abilities$/);
 });
 
-test('leaving the waveform retracts the compact player and re-entry interrupts dismissal', async ({ page }) => {
+test('the compact player opens on click rather than hover and dismisses cleanly', async ({ page }) => {
   await page.goto('/#/history');
   const trigger = page.getByRole('button', { name: 'Soundtracks', exact: true });
   const panel = page.locator('.sound-preview-inner');
   await trigger.hover();
+  await page.waitForTimeout(250);
+  await expect(panel).toHaveCount(0);
+  await trigger.click();
   await expect(panel).toHaveCSS('opacity', '1');
   await page.mouse.move(20, 400);
-  await expect.poll(() => panel.evaluate(el => Number(getComputedStyle(el).opacity)), { intervals: [16] }).toBeLessThan(1);
-  await trigger.hover();
+  await page.waitForTimeout(250);
   await expect(panel).toHaveCSS('opacity', '1');
-  await page.mouse.move(20, 400);
+  await trigger.click();
+  await expect(panel).toHaveCount(0);
+  await trigger.click();
+  await expect(panel).toHaveCSS('opacity', '1');
+  await page.mouse.click(20, 400);
   await expect(panel).toHaveCount(0);
 });
 
@@ -98,6 +105,7 @@ test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ 
   expect(await audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
   await opener.click();
+  await page.getByRole('region', { name: 'Quick player' }).getByRole('button', { name: 'Open catalog' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toBeVisible();
   await page.keyboard.press('Space');

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { imageProps, PublicationImage } from '../images/publication';
@@ -72,6 +72,7 @@ export function SoundtrackControl() {
   const open = useSoundtracksOpen();
   const reduced = useMotionPreference();
   const [preview, setPreview] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -86,8 +87,21 @@ export function SoundtrackControl() {
     window.addEventListener('resize', place);
     return () => window.removeEventListener('resize', place);
   }, [preview, open]);
+  useEffect(() => {
+    if (!preview || open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (container.current && !container.current.contains(event.target as Node)) {
+        setPreview(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [preview, open]);
   if (!p) return null;
   const label = pt ? 'Trilhas Sonoras' : 'Soundtracks';
+  function togglePreview() {
+    setPreview(prev => !prev);
+  }
   function launch() {
     trigger.current?.focus({ preventScroll: true });
     setPreview(false);
@@ -95,13 +109,12 @@ export function SoundtrackControl() {
   }
   const above = Boolean(trigger.current?.closest('.registry-footer'));
   const folded = { opacity: 0, y: above ? 16 : -16, clipPath: above ? 'inset(100% 0 0% 0)' : 'inset(0% 0 100% 0)' };
-  return <div className="sound-access" onPointerEnter={e => { if (e.pointerType === 'mouse') setPreview(true); }}
-    onPointerLeave={e => { if (!e.currentTarget.contains(document.activeElement) || !document.activeElement?.matches(':focus-visible') || document.activeElement === trigger.current) setPreview(false); }}
+  return <div ref={container} className="sound-access"
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setPreview(false); }}
     onKeyDown={e => { if (e.key === 'Escape' && preview) { e.stopPropagation(); e.preventDefault(); trigger.current?.focus(); setPreview(false); } }}>
-    <button className="sound-launch" type="button" ref={trigger} aria-haspopup="dialog" aria-expanded={open}
-      aria-label={label} data-playing={p.playing} onFocus={e => { if (!open && e.currentTarget.matches(':focus-visible')) setPreview(true); }}
-      onClick={launch}><SoundIcon name={p.muted || !p.volume ? 'waveform-slash' : 'waveform'} /></button>
+    <button className="sound-launch" type="button" ref={trigger} aria-haspopup="dialog" aria-expanded={preview || open}
+      aria-label={label} data-playing={p.playing}
+      onClick={togglePreview}><SoundIcon name={p.muted || !p.volume ? 'waveform-slash' : 'waveform'} /></button>
     <AnimatePresence>{preview && !open && <m.section ref={panel} aria-label={pt ? 'Player compacto' : 'Quick player'} className="sound-preview">
       <m.div className="sound-preview-inner" initial={reduced ? false : folded} exit={folded} animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }} transition={{ duration: reduced ? 0 : motionTokens.selection, ease: motionTokens.ease }}>
         <div className="sound-preview-title"><PublicationImage asset={p.track.cover} alt="" sizes="92px" />

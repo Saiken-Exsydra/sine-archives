@@ -17,7 +17,7 @@ const Systems = lazy(() => import('./Systems'));
 function App() {
   const hash = useSyncExternalStore(subscribeToAppHash, getAppHash);
   const locale = useLocale();
-  const { home, domain, characterId, section, valid, system, academy, publicationId, systemsArchive, placeholder } = parseLocation(hash);
+  const { home, domain, characterId, historyEventId, historyEraId, section, valid, system, academy, publicationId, systemsArchive, placeholder } = parseLocation(hash);
   const returnDomain = useRef('characters');
   const visitedEntrance = useRef(home);
   const hasLeft = useRef(!home);
@@ -29,7 +29,7 @@ function App() {
   useLayoutEffect(() => { document.documentElement.lang = locale; }, [locale]);
   const character = domain === 'characters' ? characterRoute(characterId, section) : undefined;
   return home || domain === 'characters' ? <ArchiveHome character={character} atIndex={hash === '#archive-index' || Boolean(character)} returning={hasLeft.current} returnDomain={returnDomain.current} />
-    : domain ? <DomainPage domain={domain} />
+    : domain ? <DomainPage domain={domain} eventId={historyEventId} eraId={historyEraId} />
     : <Suspense fallback={<main aria-busy="true" />}>{academy || (valid && !system)
       ? <SystemsEntrance academy={academy} publicationId={publicationId} archive={systemsArchive} placeholder={placeholder} /> : <Systems fromHome={visitedEntrance.current} />}</Suspense>;
 }

@@ -1,0 +1,146 @@
+import { expect, test } from './browser';
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+
+const shotDir = path.resolve('test-results/history-review');
+
+test('History timeline scrolls horizontally, shifts era atmosphere, and opens summary drawer', async ({ page }) => {
+  mkdirSync(shotDir, { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#/history');
+
+  const heading = page.getByRole('heading', { name: 'History', exact: true });
+  await expect(heading).toBeFocused();
+
+  const shell = page.locator('.history-shell');
+  const initialPrimary = await shell.evaluate(el => getComputedStyle(el).getPropertyValue('--era-primary').trim());
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: path.join(shotDir, 'desktop-era-1-before-fracture.png') });
+
+  // Jump to Era IV (Imperial Founding & Cisma) via bottom Era Scrubber
+  const scrubber = page.getByRole('navigation', { name: 'Chronology eras' });
+  await scrubber.getByRole('button', { name: /Imperial Founding & Cisma/i }).click();
+  await page.waitForTimeout(750);
+
+  const midPrimary = await shell.evaluate(el => getComputedStyle(el).getPropertyValue('--era-primary').trim());
+  expect(midPrimary).not.toBe(initialPrimary);
+  await page.screenshot({ path: path.join(shotDir, 'desktop-era-4-imperial-founding.png') });
+
+  // Click an event card to open the Smoked Crystal summary inspector
+  await page.getByRole('button', { name: /Formation of the Ardeatan Federation/i }).click();
+  await expect(page).toHaveURL(/#\/history\/ardeatan-federation$/);
+  const inspector = page.getByRole('complementary', { name: /Event summary: Formation of the Ardeatan Federation/i });
+  await expect(inspector).toBeVisible();
+  await page.waitForTimeout(550);
+  await page.screenshot({ path: path.join(shotDir, 'desktop-inspector-ardeatus.png') });
+
+  // Step forward to Founding of Stasis
+  await page.getByRole('button', { name: /Next/i }).click();
+  await expect(page).toHaveURL(/#\/history\/founding-of-stasis$/);
+  await expect(page.getByRole('complementary', { name: /Event summary: Founding of Stasis/i })).toBeVisible();
+
+  // Close with Escape
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/#\/history$/);
+  await expect(page.locator('.history-inspector')).toHaveCount(0);
+
+  // Jump to Era VI (The Glass Lattice — Ice Aqua)
+  await scrubber.getByRole('button', { name: /The Glass Lattice/i }).click();
+  await page.waitForTimeout(750);
+  await page.screenshot({ path: path.join(shotDir, 'desktop-era-6-glass-lattice.png') });
+
+  // Verify no milestone card overlaps any era divider marker on desktop
+  const overlaps = await page.evaluate(() => {
+    const cards = Array.from(document.querySelectorAll('.history-card')).map(el => el.getBoundingClientRect());
+    const markers = Array.from(document.querySelectorAll('.history-era-marker')).map(el => el.getBoundingClientRect());
+    let count = 0;
+    for (const c of cards) {
+      for (const m of markers) {
+        if (c.right > m.left + 1 && c.left < m.right - 1) count++;
+      }
+    }
+    return count;
+  });
+  expect(overlaps).toBe(0);
+
+  // Scroll right to Hollowed Abyss / Era VII boundary and capture visual verification
+  await page.locator('.history-card', { hasText: 'Hollowed Abyss' }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(shotDir, 'desktop-era-6-to-7-boundary.png') });
+});
+
+test('History timeline adapts cleanly to phone layout and reduced motion', async ({ page }) => {
+  mkdirSync(shotDir, { recursive: true });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/history');
+
+  await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeVisible();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: path.join(shotDir, 'phone-vertical-spine.png') });
+
+  // Open an event on phone
+  await page.getByRole('button', { name: /The Age of the Skyphons/i }).click();
+  await expect(page).toHaveURL(/#\/history\/age-of-skyphons$/);
+  await expect(page.locator('.history-inspector')).toBeVisible();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: path.join(shotDir, 'phone-inspector-sheet.png') });
+});
+
+test('Grand Index History room renders centered title, interactive era ledger, and deep-links into eras', async ({ page }) => {
+  mkdirSync(shotDir, { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#archive-index');
+
+  const index = page.locator('#archive-index');
+  await page.getByRole('button', { name: 'Show History' }).click();
+  await expect(index).toHaveAttribute('data-domain', 'history');
+  await page.waitForTimeout(700);
+
+  // Verify big centered History title rests in Pearl White and reveals Pearl Spectrum on hover
+  const titleLink = page.locator('.history-title-link');
+  const titleMark = titleLink.locator('.pearl-text');
+  await expect(titleLink).toBeVisible();
+  await expect(titleMark).toHaveCSS('background-size', '100% 100%, 100% 100%');
+  await titleLink.hover();
+  await expect(titleMark).toHaveCSS('background-size', '0% 100%, 100% 100%');
+  await page.mouse.move(720, 120);
+  await expect(titleMark).toHaveCSS('background-size', '100% 100%, 100% 100%');
+  await expect(page.locator('.history-subtext')).toBeVisible();
+  await expect(page.locator('.history-era-stop')).toHaveCount(7);
+  await page.screenshot({ path: path.join(shotDir, 'grand-index-history-desktop.png') });
+
+  // Hover Era IV (IY 1025) to reveal its era name above the axis
+  const era4Stop = page.getByRole('link', { name: /Era IV: Imperial Founding & Cisma/i });
+  await era4Stop.hover();
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: path.join(shotDir, 'grand-index-history-desktop-era-hover.png') });
+
+  // Click Era VI (IY 1404) and verify History page opens directly at Era VI
+  await page.getByRole('link', { name: /Era VI: The Glass Lattice/i }).click();
+  await expect(page).toHaveURL(/#\/history\?era=glass-lattice$/);
+  await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeFocused();
+  await expect(page.locator('.history-era-pill')).toContainText('Era VI · The Glass Lattice');
+
+  // Return to Grand Index and capture mid-return transition (top-left -> center)
+  await page.getByRole('link', { name: /Grand Index/i }).click();
+  await page.waitForTimeout(240);
+  await page.screenshot({ path: path.join(shotDir, 'grand-index-history-return-mid.png') });
+  await expect(index).toHaveAttribute('data-domain', 'history');
+  await page.waitForTimeout(550);
+  await titleLink.click();
+  await page.waitForTimeout(220);
+  await page.screenshot({ path: path.join(shotDir, 'grand-index-history-transition-mid.png') });
+  await expect(page).toHaveURL(/#\/history$/);
+  await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeFocused();
+  await page.waitForTimeout(550);
+  await page.screenshot({ path: path.join(shotDir, 'grand-index-history-settled.png') });
+
+  // Check phone viewport of Grand Index History room
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('link', { name: /Grand Index/i }).click();
+  await expect(index).toHaveAttribute('data-domain', 'history');
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.screenshot({ path: path.join(shotDir, 'grand-index-history-phone.png') });
+});
