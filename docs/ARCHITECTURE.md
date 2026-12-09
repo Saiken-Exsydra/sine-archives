@@ -10,17 +10,17 @@ All routes are parsed by [src/navigation.ts](../src/navigation.ts) and dispatche
 | --- | --- | --- | --- |
 | `#/` (root) | `ArchiveHome` (`src/landing/ArchiveHome.tsx`) | `src/landing/` (Obsidian Awakening WebGL + CSS fallback) | Live |
 | `#archive-index` | `ArchiveHome` → `GrandIndex` (`src/grand-index/GrandIndex.tsx`) | `src/grand-index/domains.ts` | Live |
-| `#/soundtracks` (or `?panel=soundtracks`) | `Soundtracks` → lazy `ListeningRoom` (`src/soundtracks/ListeningRoom.tsx`) | `src/soundtracks/catalog.ts`, `public/music/tracks/` | Live |
+| `#/soundtracks` (or `?panel=soundtracks`) | `Soundtracks` → lazy `ListeningRoom` (`src/soundtracks/ListeningRoom.tsx`) | `src/content/soundtracks/catalog.json` (via `src/soundtracks/catalog.ts`), `public/music/tracks/` | Live |
 | `#/characters` | `ArchiveHome` → `CharactersShowcase` (`src/grand-index/CharactersShowcase.tsx`) | `src/content/characters.ts` (metadata eager; prose & dossiers lazy) | Live |
 | `#/characters/<id>` / `<section>` | `CharactersShowcase` → `Examination` (`src/grand-index/Examination.tsx`) | `src/content/characters/<id>/record.json` + lazy `{biography,abilities,relations}.{en,pt-BR}.md` | Live |
 | `#/characters/<id>/dossier` | `CharactersShowcase` → `DossierSurface` (`src/grand-index/DossierSurface.tsx`) | Lazy `dossier.en.md` + lazy `dossierDocument.tsx` (`marked`) | Live |
-| `#/history` | `DomainPage` (`src/grand-index/DomainPage.tsx`) | `src/grand-index/HistoryShowcase.tsx` | Live |
+| `#/history` | `DomainPage` (`src/grand-index/DomainPage.tsx`) | `src/content/history/{eras,events}.json` (via `src/history/timeline.ts`) | Live |
 | `#/systems` | `SystemsEntrance` → `Atlas` (`src/infinite-index/atlas.tsx`) | `src/infinite-index/nacre.tsx` | Live |
 | `#/systems/archive` | `SystemsEntrance` → `ArchiveEntry` (`src/infinite-index/ArchiveEntry.tsx`) | Bilingual placeholder entry | Placeholder / WIP |
 | `#/systems/redactory` | `SystemsEntrance` → lazy `Apocachynthion` (`src/apocachynthion/Apocachynthion.tsx`) | Threshold, Instruments, Dive, Library | Live |
 | `#/systems/redactory?section=dive` (`&lesson=<id>`) | `Apocachynthion` → `Dive` (`src/apocachynthion/dive/`) | `src/apocachynthion/dive/curriculum.ts`, `lesson-copy.ts` | Live |
 | `#/systems/redactory/instruments` | `Apocachynthion` → Instruments room | `src/apocachynthion/Apocachynthion.tsx` | Live |
-| `#/systems/redactory/library` (`/<pub-id>`) | `Apocachynthion` → `Library` / `AcademyReader` (`src/apocachynthion/library/`) | `src/content/library.ts` | Live |
+| `#/systems/redactory/library` (`/<pub-id>`) | `Apocachynthion` → `Library` / `AcademyReader` (`src/apocachynthion/library/`) | `src/content/library/<id>/{record.json,en.md,pt-br.md}` (via `src/content/library.ts`) | Live |
 | `#/systems/redactory/anchor` | Lazy `Systems` (`src/Systems.tsx`) | `src/content.ts` (`redactorySystem.md` excerpt) | Live |
 | `#/systems/divination` / `#/systems/divination/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/divinationSystem.md` | Threshold WIP; record live |
 | `#/systems/bloom` / `#/systems/bloom/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/bloom.md` | Threshold WIP; record live |

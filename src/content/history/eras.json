@@ -1,0 +1,107 @@
+[
+  {
+    "id": "before-fracture",
+    "roman": "I",
+    "label": "Before the Fracture",
+    "span": "Undated · Deep History",
+    "summary": "The seated Skyphons, ancient Terra, and the quiet anomaly that preceded the Imperial Calendar.",
+    "atmosphere": {
+      "primary": "226, 203, 239",
+      "secondary": "126, 102, 186",
+      "deep": "26, 20, 42",
+      "accent": "#E2CBEF",
+      "anchorX": 28,
+      "anchorY": 30
+    }
+  },
+  {
+    "id": "fracture-shore",
+    "roman": "II",
+    "label": "The Fracture & Early Shore",
+    "span": "IY 0–564",
+    "summary": "The Moon shears along its Twelvefold partitions, the Precursors withdraw, and the civil calendar begins.",
+    "atmosphere": {
+      "primary": "248, 247, 244",
+      "secondary": "164, 178, 206",
+      "deep": "26, 30, 42",
+      "accent": "#CDD2DE",
+      "anchorX": 46,
+      "anchorY": 22
+    }
+  },
+  {
+    "id": "coalition-famine",
+    "roman": "III",
+    "label": "Coalition & Ledger Famine",
+    "span": "IY 742–1024",
+    "summary": "Crystal cascades and a cognitohazardous archive collapse teach Synus to divide custody and distrust single networks.",
+    "atmosphere": {
+      "primary": "245, 233, 208",
+      "secondary": "166, 134, 92",
+      "deep": "38, 30, 22",
+      "accent": "#F5E9D0",
+      "anchorX": 62,
+      "anchorY": 36
+    }
+  },
+  {
+    "id": "imperial-founding",
+    "roman": "IV",
+    "label": "Imperial Founding & Cisma",
+    "span": "IY 1025–1248",
+    "summary": "Selia falls, the Empire of Synus rises under House Faldryn, Ardeatus breaks away, and the northern front hardens.",
+    "atmosphere": {
+      "primary": "228, 171, 122",
+      "secondary": "148, 78, 52",
+      "deep": "42, 22, 18",
+      "accent": "#E8B88A",
+      "anchorX": 38,
+      "anchorY": 42
+    }
+  },
+  {
+    "id": "industry-continuance",
+    "roman": "V",
+    "label": "Industry & Continuance",
+    "span": "IY 1249–1403",
+    "summary": "SiNE takes its charter, House Wonderwall opens Project Kaleidoscope, and constitutional limits bind the Crown.",
+    "atmosphere": {
+      "primary": "205, 210, 222",
+      "secondary": "110, 140, 172",
+      "deep": "22, 30, 42",
+      "accent": "#CDD2DE",
+      "anchorX": 54,
+      "anchorY": 28
+    }
+  },
+  {
+    "id": "glass-lattice",
+    "roman": "VI",
+    "label": "The Glass Lattice",
+    "span": "IY 1404–1495",
+    "summary": "Precursor GlassThreaders reach orbit, Clepsydra guards access, and the Empire fights on two fronts.",
+    "atmosphere": {
+      "primary": "189, 238, 240",
+      "secondary": "78, 152, 168",
+      "deep": "16, 36, 44",
+      "accent": "#BDEEF0",
+      "anchorX": 68,
+      "anchorY": 26
+    }
+  },
+  {
+    "id": "long-green",
+    "roman": "VII",
+    "label": "The Long Green & Present",
+    "span": "IY 1496–1568",
+    "summary": "Half a century of imperial stability gives way to Empress Art’vice’s contested reign and the opening of the story.",
+    "atmosphere": {
+      "primary": "140, 216, 184",
+      "secondary": "189, 238, 240",
+      "deep": "18, 38, 32",
+      "accent": "#BDEEF0",
+      "anchorX": 50,
+      "anchorY": 32
+    }
+  }
+]
