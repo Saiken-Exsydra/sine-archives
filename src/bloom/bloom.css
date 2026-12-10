@@ -1,0 +1,909 @@
+/* ============================================================================
+   BLOOM — NOCTURNAL HERBARIUM ([data-system="bloom"])
+   Strictly scoped under [data-system="bloom"] so Redactory and Grand Index
+   styles remain completely isolated.
+   ============================================================================ */
+
+[data-system="bloom"] {
+  /* Atmospheric Field */
+  --bloom-bg-hero: #121714;
+  --bloom-bg-soil: #171411;
+  --bloom-bg-spotlight: rgba(42, 61, 48, 0.34);
+  --bloom-bg-surface: rgba(18, 23, 20, 0.92);
+  --bloom-bg-ui: rgba(14, 19, 16, 0.82);
+
+  /* Ink & Botanical Accents */
+  --bloom-ink: #eae3d2;
+  --bloom-sage: #8f9e8b;
+  --bloom-prose: rgba(234, 227, 210, 0.8);
+  --bloom-bronze: #b08968;
+  --bloom-pollen: #d4c29a;
+
+  /* Structural Hairlines */
+  --bloom-line: rgba(143, 158, 139, 0.28);
+  --bloom-line-soft: rgba(143, 158, 139, 0.16);
+  --bloom-line-strong: rgba(212, 194, 154, 0.48);
+
+  /* Typography */
+  --bloom-display: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --bloom-body: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  --bloom-gutter: clamp(18px, 3.6vw, 56px);
+  --bloom-frame-inset: clamp(14px, 2.4vw, 34px);
+  --bloom-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Scoped Shared SiNE Control Tokens */
+  --control: 0.18s;
+  --selection: 0.3s;
+  --ease: cubic-bezier(0.22, 0.68, 0.22, 1);
+  --control-height: 40px;
+  --control-transition: var(--control) var(--ease);
+  --control-surface: var(--bloom-bg-ui);
+  --border: rgba(234, 227, 210, 0.18);
+  --focus: var(--bloom-pollen);
+  --pearl-ink: var(--bloom-ink);
+  --sine-pearl: var(--bloom-ink);
+  --sine-platinum: var(--bloom-sage);
+  --sine-pearl-spectrum: linear-gradient(90deg, var(--bloom-sage), var(--bloom-pollen) 54%, var(--bloom-ink));
+  --pearl-edge: var(--sine-pearl-spectrum);
+  --accent-hover: var(--bloom-pollen);
+  --wash-hover: rgba(212, 194, 154, 0.12);
+  --wash-pressed: rgba(212, 194, 154, 0.22);
+  --wash-selected: rgba(212, 194, 154, 0.09);
+
+  position: relative;
+  isolation: isolate;
+  background: var(--bloom-bg-hero);
+  color: var(--bloom-ink);
+  font-family: var(--bloom-body);
+}
+
+[data-system="bloom"] > .skip-link {
+  background: var(--bloom-bg-soil);
+  color: var(--bloom-ink);
+  border: 1px solid var(--bloom-line-strong);
+}
+
+[data-system="bloom"] .bloom-stage {
+  position: relative;
+  block-size: 100dvh;
+  overflow: clip;
+  background: var(--bloom-bg-hero);
+}
+
+/* Tactile Paper/Soil Grain via inline SVG <feTurbulence> */
+[data-system="bloom"] .bloom-stage::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+[data-system="bloom"] .bloom-room {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(143, 158, 139, 0.45) var(--bloom-bg-hero);
+  background:
+    radial-gradient(
+      ellipse 64% 48% at 50% 38vh,
+      var(--bloom-bg-spotlight) 0%,
+      rgba(18, 23, 20, 0) 72%
+    ),
+    linear-gradient(
+      180deg,
+      var(--bloom-bg-hero) 0%,
+      #131814 34%,
+      #151613 58%,
+      var(--bloom-bg-soil) 100%
+    );
+}
+
+[data-system="bloom"] .bloom-room:focus,
+[data-system="bloom"] [data-bloom-heading]:focus,
+[data-system="bloom"] [data-bloom-flowers] h2:focus {
+  outline: none;
+}
+
+[data-system="bloom"] .bloom-room[data-active='false'] {
+  pointer-events: none;
+}
+
+[data-system="bloom"] .bloom-room[data-active='true'] {
+  z-index: 1;
+}
+
+/* ============================================================================
+   SHARED SINE ARCHIVES TOP BAR (Sharp Institutional Chrome)
+   ============================================================================ */
+[data-system="bloom"] .bloom-utilities {
+  position: absolute;
+  z-index: 10;
+  inset: max(16px, env(safe-area-inset-top)) var(--bloom-frame-inset) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  font-family: var(--font-sans);
+}
+
+[data-system="bloom"] .bloom-utilities > * {
+  pointer-events: auto;
+}
+
+[data-system="bloom"] .bloom-systems {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: 12px 15px;
+  gap: 10px;
+  background: var(--control-surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bloom-ink);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color var(--control-transition), background-color var(--control-transition), color var(--control-transition);
+}
+
+[data-system="bloom"] .bloom-systems:is(:hover, :focus-visible) {
+  border-color: var(--bloom-line-strong);
+  background-color: rgba(22, 30, 25, 0.92);
+  color: var(--bloom-pollen);
+}
+
+[data-system="bloom"] .bloom-systems:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[data-system="bloom"] .bloom-chrome-arrow {
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--bloom-sage);
+  transition: transform var(--control-transition), color var(--control-transition);
+}
+
+[data-system="bloom"] .bloom-systems:is(:hover, :focus-visible) .bloom-chrome-arrow {
+  transform: translateX(-3px);
+  color: var(--bloom-pollen);
+}
+
+[data-system="bloom"] .bloom-utilities .locale-selector {
+  flex: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ============================================================================
+   FEATURE-FLAGGED ORPHAN FLOWER (TOGGLED OFF BY DEFAULT)
+   ============================================================================ */
+[data-system="bloom"] .bloom-orphan[data-feature-orphan-flower="false"],
+[data-system="bloom"] .bloom-orphan[hidden] {
+  display: none !important;
+}
+
+[data-system="bloom"] .bloom-orphan {
+  position: fixed;
+  right: max(2px, calc(var(--bloom-frame-inset) * 0.22));
+  top: 48vh;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 54px;
+  color: var(--bloom-bronze);
+  opacity: 0.68;
+  transition: opacity 0.35s ease, color 0.35s ease;
+}
+
+[data-system="bloom"] .bloom-orphan:hover,
+[data-system="bloom"] .bloom-orphan:focus-within {
+  opacity: 1;
+  color: var(--bloom-pollen);
+}
+
+[data-system="bloom"] .bloom-orphan-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+[data-system="bloom"] .bloom-orphan-note {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  width: 240px;
+  padding: 0.85rem 1rem;
+  background: rgba(16, 22, 18, 0.96);
+  border: 1px solid rgba(176, 137, 104, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--bloom-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s var(--bloom-ease);
+}
+
+[data-system="bloom"] .bloom-orphan-note strong {
+  display: block;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bloom-bronze);
+  margin-bottom: 0.35rem;
+}
+
+[data-system="bloom"] .bloom-orphan:hover .bloom-orphan-note,
+[data-system="bloom"] .bloom-orphan:focus-within .bloom-orphan-note {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ============================================================================
+   CONSERVATORY FRAME & WROUGHT-IRON CORNER FLOURISHES
+   ============================================================================ */
+[data-system="bloom"] .bloom-shell {
+  position: relative;
+  margin: calc(max(16px, env(safe-area-inset-top)) + var(--control-height) + 14px)
+    var(--bloom-frame-inset)
+    max(var(--bloom-frame-inset), env(safe-area-inset-bottom));
+  border: 1px solid var(--bloom-line);
+  min-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - var(--control-height) - 14px - max(var(--bloom-frame-inset), env(safe-area-inset-bottom)));
+}
+
+[data-system="bloom"] .bloom-finial {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 18px;
+  color: var(--bloom-sage);
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-system="bloom"] .bloom-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  color: var(--bloom-sage);
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-system="bloom"] .bloom-corner--tl { top: -1px; left: -1px; }
+[data-system="bloom"] .bloom-corner--tr { top: -1px; right: -1px; transform: scaleX(-1); }
+[data-system="bloom"] .bloom-corner--bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+[data-system="bloom"] .bloom-corner--br { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+
+/* ============================================================================
+   THRESHOLD HERO (Mirrors Redactory's Left / Right / Center / Down Grammar)
+   ============================================================================ */
+[data-system="bloom"] .bloom-hero {
+  position: relative;
+  min-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - var(--control-height) - 14px - max(var(--bloom-frame-inset), env(safe-area-inset-bottom)));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(280px, 38vw, 540px)) minmax(0, 1fr);
+  grid-template-rows: minmax(24px, 1fr) auto minmax(96px, 1fr);
+  align-items: center;
+  padding: clamp(20px, 3vh, 42px) clamp(16px, 3.6vw, 52px) clamp(24px, 3.8vh, 44px);
+  gap: 12px 18px;
+}
+
+[data-system="bloom"] .bloom-identity {
+  grid-area: 2 / 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+[data-system="bloom"] .bloom-crest {
+  inline-size: clamp(132px, 24svh, 222px);
+  margin-block: 0 clamp(12px, 2.2vh, 22px);
+}
+
+[data-system="bloom"] .bloom-crest img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+[data-system="bloom"] .bloom-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.64rem, 0.95vw, 0.76rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bloom-sage);
+}
+
+[data-system="bloom"] .bloom-title {
+  margin: 0;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(4.1rem, 7.8vw, 7.2rem);
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+  color: var(--bloom-ink);
+  font-feature-settings: "swsh" 1, "liga" 1, "dlig" 1;
+  text-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+}
+
+[data-system="bloom"] .bloom-subtitle {
+  margin: clamp(14px, 2.1vh, 22px) 0 0;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.06rem, 1.6vw, 1.38rem);
+  line-height: 1.5;
+  color: var(--bloom-prose);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+/* Navigation Portals */
+[data-system="bloom"] .bloom-directions {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  pointer-events: none;
+}
+
+[data-system="bloom"] .bloom-directions > a {
+  pointer-events: auto;
+}
+
+@supports not (grid-template-rows: subgrid) {
+  [data-system="bloom"] .bloom-directions {
+    display: contents;
+  }
+}
+
+[data-system="bloom"] .bloom-portal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  gap: clamp(10px, 1.2vw, 16px);
+  padding: 14px clamp(6px, 1.4vw, 18px);
+  color: rgba(234, 227, 210, 0.9);
+  transition: color 0.28s ease;
+}
+
+[data-system="bloom"] .bloom-portal-copy {
+  display: grid;
+  gap: 5px;
+}
+
+[data-system="bloom"] .bloom-portal-label {
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.18rem, 1.7vw, 1.58rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+[data-system="bloom"] .bloom-portal-note {
+  font-family: var(--font-sans);
+  font-size: clamp(0.6rem, 0.74vw, 0.68rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bloom-sage);
+  transition: color 0.28s ease;
+}
+
+[data-system="bloom"] .bloom-portal-arrow {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--bloom-sage);
+  transition: transform 0.32s var(--bloom-ease), color 0.28s ease;
+}
+
+[data-system="bloom"] .bloom-portal--left {
+  grid-area: 2 / 1;
+  justify-self: start;
+  align-self: center;
+  inline-size: min(100%, 290px);
+  background: linear-gradient(90deg, var(--bloom-line-strong), transparent 86%) left top / 100% 1px no-repeat;
+}
+
+[data-system="bloom"] .bloom-portal--right {
+  grid-area: 2 / 3;
+  justify-self: end;
+  align-self: center;
+  flex-direction: row-reverse;
+  text-align: right;
+  inline-size: min(100%, 290px);
+  background: linear-gradient(-90deg, var(--bloom-line-strong), transparent 86%) right top / 100% 1px no-repeat;
+}
+
+[data-system="bloom"] .bloom-portal--left:is(:hover, :focus-visible) .bloom-portal-arrow {
+  transform: translateX(-5px);
+}
+
+[data-system="bloom"] .bloom-portal--right:is(:hover, :focus-visible) .bloom-portal-arrow {
+  transform: translateX(5px);
+}
+
+[data-system="bloom"] .bloom-portal:is(:hover, :focus-visible) {
+  color: var(--bloom-pollen);
+  outline: none;
+}
+
+[data-system="bloom"] .bloom-portal:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+[data-system="bloom"] .bloom-portal:is(:hover, :focus-visible) .bloom-portal-arrow,
+[data-system="bloom"] .bloom-portal:is(:hover, :focus-visible) .bloom-portal-note {
+  color: var(--bloom-pollen);
+}
+
+/* Bottom Scroll Prompt with Curved Stem/Tendril SVG */
+[data-system="bloom"] .bloom-portal--down {
+  grid-area: 3 / 2;
+  justify-self: center;
+  align-self: end;
+  flex-direction: column;
+  text-align: center;
+  gap: 5px;
+  padding: 10px 20px 4px;
+}
+
+[data-system="bloom"] .bloom-portal--down .bloom-portal-label {
+  font-size: clamp(1.36rem, 2vw, 1.72rem);
+}
+
+[data-system="bloom"] .bloom-stem-arrow {
+  width: 24px;
+  height: 36px;
+  margin-top: 2px;
+  color: var(--bloom-sage);
+  transition: transform 0.36s var(--bloom-ease), color 0.28s ease;
+}
+
+[data-system="bloom"] .bloom-portal--down:is(:hover, :focus-visible) .bloom-stem-arrow {
+  transform: translateY(5px);
+  color: var(--bloom-pollen);
+}
+
+/* ============================================================================
+   LOWER VERTICAL SECTION — "THE FLOWERS" & LIVING ROOTLINE SPINE
+   ============================================================================ */
+[data-system="bloom"] .bloom-flowers {
+  position: relative;
+  padding: clamp(56px, 9vh, 96px) clamp(18px, 4.5vw, 64px) clamp(56px, 8vh, 88px);
+  border-top: 1px solid var(--bloom-line-soft);
+}
+
+[data-system="bloom"] .bloom-flowers-header {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto clamp(48px, 7vh, 72px);
+}
+
+[data-system="bloom"] .bloom-flowers-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--bloom-bronze);
+}
+
+[data-system="bloom"] .bloom-flowers-title {
+  margin: 0 0 14px;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+  line-height: 1.04;
+  color: var(--bloom-ink);
+  font-feature-settings: "swsh" 1, "liga" 1, "dlig" 1;
+}
+
+[data-system="bloom"] .bloom-flowers-lead {
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  line-height: 1.74;
+  color: var(--bloom-prose);
+}
+
+/* Rootline Spine & Milestones */
+[data-system="bloom"] .bloom-rootline-timeline {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 0 32px;
+}
+
+[data-system="bloom"] .bloom-rootline-svg-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-system="bloom"] .bloom-rootline-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+[data-system="bloom"] .bloom-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+  align-items: start;
+  margin-bottom: clamp(48px, 7vh, 84px);
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--bloom-ease), transform 0.75s var(--bloom-ease);
+}
+
+[data-system="bloom"] .bloom-milestone.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-system="bloom"] .bloom-milestone:last-of-type {
+  margin-bottom: 16px;
+}
+
+[data-system="bloom"] .bloom-milestone-card {
+  grid-row: 1;
+  background: rgba(18, 22, 19, 0.64);
+  border: 1px solid var(--bloom-line-soft);
+  padding: clamp(20px, 2.5vw, 30px) clamp(20px, 2.8vw, 34px);
+}
+
+[data-system="bloom"] .bloom-milestone--left .bloom-milestone-card {
+  grid-column: 1;
+  text-align: right;
+}
+
+[data-system="bloom"] .bloom-milestone--right .bloom-milestone-card {
+  grid-column: 3;
+  text-align: left;
+}
+
+[data-system="bloom"] .bloom-milestone-node {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: center;
+  margin-top: 28px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bloom-bg-soil);
+  border: 1px solid var(--bloom-pollen);
+  box-shadow: 0 0 12px rgba(212, 194, 154, 0.35);
+}
+
+[data-system="bloom"] .bloom-milestone-node--reroot {
+  border-color: var(--bloom-bronze);
+  background: var(--bloom-bronze);
+  box-shadow: 0 0 16px rgba(176, 137, 104, 0.55);
+  transform: translateX(8px);
+}
+
+[data-system="bloom"] .bloom-milestone-numeral {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bloom-bronze);
+  margin-bottom: 6px;
+}
+
+[data-system="bloom"] .bloom-milestone-title {
+  margin: 0 0 12px;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.3vw, 1.92rem);
+  line-height: 1.15;
+  color: var(--bloom-ink);
+}
+
+[data-system="bloom"] .bloom-milestone-body {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.1vw, 1.05rem);
+  line-height: 1.72;
+  color: var(--bloom-prose);
+}
+
+[data-system="bloom"] .bloom-milestone-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--bloom-line-soft);
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bloom-sage);
+}
+
+[data-system="bloom"] .bloom-surface-return {
+  margin-top: clamp(36px, 5vh, 56px);
+  text-align: center;
+}
+
+[data-system="bloom"] .bloom-return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-size: 1.28rem;
+  color: var(--bloom-sage);
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+[data-system="bloom"] .bloom-return-link:is(:hover, :focus-visible) {
+  color: var(--bloom-pollen);
+  border-color: var(--bloom-line);
+  outline: none;
+}
+
+[data-system="bloom"] .bloom-return-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   CONSERVATORY SUB-ROOMS (The Elementals / Lineages)
+   ============================================================================ */
+[data-system="bloom"] .bloom-chamber {
+  padding: clamp(44px, 7vh, 72px) clamp(20px, 5vw, 68px) clamp(48px, 7vh, 72px);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+[data-system="bloom"] .bloom-chamber-header {
+  text-align: center;
+  padding-bottom: clamp(24px, 4vh, 36px);
+  margin-bottom: clamp(28px, 4vh, 42px);
+  border-bottom: 1px solid var(--bloom-line-soft);
+}
+
+[data-system="bloom"] .bloom-chamber-title {
+  margin: 0 0 14px;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 0.98;
+  color: var(--bloom-ink);
+  font-feature-settings: "swsh" 1, "liga" 1, "dlig" 1;
+}
+
+[data-system="bloom"] .bloom-chamber-lead {
+  margin: 0 auto;
+  max-width: 44ch;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--bloom-prose);
+}
+
+[data-system="bloom"] .bloom-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
+}
+
+[data-system="bloom"] .bloom-entry {
+  padding: clamp(20px, 2.4vw, 28px);
+  background: rgba(18, 22, 19, 0.56);
+  border: 1px solid var(--bloom-line-soft);
+}
+
+[data-system="bloom"] .bloom-entry-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bloom-bronze);
+}
+
+[data-system="bloom"] .bloom-entry h2 {
+  margin: 0 0 10px;
+  font-family: var(--bloom-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 1.72rem);
+  color: var(--bloom-pollen);
+}
+
+[data-system="bloom"] .bloom-entry p {
+  margin: 0;
+  font-size: clamp(0.96rem, 1.08vw, 1.03rem);
+  line-height: 1.72;
+  color: var(--bloom-prose);
+}
+
+[data-system="bloom"] .bloom-chamber-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: clamp(32px, 5vh, 52px);
+  padding-top: 24px;
+  border-top: 1px solid var(--bloom-line-soft);
+}
+
+/* ============================================================================
+   RESPONSIVE ADAPTATIONS (Mobile & Tablet)
+   ============================================================================ */
+@media (max-width: 860px) {
+  [data-system="bloom"] .bloom-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(20px, 1fr) auto auto auto;
+    padding: 28px 16px 24px;
+    gap: 14px 12px;
+  }
+
+  [data-system="bloom"] .bloom-identity {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  [data-system="bloom"] .bloom-crest {
+    inline-size: clamp(112px, min(42vw, 24svh), 180px);
+  }
+
+  [data-system="bloom"] .bloom-title {
+    font-size: clamp(3.3rem, 14vw, 5.4rem);
+  }
+
+  [data-system="bloom"] .bloom-portal--left {
+    grid-area: 3 / 1;
+    justify-self: start;
+    padding-inline: 0;
+  }
+
+  [data-system="bloom"] .bloom-portal--right {
+    grid-area: 3 / 2;
+    justify-self: end;
+    padding-inline: 0;
+  }
+
+  [data-system="bloom"] .bloom-portal--down {
+    grid-area: 4 / 1 / 5 / -1;
+    margin-top: 4px;
+  }
+
+  [data-system="bloom"] .bloom-rootline-svg-wrap {
+    left: 16px;
+    transform: none;
+    width: 44px;
+  }
+
+  [data-system="bloom"] .bloom-milestone {
+    grid-template-columns: 44px minmax(0, 1fr);
+    margin-bottom: 36px;
+  }
+
+  [data-system="bloom"] .bloom-milestone-node {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  [data-system="bloom"] .bloom-milestone-node--reroot {
+    transform: translateX(4px);
+  }
+
+  [data-system="bloom"] .bloom-milestone--left .bloom-milestone-card,
+  [data-system="bloom"] .bloom-milestone--right .bloom-milestone-card {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+  }
+
+  [data-system="bloom"] .bloom-entries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  [data-system="bloom"] .bloom-utilities {
+    inset-inline: 12px;
+    gap: 8px;
+  }
+
+  [data-system="bloom"] .bloom-systems {
+    padding-inline: 9px 11px;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    gap: 6px;
+  }
+
+  [data-system="bloom"] .bloom-shell {
+    margin-inline: 12px;
+  }
+
+  [data-system="bloom"] .bloom-portal-label {
+    font-size: clamp(1.06rem, 4.4vw, 1.3rem);
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  [data-system="bloom"] .bloom-milestone {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  [data-system="bloom"] .bloom-portal-arrow,
+  [data-system="bloom"] .bloom-stem-arrow,
+  [data-system="bloom"] .bloom-chrome-arrow {
+    transition: none;
+    transform: none;
+  }
+
+  [data-system="bloom"] .bloom-room[data-active='false'] {
+    visibility: hidden;
+  }
+
+  [data-system="bloom"] .bloom-room[data-active='true'] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

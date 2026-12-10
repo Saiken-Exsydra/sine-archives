@@ -3,14 +3,17 @@ import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'reac
 import type { SystemId } from './content';
 
 export const academyPath = '/systems/redactory';
+export const bloomPath = '/systems/bloom';
+export const bloomFlowersPath = `${bloomPath}?section=flowers`;
 export const systemsArchivePath = '/systems/archive';
 export const divePath = `${academyPath}?section=dive`;
 const diveLessonPath = divePath + '&lesson=';
 export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curriculum';
 
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | DiveLessonId;
+export type BloomView = 'threshold' | 'flowers' | 'elementals' | 'lineages';
 
-export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; systemsArchive?: true; placeholder?: 'divination' | 'bloom' };
+export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; bloom?: BloomView; systemsArchive?: true; placeholder?: 'divination' };
 export function parseLocation(hash: string): Location {
   // A dossier can carry one document-local heading inside its hash route.
   const routeHash = hash.replace(/(\/dossier)\?heading=[^#]*$/, '$1');
@@ -21,8 +24,14 @@ export function parseLocation(hash: string): Location {
   const history = path.match(/^\/history(?:\/([a-z0-9-]+))?(?:\?era=([a-z0-9-]+))?$/);
   if (history) return { domain: 'history', historyEventId: history[1], historyEraId: history[2], home: false, system: null, anchor: false, valid: true };
   if (path === '/systems') return { home: false, system: null, anchor: false, valid: true };
-  const placeholder = path.match(/^\/systems\/(divination|bloom)(?:\/threshold)?$/)?.[1];
-  if (placeholder === 'divination' || placeholder === 'bloom') return { home: false, system: null, anchor: false, valid: true, placeholder };
+  const placeholder = path.match(/^\/systems\/(divination)(?:\/threshold)?$/)?.[1];
+  if (placeholder === 'divination') return { home: false, system: null, anchor: false, valid: true, placeholder };
+  const bloom = path === bloomPath || path === `${bloomPath}/threshold` ? 'threshold'
+    : path === bloomFlowersPath ? 'flowers'
+    : path === `${bloomPath}/elementals` ? 'elementals'
+    : path === `${bloomPath}/lineages` ? 'lineages'
+    : undefined;
+  if (bloom) return { home: false, system: 'bloom', anchor: false, valid: true, bloom };
   if (path === systemsArchivePath) return { home: false, system: null, anchor: false, valid: true, systemsArchive: true };
   const publication = path.match(/^\/systems\/redactory\/library\/([a-z0-9-]+)(?:\?heading=[^#]*)?$/);
   if (publication) return { home: false, system: 'redactory', anchor: false, valid: true, academy: 'library', publicationId: publication[1] };

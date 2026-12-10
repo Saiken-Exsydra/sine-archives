@@ -4,9 +4,9 @@ import { diveLessonIds } from '../src/apocachynthion/dive/curriculum';
 
 const diveRoute = '#/systems/redactory?section=dive';
 
-for (const [locale, width, height, surface, stage, index] of [
-  ['en', 390, 844, 'Surface', 'Illustration stage', 'The Index Theorem'],
-  ['pt-br', 320, 568, 'Superfície', 'Etapa da ilustração', 'O Index Theorem'],
+for (const [locale, width, height, surface, stage, climbLabel, attemptLabel] of [
+  ['en', 390, 844, 'Surface', 'Illustration stage', /Hold or drag up to climb/, /Attempt ascent/],
+  ['pt-br', 320, 568, 'Superfície', 'Etapa da ilustração', /Segure ou arraste para subir/, /Tentar subir/],
 ] as const) {
   test('the complete Dive lesson is addressable and readable with reduced motion in ' + locale, async ({ page }) => {
     await page.setViewportSize({ width, height });
@@ -25,21 +25,34 @@ for (const [locale, width, height, surface, stage, index] of [
     for (const [address, target] of [
       ...diveLessonIds.map(id => [id, id]), ['page', 'entering'], ['anchor-depth', 'depth'],
       ['instancing', 'release'], ['reconfiguration', 'release'], ['overreach', 'limits'],
+      ['reading', 'shores'], ['unknown', 'shores'],
     ]) {
       await page.goto(base + '&lesson=' + address);
       await expect(lesson(target).getByRole('heading').first()).toBeFocused();
     }
 
     await page.goto(base + '&lesson=depth');
-    const slider = lesson('depth').getByRole('slider');
+    const depthSection = lesson('depth');
+    const depthFigure = depthSection.locator('.dive-depth-figure');
+    const slider = depthSection.getByRole('slider');
     await expect(slider).toHaveAttribute('aria-valuetext', 'Shallow Dive');
+    await expect(depthFigure).toHaveAttribute('data-depth-tone', 'shallow');
+    await expect(dive).toHaveAttribute('data-dive-tone', 'shallow');
+    await depthSection.getByRole('button', { name: /Deep Dive/ }).click();
+    await expect(slider).toHaveAttribute('aria-valuetext', 'Deep Dive');
+    await expect(depthFigure).toHaveAttribute('data-depth-tone', 'deep');
+    await expect(dive).toHaveAttribute('data-dive-tone', 'deep');
     await slider.press('End');
     await expect(slider).toHaveAttribute('aria-valuetext', 'Abyssal Dive');
+    await expect(depthFigure).toHaveAttribute('data-depth-tone', 'abyssal');
+    await expect(dive).toHaveAttribute('data-dive-tone', 'abyssal');
     await slider.press('ArrowLeft');
     await slider.press('Home');
     await expect(slider).toHaveAttribute('aria-valuetext', surface);
+    await expect(depthFigure).toHaveAttribute('data-depth-tone', 'surface');
     await slider.press('ArrowRight');
     await expect(slider).toHaveAttribute('aria-valuetext', 'Shallow Dive');
+    await expect(depthFigure).toHaveAttribute('data-depth-tone', 'shallow');
 
     await page.goto(base + '&lesson=release');
     const workbench = dive.locator('.dive-workbench');
@@ -51,12 +64,25 @@ for (const [locale, width, height, surface, stage, index] of [
     await expect(hammer).toHaveCSS('opacity', '0');
     await expect(nail).toHaveCSS('transform', seated);
 
-    await page.goto(base + '&lesson=reading');
-    await lesson('reading').getByRole('link', { name: new RegExp(index) }).press('Enter');
-    await expect(page).toHaveURL(/\/library\/index-theorem$/);
-    await expect(page.getByRole('heading', { name: index, exact: true })).toBeFocused();
-    await page.goBack();
-    await expect(lesson('reading').getByRole('heading')).toBeFocused();
+    await page.goto(base + '&lesson=limits');
+    const sinkingStudy = dive.locator('.dive-sinking-study');
+    await expect(sinkingStudy).toHaveAttribute('data-sinking-state', 'drifting');
+    await sinkingStudy.getByRole('button', { name: climbLabel }).click();
+    await expect(sinkingStudy).toHaveAttribute('data-sinking-state', 'recovered');
+
+    await page.goto(base + '&lesson=drowning');
+    const drowningStudy = dive.locator('.dive-drowning-study');
+    await expect(drowningStudy).toHaveAttribute('data-drowning-band', 'deep');
+    await expect(drowningStudy).toHaveAttribute('data-drowning-state', 'trapped');
+    await drowningStudy.getByRole('button', { name: 'SHALLOW' }).click();
+    await expect(drowningStudy).toHaveAttribute('data-drowning-band', 'shallow');
+    await drowningStudy.getByRole('button', { name: 'DEEP' }).click();
+    await expect(drowningStudy).toHaveAttribute('data-drowning-band', 'deep');
+    await drowningStudy.getByRole('button', { name: attemptLabel }).click();
+    await expect(drowningStudy).toHaveAttribute('data-drowning-state', 'blocked');
+
+    await page.goto(base + '&lesson=shores');
+    await expect(lesson('shores').getByRole('heading')).toBeFocused();
   });
 }
 

@@ -2,7 +2,8 @@ import { use, useLayoutEffect, useRef, useState } from 'react';
 import { prepareImage } from '../images/publication';
 import { ArchiveEntry } from '../infinite-index/ArchiveEntry';
 import { Atlas } from '../infinite-index/atlas';
-import type { AcademyView } from '../navigation';
+import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
+import type { AcademyView, BloomView } from '../navigation';
 import { LoadedAcademy, loadAcademy } from './loadAcademy';
 
 function AcademyRoom(props: { view: AcademyView; publicationId?: string }) {
@@ -10,8 +11,19 @@ function AcademyRoom(props: { view: AcademyView; publicationId?: string }) {
   return <Academy {...props} />;
 }
 
-export default function SystemsEntrance({ academy, publicationId, archive, placeholder }: { academy?: AcademyView; publicationId?: string; archive?: boolean; placeholder?: 'divination' | 'bloom' }) {
-  const destination = placeholder ?? (archive ? 'archive' : academy ? 'redactory' : undefined);
+function BloomRoom(props: { view: BloomView }) {
+  const Bloom = LoadedBloom ?? use(loadBloom());
+  return <Bloom {...props} />;
+}
+
+export default function SystemsEntrance({ academy, bloom, publicationId, archive, placeholder }: {
+  academy?: AcademyView;
+  bloom?: BloomView;
+  publicationId?: string;
+  archive?: boolean;
+  placeholder?: 'divination';
+}) {
+  const destination = placeholder ?? (archive ? 'archive' : academy ? 'redactory' : bloom ? 'bloom' : undefined);
   const index = !destination;
   const [hasIndex, setHasIndex] = useState(index);
   const returnFocus = useRef<typeof destination>(destination);
@@ -28,7 +40,10 @@ export default function SystemsEntrance({ academy, publicationId, archive, place
     const surface = indexSurface.current!;
     const controller = new AbortController();
     if (!surface.hasAttribute('data-passage-ready')) {
-      void prepareImage('apocachynthion-emblem', '240px', controller.signal).then(() => {
+      void Promise.all([
+        prepareImage('apocachynthion-emblem', '240px', controller.signal),
+        prepareImage('bloom-emblem', '240px', controller.signal),
+      ]).then(() => {
         if (!controller.signal.aborted) surface.dataset.passageReady = '';
       }).catch(() => {});
     }
@@ -48,6 +63,7 @@ export default function SystemsEntrance({ academy, publicationId, archive, place
       <Atlas published active={index} returnFocus={returnFocus.current} />
     </div>}
     {academy && <AcademyRoom view={academy} publicationId={publicationId} />}
+    {bloom && <BloomRoom view={bloom} />}
     {(archive || placeholder) && <ArchiveEntry subject={placeholder} />}
   </div>;
 }

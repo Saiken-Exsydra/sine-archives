@@ -156,6 +156,9 @@ const staticHashRoutes = new Set([
   '#/systems/divination/threshold',
   '#/systems/bloom',
   '#/systems/bloom/threshold',
+  '#/systems/bloom?section=flowers',
+  '#/systems/bloom/elementals',
+  '#/systems/bloom/lineages',
 ]);
 
 function validateInternalHref(

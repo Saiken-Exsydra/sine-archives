@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "editions": {
+    "en": {
+      "title": "The Street Above My Window",
+      "description": "A tenant columnist reflects on access to the Civic Skyline.",
+      "attribution": "Mera Sov · The District Window",
+      "type": "Neighborhood opinion column",
+      "keywords": [
+        "skyline",
+        "skyhook",
+        "civic access",
+        "transport",
+        "civil life"
+      ]
+    }
+  }
+}

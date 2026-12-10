@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "editions": {
+    "en": {
+      "title": "What the Crystal Saw",
+      "description": "On the evidentiary limits of residual traces in BrightCrystal.",
+      "attribution": "Examiner Neral Vos · The Assay Bench",
+      "type": "Forensic commentary",
+      "keywords": [
+        "brightcrystal",
+        "resonance",
+        "assay",
+        "forensics",
+        "evidence"
+      ]
+    }
+  }
+}

@@ -1,16 +1,15 @@
-import { useId, type ReactNode, type SVGProps } from 'react';
+import { useId, type HTMLAttributes, type ReactNode, type SVGProps } from 'react';
 import './illustrations.css';
 
-export function AcademyFigure({ title, indicator, caption, className, children }: {
+export function AcademyFigure({ title, indicator, caption, className, children, ...figure }: HTMLAttributes<HTMLElement> & {
   title: string;
   indicator?: ReactNode;
   caption?: ReactNode;
-  className?: string;
   children: ReactNode;
 }) {
   const id = useId();
 
-  return <figure className={['academy-figure', className].filter(Boolean).join(' ')} aria-labelledby={id}>
+  return <figure {...figure} className={['academy-figure', className].filter(Boolean).join(' ')} aria-labelledby={id}>
     <div className="academy-figure-heading">
       <span id={id}>{title}</span>
       {indicator}

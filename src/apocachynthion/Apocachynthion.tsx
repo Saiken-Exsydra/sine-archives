@@ -76,7 +76,7 @@ function Threshold({ text, active, reduced, surface }: {
       <div className="academy-identity">
         <div className="academy-crest">
           <PublicationImage asset="apocachynthion-emblem" alt="" sizes="(max-width: 760px) 46vw, 222px"
-            loading="eager" fetchPriority="high" data-passage-emblem="" />
+            loading="eager" fetchPriority="high" data-passage-emblem="redactory" />
         </div>
         <p className="academy-inscription">{text.name}</p>
         <h1 id="academy-title" className="academy-title" tabIndex={-1} data-academy-heading>Redactory</h1>

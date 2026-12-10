@@ -3,11 +3,11 @@ import { m } from 'motion/react';
 import { reveal, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
 
-export function ArchiveEntry({ subject }: { subject?: 'divination' | 'bloom' }) {
+export function ArchiveEntry({ subject }: { subject?: 'divination' }) {
   const pt = useLocale() === 'pt-br';
   const reduced = useMotionPreference();
   const heading = useRef<HTMLHeadingElement>(null);
-  const name = subject === 'divination' ? 'Divination' : subject === 'bloom' ? 'Bloom' : pt ? 'O Archive' : 'The Archive';
+  const name = subject === 'divination' ? 'Divination' : pt ? 'O Archive' : 'The Archive';
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });

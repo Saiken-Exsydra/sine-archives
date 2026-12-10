@@ -2,6 +2,7 @@ import { flushSync } from 'react-dom';
 import { prefersReducedMotion, subscribeToMotionPreference } from '../motion/system';
 import { parseLocation } from '../navigation';
 import { LoadedAcademy, loadAcademy } from './loadAcademy';
+import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
 
 let displayedHash = window.location.hash;
 
@@ -19,6 +20,7 @@ export function subscribeToAppHash(notify: () => void) {
     passage = undefined;
     destination = undefined;
     delete root.dataset.academyPassage;
+    delete root.dataset.bloomPassage;
     delete root.dataset.historyPassage;
   }
 
@@ -33,6 +35,8 @@ export function subscribeToAppHash(notify: () => void) {
     const isIndex = (route: ReturnType<typeof parseLocation>) => route.valid && !route.domain && !route.system && !route.home && !route.systemsArchive && !route.placeholder;
     const enteringAcademy = (isIndex(from) || from.home) && to.academy === 'threshold';
     const returningAcademy = Boolean(from.academy) && (isIndex(to) || next === '#archive-index');
+    const enteringBloom = (isIndex(from) || from.home) && to.bloom === 'threshold';
+    const returningBloom = Boolean(from.bloom) && (isIndex(to) || next === '#archive-index');
     const enteringHistory = from.home && to.domain === 'history';
     const returningHistory = from.domain === 'history' && (next === '#archive-index' || to.home);
     const commit = () => {
@@ -40,7 +44,7 @@ export function subscribeToAppHash(notify: () => void) {
       notify();
     };
 
-    if ((!enteringAcademy && !returningAcademy && !enteringHistory && !returningHistory)
+    if ((!enteringAcademy && !returningAcademy && !enteringBloom && !returningBloom && !enteringHistory && !returningHistory)
       || !document.startViewTransition || document.hidden || prefersReducedMotion()) {
       commit();
       return;
@@ -69,7 +73,9 @@ export function subscribeToAppHash(notify: () => void) {
       return;
     }
 
-    const emblem = document.querySelector('[data-passage-emblem]:not([hidden] *, [inert] *)');
+    const isBloomPassage = enteringBloom || returningBloom;
+    const emblemKind = isBloomPassage ? 'bloom' : 'redactory';
+    const emblem = document.querySelector(`[data-passage-emblem="${emblemKind}"]:not([hidden] *, [inert] *)`);
     const box = emblem?.getBoundingClientRect();
     const inView = box && box.top >= 0 && box.bottom <= window.innerHeight && box.width > 0;
     const ready = emblem instanceof HTMLImageElement ? emblem.complete && emblem.naturalWidth > 0
@@ -77,19 +83,22 @@ export function subscribeToAppHash(notify: () => void) {
 
     // Navigation still works if there is no decoded, visible emblem to carry across.
     const shared = Boolean(inView && ready);
-    if (enteringAcademy && !shared) {
+    const entering = isBloomPassage ? enteringBloom : enteringAcademy;
+    if (entering && !shared) {
       commit();
       return;
     }
 
     destination = next;
-    root.dataset.academyPassage = shared ? enteringAcademy ? 'enter' : 'return' : 'recede';
+    root.dataset[isBloomPassage ? 'bloomPassage' : 'academyPassage'] = shared ? entering ? 'enter' : 'return' : 'recede';
     const update = () => {
       if (window.location.hash === next && displayedHash !== next) flushSync(commit);
     };
     // A fast activation can reach the shared passage before the Systems preload finishes.
-    const active = document.startViewTransition(enteringAcademy && !LoadedAcademy
-      ? async () => { await loadAcademy().catch(() => {}); update(); }
+    const needsLoad = isBloomPassage ? enteringBloom && !LoadedBloom : enteringAcademy && !LoadedAcademy;
+    const loader = isBloomPassage ? loadBloom : loadAcademy;
+    const active = document.startViewTransition(needsLoad
+      ? async () => { await loader().catch(() => {}); update(); }
       : update);
     passage = active;
     // Skipping a capture rejects ready even when the route update succeeds.

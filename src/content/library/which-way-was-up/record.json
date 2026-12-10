@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "editions": {
+    "en": {
+      "title": "Which Way Was Up?",
+      "description": "Three accounts of ascent, and a problem in the taking of Dive histories.",
+      "attribution": "Dr. Ilyen Marr · Journal of Dive Medicine",
+      "type": "Clinical essay",
+      "keywords": [
+        "dive",
+        "dive medicine",
+        "sinking",
+        "anchor line",
+        "ascent"
+      ]
+    }
+  }
+}

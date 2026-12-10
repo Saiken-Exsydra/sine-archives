@@ -48,7 +48,7 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
       shelf.current?.focus({ preventScroll: true });
       shelf.current?.scrollIntoView({
         block: 'start',
-        behavior: restore || document.documentElement.dataset.academyPassage || document.documentElement.dataset.historyPassage ? 'instant' : 'auto',
+        behavior: restore || document.documentElement.dataset.academyPassage || document.documentElement.dataset.bloomPassage || document.documentElement.dataset.historyPassage ? 'instant' : 'auto',
       });
     } else if (returning) { window.scrollTo({ top: 0, behavior: 'instant' }); title.current?.focus({ preventScroll: true }); }
   }, [atIndex, returning, viewingCharacter]);

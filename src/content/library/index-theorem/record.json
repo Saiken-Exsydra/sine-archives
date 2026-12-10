@@ -2,14 +2,19 @@
   "status": "published",
   "editions": {
     "en": {
-      "title": "The Index Theorem",
-      "description": "On the Page, its Syntax, and the Language of Redactory",
-      "attribution": "The Apocachynthion · Foundational Studies"
-    },
-    "pt-br": {
-      "title": "O Index Theorem",
-      "description": "Sobre a Página, sua Sintaxe e a linguagem de Redactory",
-      "attribution": "O Apocachynthion · Estudos fundamentais"
+      "title": "You Are Living on a Page",
+      "description": "The Index Theorem, Redactory, and why the people who manipulate reality talk like librarians.",
+      "attribution": "Professor Cor'ven Hale · The Civic Almanac",
+      "type": "Popular science",
+      "keywords": [
+        "index theorem",
+        "redactory",
+        "garthesia",
+        "syntax",
+        "page",
+        "brightcrystal",
+        "dive"
+      ]
     }
   }
 }

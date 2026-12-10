@@ -129,11 +129,21 @@ test('the Dive progresses and reverses with native scroll, then settles under re
   await move('entering');
   await expect.poll(depth).toBeLessThan(.5);
   await move('return');
-  await expect.poll(depth).toBeLessThan(.4);
+  await expect.poll(depth).toBeGreaterThan(.8);
+  await move('limits');
+  await expect(dive).toHaveAttribute('data-dive-tone', 'deep');
   await expect(page).toHaveURL(/\?section=dive$/);
   await surface.evaluate(el => { el.scrollTop = el.scrollHeight; });
-  await expect.poll(depth).toBe(0);
+  await expect.poll(depth).toBe(1);
+  await expect(dive).toHaveAttribute('data-dive-tone', 'void');
+  await expect.poll(() => dive.evaluate(el => Number(el.style.getPropertyValue('--dive-strata-progress')))).toBe(1);
   await expect(page.getByRole('link', { name: 'Voltar ao Limiar' })).toBeInViewport();
+
+  // Pulling past the Strata floor peeks the dark-purple Shores and snaps elastically back.
+  await surface.hover({ position: { x: 200, y: 400 } });
+  await page.mouse.wheel(0, 260);
+  await expect.poll(() => dive.evaluate(el => Number(el.dataset.diveBreach ?? 0))).toBeGreaterThan(0.05);
+  await expect.poll(() => dive.evaluate(el => el.dataset.diveBreach)).toBe('0');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(stage).not.toHaveAttribute('data-dive-renderer');

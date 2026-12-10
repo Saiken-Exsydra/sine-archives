@@ -26,7 +26,12 @@ test('all three public systems can be selected without leaving the website', asy
   for (const name of ['Divination', 'Bloom', 'Redactory']) {
     await page.locator('.door, .system-portal').filter({ hasText: name }).click();
     if (name === 'Redactory') await expect(page.locator('.academy-identity')).toBeVisible();
-    else {
+    else if (name === 'Bloom') {
+      await expect(page).toHaveURL(/#\/systems\/bloom$/);
+      await expect(page.locator('.bloom-identity')).toBeVisible();
+      await page.goBack();
+      await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
+    } else {
       await expect(page).toHaveURL(`/#/systems/${name.toLowerCase()}/threshold`);
       await expect(page.getByRole('heading', { name: 'This page is a work in progress.' })).toBeFocused();
       await page.goBack();
@@ -146,10 +151,10 @@ test('archive index supports both locales, keyboard entry and direct record link
     for (const name of ['Redactory', 'Divination', 'Bloom']) {
       await page.getByRole('link', { name, exact: true }).click();
       const status = locale === 'en' ? 'This page is a work in progress.' : 'Esta página está em construção.';
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name === 'Redactory' ? name : status);
-      const back = name === 'Redactory'
-        ? (locale === 'en' ? 'Grand Index' : 'Grande índice')
-        : (locale === 'en' ? 'Return to the Grand Index' : 'Voltar ao Grande Índice');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name === 'Divination' ? status : name);
+      const back = name === 'Divination'
+        ? (locale === 'en' ? 'Return to the Grand Index' : 'Voltar ao Grande Índice')
+        : (locale === 'en' ? 'Grand Index' : 'Grande índice');
       await page.getByRole('link', { name: back, exact: true }).click();
       await expect(page.locator('#archive-index')).toBeFocused();
     }
@@ -207,7 +212,7 @@ test('work-in-progress routes show one keyboard-accessible return link in both l
     ['en', 'This page is a work in progress.', 'Return to the Grand Index'],
     ['pt-br', 'Esta página está em construção.', 'Voltar ao Grande Índice'],
   ]) {
-    for (const route of ['archive', 'divination', 'divination/threshold', 'bloom', 'bloom/threshold']) {
+    for (const route of ['archive', 'divination', 'divination/threshold']) {
       await page.goto(`/?lang=${locale}#/systems/${route}`);
       await expect(page.getByRole('heading', { level: 1, name: status })).toBeFocused();
       await expect(page.getByRole('banner')).toHaveCount(0);

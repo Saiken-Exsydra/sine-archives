@@ -14,7 +14,7 @@ test('the waveform, quick player and catalog control one recording across archiv
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0);
   await quick.getByRole('button', { name: 'Open catalog' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
-  await expect(pane.locator('.sound-row')).toHaveCount(7);
+  await expect(pane.locator('.sound-row')).toHaveCount(8);
   await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toHaveAttribute('aria-current', 'true');
   await pane.getByRole('button', { name: 'Play Moonsick' }).click();
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => !el.paused && el.currentTime > 0)).toBe(true);
@@ -112,9 +112,9 @@ test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ 
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   await page.keyboard.press('ArrowRight');
   const list = pane.getByRole('list');
-  const next = list.getByRole('button', { name: /LEn'Ore iS HerE/ });
+  const next = list.getByRole('button', { name: /Open Ledger Protocol/ });
   await expect(next).toHaveAttribute('aria-current', 'true');
-  await expect(pane.locator('[aria-live="polite"]')).toContainText("LEn'Ore iS HerE");
+  await expect(pane.locator('[aria-live="polite"]')).toContainText('Open Ledger Protocol');
 
   const volume = pane.getByRole('slider', { name: 'Volume' });
   await volume.focus();

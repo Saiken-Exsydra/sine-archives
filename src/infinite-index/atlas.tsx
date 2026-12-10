@@ -3,7 +3,8 @@ import { ArchiveUtilities, SkipLink, useLocale } from '../site';
 import { systemsArchivePath } from '../navigation';
 import logo from '../art/SiNE-Principal-Logo.svg';
 import { loadAcademy } from '../apocachynthion/loadAcademy';
-import { AcademyEmblem, Phenomenon } from './atlas-art';
+import { loadBloom } from '../bloom/loadBloom';
+import { AcademyEmblem, BloomEmblem, Phenomenon } from './atlas-art';
 import './atlas.css';
 import { NacreRoutes, NacreSky, NacreSphere, useNacreClock } from './nacre';
 
@@ -25,7 +26,10 @@ export function Atlas({ published = false, embedded = false, active = true, retu
   const archive = useRef<HTMLAnchorElement>(null);
   const archiveName = pt ? 'O Archive' : 'The Archive';
   useEffect(() => {
-    if (active && (published || embedded)) void loadAcademy().catch(() => {});
+    if (active && (published || embedded)) {
+      void loadAcademy().catch(() => {});
+      void loadBloom().catch(() => {});
+    }
   }, [active, published, embedded]);
   useLayoutEffect(() => {
     if (published && active) {
@@ -49,8 +53,10 @@ export function Atlas({ published = false, embedded = false, active = true, retu
         <NacreSphere/><span className="archive-label pearl-text">{archiveName}</span>
       </a> : <figure className="archive"><NacreSphere/><figcaption className="archive-label">{archiveName}</figcaption></figure>}
       <nav aria-label={pt ? 'Sistemas' : 'Systems'}>{['Redactory', 'Divination', 'Bloom'].map((name, i) =>
-        <a aria-label={name} key={name} ref={i === 0 ? redactory : i === 1 ? divination : bloom} className={'door door-' + i + ' pearl-interaction'} href={base + '#/systems/' + name.toLowerCase() + (i > 0 && (published || embedded) ? '/threshold' : '')}>
-          {i === 0 ? <AcademyEmblem active={active} shared={published || embedded}/> : <Phenomenon kind={i}/>}<span className="system-name pearl-text">{name}</span><small>{concepts[i]}</small>
+        <a aria-label={name} key={name} ref={i === 0 ? redactory : i === 1 ? divination : bloom} className={'door door-' + i + ' pearl-interaction'} href={base + '#/systems/' + name.toLowerCase() + (i === 1 && (published || embedded) ? '/threshold' : '')}>
+          {i === 0 ? <AcademyEmblem active={active} shared={published || embedded}/>
+            : i === 2 ? <BloomEmblem active={active} shared={published || embedded}/>
+            : <Phenomenon kind={i}/>}<span className="system-name pearl-text">{name}</span><small>{concepts[i]}</small>
         </a>)}</nav>
       {!still && <button type="button" className="nacre-switch" onClick={toggle}>
         <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>{pt ? (paused ? 'Retomar movimento' : 'Pausar movimento') : (paused ? 'Resume motion' : 'Pause motion')}

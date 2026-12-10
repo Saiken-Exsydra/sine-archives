@@ -131,7 +131,6 @@ export function Library({
   const pt = locale === 'pt-br';
   const featured = publications.find((p) => p.id === foundationalId)?.editions[locale];
   const edition = publications.find((p) => p.id === documentId)?.editions[locale];
-  const title = <>{pt ? 'O ' : 'The '}<em>Index</em> Theorem</>;
   return (
     <section className="library">
       <div className="lib-inner">
@@ -157,22 +156,14 @@ export function Library({
           <>
             <section className="lib-feature">
               <div className="lib-feature-copy">
-                <p className="lib-label">
-                  {pt
-                    ? 'O Apocachynthion — Estudos fundamentais'
-                    : 'The Apocachynthion — Foundational studies'}
-                </p>
-                <h2>{title}</h2>
-                <p className="lib-sub">
-                  {pt
-                    ? 'Sobre a Página, sua Sintaxe e a linguagem de Redactory'
-                    : 'On the Page, its Syntax, and the Language of Redactory'}
-                </p>
-                <p className="lib-intro">
-                  {pt
-                    ? 'Por que chamamos nosso universo de Página? Por que os praticantes de Redactory recebem nomes de instrumentos de escrita? E o que, precisamente, um Redactor altera?'
-                    : 'Why do we call our universe a Page? Why are its practitioners named after writing instruments? And what, precisely, does a Redactor redact?'}
-                </p>
+                {featured && (
+                  <>
+                    {featured.type && <p className="lib-label">{featured.type}</p>}
+                    <h2>{featured.title}</h2>
+                    <p className="lib-sub">{featured.description}</p>
+                    <p className="lib-intro">{featured.attribution}</p>
+                  </>
+                )}
                 <div className="lib-feature-end">
                   {featured ? (
                     <a className="lib-read" href={'#' + libraryPath + '/' + foundationalId}>

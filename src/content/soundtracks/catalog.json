@@ -4,21 +4,34 @@
     "status": "published",
     "title": "Glass Server Archive",
     "artist": "LeviG",
-    "album": "Glass Server Archive",
+    "album": "Companion Audio Archive",
     "duration": 181.92,
     "cover": "cover-glass-server-archive",
     "subtitle": {
-      "en": "Standalone single",
-      "pt-br": "Single independente"
+      "en": "Cat. GSA-01 · Glass Lattice Archive",
+      "pt-br": "Cat. GSA-01 · Arquivo Glass Lattice"
     },
     "mood": {
       "en": "Archive ambient",
       "pt-br": "Ambientação de arquivo"
     },
     "summary": {
-      "en": "Cataloged as its own single release, with colder archive-facing atmosphere and isolated placement in the registry.",
-      "pt-br": "Catalogada como single próprio, com atmosfera mais fria voltada ao arquivo e colocação isolada no registro."
+      "en": "Indexed under Ref. S-001 as the opening record of the Companion Audio Archive, carrying the colder atmosphere of the Glass Lattice vault.",
+      "pt-br": "Indexada sob Ref. S-001 como o registro inaugural do Companion Audio Archive, carregando a atmosfera mais fria do cofre Glass Lattice."
     },
+    "year": "1127"
+  },
+  {
+    "id": "open-ledger-protocol",
+    "status": "published",
+    "title": "Open Ledger Protocol",
+    "artist": "LeviG",
+    "album": "Companion Audio Archive",
+    "duration": 178.58,
+    "cover": "cover-open-ledger-protocol",
+    "subtitle": "Cat. OLP-02 · First Open Ledger (1049)",
+    "mood": "Audited cadence",
+    "summary": "Indexed under Ref. S-049 for the First Open Ledger of IY 1049, when public inspection first entered Compact service records under divided custody—piano, restrained strings, and a measured pulse built for open verification.",
     "year": "1127"
   },
   {

@@ -55,10 +55,41 @@
   .nacre[data-playing="true"] .archive-entry .nacre-sphere {transition:filter var(--selection) var(--ease);}
 }
 
-.academy-crescent {opacity:0;}
-.door:is(:focus-visible,:active) .academy-crescent {opacity:1;}
-@media (hover:hover) {.door:hover .academy-crescent {opacity:1;}}
+.academy-crescent, .bloom-pollen-reveal, .bloom-pollen-vivid {opacity:0;}
+.door:is(:focus-visible,:active) :is(.academy-crescent, .bloom-pollen-reveal, .bloom-pollen-vivid) {opacity:1;}
+@media (hover:hover) {.door:hover :is(.academy-crescent, .bloom-pollen-reveal, .bloom-pollen-vivid) {opacity:1;}}
+.bloom-emblem svg {filter:brightness(1.06) saturate(1.08);}
+.door:is(:focus-visible,:active) .bloom-emblem svg {filter:brightness(1.1) saturate(1.12);}
+@media (hover:hover) {.door:hover .bloom-emblem svg {filter:brightness(1.1) saturate(1.12);}}
+.bloom-pollen-vivid {filter:brightness(.95) saturate(1.45) hue-rotate(-11deg);}
 @media (prefers-reduced-motion:no-preference) {
-  .nacre[data-ambient="live"] .academy-crescent {transition:opacity 240ms var(--ease);}
-  .nacre[data-ambient="live"] .door:is(:hover,:focus-visible,:active) .academy-crescent {transition-duration:420ms;}
+  .nacre[data-ambient="live"] :is(.academy-crescent, .bloom-pollen-reveal, .bloom-pollen-vivid) {transition:opacity 240ms var(--ease);}
+  .nacre[data-ambient="live"] .bloom-emblem svg {transition:filter 240ms var(--ease);}
+  .nacre[data-ambient="live"] .door:is(:hover,:focus-visible,:active) :is(.academy-crescent, .bloom-pollen-reveal, .bloom-pollen-vivid) {transition-duration:420ms;}
+  .nacre[data-ambient="live"] .door:is(:hover,:focus-visible,:active) .bloom-emblem svg {transition-duration:420ms;}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-bloom-passage='enter'] [data-passage-emblem='bloom'],
+  :root[data-bloom-passage='return'] [data-passage-emblem='bloom'] { view-transition-name: bloom-insignia; }
+  :root[data-bloom-passage]::view-transition { pointer-events: none; background: #121714; }
+  :root[data-bloom-passage]::view-transition-group(root),
+  :root[data-bloom-passage]::view-transition-group(bloom-insignia) {
+    animation-duration: .65s;
+    animation-timing-function: cubic-bezier(.22, .68, .22, 1);
+  }
+  :root[data-bloom-passage]::view-transition-old(root) {
+    animation: bloom-recede .45s cubic-bezier(.22, .68, .22, 1) both;
+    mix-blend-mode: normal;
+  }
+  :root[data-bloom-passage]::view-transition-new(root) {
+    animation: bloom-arrive .44s cubic-bezier(.22, .68, .22, 1) .21s both;
+    mix-blend-mode: normal;
+  }
+  :root[data-bloom-passage]::view-transition-old(bloom-insignia) { animation-duration: .3s; }
+  :root[data-bloom-passage]::view-transition-new(bloom-insignia) { animation-duration: .3s; }
+  :root[data-bloom-passage='recede']::view-transition-group(root) { animation-duration: .48s; }
+  :root[data-bloom-passage='recede']::view-transition-new(root) { animation-delay: 0s; }
+}
+@keyframes bloom-recede { to { opacity: 0; transform: scale(.984); } }
+@keyframes bloom-arrive { from { opacity: 0; transform: scale(1.012); } }

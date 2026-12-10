@@ -21,6 +21,8 @@
 .atlas .phenomenon {width:clamp(155px,17vw,305px);height:auto;display:block;overflow:visible;}
 .atlas .academy-emblem {aspect-ratio:1980 / 1024;}
 .atlas .academy-emblem svg {display:block;width:calc(100% * 1024 / 1980);margin-inline:auto;}
+.atlas .bloom-emblem {aspect-ratio:1980 / 1178;}
+.atlas .bloom-emblem svg {display:block;width:calc(100% * 1024 / 1980 * 1.15);margin-inline:auto;}
 .atlas .system-name {font:400 clamp(30px,3.1vw,57px)/1.06 Georgia,serif;letter-spacing:-.056em;color:#f4efe8;}
 .atlas .door small {margin-top:.68em;color:inherit; font-size:clamp(9px,.74vw,12px);}
 .atlas .attention-plate {opacity:0;}

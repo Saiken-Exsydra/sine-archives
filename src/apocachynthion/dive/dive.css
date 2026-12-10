@@ -1,8 +1,42 @@
 .academy-dive {
   --dive-ocean-progress: 0;
+  --dive-stage-top: #243944;
+  --dive-stage-mid: #0b1721;
+  --dive-stage-bottom: #050c14;
+  --dive-water-top: #62888f;
+  --dive-water-upper: #264652;
+  --dive-water-lower: #0e202b;
+  --dive-water-floor: #061019;
   position: relative;
   isolation: isolate;
   background: #10181c;
+}
+.academy-dive[data-dive-tone='deep'] {
+  --dive-stage-top: #152542;
+  --dive-stage-mid: #081224;
+  --dive-stage-bottom: #030711;
+  --dive-water-top: #325482;
+  --dive-water-upper: #142a4a;
+  --dive-water-lower: #091529;
+  --dive-water-floor: #040914;
+}
+.academy-dive[data-dive-tone='abyssal'] {
+  --dive-stage-top: #2d0b12;
+  --dive-stage-mid: #120407;
+  --dive-stage-bottom: #050102;
+  --dive-water-top: #631823;
+  --dive-water-upper: #2e0a11;
+  --dive-water-lower: #140407;
+  --dive-water-floor: #060102;
+}
+.academy-dive[data-dive-tone='void'] {
+  --dive-stage-top: #050507;
+  --dive-stage-mid: #020203;
+  --dive-stage-bottom: #010102;
+  --dive-water-top: #0b0b10;
+  --dive-water-upper: #050508;
+  --dive-water-lower: #020204;
+  --dive-water-floor: #010102;
 }
 .dive-environment { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .dive-stage {
@@ -11,7 +45,7 @@
   overflow: clip;
   block-size: 100dvh;
   background:
-    radial-gradient(ellipse at 45% 17%, #243944, #0b1721 49%, #050c14 92%);
+    radial-gradient(ellipse at 45% 17%, var(--dive-stage-top), var(--dive-stage-mid) 49%, var(--dive-stage-bottom) 92%);
 }
 .dive-water, .dive-seam, .dive-ocean { position: absolute; inset: 0; }
 .dive-water {
@@ -19,7 +53,7 @@
   background:
     conic-gradient(from 162deg at 37% -4%, transparent 0deg, #aacbc633 8deg, transparent 15deg,
       #82a5ae26 21deg, transparent 29deg, #8aabbc26 35deg, transparent 49deg),
-    radial-gradient(ellipse at 34% 4%, #62888f, #264652 29%, #0e202b 61%, #061019 90%);
+    radial-gradient(ellipse at 34% 4%, var(--dive-water-top), var(--dive-water-upper) 29%, var(--dive-water-lower) 61%, var(--dive-water-floor) 90%);
 }
 .dive-water::before {
   content: '';
@@ -45,24 +79,69 @@
     radial-gradient(ellipse at 74% 18%, #4045494d, transparent 65%),
     linear-gradient(160deg, #141516, #171d20 57%, #1b2a30 100%);
 }
+.dive-content-shell {
+  transform: translateY(calc(-1 * var(--dive-breach-shift, 0px)));
+  will-change: transform;
+}
+.dive-shores-breach {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0 0;
+  display: grid;
+  place-items: center;
+  block-size: calc(var(--dive-breach-shift, 0px) + 4px);
+  overflow: clip;
+  border-block-start: 1px solid #964be688;
+  background:
+    radial-gradient(ellipse at 50% 0%, #5b1d9a44, transparent 72%),
+    linear-gradient(to bottom, #2b0b4d88, #120421dd 46%, #090112);
+  opacity: clamp(0, calc(var(--dive-breach, 0) * 1.45), 1);
+  pointer-events: none;
+}
+.dive-shores-breach-inner {
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  padding-inline: var(--academy-gutter);
+  text-align: center;
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+.dive-shores-breach-tag {
+  color: #cfb0f5;
+  font-size: clamp(.78rem, 1.5vw, .95rem);
+  font-weight: 600;
+  letter-spacing: .34em;
+}
+.dive-shores-breach-whisper {
+  color: #9e78c8b8;
+  font-size: .64rem;
+  letter-spacing: .2em;
+}
 .dive-exit {
   display: grid;
   place-items: center;
-  min-height: min(26dvh, 240px);
-  padding: 1.5rem var(--academy-gutter) 3rem;
+  padding: 1rem var(--academy-gutter) clamp(5.5rem, 16dvh, 9.5rem);
 }
 .dive-exit .academy-link {
-  padding-inline: 24px;
-  background: linear-gradient(90deg, transparent, #d7e2e340, transparent) center top / 100% 1px no-repeat;
+  padding-inline: 20px;
+  opacity: .72;
+  background: linear-gradient(90deg, transparent, #8b829438, transparent) center top / 100% 1px no-repeat;
+  transition: opacity var(--control) var(--ease);
 }
-.dive-exit .academy-link-label { font-size: clamp(1.16rem, 2vw, 1.7rem); }
+.dive-exit .academy-link:is(:hover, :focus-visible) { opacity: 1; }
+.dive-exit .academy-link-label { font-size: clamp(.94rem, 1.45vw, 1.12rem); }
 
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .dive-stage { position: relative; }
   .dive-ocean { display: none; }
+  .dive-shores-breach { display: none; }
+  .dive-content-shell { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .academy-dive { background: linear-gradient(#171b1d, #101e26 34%, #101a20 75%, #171b1d); }
+  .academy-dive { background: linear-gradient(#171b1d, #101e26 24%, #09172d 48%, #1e050a 70%, #030305 88%, #010102); }
+  .academy-dive[data-dive-tone='deep'] { background: linear-gradient(#12161c, #0a1426 32%, #081224 62%, #190509 86%, #020203); }
+  .academy-dive[data-dive-tone='abyssal'] { background: linear-gradient(#181214, #1c070b 34%, #110406 75%, #030103); }
+  .academy-dive[data-dive-tone='void'] { background: linear-gradient(#040406, #020203 60%, #010102); }
 }
 @media (forced-colors: active) {
   .dive-environment { display: none; }

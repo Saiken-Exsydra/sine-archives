@@ -108,8 +108,8 @@ test('keyboard, deep links and disabled storage retain access', async ({ page })
   await expect(page.getByRole('link',{name:'ÍNDICE',exact:true})).toBeAttached();
   await page.getByRole('button',{name:'Mostrar Sistemas'}).click();
   await page.getByRole('link',{name:'Bloom',exact:true}).click();
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Esta página está em construção.');
-  await page.getByRole('link',{name:'Voltar ao Grande Índice'}).click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Bloom');
+  await page.getByRole('link',{name:'Grande índice'}).click();
   await expect(page.locator('#archive-index')).toBeFocused();
 });
 

@@ -1,6 +1,6 @@
 export const diveLessonIds = [
   'redactory', 'anchor-line', 'entering', 'depth', 'routing',
-  'strike', 'release', 'return', 'limits', 'sinking', 'drowning', 'reading',
+  'strike', 'release', 'return', 'limits', 'sinking', 'drowning', 'void', 'shores',
 ] as const;
 
 export type DiveLessonId = typeof diveLessonIds[number];
@@ -16,7 +16,8 @@ const previousLessons = new Map<string, DiveLessonId>([
   ['instancing', 'release'],
   ['reconfiguration', 'release'],
   ['overreach', 'limits'],
-  ['unknown', 'reading'],
+  ['unknown', 'shores'],
+  ['reading', 'shores'],
 ]);
 
 export function resolveDiveLesson(id: string) {

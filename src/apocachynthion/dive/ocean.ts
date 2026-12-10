@@ -38,6 +38,9 @@ export function createOcean(canvas: HTMLCanvasElement) {
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const resolution = gl.getUniformLocation(program, 'resolution');
     const descent = gl.getUniformLocation(program, 'descent');
+    const moodUniform = gl.getUniformLocation(program, 'mood');
+    const strataUniform = gl.getUniformLocation(program, 'strata');
+    const breachUniform = gl.getUniformLocation(program, 'breach');
 
     return {
       resize(width: number, height: number) {
@@ -47,8 +50,11 @@ export function createOcean(canvas: HTMLCanvasElement) {
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(resolution, canvas.width, canvas.height);
       },
-      draw(progress: number) {
+      draw(progress: number, mood = 0, strata = 0, breach = 0) {
         gl.uniform1f(descent, progress);
+        gl.uniform1f(moodUniform, mood);
+        gl.uniform1f(strataUniform, strata);
+        gl.uniform1f(breachUniform, breach);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
       dispose,

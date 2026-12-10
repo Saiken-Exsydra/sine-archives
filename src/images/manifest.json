@@ -1223,34 +1223,96 @@
       }
     ]
   },
+  "bloom-emblem": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "e3668e5e5287ee762a9c46063538253ccbd8f5f7a6afa906bbe360d03bf37ba0",
+    "sourceBytes": 15788,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "bloom-emblem-1024-9e74dfabe658755b.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 15788,
+        "sha256": "9e74dfabe658755bf228c1a8de9dd277718731a084b6cf708d9b007a69535bf2"
+      }
+    ]
+  },
   "cover-glass-server-archive": {
     "category": "soundtrack",
     "profile": "portrait",
-    "approval": "fb6fededd5bfa6aa1a5cc22d5d984a8c0df1c9f4e27acbc526574a0180ac8e86",
-    "sourceBytes": 4594,
-    "sourceWidth": 360,
+    "approval": "f8647c9ff91c82178ec0b8ccf11e95ac3952bc880d01ee2905c5bdce0bcc9bd4",
+    "sourceBytes": 192453,
+    "sourceWidth": 1024,
     "format": "webp",
     "variants": [
       {
-        "file": "cover-glass-server-archive-96-fc6e3dd839602e3f.webp",
+        "file": "cover-glass-server-archive-96-9c54f83988faeb9a.webp",
         "width": 96,
         "height": 96,
-        "bytes": 746,
-        "sha256": "fc6e3dd839602e3f9e774c285aef4ff8060a94ed22fa62c9a59963560880958e"
+        "bytes": 2006,
+        "sha256": "9c54f83988faeb9ade134b6730b1c095582243049a3a52ee5919823b8738de96"
       },
       {
-        "file": "cover-glass-server-archive-320-30d47079364bc828.webp",
+        "file": "cover-glass-server-archive-320-03be3d943ef6893f.webp",
         "width": 320,
         "height": 320,
-        "bytes": 4122,
-        "sha256": "30d47079364bc828455b6d585dc5a4831af5f796ee393e9c1ed11027887ceefd"
+        "bytes": 16686,
+        "sha256": "03be3d943ef6893fbc7929a3e43bbf5669dff3c7c92363d4d5cfa783ff4a91bb"
       },
       {
-        "file": "cover-glass-server-archive-360-0b71779165e7113e.webp",
-        "width": 360,
-        "height": 360,
-        "bytes": 4282,
-        "sha256": "0b71779165e7113e6ca9aeb14610f3c40e78cebf73affe107c89a5c74feeca2d"
+        "file": "cover-glass-server-archive-640-73070a4796507e0f.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 52158,
+        "sha256": "73070a4796507e0f1599e7c4a17ae3eb90482986c98c5db9bd2578be8157c91f"
+      },
+      {
+        "file": "cover-glass-server-archive-960-71fe724f63cb9fbc.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 95178,
+        "sha256": "71fe724f63cb9fbca6133bc5abd3f5a787ee347e586ffc118e850062391577df"
+      }
+    ]
+  },
+  "cover-open-ledger-protocol": {
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approval": "3ee1687d4bf4ae1fd1f56d3ad44110425f5823b1d696d72b40a031ed793cba5a",
+    "sourceBytes": 185939,
+    "sourceWidth": 1024,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "cover-open-ledger-protocol-96-f02008659b66b736.webp",
+        "width": 96,
+        "height": 96,
+        "bytes": 1760,
+        "sha256": "f02008659b66b7365608c4900d3afd0ca332962eb6a50e11805cb932a714f644"
+      },
+      {
+        "file": "cover-open-ledger-protocol-320-8bf566e4859057d2.webp",
+        "width": 320,
+        "height": 320,
+        "bytes": 16846,
+        "sha256": "8bf566e4859057d28747a6e6f25c5df42f4499907f3d2680adfe2041f106d1b3"
+      },
+      {
+        "file": "cover-open-ledger-protocol-640-e72b249879e60447.webp",
+        "width": 640,
+        "height": 640,
+        "bytes": 51474,
+        "sha256": "e72b249879e604479ecf5cfc9960965899e021fb167d5136b9b62a303b979445"
+      },
+      {
+        "file": "cover-open-ledger-protocol-960-e3259c9b1b6ffd61.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 90810,
+        "sha256": "e3259c9b1b6ffd61b04189287dd79fd3b189577ad0f84529fe2c93fb17409d74"
       }
     ]
   },

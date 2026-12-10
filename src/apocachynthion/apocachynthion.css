@@ -316,8 +316,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-academy-passage='enter'] [data-passage-emblem],
-  :root[data-academy-passage='return'] [data-passage-emblem] { view-transition-name: academy-insignia; }
+  :root[data-academy-passage='enter'] [data-passage-emblem='redactory'],
+  :root[data-academy-passage='return'] [data-passage-emblem='redactory'] { view-transition-name: academy-insignia; }
   :root[data-academy-passage]::view-transition { pointer-events: none; background: #141414; }
   :root[data-academy-passage]::view-transition-group(root),
   :root[data-academy-passage]::view-transition-group(academy-insignia) {

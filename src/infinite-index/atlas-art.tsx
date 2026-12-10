@@ -42,7 +42,7 @@ export function AcademyEmblem({ active, shared }: { active: boolean; shared?: bo
   const mask = useId();
   const { src } = imageProps('apocachynthion-emblem', '140px', '');
   return <span className="phenomenon academy-emblem" aria-hidden="true">{active &&
-    <svg data-passage-emblem={shared || undefined} viewBox="0 0 1024 1024">
+    <svg data-passage-emblem={shared ? 'redactory' : undefined} viewBox="0 0 1024 1024">
     <defs><mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
       <g transform="translate(-110 25)" fill="white">
         <use href={src + '#writing-instrument'}/>
@@ -51,6 +51,23 @@ export function AcademyEmblem({ active, shared }: { active: boolean; shared?: bo
       </g>
     </mask></defs>
     <image onLoad={event => event.currentTarget.ownerSVGElement?.setAttribute('data-passage-ready', '')} href={src} width="1024" height="1024" mask={`url(#${mask})`}/>
+  </svg>}</span>;
+}
+
+export function BloomEmblem({ active, shared }: { active: boolean; shared?: boolean }) {
+  const mask = useId();
+  const { src } = imageProps('bloom-emblem', '140px', '');
+  return <span className="phenomenon bloom-emblem" aria-hidden="true">{active &&
+    <svg data-passage-emblem={shared ? 'bloom' : undefined} viewBox="0 0 1024 1024">
+    <defs><mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <g fill="white">
+        <use href={src + '#bloom-blossom-ivory'}/>
+        <use href={src + '#bloom-rootline'}/>
+        <use className="bloom-pollen-reveal" href={src + '#bloom-blossom-gold'}/>
+      </g>
+    </mask></defs>
+    <image onLoad={event => event.currentTarget.ownerSVGElement?.setAttribute('data-passage-ready', '')} href={src} width="1024" height="1024" mask={`url(#${mask})`}/>
+    <use className="bloom-pollen-vivid" href={src + '#bloom-blossom-gold'}/>
   </svg>}</span>;
 }
 

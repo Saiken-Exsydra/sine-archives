@@ -16,7 +16,7 @@ test('Library search and engraving retain their state across languages and histo
   await search.focus();
   await expect(search).toHaveCSS('outline-style', 'solid');
   await search.fill('');
-  await expect(page.locator('.lib-catalog li')).toHaveCount(1);
+  await expect(page.locator('.lib-catalog li')).toHaveCount(11);
   await expect(page.getByRole('link', { name: 'The Dive', exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Instruments of Redactory' })).toHaveCount(0);
   await page.getByRole('link', { name: 'Back', exact: true }).press('Enter');
@@ -59,10 +59,10 @@ test('the quill writes once per Library visit and rests through a language chang
   await checkVisit();
 });
 
-test('the read control opens each complete edition and contents links survive language changes', async ({ page }) => {
+test('the featured in-world article opens in both locales and retains its contents links', async ({ page }) => {
   for (const [locale, title, readLabel, ending] of [
-    ['en', 'The Index Theorem', 'Read publication', 'That is often where the teaching begins.'],
-    ['pt-br', 'O Index Theorem', 'Ler a publicação', 'Muitas vezes, é aí que o ensino começa.'],
+    ['en', 'You Are Living on a Page', 'Read publication', "We're still discovering the language in which it's written."],
+    ['pt-br', 'You Are Living on a Page', 'Ler a publicação', "We're still discovering the language in which it's written."],
   ]) {
     await page.goto('/?lang=' + locale + '#/systems/redactory/library');
     const feature = page.locator('.lib-feature');
@@ -72,18 +72,57 @@ test('the read control opens each complete edition and contents links survive la
     await expect(page).toHaveURL(/library\/index-theorem$/);
     const reader = page.locator('.lib-reader');
     await expect(reader.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    await expect(reader.locator('.manuscript-body')).toContainText("Professor Cor'ven Hale");
+    await expect(reader.locator('.manuscript-body')).toContainText('17 Marten 1568 IC');
     await expect(reader.locator('p').last()).toContainText(ending);
     await expect(reader.locator('nav a')).toHaveCount(5);
     await reader.locator('nav a').nth(3).click();
     await expect(reader.locator('h3').nth(3)).toBeFocused();
     await expect(page.locator('.locale-selector')).toHaveCount(0);
-    await expect(reader.locator('h3').nth(3)).toContainText(locale === 'en' ? 'Why' : 'Por que');
+    await expect(reader.locator('h3').nth(3)).toContainText('Why everyone sounds like a librarian');
     const home = page.locator('#reading').getByRole('link', {
       name: locale === 'en' ? 'The Library' : 'A Biblioteca', exact: true,
     });
     await home.locator('img').click();
     await expect(page).toHaveURL(/library$/);
     await expect(home).toHaveAttribute('aria-current', 'page');
+  }
+});
+
+test('all ten approved publications are searchable and readable in both locales', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const entries = [
+    ['Which Way Was Up?', 'which-way-was-up', 'Ilyen Marr'],
+    ['The Fifth-Class Nib Who Had to Start Again', 'the-fifth-class-nib-who-had-to-start-again', 'Teren Oss'],
+    ['The Space Beneath the Signature', 'the-space-beneath-the-signature', 'Sera Dain'],
+    ['What the Crystal Saw', 'what-the-crystal-saw', 'Neral Vos'],
+    ['An Eight in the Morning Edition', 'an-eight-in-the-morning-edition', 'Dema Rill'],
+    ['Ninety-Eight Percent of What?', 'ninety-eight-percent-of-what', 'Elian Sorn'],
+    ['The Street Above My Window', 'the-street-above-my-window', 'Mera Sov'],
+    ['The Bell Rang. Who Paid for the Bread?', 'the-bell-rang-who-paid-for-the-bread', 'Oren Vel'],
+    ['How Many People Fit in a Church?', 'how-many-people-fit-in-a-church', 'Iven Tal'],
+    ['The War in a Column of Return Dates', 'the-war-in-a-column-of-return-dates', 'Essan Dorr'],
+  ];
+  for (const locale of ['en', 'pt-br']) {
+    await page.goto('/?lang=' + locale + '#/systems/redactory/library');
+    const catalog = page.locator('.lib-catalog');
+    const search = catalog.getByRole('searchbox');
+    await expect(catalog.locator('li')).toHaveCount(11);
+    await expect(catalog.getByRole('link', { name: 'A Correction Concerning the Hammer' })).toHaveCount(0);
+    for (const [title, id, author] of entries) {
+      await search.fill(author);
+      const link = catalog.getByRole('link', { name: title, exact: true });
+      await expect(link).toHaveAttribute('href', '#/systems/redactory/library/' + id);
+      await link.click();
+      const reader = page.locator('.lib-reader');
+      await expect(reader.getByRole('heading', { name: title, exact: true })).toBeVisible();
+      await expect(reader.locator('.manuscript-body')).toContainText(author);
+      await expect(reader.locator('.manuscript-body')).toContainText('1568 IC');
+      await expect(reader.locator('.manuscript-body h1')).toHaveCount(0);
+      await expect(reader.getByRole('navigation').locator('a').first()).toBeVisible();
+      await page.goBack();
+    }
   }
 });
 
@@ -125,7 +164,7 @@ test('library entry slides up from below and down on close', async ({ page }) =>
 
   await incoming.getByRole('link', { name: 'Read publication' }).press('Enter');
   await checkSlide(1);
-  await expect(incoming.getByRole('heading', { name: 'The Index Theorem' })).toBeFocused();
+  await expect(incoming.getByRole('heading', { name: 'You Are Living on a Page' })).toBeFocused();
   await page.goBack();
   await checkSlide(-1);
   await page.goForward();
@@ -139,7 +178,7 @@ test('library entry slides up from below and down on close', async ({ page }) =>
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await incoming.getByRole('link', { name: 'Read publication' }).press('Enter');
-  await expect(incoming.getByRole('heading', { name: 'The Index Theorem' })).toBeFocused();
+  await expect(incoming.getByRole('heading', { name: 'You Are Living on a Page' })).toBeFocused();
   await expect(outgoing).toHaveCount(0);
   await expect.poll(() => incoming.evaluate(offset)).toBe(0);
 });

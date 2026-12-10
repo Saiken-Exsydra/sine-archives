@@ -225,11 +225,25 @@
     "publishOriginalSvg": true
   },
   {
+    "id": "bloom-emblem",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "9e74dfabe658755bf228c1a8de9dd277718731a084b6cf708d9b007a69535bf2",
+    "publishOriginalSvg": true
+  },
+  {
     "id": "cover-glass-server-archive",
     "category": "soundtrack",
     "profile": "portrait",
-    "approvedSha256": "e91ca6b0cfc1ee9e511f9d43efea2bb2a60a832e137b40d780adf7e2c1e8d549",
+    "approvedSha256": "fbb334ca715038f28c3b3646a6bb463ea4f221fb8d5c3bc311cf7d1a9cac3bc8",
     "soundtrackSource": "covers/cover-glass-server-archive.jpg"
+  },
+  {
+    "id": "cover-open-ledger-protocol",
+    "category": "soundtrack",
+    "profile": "portrait",
+    "approvedSha256": "4289f3d928786e113dd62f4ef2acd6c12c9b0e37da31d6c5d2d5457cbc3ba6ef",
+    "soundtrackSource": "covers/cover-open-ledger-protocol.jpg"
   },
   {
     "id": "cover-lenore-is-here",
