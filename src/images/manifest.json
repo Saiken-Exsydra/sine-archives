@@ -1971,5 +1971,74 @@
         "sha256": "d025d90a0b923069ef1f8fe27184e09e639400d49a167fd3bbc4d2f2e813104e"
       }
     ]
+  },
+  "velvet-hero": {
+    "category": "character",
+    "profile": "hero",
+    "approval": "05961d0f6efc8ddcc053ad1d84c53277a08c0fc209ad65fbcdf861cef955164a",
+    "sourceBytes": 11542698,
+    "sourceWidth": 4096,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "velvet-hero-1280-fa3d3f994921d6ac.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 292912,
+        "sha256": "fa3d3f994921d6ac5fce15d133c17d497fd23ea67df30a544d89eb7eb205825d"
+      },
+      {
+        "file": "velvet-hero-1920-c07b49b82fe05399.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 505268,
+        "sha256": "c07b49b82fe0539951c31f2817b15cbc7d8bd9249c7907ba5757d58fe204d936"
+      },
+      {
+        "file": "velvet-hero-2560-0e898067629e5965.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 682624,
+        "sha256": "0e898067629e5965011e4af488b148b78b0f25fdaba740c7dd691fc8860b328e"
+      }
+    ]
+  },
+  "velvet-portrait": {
+    "category": "character",
+    "profile": "portrait",
+    "approval": "d05b91f442689d74036795c7c5a7e726072e36bd310240c8b1fe884db9866609",
+    "sourceBytes": 11542698,
+    "sourceWidth": 1184,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "velvet-portrait-96-0e4666c558d51ea6.webp",
+        "width": 96,
+        "height": 144,
+        "bytes": 7422,
+        "sha256": "0e4666c558d51ea6cabaf70b20ad7bf42f0b0422eb525e30b4c2808a170b4698"
+      },
+      {
+        "file": "velvet-portrait-320-4c07d589e3444bca.webp",
+        "width": 320,
+        "height": 480,
+        "bytes": 59238,
+        "sha256": "4c07d589e3444bca474f7018f5e198d335ab999853697c40c1707467c4c46bda"
+      },
+      {
+        "file": "velvet-portrait-640-6e9fdbea4594b58b.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 146794,
+        "sha256": "6e9fdbea4594b58b5799288821f3bd5d15e789307ee40e973dbf20931abd2ea1"
+      },
+      {
+        "file": "velvet-portrait-960-432cec458174e70e.webp",
+        "width": 960,
+        "height": 1440,
+        "bytes": 233574,
+        "sha256": "432cec458174e70e6f21c8b15451c319721993e1a7ac7601d2da54ca54e3e09d"
+      }
+    ]
   }
 }

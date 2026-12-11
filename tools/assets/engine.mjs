@@ -115,7 +115,12 @@ export async function generate({ records, sources, root, soundtrackSources, dir,
       catch { reuse = false; }
     }
     const meta = await sharp(input).metadata();
-    const width = meta.autoOrient.width;
+    const crop = record.crop;
+    if (crop && (profile !== 'portrait' || !['left', 'top', 'width', 'height'].every(key => Number.isSafeInteger(crop[key])) ||
+        crop.left < 0 || crop.top < 0 || crop.width < 1 || crop.height < 1 ||
+        crop.left + crop.width > meta.autoOrient.width || crop.top + crop.height > meta.autoOrient.height))
+      throw Error('Invalid portrait crop: ' + id);
+    const width = crop?.width ?? meta.autoOrient.width;
     const vector = meta.format === 'svg';
     if (!(vector ? record.publishOriginalSvg === true : ['webp','jpeg','png'].includes(meta.format)) || (meta.pages ?? 1) > 1)
       throw Error('Unsupported format, animation or unapproved SVG original: ' + id);
@@ -125,7 +130,9 @@ export async function generate({ records, sources, root, soundtrackSources, dir,
     if (!reuse) {
       entry = { category, profile, approval: approvalStamp(record), sourceBytes: input.length, sourceWidth: width, format: vector ? 'svg' : 'webp', variants: [] };
       for (const w of widths) {
-        const output = vector ? input : await sharp(input).autoOrient().resize({width: w, withoutEnlargement: true})
+        const pipeline = sharp(input).autoOrient();
+        if (crop) pipeline.extract(crop);
+        const output = vector ? input : await pipeline.resize({width: w, withoutEnlargement: true})
           .toColourspace('srgb').webp({ quality: profiles[profile].quality, alphaQuality: 100, effort: 5 }).toBuffer();
         const { width, height } = await sharp(output).metadata();
         const sha256 = digest(output);

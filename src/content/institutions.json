@@ -89,5 +89,13 @@
     },
     "category": "household",
     "parent": "house-wonderwall"
+  },
+  "house-rousseau": {
+    "name": "House Rousseau",
+    "category": "house"
+  },
+  "the-eleven": {
+    "name": "The Eleven",
+    "category": "other"
   }
 }

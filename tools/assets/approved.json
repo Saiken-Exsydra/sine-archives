@@ -418,5 +418,23 @@
     "category": "history",
     "profile": "background",
     "approvedSha256": "1ddbba9726bfee2ff4edbda6a1dae7fe26eb00f764eda5ba2e65e0b3b703e37f"
+  },
+  {
+    "id": "velvet-hero",
+    "category": "character",
+    "profile": "hero",
+    "approvedSha256": "9da927e9c1c42c6da0b8f361d11b0a59c5cb6982a60dd53381745c8e851d2458"
+  },
+  {
+    "id": "velvet-portrait",
+    "category": "character",
+    "profile": "portrait",
+    "approvedSha256": "9da927e9c1c42c6da0b8f361d11b0a59c5cb6982a60dd53381745c8e851d2458",
+    "crop": {
+      "left": 1384,
+      "top": 308,
+      "width": 1184,
+      "height": 1776
+    }
   }
 ]

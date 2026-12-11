@@ -1,0 +1,43 @@
+{
+  "name": "Vel'vet",
+  "shortName": "Vel'vet",
+  "designation": "The Wise One of Cascavelle",
+  "summary": "When Vel'vet returns from her travels, she brings gifts for the Rousseau household. Seven centuries after she first crossed their threshold, the family still has no say in whom she welcomes through the door.",
+  "hero": "velvet-hero",
+  "portrait": "velvet-portrait",
+  "focal": "49% 35%",
+  "mobileFocal": "49% 35%",
+  "overview": {
+    "birthplace": "Pre-Fracture Terra",
+    "apparentAge": "Early twenties",
+    "height": {
+      "cm": 170,
+      "context": "Preferred social form"
+    },
+    "residence": "Rousseau Estate, Cascavelle, central Aurora"
+  },
+  "affiliations": [
+    {
+      "institution": "house-rousseau",
+      "kind": "association",
+      "role": "Unofficial patron",
+      "primary": true
+    },
+    {
+      "institution": "the-eleven",
+      "kind": "membership"
+    }
+  ],
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "elemental",
+        "classification": "Elder Embodied Elemental",
+        "domain": "Lepidoptera and metamorphosis"
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ]
+}
