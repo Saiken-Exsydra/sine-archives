@@ -15,12 +15,15 @@
   --portrait-limit: 198px;
   --portrait-gap: clamp(10px, 1.25vw, 22px);
   --side-space: clamp(12px, 4vw, 64px);
-  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100%; border-top: 1px solid var(--border);
-  padding-block-start: max(clamp(12px, 3.3dvh, 36px), env(safe-area-inset-top));
+  padding-block-start: env(safe-area-inset-top, 0px);
   background:
     linear-gradient(180deg, rgb(12 13 17 / .73), transparent clamp(110px, 24dvh, 250px), rgb(12 13 17 / .32) 70%, rgb(12 13 17 / .87)),
     linear-gradient(105deg, rgb(18 19 25 / .12), rgb(12 13 17 / .32) 68%, rgb(12 13 17 / .47));
+}
+.registry-chrome-bar {
+  padding-inline: max(var(--side-space), env(safe-area-inset-left)) max(var(--side-space), env(safe-area-inset-right));
 }
 .registry-panel[inert] { pointer-events: none; }
 .registry-track {

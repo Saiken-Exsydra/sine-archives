@@ -1,6 +1,6 @@
 # Apocachynthion educational illustrations
 
-The Academy draws a figure around one question. The Depth instrument compares bands of pressure. The trajectory plate distinguishes descent from the ability to return. The workbench follows a physical cause and its consequence. Each composition uses the Academy’s silver typography, charcoal field and precise geometry.
+The Academy draws a figure around one question. The Depth instrument compares bands of pressure. The trajectory plate distinguishes descent from the ability to return. The workbench follows a physical cause and its consequence. Each composition uses SiNE Imperial Obsidian (`#101115`), Wonderwall Pearl Spectrum accents, optical glass framing, and precise geometry, while keeping subject-local semantic colors inside scientific diagrams to distinguish physical states.
 
 ## Drawing a figure
 

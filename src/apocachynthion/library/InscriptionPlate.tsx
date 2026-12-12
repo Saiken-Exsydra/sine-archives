@@ -19,7 +19,7 @@ function SyntaxRows({ right = false }: { right?: boolean }) {
   const baseline = right ? 'M24 0 C64 -13 102 -3 145 -13' : 'M-146 -13 C-103 -4 -64 -12 -23 0';
   const margin = right ? 16 : -153;
   return (
-    <g fill="none" stroke="#c3c3c3" strokeLinecap="round">
+    <g fill="none" stroke="#CDD2DE" strokeOpacity=".78" strokeLinecap="round">
       {[16, 23, 30, 37, 51, 58, 65, 72, 86, 93, 100].map((y, i) => (
         <g key={y} transform={`translate(0 ${y})`}>
           <path
@@ -83,23 +83,23 @@ function BookPlate({ id, pt }: { id: string; pt: boolean }) {
     >
       <defs>
         <linearGradient id={id + 'left'}>
-          <stop stopColor="#363636" />
-          <stop offset=".64" stopColor="#565656" />
-          <stop offset=".92" stopColor="#3b3b3b" />
-          <stop offset="1" stopColor="#242424" />
+          <stop stopColor="#262934" />
+          <stop offset=".64" stopColor="#454A59" />
+          <stop offset=".92" stopColor="#2D303D" />
+          <stop offset="1" stopColor="#171920" />
         </linearGradient>
         <linearGradient id={id + 'right'}>
-          <stop stopColor="#303030" />
-          <stop offset=".16" stopColor="#626262" />
-          <stop offset=".53" stopColor="#535353" />
-          <stop offset="1" stopColor="#414141" />
+          <stop stopColor="#22252F" />
+          <stop offset=".16" stopColor="#4F5566" />
+          <stop offset=".53" stopColor="#414654" />
+          <stop offset="1" stopColor="#313542" />
         </linearGradient>
         <linearGradient id={id + 'plume'} x1="0" x2="1" y1=".7" y2=".2">
-          <stop stopColor="#707070" />
-          <stop offset=".42" stopColor="#ddd" />
-          <stop offset=".58" stopColor="#aaa" />
-          <stop offset=".85" stopColor="#ececec" />
-          <stop offset="1" stopColor="#aaa" />
+          <stop stopColor="#7C8294" />
+          <stop offset=".42" stopColor="#CDD2DE" />
+          <stop offset=".58" stopColor="#F5E9D0" />
+          <stop offset=".85" stopColor="#F8F7F4" />
+          <stop offset="1" stopColor="#BDEEF0" />
         </linearGradient>
         <radialGradient id={id + 'shadow'}>
           <stop stopOpacity=".6" />
@@ -113,27 +113,27 @@ function BookPlate({ id, pt }: { id: string; pt: boolean }) {
       <g transform={bookPlane}>
         <path
           d="M-174 -29 L-174 128 Q-88 150 -11 155 Q-1 167 12 155 L173 133 L173 -27 L0 6Z"
-          fill="#242424"
-          stroke="#a3a3a3"
+          fill="#171920"
+          stroke="#9CA3B5"
           strokeWidth="1.4"
         />
-        <path d="M-170 124 Q-70 144 -8 151 Q0 160 10 152 Q89 132 169 130" fill="none" stroke="#767676" />
+        <path d="M-170 124 Q-70 144 -8 151 Q0 160 10 152 Q89 132 169 130" fill="none" stroke="#6B7184" />
         {[11, 9, 7, 5, 3].map((offset) => (
           <g
             key={offset}
             transform={`translate(0 ${offset})`}
-            fill="#393939"
-            stroke="#a0a0a0"
+            fill="#282B36"
+            stroke="#9EA4B4"
             strokeWidth=".7"
           >
             <path d={leftLeaf} />
             <path d={rightLeaf} />
           </g>
         ))}
-        <path d="M-5 146 L-9 168 L-2 164 L3 169 L7 143Z" fill="#909090" stroke="#424242" strokeWidth=".8" />
-        <path d={leftLeaf} fill={paint('left')} stroke="#aaa" />
-        <path d={rightLeaf} fill={paint('right')} stroke="#bbb" />
-        <g fill="none" stroke="#adadad" strokeWidth=".65">
+        <path d="M-5 146 L-9 168 L-2 164 L3 169 L7 143Z" fill="#8D93A5" stroke="#343845" strokeWidth=".8" />
+        <path d={leftLeaf} fill={paint('left')} stroke="#A9B0C2" />
+        <path d={rightLeaf} fill={paint('right')} stroke="#CDD2DE" />
+        <g fill="none" stroke="#AEB4C4" strokeWidth=".65">
           <path d="M-151 -14 C-108 -4 -61 -16 -19 1 M-151 -11 C-108 -1 -61 -13 -19 4 M20 1 C60 -14 105 -4 148 -15 M20 4 C60 -11 105 -1 148 -12" />
           <path d="M-150 105 C-106 116 -66 104 -21 117 M21 118 C63 103 105 115 148 102" />
         </g>
@@ -145,16 +145,16 @@ function BookPlate({ id, pt }: { id: string; pt: boolean }) {
           ref={stroke}
           d={quillStroke}
           fill="none"
-          stroke="#fafafa"
+          stroke="#F8F7F4"
           strokeWidth="2.5"
           strokeLinecap="round"
           pathLength="1"
           strokeDasharray="1 1"
-          style={{ filter: 'drop-shadow(0 1px 1px #222)' }}
+          style={{ filter: 'drop-shadow(0 1px 1px #101115)' }}
         />
         <g ref={nib} transform="translate(381 190) rotate(30)">
-          <path d={feather} fill={paint('plume')} stroke="#dedede" strokeWidth=".85" />
-          <g clipPath={paint('barbs')} fill="none" stroke="#515151" strokeWidth=".72" opacity=".8">
+          <path d={feather} fill={paint('plume')} stroke="#F8F7F4" strokeWidth=".85" />
+          <g clipPath={paint('barbs')} fill="none" stroke="#444857" strokeWidth=".72" opacity=".8">
             {Array.from({ length: 49 }, (_, i) => {
               const y = -29 - i * 3.2;
               const spine = -9 * Math.sin((Math.PI * i) / 48);
@@ -168,18 +168,18 @@ function BookPlate({ id, pt }: { id: string; pt: boolean }) {
           </g>
           <path
             d="M0 0 Q-4 -9 -2 -21 C1 -46 -20 -109 -4 -183 C-17 -99 4 -47 2 -22 Q3 -8 0 0Z"
-            fill="#e9e9e9"
-            stroke="#aaa"
+            fill="#F5E9D0"
+            stroke="#CDD2DE"
             strokeWidth=".55"
           />
         </g>
-        <path d="M364 201l91 1h19" fill="none" stroke="#bcbcbc" strokeWidth=".7" />
-        <text x="480" y="207" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="#ddd">
+        <path d="M364 201l91 1h19" fill="none" stroke="#CDD2DE" strokeOpacity=".8" strokeWidth=".7" />
+        <text x="480" y="207" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="#F5E9D0">
           a
         </text>
       </g>
-      <path d="M131 164l-55 -63H41" fill="none" stroke="#bcbcbc" strokeWidth=".7" />
-      <text x="28" y="105" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="#ddd">
+      <path d="M131 164l-55 -63H41" fill="none" stroke="#CDD2DE" strokeOpacity=".8" strokeWidth=".7" />
+      <text x="28" y="105" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="#F5E9D0">
         b
       </text>
     </svg>

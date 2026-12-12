@@ -50,7 +50,7 @@ h1:focus { outline: none; }
   align-items: center;
 }
 .wordmark { min-width: 0; min-height: var(--control-height); margin-inline-end: auto; }
-.wordmark img { display: block; width: clamp(72px, 6vw, 90px); max-width: 100%; height: auto; }
+.wordmark :is(img, svg) { display: block; width: clamp(72px, 6vw, 90px); max-width: 100%; height: auto; }
 .masthead-controls { gap: clamp(8px, 1vw, 16px); }
 .locale-selector, .fullscreen-control {
   height: var(--control-height);
@@ -157,7 +157,8 @@ h1 { font: 500 clamp(48px, 5.2vw, 86px)/.98 var(--font-serif); letter-spacing: -
 .measures dt { font-size: 13px; color: var(--sine-pearl); }
 .measures dt span { font-size: 10px; color: var(--accent); margin-right: 14px; }
 .measures dd { font-size: 13px; color: var(--text-muted); margin: 8px 0 0 27px; line-height: 1.7; }
-.footnote { display: flex; justify-content: space-between; padding: 22px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 9px; gap: 16px; }
+.footnote { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 9px; gap: 16px; }
+.footnote-brand { display: inline-flex; align-items: center; gap: 9px; }
 .skip-link { position: fixed; left: 20px; top: -100px; padding: 14px 20px; z-index: 20; background: #202129; }
 .skip-link:focus { top: 12px; }
 @media (min-width: 1600px) { .experience { max-width: 1760px; width: 100%; margin: auto; } }
@@ -177,7 +178,7 @@ h1 { font: 500 clamp(48px, 5.2vw, 86px)/.98 var(--font-serif); letter-spacing: -
 
 @media (max-width: 560px) {
   .masthead { gap: 8px; }
-  .wordmark img { width: clamp(60px, 17vw, 72px); }
+  .wordmark :is(img, svg) { width: clamp(60px, 17vw, 72px); }
   .locale-option { padding-inline: 7px; font-size: 10px; letter-spacing: .08em; }
 }
 

@@ -1,4 +1,6 @@
-import { useLayoutEffect, useMemo, useRef, type CSSProperties } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { LayoutGroup } from 'motion/react';
+import { SiNEReticle } from './chrome/SiNEReticle';
 import { Footer, HeaderContents, SkipLink, useLocale } from './site';
 import { useMotionPreference } from './motion/system';
 import { gsap } from 'gsap';
@@ -28,6 +30,7 @@ export default function Systems({ fromHome }: { fromHome: boolean }) {
     unknown: pt ? 'Página não encontrada.' : 'Page not found.',
   };
   const reduced = useMotionPreference();
+  const [hoveredPortal, setHoveredPortal] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -93,23 +96,29 @@ export default function Systems({ fromHome }: { fromHome: boolean }) {
         </> : active ? <>
           <p className="lead">{active.summary}</p>
           <p className="body-copy">{active.introduction}</p>
-          {active.id === 'redactory' && <a className="anchor-door" href="#/systems/redactory/anchor">
+          {active.id === 'redactory' && <a className="anchor-door sine-panel sine-panel--interactive" href="#/systems/redactory/anchor">
             <span className="anchor-symbol" aria-hidden="true">⌖</span><span><strong>{copy.exploreAnchor}</strong><small>{copy.anchorHint}</small></span><span aria-hidden="true">↗</span>
           </a>}
         </> : <p className="lead">{copy.instruction}</p>}
         {(active || !location.valid) && <a className="return-link" href={location.anchor ? '#/systems/redactory' : '#/systems'}>← {location.anchor ? 'Redactory' : copy.back}</a>}
       </section>
 
-      <section className="system-field" aria-label={copy.systems}>
-        {systems.map(system => <a key={system.id} href={`#/systems/${system.id}`}
-          className={`system-portal ${active?.id === system.id ? 'is-selected' : ''}`} data-flip-id={system.id}
-          style={{ '--system-accent': system.color, '--system-image': `url("${system.art}")` } as CSSProperties}
-          aria-current={active?.id === system.id ? 'location' : undefined}>
-          <div className="portal-art" aria-hidden="true" />
-          <div className="portal-top"><span>{system.number}</span><span className="portal-mark" aria-hidden="true">{system.id === 'redactory' ? '⌖' : system.id === 'divination' ? '✧' : '❋'}</span></div>
-          <div className="portal-bottom"><span className="portal-action">{system.action}</span><h2>{system.name}</h2><span className="portal-enter">{copy.open}<span aria-hidden="true">↗</span></span></div>
-        </a>)}
-      </section>
+      <LayoutGroup id="systems-portals">
+        <section className="system-field" aria-label={copy.systems} onPointerLeave={() => setHoveredPortal(null)}>
+          {systems.map(system => <a key={system.id} href={`#/systems/${system.id}`}
+            className={`system-portal sine-panel sine-panel--interactive ${active?.id === system.id ? 'is-selected' : ''}`} data-flip-id={system.id}
+            style={{ '--system-accent': system.color, '--system-image': `url("${system.art}")` } as CSSProperties}
+            aria-current={active?.id === system.id ? 'location' : undefined}
+            onPointerEnter={() => setHoveredPortal(system.id)}
+            onFocus={() => setHoveredPortal(system.id)}
+            onBlur={() => setHoveredPortal(prev => prev === system.id ? null : prev)}>
+            {hoveredPortal === system.id && <SiNEReticle layoutId="systems-portal-reticle" />}
+            <div className="portal-art" aria-hidden="true" />
+            <div className="portal-top"><span>{system.number}</span><span className="portal-mark" aria-hidden="true">{system.id === 'redactory' ? '⌖' : system.id === 'divination' ? '✧' : '❋'}</span></div>
+            <div className="portal-bottom"><span className="portal-action">{system.action}</span><h2>{system.name}</h2><span className="portal-enter">{copy.open}<span aria-hidden="true">↗</span></span></div>
+          </a>)}
+        </section>
+      </LayoutGroup>
     </main>
     <Footer />
   </div>;

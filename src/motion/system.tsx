@@ -1,4 +1,4 @@
-import { LazyMotion, domAnimation, MotionConfig, type Variants } from 'motion/react';
+import { LazyMotion, domMax, MotionConfig, type Variants } from 'motion/react';
 import { useSyncExternalStore, type ReactNode } from 'react';
 
 export const motionTokens = {
@@ -24,6 +24,6 @@ export function prefersReducedMotion() {
   return preference.matches;
 }
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user" transition={{ duration: motionTokens.control, ease: motionTokens.ease }}><LazyMotion features={domAnimation}>{children}</LazyMotion></MotionConfig>;
+  return <MotionConfig reducedMotion="user" transition={{ duration: motionTokens.control, ease: motionTokens.ease }}><LazyMotion features={domMax}>{children}</LazyMotion></MotionConfig>;
 }
 

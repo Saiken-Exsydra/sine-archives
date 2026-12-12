@@ -61,8 +61,18 @@ test('Instruments enters from the left and the Library from the right, reversing
     await expect.poll(async () => thresholdRoom.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(-incomingSign);
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeFocused();
     await expect(thresholdRoom).toHaveCount(0);
+    if (room === 'instruments') {
+      await expect(page.getByText('This page is a work in progress.', { exact: true })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'The Dive', exact: true })).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'Grand Index', exact: true })).toHaveCount(0);
+      await expect(page.getByRole('button')).toHaveCount(0);
+      const mainLinks = page.locator('main').getByRole('link');
+      await expect(mainLinks).toHaveCount(1);
+      await expect(mainLinks).toHaveText('Back');
+      await expect(mainLinks).toHaveAttribute('href', '#/systems/redactory');
+    }
 
-    await page.getByRole('link', { name: room === 'library' ? 'Back' : 'Return to the Threshold', exact: true }).press('Enter');
+    await page.getByRole('link', { name: 'Back', exact: true }).press('Enter');
     await expect(page).toHaveURL(/#\/systems\/redactory$/);
     await expect.poll(async () => thresholdRoom.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(-incomingSign);
     await expect.poll(async () => adjacent.evaluate(node => Math.sign(node.getBoundingClientRect().left))).toBe(incomingSign);

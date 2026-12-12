@@ -166,7 +166,7 @@ async function sampleLanguageSelection(option: Locator) {
   return option.evaluate(async link => {
     const masthead = link.closest('header')!;
     const insetBounds = () => masthead.querySelector('.locale-selection')!.getBoundingClientRect();
-    const controls = Array.from(masthead.querySelectorAll('.wordmark img, .locale-selector, .fullscreen-control, .fullscreen-control svg'));
+    const controls = Array.from(masthead.querySelectorAll('.wordmark :is(img, svg), .locale-selector, .fullscreen-control, .fullscreen-control svg'));
     const boxes = () => controls.map(control => control.getBoundingClientRect().toJSON());
     const fixed = boxes();
     const initial = insetBounds().toJSON();

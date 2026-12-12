@@ -19,7 +19,7 @@ All routes are parsed by [src/navigation.ts](../src/navigation.ts) and dispatche
 | `#/systems/archive` | `SystemsEntrance` → `ArchiveEntry` (`src/infinite-index/ArchiveEntry.tsx`) | Bilingual placeholder entry | Placeholder / WIP |
 | `#/systems/redactory` | `SystemsEntrance` → lazy `Apocachynthion` (`src/apocachynthion/Apocachynthion.tsx`) | Threshold, Instruments, Dive, Library | Live |
 | `#/systems/redactory?section=dive` (`&lesson=<id>`) | `Apocachynthion` → `Dive` (`src/apocachynthion/dive/`) | `src/apocachynthion/dive/curriculum.ts`, `lesson-copy.ts` | Live |
-| `#/systems/redactory/instruments` | `Apocachynthion` → Instruments room | `src/apocachynthion/Apocachynthion.tsx` | Live |
+| `#/systems/redactory/instruments` | `Apocachynthion` → Instruments room | `src/apocachynthion/Apocachynthion.tsx` | Placeholder / WIP |
 | `#/systems/redactory/library` (`/<pub-id>`) | `Apocachynthion` → `Library` / `AcademyReader` (`src/apocachynthion/library/`) | `src/content/library/<id>/{record.json,en.md,pt-br.md}` (via `src/content/library.ts`) | Live |
 | `#/systems/redactory/anchor` | Lazy `Systems` (`src/Systems.tsx`) | `src/content.ts` (`redactorySystem.md` excerpt) | Live |
 | `#/systems/divination` / `#/systems/divination/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/divinationSystem.md` | Threshold WIP; record live |

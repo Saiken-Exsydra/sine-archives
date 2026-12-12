@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useIsPresent } from 'motion/react';
+import { SiNEWindow } from '../../chrome/SiNEWindow';
 import { useLocale } from '../../site';
 import { type LibraryEdition, libraryPath } from '../../content/library';
 import { parseDossier } from '../../grand-index/dossierDocument';
@@ -68,17 +69,29 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
     };
   }, [headingPrefix, headings, present, route]);
 
+  const refSlug = documentId.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6);
+
   return (
     <article className="lib-reader" aria-labelledby={readerId + '-title'}>
-      <header className="manuscript-front">
-        <a className="manuscript-back" href={'#' + libraryPath}>← {back}</a>
-        <div className="manuscript-titleblock">
-          <p className="lib-label">{edition.attribution}</p>
-          <h2 id={readerId + '-title'} tabIndex={-1} data-academy-heading>{edition.title}</h2>
-          <p className="manuscript-subtitle">{edition.description}</p>
+      <SiNEWindow
+        className="manuscript-front"
+        surface="smoked"
+        refCode={`SINE-LIB-${refSlug}`}
+        cat={edition.type ? edition.type.toUpperCase() : 'MANUSCRIPT'}
+        status={pt ? 'EDIÇÃO DE ARQUIVO' : 'ARCHIVAL EDITION'}
+        watermark
+        ticks
+      >
+        <div className="manuscript-front-inner">
+          <a className="manuscript-back" href={'#' + libraryPath}>← {back}</a>
+          <div className="manuscript-titleblock">
+            <p className="lib-label">{edition.attribution}</p>
+            <h2 id={readerId + '-title'} tabIndex={-1} data-academy-heading>{edition.title}</h2>
+            <p className="manuscript-subtitle">{edition.description}</p>
+          </div>
+          <PublicationImage className="manuscript-seal" asset="apocachynthion-emblem" alt="" sizes="200px" />
         </div>
-        <PublicationImage className="manuscript-seal" asset="apocachynthion-emblem" alt="" sizes="200px" />
-      </header>
+      </SiNEWindow>
       <div className="manuscript-layout">
         {headings.length > 0 && (
           <nav className="manuscript-contents" aria-label={contents}>

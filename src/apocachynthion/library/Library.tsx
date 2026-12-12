@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { SiNEPanel } from '../../chrome/SiNEWindow';
 import { ArchiveUtilities, useLocale } from '../../site';
 import type { Locale } from '../../content';
 import { preloadImage, PublicationImage } from '../../images/publication';
@@ -88,10 +89,14 @@ function Collection() {
       )}
       {results.length ? (
         <ul>
-          {results.map(({ id, edition: e }) => (
-            <li key={id}>
+          {results.map(({ id, edition: e }, idx) => (
+            <SiNEPanel as="li" key={id} surface="clear" interactive className="lib-catalog-card">
               {e.illustration && <PublicationImage {...e.illustration} sizes={illustrationSizes} />}
-              <div>
+              <div className="lib-catalog-copy">
+                <span className="sine-panel-tag lib-entry-ref">
+                  REF: SINE-LIB-{String(idx + 1).padStart(2, '0')}
+                  {e.type ? ` · CAT. ${e.type}` : ''}
+                </span>
                 <h3>
                   <a href={'#' + libraryPath + '/' + id}>{e.title}</a>
                 </h3>
@@ -100,7 +105,7 @@ function Collection() {
                   {[e.attribution, e.type, ...Object.values(e.subjects ?? {})].filter(Boolean).join(' · ')}
                 </small>
               </div>
-            </li>
+            </SiNEPanel>
           ))}
         </ul>
       ) : (
@@ -154,11 +159,13 @@ export function Library({
           )
         ) : (
           <>
-            <section className="lib-feature">
+            <SiNEPanel as="section" surface="smoked" grain className="lib-feature">
               <div className="lib-feature-copy">
                 {featured && (
                   <>
-                    {featured.type && <p className="lib-label">{featured.type}</p>}
+                    <p className="lib-label">
+                      REF: SINE-LIB-00{featured.type ? ` · ${featured.type}` : ''}
+                    </p>
                     <h2>{featured.title}</h2>
                     <p className="lib-sub">{featured.description}</p>
                     <p className="lib-intro">{featured.attribution}</p>
@@ -183,7 +190,7 @@ export function Library({
                 </div>
               </div>
               <InscriptionPlate />
-            </section>
+            </SiNEPanel>
             <Collection />
           </>
         )}

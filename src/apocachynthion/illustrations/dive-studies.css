@@ -88,7 +88,7 @@
 
 .depth-bands strong {
   display: block;
-  font: 400 clamp(1rem, 2.7vw, 1.52rem)/1.1 var(--academy-serif);
+  font: 400 clamp(1rem, 2.7vw, 1.52rem)/1.1 var(--font-serif);
 }
 
 .depth-bands span {
@@ -120,12 +120,12 @@
 .dive-outcomes-key > div + div { border-inline-start: 1px solid var(--figure-rule); }
 .dive-outcomes-key strong {
   display: block;
-  font: 400 clamp(.96rem, 2.35vw, 1.45rem)/1.15 var(--academy-serif);
+  font: 400 clamp(.96rem, 2.35vw, 1.45rem)/1.15 var(--font-serif);
 }
 .dive-outcomes-key p {
   margin: .42rem 0 0;
   color: var(--figure-muted);
-  font: clamp(.72rem, 1.5vw, .875rem)/1.48 system-ui, sans-serif;
+  font: clamp(.72rem, 1.5vw, .875rem)/1.48 var(--font-sans);
   overflow-wrap: break-word;
 }
 
@@ -153,7 +153,7 @@
 }
 .study-label {
   position: absolute;
-  font: 600 .62rem/1.25 ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font: 600 .62rem/1.25 var(--font-mono);
   letter-spacing: .16em;
   text-transform: uppercase;
 }
@@ -195,7 +195,7 @@
   border-radius: 0;
   background: transparent;
   color: #b7959a;
-  font: 600 .68rem/1.2 ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font: 600 .68rem/1.2 var(--font-mono);
   letter-spacing: .16em;
   cursor: pointer;
   transition: border-color .2s ease, color .2s ease, background-color .2s ease;
@@ -239,7 +239,7 @@
   border-radius: 0;
   background: #0b1c3666;
   color: #dbeaff;
-  font: 600 .76rem/1.2 system-ui, sans-serif;
+  font: 600 .76rem/1.2 var(--font-sans);
   letter-spacing: .08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -254,7 +254,7 @@
   border-color: #d9384a77;
   background: #2b070d66;
   color: #f4d8dc;
-  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: .72rem;
   letter-spacing: .12em;
 }
@@ -270,22 +270,22 @@
 .study-status {
   margin: 0;
   color: #a6c7f0;
-  font: 600 .78rem/1.4 system-ui, sans-serif;
+  font: 600 .78rem/1.4 var(--font-sans);
 }
 .study-status--crimson {
   color: #e4848f;
-  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: .72rem;
   letter-spacing: .1em;
 }
 .study-hint {
   margin: 0;
   color: #97acc4;
-  font: .78rem/1.45 system-ui, sans-serif;
+  font: .78rem/1.45 var(--font-sans);
 }
 .dive-drowning-study .study-hint {
   color: #b7999e;
-  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: .72rem;
 }
 

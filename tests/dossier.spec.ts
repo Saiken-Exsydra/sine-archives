@@ -67,6 +67,12 @@ test('the English dossier opens in both interfaces and restores examination unde
   await expect(close).toBeInViewport();
   await fullscreen.click();
   await expect.poll(() => page.evaluate(()=>Boolean(document.fullscreenElement))).toBe(false);
+  const desktopTable = reader.locator('.dossier-table');
+  await expect(desktopTable).toBeInViewport();
+  const scrollBeforeTableWheel = await reader.evaluate(el => el.scrollTop);
+  await desktopTable.hover();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => reader.evaluate(el => el.scrollTop)).toBeGreaterThan(scrollBeforeTableWheel);
   const rail = page.locator('#dossier-contents');
   await rail.getByRole('link',{name:'Record 12',exact:true}).click();
   await expect(rail.locator('[aria-current]')).toHaveText('Record 12');

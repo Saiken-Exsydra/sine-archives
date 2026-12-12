@@ -6,7 +6,7 @@ import { Fullscreen } from './Fullscreen';
 import type { CharacterRoute } from '../grand-index/characters';
 import { GrandIndex } from '../grand-index/GrandIndex';
 import { HeaderContents, SkipLink, useLocale } from '../site';
-import emblem from '../art/SiNE-Circular-Emblem.svg';
+import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
 import { ObsidianSurface } from '../motion/obsidian/ObsidianSurface';
 import { score, useAwakening } from './sequence';
 import { ScrollIndicator } from './ScrollIndicator';
@@ -89,7 +89,7 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
       <section ref={hero} className="awakening-hero" aria-label="SiNE Archives">
         <ObsidianSurface start={start} />
         <div className="hero-origin">
-          <motion.img className="hero-emblem" src={emblem} alt="SiNE" width="716" height="1004" fetchPriority="high" style={{ y }} />
+          <SiNECircularEmblem mode="hero" className="hero-emblem" label="SiNE" style={{ y }} luminance={lift} />
           {phase === 'dormant' && <button className="awaken-access" aria-label={pt ? 'Abrir o arquivo' : 'Open the archive'} onClick={() => { flushSync(() => finish()); title.current?.focus({ preventScroll: true }); }} />}
         </div>
         <div className="archive-inscription" aria-hidden={!ready}>

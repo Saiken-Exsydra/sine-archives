@@ -54,7 +54,7 @@ test('the quill writes once per Library visit and rests through a language chang
   await page.getByRole('link', { name: 'Voltar', exact: true }).click();
   await page.getByRole('link', { name: 'Instrumentos de Redactory' }).click();
   const instruments = page.locator('[data-room=instruments][data-active=true]');
-  await instruments.getByRole('link', { name: 'Voltar ao Limiar' }).click();
+  await instruments.getByRole('link', { name: 'Voltar', exact: true }).click();
   await page.getByRole('link', { name: 'Biblioteca', exact: true }).click();
   await checkVisit();
 });

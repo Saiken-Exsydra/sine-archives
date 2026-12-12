@@ -72,8 +72,8 @@ export function HistoryShowcase({ href }: { href: string }) {
                   href={`${href}?era=${era.id}`}
                   aria-label={`Era ${era.roman}: ${era.label} (${era.span})`}
                 >
-                  <span className="history-era-reveal" aria-hidden="true">
-                    <span className="history-era-reveal-roman">Era {era.roman}</span>
+                  <span className="history-era-reveal sine-panel" aria-hidden="true">
+                    <span className="history-era-reveal-roman">ERA {era.roman}</span>
                     <span className="history-era-reveal-name">{era.label}</span>
                   </span>
                   <span className="history-era-tick" aria-hidden="true" />

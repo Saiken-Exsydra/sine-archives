@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { AnimatePresence, domMax, LayoutGroup, LazyMotion, m, useIsPresent } from 'motion/react';
+import { AnimatePresence, LayoutGroup, m, useIsPresent } from 'motion/react';
+import { SiNEWindow } from '../chrome/SiNEWindow';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
@@ -83,6 +84,17 @@ function ListeningRoom() {
       initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .99 }}
       animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
       exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .99 }} transition={panelTiming}>
+      <SiNEWindow
+        className="sound-window"
+        surface="obsidian"
+        refCode="SINE-AUD-008"
+        cat={pt ? 'SALA DE AUDIÇÃO' : 'LISTENING ROOM'}
+        status={p.playing ? 'AUDIO // LIVE' : 'CHANNEL // READY'}
+        watermark
+        ticks
+        animateChrome={false}
+      >
+      <div className="sound-window-inner">
       <header className="sound-mast">
         <div className="sound-signature" ref={signature} tabIndex={-1}><SoundIcon name="waveform" /><span>SiNE Archives</span></div>
         <button className="sound-close" onClick={closeSoundtracks} aria-label={pt ? 'Fechar trilhas sonoras' : 'Close soundtracks'}>
@@ -165,10 +177,12 @@ function ListeningRoom() {
           </AnimatePresence>
         </section>
       </div>
+      </div>
+      </SiNEWindow>
     </m.div>
   </m.dialog>;
 }
 
 export default function ListeningRoomShell({ open }: { open: boolean }) {
-  return <LazyMotion features={domMax}><AnimatePresence>{open && <ListeningRoom />}</AnimatePresence></LazyMotion>;
+  return <AnimatePresence>{open && <ListeningRoom />}</AnimatePresence>;
 }

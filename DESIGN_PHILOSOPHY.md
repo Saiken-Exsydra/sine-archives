@@ -21,7 +21,7 @@ Imperial Obsidian sets the material and lighting environment. The five approved 
 
 ## Pearl Spectrum in practice
 
-Use this design language as a standing reference whenever an interface enters development. Pearl Spectrum Phase V was cancelled. Phase IV covers the Systems entries inside the Grand Index. The Apocachynthion uses the same restrained optical interaction in the institution's approved achromatic palette.
+Use this design language as a standing reference whenever an interface enters development. Pearl Spectrum Phase V was cancelled. Phase IV covers the Systems entries inside the Grand Index. Redactory and the Apocachynthion rooms share the same SiNE Imperial Obsidian field, Wonderwall Pearl Spectrum accents, and optical glass chrome rather than maintaining a separate achromatic UI palette.
 
 Compose the approved colors as light on a single material. Begin with a broad area of Pearl White, warm it to Soft Ivory, then pass through Pale Platinum and Ice Aqua to an Opaline Lilac tip. Choose where a reader would see that light on the particular object. It can sit in the strokes of a display title, catch a cut in glass, or run beneath a disclosure. A quiet control may need only its ordinary label. Reserve sustained color for deliberate details and keep faces, heraldry and long passages clear.
 
@@ -36,7 +36,7 @@ For a new control, start with the closest example above. Share the same color st
 
 Keep the interface palette consistent across subjects. Artwork, heraldry, maps and published illustrations keep their authored colors. Use local contrast gradients to make the interface legible over the artwork. Functional colors for status, warnings and other established meanings retain their role and have a textual or structural cue when the distinction matters.
 
-Scientific figures in the Apocachynthion use its charcoal and silver material language. Each figure can give its subject a distinct geometry and reserve functional colors for the states it teaches. See the [Apocachynthion educational illustration standards](APOCACHYNTHION_ILLUSTRATIONS.md).
+Scientific figures in the Apocachynthion sit inside Imperial Obsidian glass frames and share the site's typography and focus language. Each figure can give its subject a distinct geometry and reserve subject-local semantic colors for the physical states it teaches. See the [Apocachynthion educational illustration standards](APOCACHYNTHION_ILLUSTRATIONS.md).
 
 ## Geometry
 

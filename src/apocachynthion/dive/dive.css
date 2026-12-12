@@ -102,9 +102,9 @@
   display: grid;
   justify-items: center;
   gap: .3rem;
-  padding-inline: var(--academy-gutter);
+  padding-inline: var(--academy-gutter, clamp(20px, 4.5vw, 76px));
   text-align: center;
-  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 .dive-shores-breach-tag {
   color: #cfb0f5;

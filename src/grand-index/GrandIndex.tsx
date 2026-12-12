@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { AnimatePresence, m, useIsPresent } from 'motion/react';
 import { ArchiveUtilities, useLocale } from '../site';
 import { Fullscreen } from '../landing/Fullscreen';
@@ -6,7 +6,6 @@ import { motionTokens, useMotionPreference } from '../motion/system';
 import { characters, featuredCharacter, type Character, type CharacterRoute } from './characters';
 import { domains } from './domains';
 import './grand-index.css';
-import './pearl-interaction.css';
 
 function ExaminationTools() {
   const pt = useLocale() === 'pt-br';
@@ -74,13 +73,7 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
     history.replaceState({ ...history.state, grandDomain: domains[index].id }, '');
   };
   const offset = -100 * active - (reduced || character ? 0 : preview * 8);
-  const style = {
-    '--settle': motionTokens.settle + 's',
-    '--selection': motionTokens.selection + 's',
-    '--control': motionTokens.control + 's',
-    '--ease': 'cubic-bezier(' + motionTokens.ease.join(',') + ')',
-  } as CSSProperties;
-  return <section id="archive-index" className="grand-index" ref={section} tabIndex={-1} style={style} data-examining={examining}
+  return <section id="archive-index" className="grand-index" ref={section} tabIndex={-1} data-examining={examining}
     aria-label={pt ? 'Grande índice' : 'Grand Index'} inert={!ready} data-domain={domains[active].id}
     onKeyDown={event => {
       if (character || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;

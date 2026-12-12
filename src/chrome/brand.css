@@ -1,0 +1,110 @@
+/* Inline animatable SiNE brand SVG styles
+ * Preserves canonical Wonderwall Pearl Spectrum & strictly isolates ring rotation from #wonderwall-quill.
+ */
+
+.sine-principal-logo {
+  display: block;
+  overflow: visible;
+}
+.sine-principal-logo .sine-logo-rays path,
+.sine-principal-logo .sine-logo-wordmark {
+  transition: filter var(--selection) var(--ease), opacity var(--selection) var(--ease);
+}
+.sine-principal-logo .sine-logo-rays path {
+  opacity: .92;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.wordmark, .sine-principal-logo):hover .sine-logo-rays path {
+    opacity: 1;
+    filter: brightness(1.12);
+  }
+  :is(.wordmark, .sine-principal-logo):hover .sine-logo-wordmark {
+    filter: brightness(1.09) drop-shadow(0 0 8px color-mix(in srgb, var(--sine-aqua) 22%, transparent));
+  }
+}
+:is(.wordmark:focus-visible, .sine-principal-logo:focus-visible) .sine-logo-rays path {
+  opacity: 1;
+  filter: brightness(1.12);
+}
+:is(.wordmark:focus-visible, .sine-principal-logo:focus-visible) .sine-logo-wordmark {
+  filter: brightness(1.09);
+}
+
+/* Circular Emblem modes */
+.sine-circular-emblem {
+  display: block;
+}
+.sine-circular-emblem[data-mode='watermark'] {
+  pointer-events: none;
+  opacity: .045;
+}
+.sine-circular-emblem[data-mode='seal'] {
+  opacity: .72;
+  flex: none;
+}
+
+.sine-emblem-ring-rotor {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sine-circular-emblem[data-mode='watermark'][data-visible='true'] .sine-emblem-ring-rotor {
+    animation: sine-ring-orbit 120s linear infinite;
+  }
+  .sine-circular-emblem[data-mode='loading'] .sine-emblem-ring-rotor {
+    animation: sine-ring-orbit 8s linear infinite;
+  }
+  .sine-circular-emblem[data-mode='loading'] .sine-emblem-ray {
+    animation: sine-ray-wave 2.4s var(--ease) infinite;
+    animation-delay: calc(var(--ray-index, 0) * 65ms);
+  }
+}
+
+@keyframes sine-ring-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sine-ray-wave {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sine-principal-logo .sine-logo-rays path,
+  .sine-principal-logo .sine-logo-wordmark {
+    transition: none;
+    filter: none;
+  }
+  .sine-emblem-ring-rotor,
+  .sine-circular-emblem .sine-emblem-ray {
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .sine-circular-emblem[data-mode='watermark'] {
+    display: none;
+  }
+}
+
+/* Optical calibration Suspense fallback */
+.sine-calibration-fallback {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--sine-platinum);
+}
+.sine-calibration-inner {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.sine-calibration-label {
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--chrome-meta);
+}

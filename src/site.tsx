@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import { m } from 'motion/react';
 import { SoundtrackControl } from './soundtracks/SoundtrackControl';
-import logo from './art/SiNE-Principal-Logo.svg';
+import { SiNECircularEmblem } from './chrome/SiNECircularEmblem';
+import { SiNEPrincipalLogo } from './chrome/SiNEPrincipalLogo';
 import type { Locale } from './content';
 import { motionTokens, useMotionPreference } from './motion/system';
 
@@ -105,12 +106,20 @@ export function HeaderContents({ language = false, controls }: { language?: bool
   const utilities = <ArchiveUtilities language={language} />;
   return <>
     <a className="wordmark" href="#/" aria-label="SiNE Archives">
-      <img src={logo} width="772" height="346" alt="" />
+      <SiNEPrincipalLogo decorative />
     </a>
     {controls ? controls(utilities) : utilities}
   </>;
 }
 export function Footer() {
-  return <footer className="footnote"><span>SiNE Archives</span><span>Dy'Aspora</span></footer>;
+  return (
+    <footer className="footnote">
+      <span className="footnote-brand">
+        <SiNECircularEmblem mode="seal" size={15} decorative />
+        <span>SiNE Archives</span>
+      </span>
+      <span>Dy'Aspora</span>
+    </footer>
+  );
 }
 

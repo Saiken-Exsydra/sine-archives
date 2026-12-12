@@ -5,12 +5,14 @@ import { LoadedAcademy, loadAcademy } from './loadAcademy';
 import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
 
 let displayedHash = window.location.hash;
+const subscribers = new Set<() => void>();
+let teardown: (() => void) | null = null;
 
-export function getAppHash() {
-  return displayedHash;
+function notifySubscribers() {
+  for (const notify of subscribers) notify();
 }
 
-export function subscribeToAppHash(notify: () => void) {
+function attachSharedListener() {
   const root = document.documentElement;
   let passage: ViewTransition | undefined;
   let destination: string | undefined;
@@ -41,7 +43,7 @@ export function subscribeToAppHash(notify: () => void) {
     const returningHistory = from.domain === 'history' && (next === '#archive-index' || to.home);
     const commit = () => {
       displayedHash = next;
-      notify();
+      notifySubscribers();
     };
 
     if ((!enteringAcademy && !returningAcademy && !enteringBloom && !returningBloom && !enteringHistory && !returningHistory)
@@ -119,5 +121,21 @@ export function subscribeToAppHash(notify: () => void) {
     window.removeEventListener('popstate', changed);
     unsubscribeMotion();
     cancelPassage();
+  };
+}
+
+export function getAppHash() {
+  return displayedHash;
+}
+
+export function subscribeToAppHash(notify: () => void) {
+  subscribers.add(notify);
+  if (!teardown) teardown = attachSharedListener();
+  return () => {
+    subscribers.delete(notify);
+    if (subscribers.size === 0 && teardown) {
+      teardown();
+      teardown = null;
+    }
   };
 }

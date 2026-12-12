@@ -8,6 +8,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
+import { SiNEWindow } from '../chrome/SiNEWindow';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { ArchiveUtilities, SkipLink } from '../site';
@@ -19,7 +20,6 @@ import {
   type EraId,
   type HistoryEvent,
 } from './timeline';
-import '../grand-index/pearl-interaction.css';
 import './history.css';
 
 function parseRgb(triplet: string): [number, number, number] {
@@ -445,7 +445,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                           nodeRefs.current[event.id] = el;
                         }}
                         type="button"
-                        className="history-card"
+                        className="history-card sine-panel sine-panel--interactive"
                         aria-expanded={isSelected}
                         aria-current={isSelected ? 'true' : undefined}
                         onClick={() => openEvent(event)}
@@ -493,88 +493,95 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
               exit={reducedMotion ? undefined : { x: 24, opacity: 0 }}
               transition={{ duration: motionTokens.selection, ease: motionTokens.ease }}
             >
-              <div className="history-inspector-top">
-                <span className="history-inspector-era">
-                  Era {getEra(selectedEvent.era).roman} · {getEra(selectedEvent.era).label}
-                </span>
-                <button
-                  ref={inspectorCloseRef}
-                  type="button"
-                  className="history-inspector-close"
-                  onClick={closeInspector}
-                >
-                  Close · Esc
-                </button>
-              </div>
-
-              <div className="history-inspector-body">
-                <p className="history-inspector-year">
-                  {selectedEvent.year} · {selectedEvent.category}
-                </p>
-                <h2 className="history-inspector-title">{selectedEvent.title}</h2>
-                <div className="history-inspector-rule" aria-hidden="true" />
-
-                {selectedEvent.image && (
-                  <figure className="history-inspector-figure">
-                    <div
-                      className={`history-inspector-figure-frame${selectedEvent.image.fit === 'contain' ? ' is-contain' : ''}`}
+              <SiNEWindow
+                className="sine-window--fill history-inspector-window"
+                surface="obsidian"
+                refCode={`SINE-CHR-${selectedEvent.id.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6)}`}
+                cat={`ERA ${getEra(selectedEvent.era).roman} · ${getEra(selectedEvent.era).label}`}
+                headerSlot={
+                  <button
+                    ref={inspectorCloseRef}
+                    type="button"
+                    className="history-inspector-close"
+                    onClick={closeInspector}
+                  >
+                    Close · Esc
+                  </button>
+                }
+                footerSlot={
+                  <div className="history-inspector-footer">
+                    <button
+                      type="button"
+                      className="history-step-btn"
+                      disabled={selectedIndex <= 0}
+                      onClick={() => stepEvent(-1)}
                     >
-                      <PublicationImage
-                        asset={selectedEvent.image.asset}
-                        alt={selectedEvent.image.alt}
-                        sizes="(max-width: 860px) 96vw, 440px"
-                        fit={selectedEvent.image.fit}
-                        focalPoint={selectedEvent.image.focalPoint}
-                        loading="eager"
-                      />
-                    </div>
-                    <figcaption className="history-inspector-caption">
-                      {selectedEvent.image.caption}
-                    </figcaption>
-                  </figure>
-                )}
+                      <span aria-hidden="true">←</span> Previous
+                    </button>
+                    <button
+                      type="button"
+                      className="history-step-btn"
+                      disabled={selectedIndex < 0 || selectedIndex >= HISTORY_EVENTS.length - 1}
+                      onClick={() => stepEvent(1)}
+                    >
+                      Next <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                }
+                watermark
+                ticks
+                animateChrome={false}
+              >
+                <div className="history-inspector-body">
+                  <p className="history-inspector-year">
+                    {selectedEvent.year} · {selectedEvent.category}
+                  </p>
+                  <h2 className="history-inspector-title">{selectedEvent.title}</h2>
+                  <div className="history-inspector-rule" aria-hidden="true" />
 
-                <div className="history-inspector-prose">
-                  {selectedEvent.summary.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-                </div>
+                  {selectedEvent.image && (
+                    <figure className="history-inspector-figure">
+                      <div
+                        className={`history-inspector-figure-frame${selectedEvent.image.fit === 'contain' ? ' is-contain' : ''}`}
+                      >
+                        <PublicationImage
+                          asset={selectedEvent.image.asset}
+                          alt={selectedEvent.image.alt}
+                          sizes="(max-width: 860px) 96vw, 440px"
+                          fit={selectedEvent.image.fit}
+                          focalPoint={selectedEvent.image.focalPoint}
+                          loading="eager"
+                        />
+                      </div>
+                      <figcaption className="history-inspector-caption">
+                        {selectedEvent.image.caption}
+                      </figcaption>
+                    </figure>
+                  )}
 
-                <div className="history-significance">
-                  <p className="history-significance-label">Lasting Consequence</p>
-                  <p className="history-significance-text">{selectedEvent.significance}</p>
-                </div>
-
-                {selectedEvent.links && selectedEvent.links.length > 0 && (
-                  <div className="history-inspector-links">
-                    {selectedEvent.links.map(link => (
-                      <a key={link.href} className="history-cross-link" href={link.href}>
-                        <span>{link.label}</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
+                  <div className="history-inspector-prose">
+                    {selectedEvent.summary.map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
                     ))}
                   </div>
-                )}
-              </div>
 
-              <div className="history-inspector-footer">
-                <button
-                  type="button"
-                  className="history-step-btn"
-                  disabled={selectedIndex <= 0}
-                  onClick={() => stepEvent(-1)}
-                >
-                  <span aria-hidden="true">←</span> Previous
-                </button>
-                <button
-                  type="button"
-                  className="history-step-btn"
-                  disabled={selectedIndex < 0 || selectedIndex >= HISTORY_EVENTS.length - 1}
-                  onClick={() => stepEvent(1)}
-                >
-                  Next <span aria-hidden="true">→</span>
-                </button>
-              </div>
+                  <div className="history-significance">
+                    <p className="history-significance-label">Lasting Consequence</p>
+                    <p className="history-significance-text">{selectedEvent.significance}</p>
+                  </div>
+
+                  {selectedEvent.links && selectedEvent.links.length > 0 && (
+                    <div className="history-inspector-links">
+                      {selectedEvent.links.map(link => (
+                        <a key={link.href} className="history-cross-link" href={link.href}>
+                          <span>{link.label}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </SiNEWindow>
             </m.aside>
           )}
         </AnimatePresence>

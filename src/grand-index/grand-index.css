@@ -227,7 +227,7 @@
   align-items: flex-end;
 }
 .history-era-reveal-roman {
-  font: 600 9.5px/1 var(--font-sans);
+  font: 600 9.5px/1 var(--font-mono);
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--era-stop-accent, var(--sine-platinum));

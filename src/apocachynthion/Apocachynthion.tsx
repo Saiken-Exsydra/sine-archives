@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { AnimatePresence, m, useIsPresent, type Variants } from 'motion/react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { AnimatePresence, LayoutGroup, m, useIsPresent, type Variants } from 'motion/react';
+import { SiNEReticle } from '../chrome/SiNEReticle';
+import { SiNEPanel } from '../chrome/SiNEWindow';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { academyPath, divePath, type AcademyView, type DiveLessonId } from '../navigation';
@@ -24,9 +26,9 @@ const copy = {
     subtitle: 'An introduction to the art of routing reality.',
     dive: 'The Dive', descend: 'Descend to understand',
     instruments: 'Instruments of Redactory',
-    library: 'The Library', libraryLink: 'Library', libraryBack: 'Back',
+    library: 'The Library', libraryLink: 'Library', roomBack: 'Back',
     scrollCue: 'Scroll to descend',
-    instrumentsNote: 'Follow the first hammer exercise in the Dive.',
+    instrumentsNote: 'This page is a work in progress.',
     navigation: 'Explore the Apocachynthion',
   },
   'pt-br': {
@@ -34,9 +36,9 @@ const copy = {
     subtitle: 'Uma introdução à arte de rotear a realidade.',
     dive: 'O Dive', descend: 'Desça para entender',
     instruments: 'Instrumentos de Redactory',
-    library: 'A Biblioteca', libraryLink: 'Biblioteca', libraryBack: 'Voltar',
+    library: 'A Biblioteca', libraryLink: 'Biblioteca', roomBack: 'Voltar',
     scrollCue: 'Role para descer',
-    instrumentsNote: 'Acompanhe o primeiro exercício com o martelo no Dive.',
+    instrumentsNote: 'Esta página está em construção.',
     navigation: 'Explore o Apocachynthion',
   },
 };
@@ -55,11 +57,32 @@ const slide: Variants = {
     transition: { duration: motionTokens.settle, ease: motionTokens.ease } }),
 };
 
-function PassageLink({ to, direction, children, description }: {
-  to: keyof typeof hrefs; direction: 'left' | 'right' | 'down' | 'up'; children: ReactNode; description?: string;
+function PassageLink({
+  to,
+  direction,
+  children,
+  description,
+  framed = false,
+  reticleActive = false,
+  reticleId,
+  onAttention,
+}: {
+  to: keyof typeof hrefs;
+  direction: 'left' | 'right' | 'down' | 'up';
+  children: ReactNode;
+  description?: string;
+  framed?: boolean;
+  reticleActive?: boolean;
+  reticleId?: string;
+  onAttention?: (active: boolean) => void;
 }) {
-  return <a className={`academy-link academy-link--${direction} pearl-interaction`} href={hrefs[to]}
-    data-academy-section={to === 'dive' || to === 'threshold' ? to : undefined}>
+  return <a className={`academy-link academy-link--${direction} pearl-interaction${framed ? ' sine-panel sine-glass--clear sine-panel--interactive academy-portal' : ''}`} href={hrefs[to]}
+    data-academy-section={to === 'dive' || to === 'threshold' ? to : undefined}
+    onPointerEnter={onAttention ? () => onAttention(true) : undefined}
+    onPointerLeave={onAttention ? () => onAttention(false) : undefined}
+    onFocus={onAttention ? () => onAttention(true) : undefined}
+    onBlur={onAttention ? () => onAttention(false) : undefined}>
+    {reticleActive && reticleId && <SiNEReticle layoutId={reticleId} />}
     <span className="academy-arrow" aria-hidden="true" />
     <span className="academy-link-copy">
       <span className="academy-link-label pearl-text">{children}</span>
@@ -71,6 +94,7 @@ function PassageLink({ to, direction, children, description }: {
 function Threshold({ text, active, reduced, surface }: {
   text: Copy; active: boolean; reduced: boolean; surface: RefObject<HTMLDivElement | null>;
 }) {
+  const [focusedPortal, setFocusedPortal] = useState<'dive' | 'instruments' | 'library' | null>(null);
   return <>
     <section className="academy-chamber" aria-labelledby="academy-title">
       <div className="academy-identity">
@@ -82,11 +106,19 @@ function Threshold({ text, active, reduced, surface }: {
         <h1 id="academy-title" className="academy-title" tabIndex={-1} data-academy-heading>Redactory</h1>
         <p className="academy-subtitle">{text.subtitle}</p>
       </div>
-      <nav className="academy-directions" aria-label={text.navigation}>
-        <PassageLink to="dive" direction="down" description={text.descend}>{text.dive}</PassageLink>
-        <PassageLink to="instruments" direction="left">{text.instruments}</PassageLink>
-        <PassageLink to="library" direction="right">{text.libraryLink}</PassageLink>
-      </nav>
+      <LayoutGroup id="academy-threshold">
+        <nav className="academy-directions" aria-label={text.navigation} onPointerLeave={() => setFocusedPortal(null)}>
+          <PassageLink to="dive" direction="down" description={text.descend} framed
+            reticleId="academy-threshold-reticle" reticleActive={focusedPortal === 'dive'}
+            onAttention={(on) => setFocusedPortal(on ? 'dive' : null)}>{text.dive}</PassageLink>
+          <PassageLink to="instruments" direction="left" framed
+            reticleId="academy-threshold-reticle" reticleActive={focusedPortal === 'instruments'}
+            onAttention={(on) => setFocusedPortal(on ? 'instruments' : null)}>{text.instruments}</PassageLink>
+          <PassageLink to="library" direction="right" framed
+            reticleId="academy-threshold-reticle" reticleActive={focusedPortal === 'library'}
+            onAttention={(on) => setFocusedPortal(on ? 'library' : null)}>{text.libraryLink}</PassageLink>
+        </nav>
+      </LayoutGroup>
     </section>
     <Dive title={text.dive} scrollCue={text.scrollCue} active={active} reduced={reduced} surface={surface}
       returnLink={<PassageLink to="threshold" direction="up">{text.back}</PassageLink>} />
@@ -95,14 +127,13 @@ function Threshold({ text, active, reduced, surface }: {
 
 function Instruments({ text }: { text: Copy }) {
   return <section className="academy-instruments" aria-labelledby="academy-instruments-title">
-    <div className="academy-instruments-copy">
+    <SiNEPanel surface="smoked" tag="REF: SINE-RED-INS" className="academy-instruments-copy">
       <h1 id="academy-instruments-title" className="academy-title" tabIndex={-1} data-academy-heading>{text.instruments}</h1>
       <p className="academy-subtitle">{text.instrumentsNote}</p>
       <nav aria-label={text.navigation}>
-        <PassageLink to="dive" direction="down">{text.dive}</PassageLink>
-        <PassageLink to="threshold" direction="right">{text.back}</PassageLink>
+        <PassageLink to="threshold" direction="right">{text.roomBack}</PassageLink>
       </nav>
-    </div>
+    </SiNEPanel>
   </section>;
 }
 
@@ -148,7 +179,7 @@ function Chamber({ room, section, text, passage, reduced, publicationId }: {
     custom={passage} variants={slide} initial={reduced ? false : 'enter'} animate="visible" exit={reduced ? undefined : 'exit'}>
     {room === 'threshold' ? <Threshold text={text} active={active} reduced={reduced} surface={surface} /> : room === 'library' ? <Library name={text.library} documentId={publicationId} navigation={
       <nav aria-label={text.navigation}>
-        <PassageLink to="threshold" direction="left">{text.libraryBack}</PassageLink>
+        <PassageLink to="threshold" direction="left">{text.roomBack}</PassageLink>
       </nav>}/> : <Instruments text={text} />}
   </m.div>;
 }
@@ -178,9 +209,9 @@ export function Apocachynthion({ view, publicationId }: { view: AcademyView; pub
     document.title = view === 'threshold' ? `Redactory · ${text.name}` : `${text[room === 'threshold' ? 'dive' : room]} · Redactory`;
   }, [view, room, text]);
 
-  return <div className="academy" style={{ '--settle': motionTokens.settle + 's' } as CSSProperties}>
+  return <div className="academy">
     <SkipLink />
-    {room !== 'library' && <div className="academy-utilities">
+    {room === 'threshold' && <div className="academy-utilities">
       <a className="academy-systems pearl-interaction" href="#archive-index"><span className="academy-arrow" aria-hidden="true" />
         <span className="pearl-text">{text.grandIndex}</span></a>
       <ArchiveUtilities />
