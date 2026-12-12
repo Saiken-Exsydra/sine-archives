@@ -65,13 +65,19 @@
     "id": "ayanna-aedh-aibhilyn-portrait",
     "category": "character",
     "profile": "portrait",
-    "approvedSha256": "8771925fcc92d5bd973d6a80dfebeabbdb2e220623f14b9e98f0f19ca230922b"
+    "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89",
+    "crop": {
+      "left": 624,
+      "top": 0,
+      "width": 768,
+      "height": 1152
+    }
   },
   {
     "id": "ayanna-aedh-aibhilyn-hero",
     "category": "character",
     "profile": "hero",
-    "approvedSha256": "ee4db962fbd317c1515f4a6f46c1bb5966ed850a3bb6e47fadac101bb564fbf7"
+    "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89"
   },
   {
     "id": "daniel-degurechaff-portrait",
@@ -594,6 +600,76 @@
     "category": "classification",
     "profile": "symbol",
     "approvedSha256": "f3821f8c61b877621346bd2dc9cac4bac2777b1d05af197d998fed47379a387b",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-sync-correspondence",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "2aa2ecba1c0bba19c62ad15450abdc99d9801c81d1da9350e4710265e85991f7",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-sync-interrelation",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "64b8278e4afaf94728c965e880799d0eb7d58bc247f49d4f0accc71b81549699",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-sync-convergence",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "73b3be9d832500df05deae3f26c02f12a2d9b22d7f73bc1b873c2507c1fac7b6",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-branch-margin",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "48517bd7dfba21d0e2d067af1aaa828115b0cde78a9f239221adc5e91d340a40",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-branch-concordance",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "1910f242c006601b9a4c71c93a6dbbf95cf76d2acce609c894c94c7c1f5d1422",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-branch-penknives",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "d8355764ba78ec3817b05440287b51f4e5290b2d60872b81a50ede496d50a8a1",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-branch-revisors",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "9311f42122dd401a823614ba4459114962eac69fcdb2a009142dae8196058ca4",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-branch-rubrics",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "68cc001ec947c6bb718159695e3e4ac1af8f11847f8085c3175f2254b7becc28",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-branch-rubrics-crimson",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "f0f8c56af85b3cf9027833e2ba855a766196f1274085d26f7dc9cc4ca60cecf1",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-emblem-monochrome",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "3eee01899140b01e5ab49fecac9a3f45d28744989d342d06958b430989bbf824",
     "publishOriginalSvg": true
   }
 ]

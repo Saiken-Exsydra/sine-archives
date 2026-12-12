@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">The Margin emblem</title>
+  <desc id="desc">Two opposing marginal rules enclosing a chevron, lozenge and downward pen nib. Flat silver on a transparent field.</desc>
+  <g transform="translate(512 512) scale(4.4) translate(-170 -145)" fill="#C9C9C9">
+    <g id="marginal-rules">
+      <path d="M113 43 H70 V247 H113 L97 228 H87 V62 H97 Z"/>
+      <path d="M227 43 H270 V247 H227 L243 228 H253 V62 H243 Z"/>
+    </g>
+    <path id="central-chevron" d="M103 67 L170 137 L237 67 L237 90 L170 169 L103 90 Z"/>
+    <path id="lozenge" d="M170 49 L182 75 L170 101 L158 75 Z"/>
+    <path id="nib" fill-rule="evenodd" d="M160 171 L170 183 L180 171 V217 L170 242 L160 217 Z M173 211 A3 3 0 1 1 167 211 A3 3 0 1 1 173 211 Z"/>
+  </g>
+</svg>

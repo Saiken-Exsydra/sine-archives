@@ -1,5 +1,7 @@
 # SiNE Asset Pipeline
 
+For chat attachments, drag-and-drop or terminal upscaling, start with [SiNE Upscale](tools/upscale/README.md). It prepares private candidates with the same responsive image engine used below.
+
 The Archive owns the canonical originals. Sharp prepares publication copies. The website ships the approved variants and selects an image sized for the reader’s viewport.
 
 ## First-time setup
@@ -15,7 +17,7 @@ Verify the exact source against its approved checksum. The private Archive and a
 
 ## Publish or replace an illustration
 
-1. Resolve the exact original in its established Archive folder. Obtain approval before registering an image in the publication checkout. For a private character preview, register proposed artwork in the isolated site and prepare its derivatives there. Treat the registration as a candidate until the author approves the exact image and its intended use. The author can approve it in the same reply as the examination. Promote only the approved registration and derivatives. A canonical edit or a change to Archive contents requires separate authorization. Use the existing character slug for a portrait or hero. For other subjects, choose a stable descriptive ID and category. Follow the [editorial approval workflow](CHARACTER_PUBLICATION.md#editorial-preparation-and-approval).
+1. Resolve the exact original in its established Archive folder. If raw or low-resolution artwork needs upscaling first, stage it through [SiNE Upscale](tools/upscale/README.md), inspect the upscaled PNG master, and obtain separate explicit authorization before writing or replacing files in `The Archive/Artworks/`. Obtain approval before registering an image in the publication checkout, and preserve the exact approved SHA-256 hash. For a private character preview, register proposed artwork in the isolated site and prepare its derivatives there. Treat the registration as a candidate until the author approves the exact image and its intended use. The author can approve it in the same reply as the examination. Promote only the approved registration and derivatives. Use the existing character slug for a portrait or hero. For other subjects, choose a stable descriptive ID and category. Follow the [editorial approval workflow](CHARACTER_PUBLICATION.md#editorial-preparation-and-approval).
 2. Add a private mapping entry. For example, an approved place illustration could use `"north-garden-view": "Places & Regions/North Garden/View.png"`. Changing the Archive location later only requires updating local configuration.
 3. In PowerShell, run `(Get-FileHash -Algorithm SHA256 -LiteralPath "D:/your-archive/Artworks/Places & Regions/North Garden/View.png").Hash.ToLowerInvariant()`. Add an object to the array in [approved.json](tools/assets/approved.json) using that value:
 
@@ -31,6 +33,47 @@ Verify the exact source against its approved checksum. The private Archive and a
    For a character, register the two images separately, e.g. `hisui-kirasagi-portrait` and `hisui-kirasagi-hero`. Replacing an illustration keeps its ID and requires approval of the new file’s hash. A changed file cannot silently inherit an earlier approval.
 4. Run `npm run assets:dry-run`, then `npm run assets:sync`. Review the inventory with `npm run assets:report`. If it lists obsolete files, inspect them and move confirmed obsolete copies outside `public/` before building. Generation never deletes publication files.
 5. Reference the ID in the appropriate component or character record. For a character draft, use the private preview in the [character publication guide](CHARACTER_PUBLICATION.md#validation-and-preview). Review the approved checkout with Playwright’s bundled headless Chromium. Run `npm run assets:test`, `npm run build` and `npm test`. When asked to commit, include the approvals, derivatives, manifest and consuming code together on `main`. Follow the [chat approval workflow](AGENTS.md#publishing) before pushing.
+
+### Deriving a 2:3 portrait from a wide (16:9) hero master
+
+`tools/assets/engine.mjs` deduplicates inputs by source path plus `profile`, so a single high-resolution widescreen master (such as a `2048 × 1152` Waifu2x 2× PNG) can back both `<slug>-hero` and `<slug>-portrait`.
+
+1. **Map both IDs to the same Archive file** in `.asset-sources.local.json`:
+   ```json
+   "ayanna-aedh-aibhilyn-portrait": "Characters/Ayanna Aedh d_Aibhilyn/char-ayanna-aedh-aibhilyn.png",
+   "ayanna-aedh-aibhilyn-hero": "Characters/Ayanna Aedh d_Aibhilyn/char-ayanna-aedh-aibhilyn.png"
+   ```
+2. **Add an integer 2:3 `crop` on the `portrait` record** in [approved.json](tools/assets/approved.json). `crop` is supported **only** when `"profile": "portrait"` and requires four safe integer pixel coordinates (`left`, `top`, `width`, `height`) measured on the auto-oriented source (`left >= 0`, `top >= 0`, `width >= 1`, `height >= 1`, `left + width <= sourceWidth`, `top + height <= sourceHeight`). `approvalStamp` hashes the entire record including `crop`, so adjusting `crop` automatically regenerates portrait variants on the next sync:
+   - Target an exact **2:3** ratio (`width : height = 2 : 3`) matching the Registry card frame.
+   - Maximize `height` for sharpness (for example, `768 × 1152` on a `2048 × 1152` master yields `96w/320w/640w/768w`; on a `2560+` master such as `velvet-portrait`, a larger 2:3 box like `1184 × 1776` hits the full `960w` ceiling).
+   - Center `left` visually on the subject’s face, head, and upper silhouette (accounting for braids, hair, shoulders, or wings) while keeping ~8–12% headroom above the crown.
+   ```json
+   {
+     "id": "ayanna-aedh-aibhilyn-portrait",
+     "category": "character",
+     "profile": "portrait",
+     "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89",
+     "crop": {
+       "left": 624,
+       "top": 0,
+       "width": 768,
+       "height": 1152
+     }
+   },
+   {
+     "id": "ayanna-aedh-aibhilyn-hero",
+     "category": "character",
+     "profile": "hero",
+     "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89"
+   }
+   ```
+3. **Sync, inspect, and clean up obsolete files:**
+   - Run `npm.cmd run assets:dry-run`, then `npm.cmd run assets:sync`.
+   - Inspect the largest generated portrait WebP (`public/media/<slug>-portrait-<max>w-*.webp`) directly. If the subject is off-center or tightly clipped, refine `crop`, re-run `assets:sync`, and delete superseded WebPs.
+   - Run `npm.cmd run assets:report` and delete only the obsolete `<slug>-*` WebPs in `public/media/` (`assets:sync` never removes old files, and `assets:check` rejects unreferenced files). Verify with `npm.cmd run assets:check`.
+4. **Verify live framing in headless Chromium:**
+   - Tune `focal`, `mobileFocal`, and `portraitFocal` in `src/content/characters/<slug>/record.json`, and (if desktop staging beside the reading column or mobile centering needs per-character adjustment) `.scene-art[data-portrait=<slug>]` (`--portrait-offset`, `--phone-frame`) in `src/grand-index/characters.css`.
+   - Run `npm.cmd run build` and inspect headless Playwright Chromium screenshots at desktop (`1440 × 900`), mobile (`390 × 844`), and the Registry of Individuals (`1440 × 900`). Clear captures with `npm.cmd run clean:test-results`, then run `npm.cmd run verify`.
 
 ## Generation and verification
 

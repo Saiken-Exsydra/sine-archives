@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "upscale": "node tools/upscale/cli.mjs",
+    "upscale:test": "node --test tools/upscale/cli.test.mjs",
     "check": "tsc --noEmit && tsc -p tsconfig.tests.json --noEmit",
     "build": "npm run assets:check && npm run content:check && npm run check && vite build",
     "verify": "npm run build && npm run content:test && npm run assets:test && npm run archive:test",

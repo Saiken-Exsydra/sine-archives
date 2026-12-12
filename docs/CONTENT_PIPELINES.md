@@ -42,6 +42,7 @@ History events, Library publications, and Soundtracks share the `status` field d
 
 Per [AGENTS.md](../AGENTS.md), author all new entries in **English only** unless Portuguese translation is explicitly requested:
 
+- **Characters**: `record.json` accepts plain English strings (automatically mirrored to `pt-br`), while `biography.pt-BR.md`, `abilities.pt-BR.md`, and `relations.pt-BR.md` are still required on disk (copy the English prose as fallback until translation is requested) alongside `dossier.en.md`. See [CHARACTER_PUBLICATION.md](../CHARACTER_PUBLICATION.md).
 - **History**: English fields in `events.json` / `eras.json`.
 - **Library**: `en.md` + `editions.en` in `record.json` are required. Omit `pt-br.md` and `editions["pt-br"]` for new entries; the loader automatically falls back to English on `?lang=pt-br` routes.
 - **Soundtracks**: `subtitle`, `mood`, and `summary` accept either a plain English string (automatically mirrored to `pt-br`) or `{ "en": "...", "pt-br": "..." }`.

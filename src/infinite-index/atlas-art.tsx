@@ -2,7 +2,7 @@ import { memo, useId } from 'react';
 import { imageProps } from '../images/publication';
 
 type Point = [number, number];
-const { sin, cos, sqrt, PI } = Math;
+const { sin, cos, PI } = Math;
 const tau = 2 * PI;
 function rng(seed: number) {
   return () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
@@ -14,29 +14,6 @@ function xy(x: number, y: number) { return x.toFixed(2) + ' ' + y.toFixed(2); }
 function trace(count: number, fn: (t: number) => Point) {
   return seq(count + 1, i => (i ? 'L' : 'M') + xy(...fn(i / count)));
 }
-// Planar latitude curves folded across a circular aperture.
-function lace(i: number, t: number, inner: boolean): Point {
-  const a = t * tau, v = (i + .5) / 119, k = inner ? .62 : 1;
-  const u = 2 * v - 1;
-  const phase = a + 1.48 * u + .34 * sin(3 * a + .8 * u);
-  const x = k * (138 * cos(phase) * sqrt(1 - u * u));
-  const y = k * (134 * u + 35 * sin(a * 2 + .8 * u) * (1 - u * u));
-  return [x * .93 - y * .36, x * .36 + y * .93];
-}
-
-export const NacreWeave = memo(function NacreWeave({ inner }: { inner: boolean }) {
-  const count = inner ? 47 : 119;
-  return <svg viewBox="-138 -138 276 276" aria-hidden="true" fill="none">
-    {!inner && <defs><linearGradient id="nacre-thread" x1=".05" y1=".14" x2=".85" y2=".92">
-      <stop stopColor="#f4ede0"/><stop offset=".24" stopColor="#b7c8cf"/><stop offset=".47" stopColor="#887b94"/>
-      <stop offset=".66" stopColor="#f8eedc"/><stop offset=".91" stopColor="#bbd5d8"/><stop offset="1" stopColor="#746d7c"/>
-    </linearGradient></defs>}
-    <g transform={inner ? 'rotate(-64)' : undefined}>{Array.from({ length: count }, (_, i) =>
-      <path key={i} d={trace(inner ? 110 : 140, t => lace(inner ? i * 2.4 : i, t, inner))}
-        stroke={inner ? '#e6d6c4' : 'url(#nacre-thread)'} strokeWidth={inner ? .46 : i % 11 === 0 ? 1 : .48}
-        opacity={inner ? .54 : .46 + .27 * cos(i * .12)}/>)}</g>
-  </svg>;
-});
 
 export function AcademyEmblem({ active, shared }: { active: boolean; shared?: boolean }) {
   const mask = useId();

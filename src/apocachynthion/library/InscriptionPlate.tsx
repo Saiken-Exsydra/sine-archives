@@ -97,7 +97,7 @@ function BookPlate({ id, pt }: { id: string; pt: boolean }) {
         <linearGradient id={id + 'plume'} x1="0" x2="1" y1=".7" y2=".2">
           <stop stopColor="#7C8294" />
           <stop offset=".42" stopColor="#CDD2DE" />
-          <stop offset=".58" stopColor="#F5E9D0" />
+          <stop offset=".58" stopColor="var(--engraving-highlight, var(--sine-ivory))" />
           <stop offset=".85" stopColor="#F8F7F4" />
           <stop offset="1" stopColor="#BDEEF0" />
         </linearGradient>
@@ -168,18 +168,18 @@ function BookPlate({ id, pt }: { id: string; pt: boolean }) {
           </g>
           <path
             d="M0 0 Q-4 -9 -2 -21 C1 -46 -20 -109 -4 -183 C-17 -99 4 -47 2 -22 Q3 -8 0 0Z"
-            fill="#F5E9D0"
+            fill="var(--engraving-highlight, var(--sine-ivory))"
             stroke="#CDD2DE"
             strokeWidth=".55"
           />
         </g>
         <path d="M364 201l91 1h19" fill="none" stroke="#CDD2DE" strokeOpacity=".8" strokeWidth=".7" />
-        <text x="480" y="207" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="#F5E9D0">
+        <text x="480" y="207" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="var(--engraving-highlight, var(--sine-ivory))">
           a
         </text>
       </g>
       <path d="M131 164l-55 -63H41" fill="none" stroke="#CDD2DE" strokeOpacity=".8" strokeWidth=".7" />
-      <text x="28" y="105" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="#F5E9D0">
+      <text x="28" y="105" fontFamily="Georgia,serif" fontSize="17" fontStyle="italic" fill="var(--engraving-highlight, var(--sine-ivory))">
         b
       </text>
     </svg>

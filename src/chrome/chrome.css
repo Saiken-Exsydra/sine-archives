@@ -272,7 +272,7 @@
 :root:has(.history-scrubber) .sine-vf-bottom {
   display: none;
 }
-:root:has(.library, .academy-dive) .sine-vf-status {
+:root:has(.library, .academy-dive, .redactory-wing-room) .sine-vf-status {
   display: none;
 }
 

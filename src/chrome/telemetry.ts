@@ -84,10 +84,13 @@ export function resolveArchiveTelemetry(
       };
     }
     if (loc.academy === 'library') {
-      return { ref: 'SINE-LIB-000', cat: 'APOCACHYNTHION LIBRARY', status, indexCode: 'LB' };
+      return { ref: 'SINE-LIB-000', cat: 'REDACTORY // THE LIBRARY', status, indexCode: 'LB' };
     }
     if (loc.academy === 'instruments') {
-      return { ref: 'SINE-RED-INS', cat: 'INSTRUMENTS OF REDACTORY', status, indexCode: 'IS' };
+      return { ref: 'SINE-RED-INS', cat: 'REDACTORY // THE POINT', status, indexCode: 'IS' };
+    }
+    if (loc.academy === 'book') {
+      return { ref: 'SINE-RED-BOK', cat: 'REDACTORY // THE BOOK', status, indexCode: 'BK' };
     }
     if (loc.anchor) {
       return { ref: 'SINE-RED-ANC', cat: 'REDACTORY // ANCHOR', status, indexCode: 'AN' };
@@ -95,7 +98,7 @@ export function resolveArchiveTelemetry(
     if (loc.academy && loc.academy !== 'threshold') {
       return { ref: 'SINE-RED-DIV', cat: 'REDACTORY // THE DIVE', status, indexCode: 'DV' };
     }
-    return { ref: 'SINE-RED-001', cat: 'APOCACHYNTHION THRESHOLD', status, indexCode: 'RD' };
+    return { ref: 'SINE-RED-001', cat: 'REDACTORY // DOSSIER', status, indexCode: 'RD' };
   }
 
   if (loc.bloom || loc.system === 'bloom') {

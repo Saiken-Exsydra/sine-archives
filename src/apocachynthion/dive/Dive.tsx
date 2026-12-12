@@ -95,7 +95,7 @@ function DivePassage({ title, scrollCue, returnLink, active, reduced, surface }:
       const traveled = scroller.scrollTop - passage.offsetTop;
       if (traveled <= -height) return;
       const distance = Math.max(1, passage.offsetHeight - height);
-      const distanceNow = Math.min(distance, Math.max(0, traveled));
+      const distanceNow = traveled >= distance - 1 ? distance : Math.min(distance, Math.max(0, traveled));
       if (needsMeasure) {
         const top = passage.getBoundingClientRect().top;
         const allStops: Stop[] = landmarks.map(mark => ({

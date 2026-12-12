@@ -76,8 +76,8 @@
 .dive-seam {
   opacity: clamp(0, calc(1 - var(--dive-ocean-progress) * 2.8), 1);
   background:
-    radial-gradient(ellipse at 74% 18%, #4045494d, transparent 65%),
-    linear-gradient(160deg, #141516, #171d20 57%, #1b2a30 100%);
+    radial-gradient(ellipse at 74% 18%, color-mix(in srgb, var(--sine-platinum) 10%, transparent), transparent 65%),
+    linear-gradient(180deg, var(--bg) 0%, #11181e 58%, #16252c 100%);
 }
 .dive-content-shell {
   transform: translateY(calc(-1 * var(--dive-breach-shift, 0px)));

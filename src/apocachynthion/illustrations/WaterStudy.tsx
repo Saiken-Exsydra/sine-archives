@@ -10,7 +10,7 @@ export const waterStudy = {
   bottom: 320,
 };
 
-const surfaceLine = 'M0 43 C57 27 112 29 168 43 S275 58 337 42 S437 29 488 43 S563 51 600 40';
+const surfaceLine = 'M12 43 C68 29 124 31 180 43 S286 56 346 42 S444 31 496 43 S558 49 588 41';
 
 export function WaterStudy({ label, description, children, annotations }: {
   label: string;
@@ -18,21 +18,34 @@ export function WaterStudy({ label, description, children, annotations }: {
   children: ReactNode;
   annotations?: ReactNode;
 }) {
-  const fill = useId();
+  const maskId = useId();
 
   return <div className="academy-water-study">
     <DiagramSvg viewBox="0 0 600 340" preserveAspectRatio="none" label={label} description={description}>
       <defs>
-        <linearGradient id={fill} x2="0" y2="1">
-          <stop stopColor="var(--figure-water-light)" />
-          <stop offset=".43" stopColor="var(--figure-water-mid)" />
-          <stop offset="1" stopColor="var(--figure-water-dark)" />
+        <linearGradient id={maskId + '-v'} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#000" />
+          <stop offset="6%" stopColor="#fff" />
+          <stop offset="90%" stopColor="#fff" />
+          <stop offset="100%" stopColor="#000" />
         </linearGradient>
+        <linearGradient id={maskId + '-h'} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#000" />
+          <stop offset="6%" stopColor="#fff" />
+          <stop offset="94%" stopColor="#fff" />
+          <stop offset="100%" stopColor="#000" />
+        </linearGradient>
+        <mask id={maskId}>
+          <rect width="600" height="340" fill={`url(#${maskId}-v)`} />
+          <rect width="600" height="340" fill={`url(#${maskId}-h)`} style={{ mixBlendMode: 'multiply' }} />
+        </mask>
       </defs>
-      <path d="M0 0H600V340H0Z" fill={'url(#' + fill + ')'} className="academy-water-fill" />
-      <path className="figure-water-surface" d={surfaceLine} />
-      <path className="figure-guide" d={'M0 ' + waterStudy.shallowEnd + 'H600 M0 ' + waterStudy.deepEnd + 'H600'} />
-      {children}
+      <g mask={`url(#${maskId})`}>
+        <path className="figure-water-surface" d={surfaceLine} />
+        <path className="figure-guide" d={'M18 ' + waterStudy.shallowEnd + 'H582 M18 ' + waterStudy.deepEnd + 'H582'} />
+        <path className="figure-rule figure-water-ticks" d="M24 43h8M24 145h8M24 235h8M24 320h8M568 145h8M568 235h8" />
+        {children}
+      </g>
     </DiagramSvg>
     {annotations}
   </div>;

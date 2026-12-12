@@ -1,5 +1,8 @@
 {
   "status": "published",
+  "references": [
+    "a-correction-concerning-the-hammer"
+  ],
   "editions": {
     "en": {
       "title": "You Are Living on a Page",

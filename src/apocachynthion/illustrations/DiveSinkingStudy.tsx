@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
+import { PublicationImage } from '../../images/publication';
+import { syncRelations, type SyncRelationId } from '../synchronization';
 import { useMotionPreference } from '../../motion/system';
 import { useLocale } from '../../site';
 import { DiagramSvg } from './AcademyFigure';
@@ -6,17 +8,19 @@ import './dive-studies.css';
 
 /**
  * Flip to false to cleanly deactivate the climb/pull interaction
- * while keeping the animated Deep Blue Sinking visual intact.
+ * while keeping the animated Sinking visual intact.
  */
 export const ENABLE_SINKING_INTERACTION = true;
 
 const copy = {
   en: {
     label: 'Sinking: slipping below your Anchor',
-    description: 'Flowing deep blue currents pull a Redactor past their intended Shallow stop. Climbing back past the Anchor ring recovers the ascent to the surface.',
+    description: 'Flowing downward currents pull a Redactor past their intended Shallow stop. Climbing back past the Anchor ring recovers the ascent to the surface.',
     surface: 'SURFACE',
     anchorStop: 'ANCHOR STOP · SHALLOW',
     synchronizer: 'SYNCHRONIZER LINE',
+    syncHeading: 'Synchronization',
+    syncGroupLabel: 'Compare Anchor Line relationships',
     holdButton: 'Hold or drag up to climb',
     resetButton: 'Slip back down',
     hint: 'Drag the node upward or hold the control — let go early and the current pulls you back down.',
@@ -28,10 +32,12 @@ const copy = {
   },
   'pt-br': {
     label: 'Sinking: deslizando além da Anchor',
-    description: 'Correntes em azul profundo puxam o Redactor além da parada Shallow prevista. Subir de volta até o anel da Anchor recupera a subida à superfície.',
+    description: 'Correntes puxam o Redactor além da parada Shallow prevista. Subir de volta até o anel da Anchor recupera a subida à superfície.',
     surface: 'SUPERFÍCIE',
     anchorStop: 'PARADA DA ANCHOR · SHALLOW',
     synchronizer: 'LINHA DE SYNCHRONIZER',
+    syncHeading: 'Synchronization',
+    syncGroupLabel: 'Compare Anchor Line relationships',
     holdButton: 'Segure ou arraste para subir',
     resetButton: 'Deslizar de novo',
     hint: 'Arraste para cima ou segure o botão — soltar cedo faz a corrente puxar de volta.',
@@ -59,6 +65,7 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
   const [holding, setHolding] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [phase, setPhase] = useState(0);
+  const [relation, setRelation] = useState<SyncRelationId>('correspondence');
 
   const progressRef = useRef(0);
   const holdingRef = useRef(false);
@@ -199,6 +206,7 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
   const nodeY = recovered ? SURFACE_Y : DEEP_Y - (DEEP_Y - SURFACE_Y) * (progress * 0.84);
   const driftOffset = Math.sin(phase) * (recovered ? 1.5 : 4.5);
   const stateKey = recovered ? 'recovered' : holding || dragging || progress > 0.04 ? 'climbing' : 'drifting';
+  const activeSync = syncRelations.find(stage => stage.id === relation) ?? syncRelations[0];
 
   // Build smooth animated current ribbons
   const ribbonOffsets = [-115, -52, 58, 128];
@@ -216,9 +224,13 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
     return { x: mx, y: my, r: i % 2 === 0 ? 1.8 : 1.2 };
   });
 
+  const syncTipX = x + (relation === 'correspondence' ? 40 : 8);
+  const syncTipY = nodeY + driftOffset;
+
   return <div
     className="dive-water-study dive-sinking-study"
-    data-sinking-state={stateKey}>
+    data-sinking-state={stateKey}
+    data-sync-stage={relation}>
     <div
       ref={stageRef}
       className={'study-canvas-wrap' + (interactive ? ' study-canvas-wrap--interactive' : '')}
@@ -258,7 +270,7 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
             {ribbons.map((d, i) => <path key={i} d={d} />)}
           </g>
 
-          {/* Drifting deep blue particles */}
+          {/* Drifting particles */}
           <g className="sinking-motes">
             {motes.map((m, i) => <circle key={i} cx={m.x} cy={m.y} r={m.r} />)}
           </g>
@@ -274,10 +286,22 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
             d={`M${x} ${ANCHOR_Y + 12} C${x + 18} ${ANCHOR_Y + 56} ${x - 14} ${DEEP_Y - 48} ${x} ${DEEP_Y}`}
           />
 
-          {/* Synchronizer reach-line from the margin */}
-          <g className="sinking-synchronizer" opacity={recovered ? 0.15 : 0.72}>
-            <path d={`M505 152 C432 162 372 204 ${x + 30} ${nodeY - 10}`} />
-            <circle cx={x + 30} cy={nodeY - 10} r="3" />
+          {/* Separate, braided, or connected Anchor Lines */}
+          <g className="sinking-synchronizer" opacity={recovered ? 0.18 : 0.86}>
+            <path className="sync-primary-line" d={`M505 152 C432 162 372 204 ${syncTipX} ${syncTipY}`} />
+            {relation === 'interrelation' && (
+              <path
+                className="sync-interrelation-line"
+                d={`M505 152 C448 208 382 146 ${syncTipX} ${syncTipY}`}
+              />
+            )}
+            {relation === 'convergence' && (
+              <path
+                className="sync-convergence-diamond"
+                d={`M${syncTipX} ${syncTipY - 8} L${syncTipX + 8} ${syncTipY} L${syncTipX} ${syncTipY + 8} L${syncTipX - 8} ${syncTipY} Z`}
+              />
+            )}
+            <circle cx={syncTipX} cy={syncTipY} r={relation === 'convergence' ? 3.5 : 3} />
           </g>
 
           {/* Return arc when recovered or non-interactive */}
@@ -300,7 +324,7 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
       <div className="study-overlay-labels" aria-hidden="true">
         <span className="study-label study-label--surface">{text.surface}</span>
         <span className="study-label study-label--anchor">{text.anchorStop}</span>
-        <span className="study-label study-label--sync">{text.synchronizer}</span>
+        <span className="study-label study-label--sync">{relation === 'convergence' ? text.synchronizer : activeSync.name}</span>
       </div>
     </div>
 
@@ -339,5 +363,43 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
         <p className="study-hint">{text.hint}</p>
       </div>
     )}
+
+    <div className="sync-notation-strip" data-active-stage={relation}>
+      <div className="sync-notation-header">
+        <span className="sync-notation-kicker">{text.syncHeading}</span>
+        <span className="sync-notation-step">{activeSync.code} // {activeSync.name}</span>
+      </div>
+      <div className="sync-notation-grid" role="group" aria-label={text.syncGroupLabel}>
+        {syncRelations.map(stage => {
+          const selected = stage.id === relation;
+          return (
+            <button
+              key={stage.id}
+              type="button"
+              className="sync-notation-item"
+              data-sync-id={stage.id}
+              data-selected={selected}
+              aria-pressed={selected}
+              onClick={() => setRelation(stage.id)}>
+              <span className="sync-notation-glyph" aria-hidden="true">
+                <PublicationImage
+                  asset={stage.asset}
+                  alt=""
+                  sizes="56px"
+                  className="academy-monochrome-mark"
+                />
+              </span>
+              <span className="sync-notation-meta">
+                <span className="sync-notation-code">{stage.code}</span>
+                <span className="sync-notation-name">{stage.name}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="sync-notation-readout" aria-live="polite">
+        {activeSync.summary}
+      </p>
+    </div>
   </div>;
 }

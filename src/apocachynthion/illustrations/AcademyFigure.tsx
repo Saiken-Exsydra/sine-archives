@@ -10,7 +10,7 @@ export function AcademyFigure({ title, indicator, caption, className, children, 
 }) {
   const id = useId();
 
-  return <figure {...figure} className={['academy-figure', 'sine-panel', className].filter(Boolean).join(' ')} aria-labelledby={id}>
+  return <figure {...figure} className={['academy-figure', className].filter(Boolean).join(' ')} aria-labelledby={id}>
     <div className="academy-figure-heading">
       <span id={id}>{title}</span>
       {indicator}

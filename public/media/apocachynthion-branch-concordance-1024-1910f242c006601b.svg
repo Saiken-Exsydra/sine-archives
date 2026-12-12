@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">The Concordance emblem</title>
+  <desc id="desc">Two opposing marginal rules enclosing four inward chevrons and a downward pen nib with a transparent aperture. Flat silver on a transparent field.</desc>
+  <g transform="translate(512 512) scale(4.4) translate(-170 -145)" fill="#C9C9C9">
+    <g id="marginal-rules">
+      <path d="M113 43 H70 V247 H113 L97 228 H87 V62 H97 Z"/>
+      <path d="M227 43 H270 V247 H227 L243 228 H253 V62 H243 Z"/>
+    </g>
+    <g id="converging-chevrons">
+      <path id="north" d="M145 65 L170 90 L195 65 V83 L170 108 L145 83 Z"/>
+      <path id="south" d="M145 225 L170 200 L195 225 V207 L170 182 L145 207 Z"/>
+      <path id="west" d="M103 120 L128 145 L103 170 H121 L146 145 L121 120 Z"/>
+      <path id="east" d="M237 120 L212 145 L237 170 H219 L194 145 L219 120 Z"/>
+    </g>
+    <path id="nib" fill-rule="evenodd" d="M157.5 111 L170 125 L182.5 111 V151 L170 179 L157.5 151 Z M173.6 142 A3.6 3.6 0 1 1 166.4 142 A3.6 3.6 0 1 1 173.6 142 Z"/>
+  </g>
+</svg>

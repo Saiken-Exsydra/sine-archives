@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">The Rubrics emblem - Crimson edition</title>
+  <desc id="desc">Two opposing marginal brackets enclosing a diagonal pen nib with a transparent aperture and slit, two clipped manuscript rules and a continuous underline. Metallic silver marginal brackets and manuscript rules with an institutional crimson nib, on a transparent field.</desc>
+  <defs>
+    <linearGradient id="silver-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#898989"/>
+      <stop offset="0.14" stop-color="#B0B0B0"/>
+      <stop offset="0.3" stop-color="#F5F5F5"/>
+      <stop offset="0.42" stop-color="#C9C9C9"/>
+      <stop offset="0.49" stop-color="#929292"/>
+      <stop offset="0.57" stop-color="#BBBBBB"/>
+      <stop offset="0.7" stop-color="#F1F1F1"/>
+      <stop offset="0.83" stop-color="#C6C6C6"/>
+      <stop offset="1" stop-color="#909090"/>
+    </linearGradient>
+    <linearGradient id="crimson-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#661321"/>
+      <stop offset="0.22" stop-color="#A52B40"/>
+      <stop offset="0.42" stop-color="#D76575"/>
+      <stop offset="0.65" stop-color="#AA3045"/>
+      <stop offset="1" stop-color="#721725"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(512 512) scale(4.4) translate(-170 -145)" fill="url(#silver-metal)">
+    <g id="marginal-brackets">
+      <path d="M113 43 H70 V247 H113 L97 228 H87 V62 H97 Z"/>
+      <path d="M227 43 H270 V247 H227 L243 228 H253 V62 H243 Z"/>
+    </g>
+    <g id="manuscript-rules">
+      <path id="upper-rule-1" d="M106 82 H181 L172 96 H106 Z"/>
+      <path id="upper-rule-2" d="M106 111 H161 L152 125 H106 Z"/>
+      <path id="underline" d="M106 213 H234 V228 H106 Z"/>
+    </g>
+    <path id="red-pen" fill="url(#crimson-metal)" fill-rule="evenodd" d="M213 57 L228 79 L244 82 L194 159 L140 197 L151 139 Z M195 125 A7 7 0 1 1 181 125 A7 7 0 1 1 195 125 Z M175 147 L180 151 L148 185 Z"/>
+  </g>
+</svg>

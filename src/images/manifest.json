@@ -312,69 +312,69 @@
   "ayanna-aedh-aibhilyn-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "74a18d08e89df248cb38c02e23d391863f914ad76bad3987e3b81ca8d66751d7",
-    "sourceBytes": 14496056,
-    "sourceWidth": 2736,
+    "approval": "1f12d33f75a97f568b1b9ae19edf429be81183b2e752d0b7f3e4e8fafb106be2",
+    "sourceBytes": 3330592,
+    "sourceWidth": 768,
     "format": "webp",
     "variants": [
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-96-461ef33d5643254d.webp",
+        "file": "ayanna-aedh-aibhilyn-portrait-96-a21d7e6f5beef1d4.webp",
         "width": 96,
-        "height": 162,
-        "bytes": 5312,
-        "sha256": "461ef33d5643254d31315d4085e8cf4dbe56260b7b61581e06b360dd6ec0738d"
+        "height": 144,
+        "bytes": 6436,
+        "sha256": "a21d7e6f5beef1d4f8b9e5b826a09439defe07400a9c495e0bbf3db8a8b322a9"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-320-5215abadfff2e1b6.webp",
+        "file": "ayanna-aedh-aibhilyn-portrait-320-6f6ec1098cd6a8f6.webp",
         "width": 320,
-        "height": 539,
-        "bytes": 35310,
-        "sha256": "5215abadfff2e1b622fce60f803c6ba34a932c086d9896b90a3ebf4a7702342d"
+        "height": 480,
+        "bytes": 47094,
+        "sha256": "6f6ec1098cd6a8f64d0549eac04a77c185166b013c7c6da12bc846105d30e614"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-640-6b0166727c27b4b5.webp",
+        "file": "ayanna-aedh-aibhilyn-portrait-640-362d7595a843dfa3.webp",
         "width": 640,
-        "height": 1078,
-        "bytes": 98596,
-        "sha256": "6b0166727c27b4b58e88e1cb71181eb4ff8ad646d1596f4be582430d75b4bd65"
+        "height": 960,
+        "bytes": 125272,
+        "sha256": "362d7595a843dfa34d8d5342d9470ce8bbb7f1c6f90daddd6312f575f1cf1728"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-960-3724264d68ceb800.webp",
-        "width": 960,
-        "height": 1617,
-        "bytes": 158740,
-        "sha256": "3724264d68ceb800693f0414a63ef6c55866923c228ee5bc1b40292609ea580f"
+        "file": "ayanna-aedh-aibhilyn-portrait-768-6ab38ba077738648.webp",
+        "width": 768,
+        "height": 1152,
+        "bytes": 153420,
+        "sha256": "6ab38ba0777386482cdcb0054244ce79e315b5dde3a783d31b660cad2b1601f5"
       }
     ]
   },
   "ayanna-aedh-aibhilyn-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "a4e7d5a2f48509bf496fdb7ca574e21b08bc611eaa607e4c08fea1fa6554a9e1",
-    "sourceBytes": 5391240,
-    "sourceWidth": 2731,
+    "approval": "2f419333e17631139ec50c56db1b023319dc9dcd41ee844d3c560794a4bb503a",
+    "sourceBytes": 3330592,
+    "sourceWidth": 2048,
     "format": "webp",
     "variants": [
       {
-        "file": "ayanna-aedh-aibhilyn-hero-1280-882f2ee5ca9b9243.webp",
+        "file": "ayanna-aedh-aibhilyn-hero-1280-8a7094d6a3e2ab0f.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 63116,
-        "sha256": "882f2ee5ca9b9243d56dd9bdf73492558c15be0c8b7e748a868f280fc59a3f3f"
+        "bytes": 195328,
+        "sha256": "8a7094d6a3e2ab0f9c40b5158a01f137156f92db9a24c73851a91ad926b17677"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-hero-1920-48217aba38fc0668.webp",
+        "file": "ayanna-aedh-aibhilyn-hero-1920-8c0860e2900d060e.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 110966,
-        "sha256": "48217aba38fc066853e633493d65120f7515372b2c60dcc1ba10b6be43a485ff"
+        "bytes": 332128,
+        "sha256": "8c0860e2900d060e4e235f570f236186ea7c236d405fd767effba9677af037d4"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-hero-2560-e4f9018c77ad3807.webp",
-        "width": 2560,
-        "height": 1440,
-        "bytes": 162518,
-        "sha256": "e4f9018c77ad380742e25b180e10c30dee6d73e0e506e83b0228dbe430bf5d06"
+        "file": "ayanna-aedh-aibhilyn-hero-2048-09b5365c24c2ed62.webp",
+        "width": 2048,
+        "height": 1152,
+        "bytes": 354152,
+        "sha256": "09b5365c24c2ed628152dd38211c94bb93ab3f1f732bdc61895be496ce339c56"
       }
     ]
   },
@@ -2464,6 +2464,176 @@
         "height": 512,
         "bytes": 1149,
         "sha256": "f3821f8c61b877621346bd2dc9cac4bac2777b1d05af197d998fed47379a387b"
+      }
+    ]
+  },
+  "apocachynthion-sync-correspondence": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "5249fc751c79c89fea75a24987ddda0e255f0d681f4ff57a7d58f7213fe4ba9c",
+    "sourceBytes": 986,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-sync-correspondence-512-2aa2ecba1c0bba19.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 986,
+        "sha256": "2aa2ecba1c0bba19c62ad15450abdc99d9801c81d1da9350e4710265e85991f7"
+      }
+    ]
+  },
+  "apocachynthion-sync-interrelation": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "74e07932931d5fc508d0c2e1a410f57e883fe35013504284f8dc8a64a683fb54",
+    "sourceBytes": 965,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-sync-interrelation-512-64b8278e4afaf947.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 965,
+        "sha256": "64b8278e4afaf94728c965e880799d0eb7d58bc247f49d4f0accc71b81549699"
+      }
+    ]
+  },
+  "apocachynthion-sync-convergence": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "26e27cffe0961dc06b0efd549cd996551c0c58757368bf7e6c978c70aacbd139",
+    "sourceBytes": 981,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-sync-convergence-512-73b3be9d832500df.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 981,
+        "sha256": "73b3be9d832500df05deae3f26c02f12a2d9b22d7f73bc1b873c2507c1fac7b6"
+      }
+    ]
+  },
+  "apocachynthion-branch-margin": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "d89361678e68aa9e3846d9d04cb9071818a0ede367a9d886ff5542c4989328a2",
+    "sourceBytes": 853,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-branch-margin-1024-48517bd7dfba21d0.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 853,
+        "sha256": "48517bd7dfba21d0e2d067af1aaa828115b0cde78a9f239221adc5e91d340a40"
+      }
+    ]
+  },
+  "apocachynthion-branch-concordance": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "87f1a7bd12a5117a7ebf9fd99cd4cdea3bd4f8f9b324250f0166c95733c5e9a5",
+    "sourceBytes": 1116,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-branch-concordance-1024-1910f242c006601b.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1116,
+        "sha256": "1910f242c006601b9a4c71c93a6dbbf95cf76d2acce609c894c94c7c1f5d1422"
+      }
+    ]
+  },
+  "apocachynthion-branch-penknives": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "b2b5a5c908c760eb6c82201a6aa56e3f0aa6456b2c450397b63b2dcd778f6e99",
+    "sourceBytes": 797,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-branch-penknives-1024-d8355764ba78ec38.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 797,
+        "sha256": "d8355764ba78ec3817b05440287b51f4e5290b2d60872b81a50ede496d50a8a1"
+      }
+    ]
+  },
+  "apocachynthion-branch-revisors": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "b9d78abd6631c50c3f25295452d26b71c7d24d6d4f4e6c085c62aec5b8a5587b",
+    "sourceBytes": 1129,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-branch-revisors-1024-9311f42122dd401a.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1129,
+        "sha256": "9311f42122dd401a823614ba4459114962eac69fcdb2a009142dae8196058ca4"
+      }
+    ]
+  },
+  "apocachynthion-branch-rubrics": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "d15c728fe26fe583e403285794d195d95f69fee6d05b9bb7ca42eeeb5185301a",
+    "sourceBytes": 1598,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-branch-rubrics-1024-68cc001ec947c6bb.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1598,
+        "sha256": "68cc001ec947c6bb718159695e3e4ac1af8f11847f8085c3175f2254b7becc28"
+      }
+    ]
+  },
+  "apocachynthion-branch-rubrics-crimson": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "b1022adc95c1946d2772da24bade2c66d41b85dc36e35dc7a1d8fe0313f535b8",
+    "sourceBytes": 2046,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-branch-rubrics-crimson-1024-f0f8c56af85b3cf9.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2046,
+        "sha256": "f0f8c56af85b3cf9027833e2ba855a766196f1274085d26f7dc9cc4ca60cecf1"
+      }
+    ]
+  },
+  "apocachynthion-emblem-monochrome": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "718b27cec1a7f2c0a0ba1b2030cc62934bca4fa14fd9888cdd3a34785e5ca2f5",
+    "sourceBytes": 2143,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-emblem-monochrome-1024-3eee01899140b01e.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2143,
+        "sha256": "3eee01899140b01e5ab49fecac9a3f45d28744989d342d06958b430989bbf824"
       }
     ]
   }

@@ -75,7 +75,7 @@ test('keyboard navigation keeps full portal color and suppresses motion under a 
   await page.keyboard.press('Enter');
   await expect(page.locator('.academy-room')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: /The Dive/ })).toBeFocused();
+  await expect(page.locator('.redactory-ledger [data-wing=dive]')).toBeFocused();
 });
 
 test('layout fits small phones and wide desktops, including expanded content', async ({ page }, testInfo) => {
@@ -105,7 +105,7 @@ test('layout fits small phones and wide desktops, including expanded content', a
 test('rapid navigation and live reduced-motion changes settle cleanly', async ({ page }) => {
   await page.goto('/#/systems');
   await page.locator('.door, .system-portal').filter({ hasText: 'Redactory' }).click();
-  await page.getByRole('link', { name: /Instruments of Redactory/ }).click();
+  await page.locator('.redactory-ledger [data-wing=instruments]').click();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goBack();
   await page.goBack();

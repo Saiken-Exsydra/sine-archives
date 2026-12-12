@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">The Penknives emblem</title>
+  <desc id="desc">Two opposing marginal brackets enclosing an enlarged executioner-like pen nib with a transparent circular aperture and lower slit. Flat silver on a transparent field.</desc>
+  <g transform="translate(512 512) scale(4.4) translate(-170 -145)" fill="#C9C9C9">
+    <g id="marginal-brackets">
+      <path d="M113 43 H70 V247 H113 L97 228 H87 V62 H97 Z"/>
+      <path d="M227 43 H270 V247 H227 L243 228 H253 V62 H243 Z"/>
+    </g>
+    <path id="executioners-nib" fill-rule="evenodd" d="M142 55 L170 80 L198 55 L190 144 L170 243 L150 144 Z M178 117 A8 8 0 1 1 162 117 A8 8 0 1 1 178 117 Z M167 145 H173 L170 222 Z"/>
+  </g>
+</svg>

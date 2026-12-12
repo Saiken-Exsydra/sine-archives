@@ -2,6 +2,8 @@
 
 ## Core Invariants
 
+- **Character media intake:** For attached artwork or clips intended for upscaling or character import, follow [the upscaler guide](tools/upscale/README.md). Run the local CLI with the established character slug and intended role. Return the verified private candidate and any warnings. Staging never authorizes publication or Archive edits.
+
 - **Branch & Archive boundary:** Develop and commit on `main` in `SiNE Archives REPO`. Read canonical sources from the configured private Archive (`The Archive/` on the authoring workstation, excluded from Git, Vite, and the build) and the [Google Drive source folder](https://drive.google.com/drive/folders/1FE6HmV2ajz02Or79rc95Nyd-A8wmICrN) for text extracts. Canonical edits require separate explicit authorization.
 - **Visual & motion rules:** Follow [Imperial Obsidian](DESIGN_PHILOSOPHY.md) (square corners, obsidian field, pearl hierarchy) and the [four Pearl Spectrum precedents](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice) (Pearl Spectrum Phase V was cancelled). Reuse `MotionProvider` and shared tokens from [MOTION_ARCHITECTURE.md](MOTION_ARCHITECTURE.md). Follow [APOCACHYNTHION_ILLUSTRATIONS.md](APOCACHYNTHION_ILLUSTRATIONS.md) for Academy diagrams and Library figures. Treat changes to individual Systems pages as separate feature requests.
 - **Imagery & logos:** Find current logo masters and House specs under `Artworks/Design Systems` in the Archive. Keep approved corporate copies in `src/art/` and use the [Asset Pipeline](ASSET_PIPELINE.md) (`PublicationImage`) for publication imagery. Keep section navigation independent of image decoding.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">The Revisors emblem</title>
+  <desc id="desc">Two opposing marginal brackets enclosing a diagonal editorial slash and six clipped manuscript rules. Flat silver on a transparent field.</desc>
+  <g transform="translate(512 512) scale(4.4) translate(-170 -145)" fill="#C9C9C9">
+    <g id="marginal-brackets">
+      <path d="M113 43 H70 V247 H113 L97 228 H87 V62 H97 Z" />
+      <path d="M227 43 H270 V247 H227 L243 228 H253 V62 H243 Z" />
+    </g>
+    <g id="manuscript-rules">
+      <path id="upper-rule-1" d="M106 80 H194.573 L185.854 93 H106 Z" />
+      <path id="upper-rule-2" d="M106 109 H175.122 L166.402 122 H106 Z" />
+      <path id="upper-rule-3" d="M106 138 H155.671 L146.951 151 H106 Z" />
+      <path id="lower-rule-1" d="M183.659 153 H234 V166 H174.939 Z" />
+      <path id="lower-rule-2" d="M166.22 179 H234 V192 H157.5 Z" />
+      <path id="lower-rule-3" d="M148.78 205 H234 V218 H140.061 Z" />
+    </g>
+    <path id="editorial-slash" d="M220 57 L230 69 L120 233 L110 221 Z" />
+  </g>
+</svg>

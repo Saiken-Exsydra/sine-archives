@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Apocachynthion — Synchronization — Interrelation</title>
+  <desc id="desc">Scientific Synchronization notation for the rare entanglement of Anchor Lines between resonant practitioners. The two lines remain individually identifiable while their return relations intertwine. Transparent background.</desc>
+  <g transform="translate(16 16) scale(3)">
+    <g id="anchor-lines" fill="none" stroke="#C9C9C9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M47 33 V135 M113 33 V135"/>
+      <path id="interrelation" d="M47 45 C47 76 113 84 113 115 M113 45 C113 76 47 84 47 115"/>
+      <circle cx="47" cy="25" r="8"/>
+      <circle cx="113" cy="25" r="8"/>
+    </g>
+    <g id="anchor-markers" fill="#C9C9C9">
+      <circle cx="47" cy="135" r="5"/>
+      <circle cx="113" cy="135" r="5"/>
+    </g>
+  </g>
+</svg>

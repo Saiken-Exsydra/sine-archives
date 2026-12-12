@@ -11,6 +11,9 @@
   --settle: 650ms;
   --ease: cubic-bezier(.22, .68, .22, 1);
 
+  /* Structural Warning & Subject Semantic Accent */
+  --sine-crimson: #d9384a;
+
   /* Optical Glass Surfaces */
   --glass-obsidian: rgb(16 17 21 / .92);
   --glass-smoked: rgb(20 22 28 / .78);

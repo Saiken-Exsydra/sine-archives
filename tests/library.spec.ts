@@ -1,5 +1,21 @@
 import { test, expect } from './browser';
 
+test('collection cards keep their title color and open from the emblem side', async ({ page }) => {
+  await page.goto('/?lang=en#/systems/redactory/library');
+  const cards = page.locator('.lib-catalog-card');
+  await expect(cards.locator('.lib-entry-mark')).toHaveCount(12);
+  const card = cards.first();
+  const link = card.getByRole('link');
+  const title = await link.innerText();
+  const ink = await link.evaluate(el => getComputedStyle(el).color);
+  await link.hover();
+  await expect(link).toHaveCSS('color', ink);
+  await expect(link).toHaveCSS('text-decoration-line', 'none');
+  const width = await card.evaluate(el => el.clientWidth);
+  await card.click({ position: { x: width - 24, y: 48 } });
+  await expect(page.locator('.lib-reader [data-academy-heading]')).toHaveText(title);
+});
+
 test('Library search and engraving retain their state across languages and history', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?lang=en#/systems/redactory/library');
@@ -14,13 +30,34 @@ test('Library search and engraving retain their state across languages and histo
   await expect(page.locator('.locale-selector')).toHaveCount(0);
   await expect(page.locator('.inscription-plate figcaption')).toHaveText('The Art of Redactory');
   await search.focus();
-  await expect(search).toHaveCSS('outline-style', 'solid');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveCSS('outline-style', 'none');
+  const frame = await page.locator('.lib-search').evaluate(el => {
+    const style = getComputedStyle(el, '::after');
+    return { opacity: style.opacity, border: style.borderImageSource };
+  });
+  expect(frame.opacity).toBe('1');
+  expect(frame.border).toContain('linear-gradient');
   await search.fill('');
-  await expect(page.locator('.lib-catalog li')).toHaveCount(11);
-  await expect(page.getByRole('link', { name: 'The Dive', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Instruments of Redactory' })).toHaveCount(0);
+  await expect(page.locator('.lib-catalog li')).toHaveCount(12);
+  await expect(page.locator('.lib-provenance')).toContainText('express their authors’ views');
+  await page.locator('.lib-topic-btn[data-topic="public-science"]').click();
+  await expect(page.locator('.lib-catalog li')).toHaveCount(2);
+  await page.locator('.lib-topic-btn[data-topic="clinical-academy"]').click();
+  await expect(page.locator('.lib-catalog li')).toHaveCount(2);
+  await page.locator('.lib-topic-btn[data-topic="law-forensics"]').click();
+  await expect(page.locator('.lib-catalog li')).toHaveCount(2);
+  await page.locator('.lib-topic-btn[data-topic="trade-press"]').click();
+  await expect(page.locator('.lib-catalog li')).toHaveCount(2);
+  await page.locator('.lib-topic-btn[data-topic="civic-empire"]').click();
+  await expect(page.locator('.lib-catalog li')).toHaveCount(4);
+  await page.locator('.lib-topic-btn[data-topic="all"]').click();
+  await expect(page.locator('.lib-catalog li')).toHaveCount(12);
+  await expect(page.locator('.redactory-wing-nav').getByRole('link', { name: 'The Dive' })).toBeVisible();
+  await expect(page.locator('.redactory-wing-nav').getByRole('link', { name: 'The Point' })).toBeVisible();
+  await expect(page.locator('.redactory-wing-nav').getByRole('link', { name: 'The Book' })).toBeVisible();
   await page.getByRole('link', { name: 'Back', exact: true }).press('Enter');
-  await page.getByRole('link', { name: /The Dive/ }).press('Enter');
+  await page.locator('.redactory-ledger [data-wing=dive]').press('Enter');
   await expect(page.getByRole('heading', { name: 'The Dive', exact: true })).toBeFocused();
   await page.goBack();
   await page.goBack();
@@ -52,7 +89,7 @@ test('the quill writes once per Library visit and rests through a language chang
   await page.goBack();
   await checkVisit();
   await page.getByRole('link', { name: 'Voltar', exact: true }).click();
-  await page.getByRole('link', { name: 'Instrumentos de Redactory' }).click();
+  await page.locator('.redactory-ledger [data-wing=instruments]').click();
   const instruments = page.locator('[data-room=instruments][data-active=true]');
   await instruments.getByRole('link', { name: 'Voltar', exact: true }).click();
   await page.getByRole('link', { name: 'Biblioteca', exact: true }).click();
@@ -89,10 +126,11 @@ test('the featured in-world article opens in both locales and retains its conten
   }
 });
 
-test('all ten approved publications are searchable and readable in both locales', async ({ page }) => {
+test('all approved 1568 IC periodicals are searchable, readable, and support threaded correspondence', async ({ page }) => {
   test.setTimeout(90_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const entries = [
+    ['A Correction Concerning the Hammer', 'a-correction-concerning-the-hammer', 'Odile Fenn'],
     ['Which Way Was Up?', 'which-way-was-up', 'Ilyen Marr'],
     ['The Fifth-Class Nib Who Had to Start Again', 'the-fifth-class-nib-who-had-to-start-again', 'Teren Oss'],
     ['The Space Beneath the Signature', 'the-space-beneath-the-signature', 'Sera Dain'],
@@ -108,8 +146,7 @@ test('all ten approved publications are searchable and readable in both locales'
     await page.goto('/?lang=' + locale + '#/systems/redactory/library');
     const catalog = page.locator('.lib-catalog');
     const search = catalog.getByRole('searchbox');
-    await expect(catalog.locator('li')).toHaveCount(11);
-    await expect(catalog.getByRole('link', { name: 'A Correction Concerning the Hammer' })).toHaveCount(0);
+    await expect(catalog.locator('li')).toHaveCount(12);
     for (const [title, id, author] of entries) {
       await search.fill(author);
       const link = catalog.getByRole('link', { name: title, exact: true });
@@ -124,6 +161,15 @@ test('all ten approved publications are searchable and readable in both locales'
       await page.goBack();
     }
   }
+
+  // Threaded Correspondence: You Are Living on a Page -> A Correction Concerning the Hammer
+  await page.goto('/?lang=en#/systems/redactory/library/index-theorem');
+  const thread = page.locator('.manuscript-thread');
+  await expect(thread).toContainText('Subsequent Correspondence');
+  await thread.getByRole('link', { name: /A Correction Concerning the Hammer/ }).click();
+  await expect(page).toHaveURL(/library\/a-correction-concerning-the-hammer$/);
+  await expect(page.getByRole('heading', { name: 'A Correction Concerning the Hammer', exact: true })).toBeVisible();
+  await expect(page.locator('.manuscript-thread')).toContainText('Original Feature in Correspondence');
 });
 
 test('phone reader opens contents by keyboard and restores the linked section on reload', async ({ page }) => {

@@ -130,14 +130,14 @@
   .nacre[data-ambient=live] .nacre-inner { animation-name: nacre-precess; animation-duration: 22s; animation-timing-function: ease-in-out; }
   .nacre[data-ambient=live] .nacre-starlight { animation-name: nacre-glimmer; animation-duration: 6s; }
   .nacre[data-ambient=live] .nacre-signal { animation-name: nacre-transit; animation-duration: 7s; animation-timing-function: linear; }
-  .nacre[data-playing=true] .nacre-sphere { transition: filter var(--selection) var(--ease); }
-  .nacre[data-playing=true] .nacre-response { transition: stroke-dashoffset var(--settle) var(--ease); }
-  .nacre[data-playing=true] .nacre-seat > .church-emblem { transition: scale var(--settle) var(--ease); }
-  .nacre[data-playing=true] .nacre-script, .nacre[data-playing=true] .nacre-seat::before,
-  .nacre[data-playing=true] .door-0 .nacre-seat::after {
+  .nacre[data-ambient=live] .nacre-sphere { transition: filter var(--selection) var(--ease); }
+  .nacre[data-ambient=live] .nacre-response { transition: stroke-dashoffset var(--settle) var(--ease); }
+  .nacre[data-ambient=live] .nacre-seat > .church-emblem { transition: scale var(--settle) var(--ease); }
+  .nacre[data-ambient=live] .nacre-script, .nacre[data-ambient=live] .nacre-seat::before,
+  .nacre[data-ambient=live] .door-0 .nacre-seat::after {
     transition: opacity var(--selection) var(--ease), scale var(--settle) var(--ease);
   }
-  .nacre[data-playing=true] .nacre-script > * {
+  .nacre[data-ambient=live] .nacre-script > * {
     transition: translate var(--settle) var(--ease);
   }
   .nacre .door-2 .nacre-script { scale: calc(.6 + var(--lit, 0) * .4); }
@@ -213,8 +213,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-bloom-passage='enter'] [data-passage-emblem='bloom'],
-  :root[data-bloom-passage='return'] [data-passage-emblem='bloom'] { view-transition-name: bloom-insignia; }
+  :root[data-bloom-passage='enter'] [data-passage-emblem='bloom']:not([hidden] *, [inert] *),
+  :root[data-bloom-passage='return'] [data-passage-emblem='bloom']:not([hidden] *, [inert] *) { view-transition-name: bloom-insignia; }
   :root[data-bloom-passage]::view-transition { pointer-events: none; background: #121714; }
   :root[data-bloom-passage]::view-transition-group(root),
   :root[data-bloom-passage]::view-transition-group(bloom-insignia) {

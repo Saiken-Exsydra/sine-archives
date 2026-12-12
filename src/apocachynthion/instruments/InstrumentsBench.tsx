@@ -1,0 +1,494 @@
+import { useId, useState, type ReactNode } from 'react';
+import { navigateTabs } from '../referenceTabs';
+import { PublicationImage } from '../../images/publication';
+import {
+  anchorLenses,
+  commonQuireItems,
+  formFactors,
+  instrumentLayers,
+  registerTelemetry,
+  type AnchorLensId,
+  type FormFactorId,
+  type InstrumentLayerId,
+  type ScriptModeId,
+} from './instruments-data';
+import { PointWireframe } from './PointWireframe';
+import { ScriptComparisonSvg } from './ScriptComparisonSvg';
+import './instruments.css';
+
+function ChairLensGlyph({ motif }: { motif: 'ferrous' | 'ignition' | 'refraction' }) {
+  const uid = useId();
+  return (
+    <svg viewBox="0 0 96 84" className="ins-chair-svg" data-motif={motif} aria-hidden="true">
+      <defs>
+        <pattern id={`${uid}-chair-hatch`} width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" strokeWidth="0.6" strokeOpacity="0.35" />
+        </pattern>
+      </defs>
+      {/* Shared Broad Script Articulated Chair geometry */}
+      <polyline points="24,14 28,44 68,44 74,72" className="ins-chair-frame" />
+      <polyline points="28,44 22,72" className="ins-chair-frame" />
+      <line x1="25" y1="24" x2="54" y2="24" className="ins-chair-slat" />
+      <line x1="27" y1="34" x2="56" y2="34" className="ins-chair-slat" />
+      <line x1="25" y1="58" x2="71" y2="58" className="ins-chair-brace" />
+
+      {/* Anchor-specific structural expression */}
+      {motif === 'ferrous' && (
+        <g className="ins-chair-ferrous">
+          {/* Riveted cross-tension wires and lock pins */}
+          <line x1="28" y1="44" x2="71" y2="58" className="ins-chair-accent" />
+          <line x1="68" y1="44" x2="25" y2="58" className="ins-chair-accent" />
+          <circle cx="28" cy="44" r="2.8" className="ins-chair-joint" />
+          <circle cx="68" cy="44" r="2.8" className="ins-chair-joint" />
+          <circle cx="24" cy="14" r="2.2" className="ins-chair-joint" />
+        </g>
+      )}
+
+      {motif === 'ignition' && (
+        <g className="ins-chair-ignition">
+          {/* Tempered ceramic slats + faint thermal convection lines */}
+          <rect x="26" y="19" width="28" height="19" fill={`url(#${uid}-chair-hatch)`} className="ins-chair-plate" />
+          <path d="M 38 11 C 36 7, 42 6, 40 2" className="ins-chair-heat" />
+          <path d="M 52 13 C 50 9, 56 8, 54 4" className="ins-chair-heat" />
+          <path d="M 62 38 C 60 34, 66 33, 64 29" className="ins-chair-heat" />
+        </g>
+      )}
+
+      {motif === 'refraction' && (
+        <g className="ins-chair-refraction">
+          {/* Faceted clear prism planes + light dispersion rays */}
+          <polygon points="28,44 68,44 60,36 22,36" className="ins-chair-prism" />
+          <line x1="64" y1="40" x2="88" y2="28" className="ins-chair-ray" />
+          <line x1="64" y1="40" x2="90" y2="40" className="ins-chair-ray ins-chair-ray--lilac" />
+          <line x1="64" y1="40" x2="88" y2="52" className="ins-chair-ray" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+export function InstrumentsBench({
+  title,
+  backLink,
+}: {
+  title: string;
+  backLink: ReactNode;
+}) {
+  const [activeLayer, setActiveLayer] = useState<InstrumentLayerId>('casing');
+  const [formFactor, setFormFactor] = useState<FormFactorId>('pin');
+  const [exploded, setExploded] = useState(false);
+  const [leafEjected, setLeafEjected] = useState(false);
+  const [purityAlertOpen, setPurityAlertOpen] = useState(false);
+  const [scriptMode, setScriptMode] = useState<ScriptModeId>('broad');
+  const [gateOpen, setGateOpen] = useState(true);
+  const [selectedQuireId, setSelectedQuireId] = useState<string>('articulated-chair');
+  const [anchorLens, setAnchorLens] = useState<AnchorLensId>('ferrous-tension');
+
+  const currentLayer = instrumentLayers.find((l) => l.id === activeLayer) ?? instrumentLayers[0];
+  const currentForm = formFactors.find((f) => f.id === formFactor) ?? formFactors[0];
+  const currentQuire = commonQuireItems.find((item) => item.id === selectedQuireId) ?? commonQuireItems[0];
+  const currentLens = anchorLenses.find((lens) => lens.id === anchorLens) ?? anchorLenses[0];
+
+  function handleSelectLayer(layer: InstrumentLayerId) {
+    setActiveLayer(layer);
+    setLeafEjected(layer === 'leaf');
+  }
+
+  return (
+    <section className="redactory-wing-room ins-room" aria-labelledby="academy-instruments-title">
+      <div className="ins-inner">
+        <div className="redactory-wing-top">
+          <p className="redactory-file-strip mark-meta">SINE-RED-INS · APPARATUS</p>
+          {backLink}
+        </div>
+        <header className="ins-header">
+          <h1 id="academy-instruments-title" className="redactory-wing-title" tabIndex={-1} data-academy-heading>
+            {title}
+          </h1>
+          <p className="ins-lead">
+            The Point is a Redactor’s instrument. Its crystal helps them hold a route steady during a Dive. Select a part to see how the Point reads a Script and records the work.
+          </p>
+        </header>
+
+        <div className="ins-layer-strip" role="tablist" onKeyDown={navigateTabs} aria-label="Parts of the Point">
+          {instrumentLayers.map((layer) => {
+            const selected = layer.id === activeLayer;
+            return (
+              <button
+                key={layer.id}
+                type="button"
+                role="tab"
+                tabIndex={selected ? 0 : -1}
+                id={`ins-tab-${layer.id}`}
+                aria-selected={selected}
+                aria-controls="ins-readout-panel"
+                className="ins-layer-tab pearl-interaction"
+                data-selected={selected}
+                data-layer={layer.id}
+                onClick={() => handleSelectLayer(layer.id)}
+              >
+                <span className="ins-layer-code">{layer.code}</span>
+                <span className="ins-layer-name pearl-text">{layer.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Main 2-Column Frameless Diagnostic Bench */}
+        <div className="ins-bench-grid">
+          {/* Left / Center Stage: Interactive Pin Wireframe + Bottom Hairline Global Controls */}
+          <div className="ins-stage-column">
+            <PointWireframe
+              activeLayer={activeLayer}
+              onSelectLayer={handleSelectLayer}
+              formFactor={formFactor}
+              exploded={exploded}
+              leafEjected={leafEjected}
+              purityAlertOpen={purityAlertOpen && activeLayer === 'core'}
+              openingGateActive={activeLayer === 'leaf' && scriptMode === 'prescriptive' && gateOpen}
+            />
+
+            {/* Global Controls — Bottom Hairline Bar */}
+            <div className="ins-global-bar" aria-label="Point form factor and assembly view controls">
+              <div className="ins-control-group">
+                <span className="ins-control-label">CASING</span>
+                <div className="ins-segmented" role="group" aria-label="Point casing">
+                  {formFactors.map((ff) => {
+                    const selected = formFactor === ff.id;
+                    return (
+                      <button
+                        key={ff.id}
+                        type="button"
+                        className="ins-seg-btn"
+                        aria-pressed={selected}
+                        data-selected={selected}
+                        onClick={() => setFormFactor(ff.id)}
+                      >
+                        {ff.shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="ins-control-group ins-control-group--explode">
+                <span className="ins-control-label">ASSEMBLY</span>
+                <button
+                  type="button"
+                  className="ins-explode-btn"
+                  aria-pressed={exploded}
+                  data-active={exploded}
+                  onClick={() => setExploded((prev) => !prev)}
+                >
+                  <span className="ins-explode-indicator" aria-hidden="true" />
+                  <span>{exploded ? 'REASSEMBLE' : 'EXPLODED VIEW'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Borderless Hairline Diagnostic Readout Panel */}
+          <div
+            id="ins-readout-panel"
+            key={activeLayer}
+            tabIndex={0}
+            role="tabpanel"
+            aria-labelledby={`ins-tab-${activeLayer}`}
+            className="ins-readout-column"
+          >
+            <div className="ins-readout-head">
+              <div className="ins-readout-kicker">
+                <span className="ins-readout-num">LAYER {currentLayer.code}</span>
+                <span className="ins-readout-tag">{currentLayer.tag}</span>
+              </div>
+              <h2 className="ins-readout-title">{currentLayer.title}</h2>
+            </div>
+
+            {/* ================================================================
+                LAYER 1: CASING & FORM FACTOR
+               ================================================================ */}
+            {activeLayer === 'casing' && (
+              <div className="ins-layer-body">
+                <p className="ins-prose">
+                  The Academy pays for each student’s first Point. A Redactor can carry it, wear it as jewelry or have it implanted.
+                </p>
+                <div className="ins-spec-block" aria-live="polite">
+                  <div className="ins-spec-block-head">
+                    <span className="ins-micro-label">ON DISPLAY</span>
+                    <span className="ins-aqua-tag">{currentForm.shortLabel}</span>
+                  </div>
+                  <p className="ins-spec-summary">{currentForm.summary}</p>
+                </div>
+                <div className="ins-footnote-rule">
+                  <span>STUDY //</span> Switch casings and watch the crystal at the center. Select <strong>Exploded view</strong> to separate the parts.
+                </div>
+              </div>
+            )}
+
+            {/* ================================================================
+                LAYER 2: BRIGHTCRYSTAL ROUTING LATTICE (CORE)
+               ================================================================ */}
+            {activeLayer === 'core' && (
+              <div className="ins-layer-body">
+                <blockquote className="ins-axiom">
+                  “The Point assists the hand. It does not write by itself.”
+                </blockquote>
+
+                <p className="ins-prose">
+                  The <strong>BrightCrystal</strong> at the center helps the Redactor hold a route steady. Insert a Leaf and the core makes its Script available during the Dive.
+                </p>
+                <p className="ins-prose">
+                  A Redactor can still Dive without a Point. With or without one, they must find their own way back. Even a perfect instrument cannot prevent Sinking.
+                </p>
+
+                {/* Alert Crimson Purity Ceiling Flag */}
+                <div className="ins-purity-block" data-open={purityAlertOpen}>
+                  <button
+                    type="button"
+                    className="ins-purity-flag"
+                    aria-expanded={purityAlertOpen}
+                    onClick={() => setPurityAlertOpen((prev) => !prev)}
+                  >
+                    <span className="ins-purity-flag-left">
+                      <span className="ins-crimson-dot" aria-hidden="true" />
+                      <span>LEAF PURITY LIMIT · 98.0%</span>
+                    </span>
+                    <span className="ins-purity-toggle">
+                      {purityAlertOpen ? 'HIDE FIELD NOTE −' : 'WHY THIS LIMIT? +'}
+                    </span>
+                  </button>
+
+                  {purityAlertOpen && (
+                    <div className="ins-purity-drawer">
+                      <p className="ins-purity-kicker">ASSAY WARNING // 1156 PERFECT GLASS DISASTER</p>
+                      <p className="ins-prose">
+                        In 1156, almost pure BrightCrystal seemed unusually easy to use. Under heavy strain, routes slipped out of control even in experienced hands. Today the purity limit for BrightCrystal in a Leaf connected to a Point is <strong>98.0%</strong>.
+                      </p>
+                      <p className="ins-prose ins-prose--muted">
+                        Even a Leaf below the limit must pass inspection.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* ================================================================
+                LAYER 3: LEAF BAY, SCRIPTS & COMMON QUIRE
+               ================================================================ */}
+            {activeLayer === 'leaf' && (
+              <div className="ins-layer-body">
+                <div className="ins-leaf-action-row">
+                  <span className="ins-micro-label">LEAF BAY · ~1 CM</span>
+                  <button
+                    type="button"
+                    className="ins-mini-btn"
+                    aria-pressed={leafEjected}
+                    onClick={() => setLeafEjected((prev) => !prev)}
+                  >
+                    {leafEjected ? 'INSERT LEAF ←' : 'SLIDE LEAF OUT →'}
+                  </button>
+                </div>
+
+                {/* Script vs Leaf clear distinction */}
+                <div className="ins-dual-matrix">
+                  <div className="ins-matrix-col">
+                    <span className="ins-matrix-head ins-matrix-head--aqua">SCRIPT</span>
+                    <p className="ins-matrix-copy">
+                      A prepared route the Redactor can follow. A chair Script, for example, tells them how to make a seat that will bear weight.
+                    </p>
+                  </div>
+                  <div className="ins-matrix-col">
+                    <span className="ins-matrix-head ins-matrix-head--aqua">LEAF</span>
+                    <p className="ins-matrix-copy">
+                      A small piece of <strong>BrightCrystal</strong> that carries the Script. The same Leaf can be used again and again.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Broad vs Prescriptive Toggle + SVG comparison */}
+                <div className="ins-sub-section">
+                  <div className="ins-sub-head">
+                    <span className="ins-micro-label">COMPARE SCRIPTS</span>
+                    <div className="ins-segmented ins-segmented--compact" role="group" aria-label="Script tolerance comparison">
+                      <button
+                        type="button"
+                        className="ins-seg-btn"
+                        aria-pressed={scriptMode === 'broad'}
+                        data-selected={scriptMode === 'broad'}
+                        onClick={() => setScriptMode('broad')}
+                      >
+                        BROAD
+                      </button>
+                      <button
+                        type="button"
+                        className="ins-seg-btn"
+                        aria-pressed={scriptMode === 'prescriptive'}
+                        data-selected={scriptMode === 'prescriptive'}
+                        onClick={() => setScriptMode('prescriptive')}
+                      >
+                        PRESCRIPTIVE
+                      </button>
+                    </div>
+                  </div>
+
+                  <ScriptComparisonSvg mode={scriptMode} gateOpen={gateOpen} />
+
+                  {scriptMode === 'broad' ? (
+                    <p className="ins-caption">
+                      A <strong>broad Script</strong> leaves some choices open. The same chair might be steel for one Redactor and glass for another.
+                    </p>
+                  ) : (
+                    <div className="ins-prescriptive-bar">
+                      <p className="ins-caption">
+                        A <strong>prescriptive Script</strong> specifies the material and dimensions too. As with any approved Script, the Opening Gate checks whether the authorization matches the inscription.
+                      </p>
+                      <button
+                        type="button"
+                        className="ins-gate-btn"
+                        aria-pressed={gateOpen}
+                        data-open={gateOpen}
+                        onClick={() => setGateOpen((prev) => !prev)}
+                      >
+                        {gateOpen ? 'SHOW MISMATCH' : 'SHOW MATCH'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* 10-Slot Common Quire Hairline Tray */}
+                <div className="ins-sub-section">
+                  <div className="ins-sub-head">
+                    <span className="ins-micro-label">THE COMMON QUIRE</span>
+                    <span className="ins-quire-counter">SLOT {currentQuire.slot} / 10</span>
+                  </div>
+
+                  <p className="ins-caption">A Quire is a set of Leaves. The Academy issues these ten for everyday tasks. Choose one to explore its Script.</p>
+                  <div className="ins-quire-tray" role="group" aria-label="Common Quire ten-slot tray">
+                    {commonQuireItems.map((item) => {
+                      const selected = item.id === currentQuire.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="ins-quire-slot"
+                          aria-pressed={selected}
+                          data-selected={selected}
+                          data-has-lens={Boolean(item.hasAnchorLens)}
+                          onClick={() => setSelectedQuireId(item.id)}
+                        >
+                          <span className="ins-quire-num">{item.slot}</span>
+                          <span className="ins-quire-name">{item.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Selected Quire Leaf Readout */}
+                  <div className="ins-quire-readout">
+                    <div className="ins-quire-readout-head">
+                      <strong>{currentQuire.name}</strong>
+                      <span className="ins-quire-tags">
+                        <span>{currentQuire.kind.toUpperCase()}</span>
+                        <span>SCRIPT</span>
+                      </span>
+                    </div>
+                    <p className="ins-caption">{currentQuire.brief}</p>
+
+                    {/* Articulated Chair Anchor Lens Interactive Preview */}
+                    {currentQuire.hasAnchorLens && (
+                      <div className="ins-lens-box">
+                        <div className="ins-sub-head">
+                          <span className="ins-micro-label">ONE CHAIR · THREE ANCHORS</span>
+                        </div>
+                        <div className="ins-segmented ins-segmented--compact" role="group" aria-label="Anchor lens for Articulated Chair">
+                          {anchorLenses.map((lens) => {
+                            const selected = lens.id === anchorLens;
+                            return (
+                              <button
+                                key={lens.id}
+                                type="button"
+                                className="ins-seg-btn"
+                                aria-pressed={selected}
+                                data-selected={selected}
+                                onClick={() => setAnchorLens(lens.id)}
+                              >
+                                {lens.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <div className="ins-lens-result">
+                          <div className="ins-lens-visual">
+                            <ChairLensGlyph motif={currentLens.svgMotif} />
+                          </div>
+                          <div className="ins-lens-copy">
+                            <span className="ins-lens-class">{currentLens.anchorClass}</span>
+                            <p className="ins-lens-manifest">{currentLens.manifestation}</p>
+                            <dl className="ins-lens-specs">
+                              <div>
+                                <dt>MATERIAL</dt>
+                                <dd>{currentLens.material}</dd>
+                              </div>
+                              <div>
+                                <dt>BEHAVIOR</dt>
+                                <dd>{currentLens.behavior}</dd>
+                              </div>
+                            </dl>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ================================================================
+                LAYER 4: PROTECTED REGISTER (AUDIT & PROXIMITY SENSOR)
+               ================================================================ */}
+            {activeLayer === 'register' && (
+              <div className="ins-layer-body">
+                {/* Margin Insignia + Mock Telemetry Extract */}
+                <div className="ins-telemetry-strip">
+                  <div className="ins-telemetry-head">
+                    <div className="ins-telemetry-id">
+                      <span className="ins-micro-label">SAMPLE ENTRY</span>
+                      <span className="ins-telemetry-sub">PROTECTED REGISTER</span>
+                    </div>
+                    <div className="ins-margin-emblem" title="Margin Branch Insignia">
+                      <PublicationImage
+                        asset="apocachynthion-branch-margin"
+                        alt="Margin branch insignia"
+                        sizes="44px"
+                        className="academy-monochrome-mark"
+                      />
+                    </div>
+                  </div>
+
+                  <dl className="ins-telemetry-table">
+                    {registerTelemetry.map((row) => (
+                      <div key={row.key} className="ins-telemetry-row" data-tone={row.tone}>
+                        <dt>{row.key}</dt>
+                        <dd>{row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+
+                {/* Clear Legal Boundary Callout */}
+                <blockquote className="ins-axiom ins-axiom--legal">
+                  “Records the route, not the soul.”
+                </blockquote>
+
+                <p className="ins-prose">
+                  The Point keeps a private record of each use. It can also sense nearby Redactory. Reading the register requires a lawful process. It has no live feed and cannot reveal what the Redactor thought or why they acted.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

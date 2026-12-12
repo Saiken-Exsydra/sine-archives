@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Apocachynthion — Synchronization — Correspondence</title>
+  <desc id="desc">Scientific Synchronization notation for resonance correspondence between similar Anchors. Two independent Anchor Lines are related by a transverse connection. Transparent background.</desc>
+  <g transform="translate(16 16) scale(3)">
+    <g id="anchor-fields" fill="none" stroke="#C9C9C9" stroke-width="2.5">
+      <circle cx="56" cy="80" r="37"/>
+      <circle cx="104" cy="80" r="37"/>
+    </g>
+    <g id="anchor-lines" fill="none" stroke="#C9C9C9" stroke-width="1.2" stroke-opacity="0.6">
+      <path d="M56 43 V117 M104 43 V117"/>
+    </g>
+    <path id="correspondence" d="M56 80 H104" fill="none" stroke="#C9C9C9" stroke-width="2.5"/>
+    <g id="anchor-markers" fill="#E6E6E6">
+      <circle cx="56" cy="80" r="5"/>
+      <circle cx="104" cy="80" r="5"/>
+    </g>
+  </g>
+</svg>

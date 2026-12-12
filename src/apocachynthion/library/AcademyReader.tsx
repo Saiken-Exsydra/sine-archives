@@ -8,6 +8,7 @@ import { type LibraryEdition, libraryPath } from '../../content/library';
 import { parseDossier } from '../../grand-index/dossierDocument';
 import { PublicationImage, isAssetId } from '../../images/publication';
 import { academyDiagrams } from './diagrams';
+import { libraryEntryHref, resolvePeriodicalMeta } from './periodicals';
 import './reader.css';
 
 export function AcademyReader({ documentId, edition }: { documentId: string; edition: LibraryEdition }) {
@@ -36,6 +37,7 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
   const route = '#' + libraryPath + '/' + documentId;
   usePublishFrameState(present ? { folio: sectionFolio(headings, active) } : undefined);
   const minimumDepth = Math.min(...headings.map(h => h.depth));
+  const periodical = resolvePeriodicalMeta(documentId);
 
   useEffect(() => {
     const surface = manuscript.current?.closest('.academy-room');
@@ -51,7 +53,9 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
       sections[index]?.scrollIntoView({ block: 'start' });
     }
     const update = () => {
-      const threshold = surface.getBoundingClientRect().top + Math.min(160, surface.clientHeight / 3);
+      const inset = parseFloat(getComputedStyle(surface).scrollPaddingTop) || 0;
+      const margin = sections[0] ? parseFloat(getComputedStyle(sections[0]).scrollMarginTop) : 0;
+      const threshold = surface.getBoundingClientRect().top + inset + margin + 1;
       let index = 0;
       for (let i = 1; i < sections.length; i++) {
         if ((sections[i]?.getBoundingClientRect().top ?? Infinity) > threshold) break;
@@ -75,38 +79,60 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
   const refSlug = documentId.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6);
 
   return (
-    <article className="lib-reader" aria-labelledby={readerId + '-title'}>
+    <article
+      className="lib-reader"
+      data-outlet={periodical.outletKey}
+      aria-labelledby={readerId + '-title'}
+    >
       <SiNEWindow
         className="manuscript-front"
         surface="smoked"
         refCode={`SINE-LIB-${refSlug}`}
         cat={edition.type ? edition.type.toUpperCase() : 'MANUSCRIPT'}
-        status={pt ? 'EDIÇÃO DE ARQUIVO' : 'ARCHIVAL EDITION'}
+        status={pt ? 'EDIÇÃO DE ARQUIVO' : 'OPEN PERIODICAL · 1568 IC'}
         watermark
         ticks
       >
+        <div className="manuscript-outlet-rule" aria-hidden="true">
+          <span className="manuscript-outlet-stamp">{periodical.deskStamp}</span>
+          <span className="manuscript-outlet-topic">{periodical.topicLabel}</span>
+        </div>
+
         <div className="manuscript-front-inner">
           <a className="manuscript-back" href={'#' + libraryPath}>← {back}</a>
           <div className="manuscript-titleblock">
-            <p className="lib-label">{edition.attribution}</p>
+            <p className="lib-label manuscript-byline">{edition.attribution}</p>
             <h2 id={readerId + '-title'} tabIndex={-1} data-academy-heading>{edition.title}</h2>
             <p className="manuscript-subtitle">{edition.description}</p>
           </div>
           <SiNECalibratedRule diamond />
           <SiNERecordSeal ring="APOCACHYNTHION LIBRARY" />
-          <PublicationImage className="manuscript-seal" asset="apocachynthion-emblem" alt="" sizes="200px" />
+          <PublicationImage
+            className="manuscript-seal academy-monochrome-mark"
+            asset="apocachynthion-emblem-monochrome"
+            alt=""
+            sizes="200px"
+          />
         </div>
       </SiNEWindow>
       <div className="manuscript-layout">
         {headings.length > 0 && (
           <nav className="manuscript-contents" aria-label={contents}>
             <strong className="lib-label">{contents}</strong>
-            <button className="lib-label" type="button" aria-expanded={expanded} aria-controls={readerId + '-links'}
-              onClick={() => setExpanded(!expanded)}>{contents}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button>
+            <button
+              className="lib-label"
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={readerId + '-links'}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {contents}<span aria-hidden="true">{expanded ? '−' : '+'}</span>
+            </button>
             <ol id={readerId + '-links'} data-expanded={expanded}>
               {headings.map((h, i) => (
                 <li key={h.id} style={{ paddingInlineStart: Math.min(h.depth - minimumDepth, 3) * .65 + 'em' }}>
-                  <a aria-current={h.id === active ? 'location' : undefined}
+                  <a
+                    aria-current={h.id === active ? 'location' : undefined}
                     href={route + '?heading=section-' + (i + 1)}
                     onClick={(event) => {
                       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -115,14 +141,52 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
                       const target = document.getElementById(headingPrefix + h.id);
                       target?.focus({ preventScroll: true });
                       requestAnimationFrame(() => target?.scrollIntoView({ block: 'start' }));
-                    }}>{h.label}</a>
+                    }}
+                  >
+                    {h.label}
+                  </a>
                 </li>
               ))}
             </ol>
           </nav>
         )}
-        <div ref={manuscript} className="manuscript-body">{body}
-          <footer><a className="manuscript-back" href={'#' + libraryPath}>← {back}</a></footer>
+        <div ref={manuscript} className="manuscript-body">
+          {body}
+
+          {periodical.thread && (
+            <aside
+              className="manuscript-thread"
+              aria-label={periodical.thread.heading}
+              data-thread-relation={periodical.thread.relation}
+            >
+              <div className="manuscript-thread-kicker">
+                <span>{periodical.thread.heading}</span>
+                <span>THREADED CORRESPONDENCE // 1568 IC</span>
+              </div>
+              <a
+                className="manuscript-thread-link pearl-interaction"
+                href={libraryEntryHref(periodical.thread.targetId)}
+              >
+                <span className="manuscript-thread-title pearl-text">
+                  {periodical.thread.targetTitle}
+                </span>
+                <span className="manuscript-thread-byline">
+                  {periodical.thread.targetAttribution}
+                </span>
+                <span className="manuscript-thread-note">{periodical.thread.note}</span>
+                <span className="manuscript-thread-cta">
+                  Read correspondence <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </aside>
+          )}
+
+          <footer>
+            <a className="manuscript-back" href={'#' + libraryPath}>← {back}</a>
+            <span className="manuscript-provenance-foot">
+              Open Periodicals Desk · Reflects author perspective at 1568 IC publication
+            </span>
+          </footer>
         </div>
       </div>
     </article>

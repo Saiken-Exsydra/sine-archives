@@ -17,6 +17,13 @@ for (const [locale, width, height, surface, stage, climbLabel, attemptLabel] of 
     const room = page.locator('.academy-room');
     const lesson = (id: string) => dive.locator('[data-dive-lesson="' + id + '"]');
     await expect(lesson('redactory')).toBeVisible();
+    const techTrigger = lesson('anchor-line').getByRole('button', { name: /Technical Note/i });
+    await expect(techTrigger).toHaveAttribute('aria-expanded', 'false');
+    await techTrigger.click();
+    await expect(techTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(lesson('anchor-line').locator('.dive-tech-drawer')).toContainText('Ferrous Tension');
+    await techTrigger.click();
+    await expect(techTrigger).toHaveAttribute('aria-expanded', 'false');
     const log = await dive.locator('[data-dive-lesson]').evaluateAll(sections => sections.map(el => el.getAttribute('data-dive-lesson')));
     expect(log).toEqual([...diveLessonIds]);
     expect(await room.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
@@ -67,6 +74,10 @@ for (const [locale, width, height, surface, stage, climbLabel, attemptLabel] of 
     await page.goto(base + '&lesson=limits');
     const sinkingStudy = dive.locator('.dive-sinking-study');
     await expect(sinkingStudy).toHaveAttribute('data-sinking-state', 'drifting');
+    await expect(sinkingStudy).toHaveAttribute('data-sync-stage', 'correspondence');
+    await sinkingStudy.getByRole('button', { name: /Convergence/ }).click();
+    await expect(sinkingStudy).toHaveAttribute('data-sync-stage', 'convergence');
+    await expect(sinkingStudy.locator('.sync-notation-readout')).toContainText('contact axis');
     await sinkingStudy.getByRole('button', { name: climbLabel }).click();
     await expect(sinkingStudy).toHaveAttribute('data-sinking-state', 'recovered');
 

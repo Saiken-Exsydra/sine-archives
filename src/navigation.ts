@@ -10,7 +10,7 @@ export const divePath = `${academyPath}?section=dive`;
 const diveLessonPath = divePath + '&lesson=';
 export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curriculum';
 
-export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | DiveLessonId;
+export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | 'book' | DiveLessonId;
 export type BloomView = 'threshold' | 'flowers' | 'elementals' | 'lineages';
 
 export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; bloom?: BloomView; systemsArchive?: true; placeholder?: 'divination' };
@@ -36,7 +36,9 @@ export function parseLocation(hash: string): Location {
   const publication = path.match(/^\/systems\/redactory\/library\/([a-z0-9-]+)(?:\?heading=[^#]*)?$/);
   if (publication) return { home: false, system: 'redactory', anchor: false, valid: true, academy: 'library', publicationId: publication[1] };
   const academy = path === academyPath ? 'threshold' : path === divePath ? 'dive'
-    : path === `${academyPath}/instruments` ? 'instruments' : path === `${academyPath}/library` ? 'library'
+    : path === `${academyPath}/instruments` ? 'instruments'
+    : path === `${academyPath}/library` ? 'library'
+    : path === `${academyPath}/book` ? 'book'
     : path.startsWith(diveLessonPath) ? resolveDiveLesson(path.slice(diveLessonPath.length)) : undefined;
   if (academy) return { home: false, system: 'redactory', anchor: false, valid: true, academy };
   if (path === `${academyPath}/anchor`) return { home: false, system: 'redactory', anchor: true, valid: true };

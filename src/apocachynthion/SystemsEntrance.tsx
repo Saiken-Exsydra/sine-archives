@@ -42,6 +42,7 @@ export default function SystemsEntrance({ academy, bloom, publicationId, archive
     if (!surface.hasAttribute('data-passage-ready')) {
       void Promise.all([
         prepareImage('apocachynthion-emblem', '240px', controller.signal),
+        prepareImage('apocachynthion-emblem-monochrome', '240px', controller.signal),
         prepareImage('bloom-emblem', '240px', controller.signal),
       ]).then(() => {
         if (!controller.signal.aborted) surface.dataset.passageReady = '';

@@ -88,13 +88,15 @@ export function InteractiveWaterDiagram({
   const geometry = typeof children === 'function'
     ? children(state)
     : children ?? <>
-      <path d="M116 43V320" className="figure-guide" />
-      <path d={'M116 43V' + y + 'H182'} className="figure-trajectory depth-trace" />
+      <path d="M116 43V320" className="figure-guide depth-rail" />
+      <path d="M111 94h10M111 145h10M111 190h10M111 235h10M111 282h10" className="figure-rule depth-rail-ticks" />
+      <path d={'M116 43V' + y + 'H180'} className="figure-trajectory depth-trace" />
       <g fill="none" stroke="currentColor" className="depth-ripples">
-        <ellipse cx="116" cy={y} rx="20" ry="19" opacity=".22" />
-        <ellipse cx="116" cy={y} rx="34" ry="32" opacity=".11" />
+        <ellipse cx="116" cy={y} rx="14" ry="13" opacity=".46" strokeDasharray="3 4" />
+        <ellipse cx="116" cy={y} rx="25" ry="23" opacity=".24" />
+        <ellipse cx="116" cy={y} rx="38" ry="35" opacity=".11" />
       </g>
-      <circle cx="116" cy={y} r="5.5" fill="currentColor" className="depth-marker" />
+      <circle cx="116" cy={y} r="5" fill="currentColor" className="depth-marker" />
     </>;
 
   const extraAnnotations = typeof annotations === 'function' ? annotations(state) : annotations;

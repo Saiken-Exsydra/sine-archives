@@ -1,0 +1,1622 @@
+/* ============================================================================
+ * The Point
+ * Strictly Imperial Obsidian (#101115), Wonderwall Pearl Spectrum, zero border-radius,
+ * frameless hairline drafting grammar matching DiveSinkingStudy / DiveDrowningStudy.
+ * ========================================================================== */
+
+.ins-room {
+  background:
+    radial-gradient(ellipse 58% 42% at 28% 44%, color-mix(in srgb, var(--sine-aqua) 4.5%, transparent), transparent 68%),
+    radial-gradient(ellipse 52% 38% at 78% 18%, color-mix(in srgb, var(--sine-platinum) 4.5%, transparent), transparent 64%),
+    var(--bg);
+}
+
+.ins-inner {
+  width: min(100%, var(--academy-width));
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(18px, 2.6vh, 28px);
+}
+
+/* Header */
+.ins-header {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 16px 40px;
+}
+.ins-lead {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--sine-platinum);
+  font: 400 clamp(.94rem, 1.15vw, 1.08rem)/1.6 var(--font-sans);
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ins-readout-column { animation: part-arrival var(--selection) var(--ease); }
+}
+@keyframes part-arrival {
+  from { opacity: 0; translate: 14px 0; }
+}
+
+/* Layer Selector Strip */
+.ins-layer-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--border);
+}
+
+.ins-layer-tab {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sine-platinum);
+  font: 400 0.92rem/1.2 var(--font-serif);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--control) var(--ease), background-color var(--control) var(--ease);
+}
+
+.ins-layer-tab + .ins-layer-tab {
+  border-inline-start: 1px solid var(--glass-border-subtle);
+}
+
+.ins-layer-tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--sine-aqua);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--selection) var(--ease);
+}
+
+.ins-layer-tab:is(:hover, :focus-visible) {
+  color: var(--sine-pearl);
+  background: var(--mark-ghost);
+}
+
+.ins-layer-tab[data-selected='true'] {
+  color: var(--sine-pearl);
+  background: color-mix(in srgb, var(--sine-aqua) 6%, transparent);
+}
+
+.ins-layer-tab[data-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.ins-layer-code {
+  font: 500 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--mark-annotation);
+}
+
+.ins-layer-tab[data-selected='true'] .ins-layer-code {
+  color: var(--sine-aqua);
+}
+
+/* Main 2-Column Frameless Diagnostic Bench */
+.ins-bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 0;
+  align-items: start;
+}
+
+.ins-stage-column {
+  min-width: 0;
+  padding-inline-end: clamp(20px, 3vw, 44px);
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .ins-stage-column {
+    position: sticky;
+    top: var(--rail-clearance);
+  }
+}
+
+.ins-readout-column {
+  min-width: 0;
+  padding-inline-start: clamp(20px, 3vw, 44px);
+  border-inline-start: 1px solid var(--glass-border-subtle);
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+/* ============================================================================
+ * Left / Center Stage: Frameless Point Wireframe SVG & Hotspots
+ * ========================================================================== */
+
+.ins-stage {
+  position: relative;
+  padding: 14px;
+  border: 1px solid var(--glass-border-subtle);
+  background:
+    linear-gradient(var(--mark-ghost), transparent 1px) center / 100% 32px,
+    linear-gradient(90deg, var(--mark-ghost), transparent 1px) center / 32px 100%,
+    radial-gradient(ellipse at center, color-mix(in srgb, var(--sine-aqua) 4%, transparent), transparent 75%);
+  display: grid;
+  gap: 8px;
+}
+
+.ins-stage-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font: 500 0.62rem/1.3 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mark-meta);
+}
+
+.ins-svg-frame {
+  position: relative;
+  width: min(100%, clamp(320px, 38vh, 490px));
+  margin-inline: auto;
+  aspect-ratio: 460 / 560;
+}
+
+.ins-pin-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--sine-pearl);
+  overflow: visible;
+}
+
+/* Drafting scale & datum geometry */
+.ins-scale-line,
+.ins-scale-tick {
+  stroke: var(--sine-platinum);
+  stroke-width: 0.8;
+  stroke-opacity: 0.34;
+}
+
+.ins-scale-num {
+  fill: var(--sine-platinum);
+  fill-opacity: 0.44;
+  font: 500 8px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.ins-centerline,
+.ins-core-datum {
+  stroke: var(--sine-platinum);
+  stroke-width: 0.75;
+  stroke-opacity: 0.22;
+  stroke-dasharray: 3 6;
+}
+
+.ins-ring {
+  fill: none;
+  stroke: var(--sine-platinum);
+  transition: stroke var(--selection) var(--ease), stroke-opacity var(--selection) var(--ease);
+}
+
+.ins-ring--inner {
+  stroke-width: 1;
+  stroke-opacity: 0.28;
+  stroke-dasharray: 2 5;
+}
+
+.ins-ring--mid {
+  stroke-width: 0.9;
+  stroke-opacity: 0.16;
+}
+
+.ins-ring--outer {
+  stroke-width: 0.8;
+  stroke-opacity: 0.1;
+  stroke-dasharray: 4 8;
+}
+
+.ins-stage[data-active-layer='core'] .ins-ring--inner {
+  stroke: var(--sine-aqua);
+  stroke-opacity: 0.56;
+}
+
+.ins-stage[data-purity-alert='true'] .ins-ring--inner {
+  stroke: var(--sine-crimson);
+  stroke-opacity: 0.68;
+}
+
+.ins-ring-ticks {
+  fill: none;
+  stroke: var(--sine-platinum);
+  stroke-width: 0.9;
+  stroke-opacity: 0.36;
+}
+
+.ins-exploded-rails {
+  transition: opacity var(--selection) var(--ease);
+}
+
+.ins-explode-rail {
+  stroke: var(--sine-aqua);
+  stroke-width: 0.85;
+  stroke-dasharray: 3 5;
+  stroke-opacity: 0.48;
+}
+
+/* Interactive Assembly Parts */
+.ins-part {
+  cursor: pointer;
+  transition: transform var(--settle) var(--ease);
+}
+
+.ins-wire-primary {
+  stroke: var(--sine-pearl);
+  stroke-width: 1.35;
+  stroke-opacity: 0.84;
+  fill-opacity: 0.9;
+  transition: stroke var(--control) var(--ease), stroke-opacity var(--control) var(--ease), stroke-width var(--control) var(--ease);
+}
+
+.ins-part--leaf .ins-wire-primary {
+  fill: color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+.ins-wire-secondary {
+  fill: none;
+  stroke: var(--sine-platinum);
+  stroke-width: 0.95;
+  stroke-opacity: 0.55;
+}
+
+.ins-wire-detail {
+  fill: none;
+  stroke: var(--sine-pearl);
+  stroke-width: 1;
+  stroke-opacity: 0.65;
+}
+
+.ins-wire-tick {
+  stroke: var(--sine-platinum);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.ins-dim-line {
+  stroke: var(--sine-platinum);
+  stroke-width: 0.8;
+  stroke-opacity: 0.4;
+}
+
+.ins-part:hover .ins-wire-primary,
+.ins-part[data-selected='true'] .ins-wire-primary {
+  stroke: var(--sine-pearl);
+  stroke-opacity: 1;
+  stroke-width: 1.65;
+}
+
+.ins-part[data-selected='true'] .ins-wire-detail {
+  stroke: var(--sine-aqua);
+  stroke-opacity: 0.92;
+}
+
+/* Form factor morphing transition */
+.ins-chassis {
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: 230px 250px;
+  pointer-events: none;
+  transition: opacity var(--selection) var(--ease), transform var(--settle) var(--ease);
+}
+
+.ins-chassis[data-active='true'] {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Layer 2: Locked BrightCrystal Core */
+.ins-core-lock {
+  fill: none;
+  stroke: var(--sine-aqua);
+  stroke-width: 1;
+  stroke-opacity: 0.42;
+}
+
+.ins-part--core[data-selected='true'] .ins-core-lock {
+  stroke-opacity: 0.9;
+}
+
+.ins-crystal-outer {
+  stroke: var(--sine-aqua);
+  stroke-width: 1.5;
+  stroke-opacity: 0.88;
+  color: var(--sine-aqua);
+  transition: stroke var(--control) var(--ease), stroke-width var(--control) var(--ease);
+}
+
+.ins-part--core[data-selected='true'] .ins-crystal-outer {
+  stroke: var(--sine-pearl);
+  stroke-width: 1.8;
+}
+
+.ins-crystal-inner {
+  fill: none;
+  stroke: var(--sine-aqua);
+  stroke-width: 1;
+  stroke-opacity: 0.68;
+}
+
+.ins-crystal-axis {
+  stroke: var(--sine-pearl);
+  stroke-width: 0.9;
+  stroke-opacity: 0.56;
+}
+
+.ins-crystal-lattice {
+  stroke: var(--sine-aqua);
+  stroke-width: 0.85;
+  stroke-opacity: 0.48;
+  stroke-dasharray: 2 3;
+}
+
+.ins-crystal-halo {
+  fill: none;
+  stroke: var(--sine-aqua);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.ins-crystal-node {
+  fill: var(--sine-aqua);
+}
+
+/* Purity Ceiling Alert Crimson Overlay */
+.ins-purity-overlay {
+  opacity: 0;
+  transition: opacity var(--selection) var(--ease);
+}
+
+.ins-purity-overlay[data-visible='true'] {
+  opacity: 1;
+}
+
+.ins-purity-boundary {
+  fill: none;
+  stroke: var(--sine-crimson);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.ins-purity-tick {
+  stroke: var(--sine-crimson);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.ins-purity-badge-bg {
+  fill: color-mix(in srgb, var(--bg) 94%, var(--sine-crimson));
+  stroke: color-mix(in srgb, var(--sine-crimson) 68%, transparent);
+  stroke-width: 0.9;
+}
+
+.ins-purity-label {
+  fill: var(--sine-crimson);
+  font: 600 8px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+/* Opaline Lilac Opening Gate Halo on Pin */
+.ins-core-gate-halo {
+  opacity: 0;
+  transition: opacity var(--selection) var(--ease);
+}
+
+.ins-core-gate-halo[data-visible='true'] {
+  opacity: 1;
+}
+
+.ins-lilac-gate {
+  fill: color-mix(in srgb, var(--sine-lilac) 16%, transparent);
+  stroke: var(--sine-lilac);
+  stroke-width: 1.4;
+}
+
+.ins-lilac-gate-line {
+  stroke: var(--sine-lilac);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+/* Layer 3: Leaf Bay & Slide-out ~1 cm Chip */
+.ins-bay-slot {
+  fill: var(--bg);
+  stroke: var(--sine-platinum);
+  stroke-width: 0.9;
+  stroke-opacity: 0.6;
+}
+
+.ins-eject-track {
+  stroke: var(--sine-aqua);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 4;
+  transition: opacity var(--selection) var(--ease);
+}
+
+.ins-leaf-chip {
+  transition: transform var(--settle) var(--ease);
+}
+
+.ins-leaf-wafer {
+  fill: color-mix(in srgb, var(--sine-aqua) 10%, var(--bg));
+  stroke: var(--sine-pearl);
+  stroke-width: 1.25;
+}
+
+.ins-leaf-chip[data-ejected='true'] .ins-leaf-wafer {
+  stroke: var(--sine-aqua);
+}
+
+.ins-leaf-trace {
+  fill: none;
+  stroke: var(--sine-aqua);
+  stroke-width: 1;
+}
+
+.ins-leaf-pin {
+  fill: var(--sine-pearl);
+}
+
+.ins-leaf-dim {
+  transition: opacity var(--selection) var(--ease);
+}
+
+.ins-dim-line-aqua {
+  stroke: var(--sine-aqua);
+  stroke-width: 0.85;
+  stroke-opacity: 0.82;
+}
+
+.ins-leaf-dim-text {
+  fill: var(--sine-aqua);
+  font: 500 8px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+}
+
+/* Layer 4: Protected Register & Proximity Arc */
+.ins-reg-hash {
+  stroke: var(--sine-platinum);
+  stroke-width: 0.85;
+  stroke-opacity: 0.5;
+  stroke-dasharray: 4 3;
+}
+
+.ins-part--register[data-selected='true'] .ins-reg-hash {
+  stroke: var(--sine-aqua);
+  stroke-opacity: 0.85;
+}
+
+.ins-proximity-arc {
+  fill: none;
+  stroke: var(--sine-platinum);
+  stroke-width: 0.95;
+  stroke-opacity: 0.28;
+  stroke-dasharray: 3 5;
+  transition: stroke var(--control) var(--ease), stroke-opacity var(--control) var(--ease);
+}
+
+.ins-proximity-arc--outer {
+  stroke-opacity: 0.16;
+}
+
+.ins-part--register[data-selected='true'] .ins-proximity-arc {
+  stroke: var(--sine-aqua);
+  stroke-opacity: 0.72;
+}
+
+.ins-part--register[data-selected='true'] .ins-proximity-arc--outer {
+  stroke: var(--sine-lilac);
+  stroke-opacity: 0.42;
+}
+
+.ins-reg-node {
+  fill: var(--sine-platinum);
+  transition: fill var(--control) var(--ease);
+}
+
+.ins-part--register[data-selected='true'] .ins-reg-node {
+  fill: var(--sine-aqua);
+}
+
+/* Leader Lines */
+.ins-leader-line {
+  fill: none;
+  stroke: var(--sine-platinum);
+  stroke-width: 0.9;
+  stroke-opacity: 0.36;
+  stroke-dasharray: 3 4;
+  transition: stroke var(--control) var(--ease), stroke-opacity var(--control) var(--ease);
+}
+
+.ins-leader-line[data-active='true'] {
+  stroke: var(--sine-aqua);
+  stroke-opacity: 0.88;
+  stroke-dasharray: none;
+}
+
+.ins-leader-anchor {
+  fill: var(--sine-platinum);
+  fill-opacity: 0.52;
+  transition: fill var(--control) var(--ease), fill-opacity var(--control) var(--ease);
+}
+
+.ins-leader-anchor[data-active='true'] {
+  fill: var(--sine-aqua);
+  fill-opacity: 1;
+}
+
+/* Accessible Ice Aqua Hotspot Overlay Nodes */
+.ins-hotspot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ins-hotspot {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--sine-platinum) 28%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  color: var(--sine-platinum);
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    top var(--settle) var(--ease),
+    left var(--settle) var(--ease),
+    border-color var(--control) var(--ease),
+    color var(--control) var(--ease),
+    background-color var(--control) var(--ease);
+}
+
+.ins-hotspot--left {
+  flex-direction: row-reverse;
+}
+
+.ins-hotspot-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--sine-aqua);
+  background: transparent;
+  transform: rotate(45deg);
+  transition: background-color var(--control) var(--ease), border-color var(--control) var(--ease);
+}
+
+.ins-hotspot:is(:hover, :focus-visible) {
+  border-color: var(--sine-aqua);
+  color: var(--sine-pearl);
+  background: color-mix(in srgb, var(--sine-aqua) 10%, var(--bg));
+}
+
+.ins-hotspot[data-selected='true'] {
+  border-color: var(--sine-aqua);
+  color: var(--sine-pearl);
+  background: color-mix(in srgb, var(--sine-aqua) 14%, var(--bg));
+}
+
+.ins-hotspot[data-selected='true'] .ins-hotspot-dot {
+  background: var(--sine-aqua);
+}
+
+.ins-hotspot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ins-hotspot-code {
+  color: var(--sine-aqua);
+}
+
+/* ============================================================================
+ * Global Controls — Bottom Hairline Bar
+ * ========================================================================== */
+
+.ins-global-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 8px;
+}
+
+.ins-control-group {
+  display: grid;
+  gap: 6px;
+}
+
+.ins-control-label,
+.ins-micro-label {
+  font: 500 0.62rem/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mark-meta);
+}
+
+.ins-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.ins-seg-btn {
+  min-height: 38px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sine-platinum);
+  font: 500 0.64rem/1.1 var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--control) var(--ease), background-color var(--control) var(--ease);
+}
+
+.ins-segmented--compact .ins-seg-btn {
+  min-height: 34px;
+  padding: 0 10px;
+}
+
+.ins-seg-btn + .ins-seg-btn {
+  border-inline-start: 1px solid var(--glass-border-subtle);
+}
+
+.ins-seg-btn:is(:hover, :focus-visible) {
+  color: var(--sine-pearl);
+  background: var(--mark-ghost);
+}
+
+.ins-seg-btn[data-selected='true'] {
+  color: var(--sine-pearl);
+  background: color-mix(in srgb, var(--sine-aqua) 14%, transparent);
+  box-shadow: inset 0 -1px var(--sine-aqua);
+}
+
+.ins-explode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid color-mix(in srgb, var(--sine-aqua) 42%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sine-pearl);
+  font: 500 0.64rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--control) var(--ease), background-color var(--control) var(--ease);
+}
+
+.ins-explode-btn:is(:hover, :focus-visible) {
+  border-color: var(--sine-aqua);
+  background: color-mix(in srgb, var(--sine-aqua) 10%, transparent);
+}
+
+.ins-explode-btn[data-active='true'] {
+  border-color: var(--sine-aqua);
+  background: color-mix(in srgb, var(--sine-aqua) 16%, transparent);
+}
+
+.ins-explode-indicator {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--sine-aqua);
+  background: transparent;
+}
+
+.ins-explode-btn[data-active='true'] .ins-explode-indicator {
+  background: var(--sine-aqua);
+}
+
+/* ============================================================================
+ * Right Column: Borderless Hairline Diagnostic Readout Panel
+ * ========================================================================== */
+
+.ins-readout-head {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--glass-border-subtle);
+}
+
+.ins-readout-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  font: 500 0.64rem/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ins-readout-num {
+  color: var(--sine-aqua);
+}
+
+.ins-readout-tag {
+  color: var(--mark-meta);
+}
+
+.ins-readout-title {
+  margin: 0;
+  color: var(--sine-pearl);
+  font: 400 clamp(1.5rem, 2.3vw, 2rem)/1.12 var(--font-serif);
+  letter-spacing: -0.025em;
+}
+
+.ins-layer-body {
+  display: grid;
+  gap: 18px;
+}
+
+.ins-prose {
+  margin: 0;
+  color: color-mix(in srgb, var(--sine-pearl) 88%, var(--sine-platinum));
+  font: 400 0.92rem/1.64 var(--font-sans);
+  text-wrap: pretty;
+}
+
+.ins-prose strong {
+  color: var(--sine-pearl);
+  font-weight: 600;
+}
+
+.ins-prose--muted {
+  color: var(--sine-platinum);
+  font-size: 0.85rem;
+}
+
+.ins-caption {
+  margin: 0;
+  color: var(--sine-platinum);
+  font: 400 0.84rem/1.56 var(--font-sans);
+  text-wrap: pretty;
+}
+
+.ins-caption strong {
+  color: var(--sine-pearl);
+}
+
+/* Axiom Quote */
+.ins-axiom {
+  margin: 0;
+  padding: 12px 0 12px 16px;
+  border-inline-start: 2px solid var(--sine-aqua);
+  color: var(--sine-pearl);
+  font: 400 clamp(1.06rem, 1.5vw, 1.24rem)/1.35 var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.ins-axiom--legal {
+  border-inline-start-color: var(--sine-lilac);
+}
+
+/* Layer 1 Spec Block */
+.ins-spec-block {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-border-subtle);
+}
+
+.ins-spec-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ins-aqua-tag {
+  font: 500 0.64rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--sine-aqua);
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--sine-aqua) 45%, transparent);
+}
+
+.ins-spec-summary {
+  margin: 0;
+  color: var(--sine-pearl);
+  font: 400 0.9rem/1.6 var(--font-sans);
+}
+
+.ins-footnote-rule {
+  padding-top: 12px;
+  border-top: 1px dashed var(--glass-border-subtle);
+  font: 400 0.8rem/1.55 var(--font-sans);
+  color: var(--sine-platinum);
+}
+
+.ins-footnote-rule span {
+  font: 500 0.64rem/1 var(--font-mono);
+  letter-spacing: 0.15em;
+  color: var(--sine-aqua);
+}
+
+/* Two-Column Hairline Matrix */
+.ins-dual-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--glass-border-subtle);
+}
+
+.ins-matrix-col {
+  padding: 14px 14px 14px 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.ins-matrix-col + .ins-matrix-col {
+  padding-inline: 16px 0;
+  border-inline-start: 1px solid var(--glass-border-subtle);
+}
+
+.ins-matrix-head {
+  font: 500 0.62rem/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sine-platinum);
+}
+
+.ins-matrix-head--aqua {
+  color: var(--sine-aqua);
+}
+
+.ins-matrix-copy {
+  margin: 0;
+  font: 400 0.83rem/1.52 var(--font-sans);
+  color: var(--sine-platinum);
+}
+
+.ins-matrix-copy strong {
+  color: var(--sine-pearl);
+}
+
+/* Layer 2: Alert Crimson Purity Ceiling Flag */
+.ins-purity-block {
+  border: 1px solid color-mix(in srgb, var(--sine-crimson) 56%, transparent);
+  background: color-mix(in srgb, var(--sine-crimson) 5%, transparent);
+}
+
+.ins-purity-flag {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sine-pearl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font: 500 0.68rem/1.2 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--control) var(--ease);
+}
+
+.ins-purity-flag:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--sine-crimson) 14%, transparent);
+}
+
+.ins-purity-flag-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: color-mix(in srgb, var(--sine-crimson) 78%, var(--sine-pearl));
+}
+
+.ins-crimson-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--sine-crimson);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.ins-purity-toggle {
+  font-size: 0.62rem;
+  color: var(--sine-platinum);
+}
+
+.ins-purity-drawer {
+  padding: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--sine-crimson) 34%, transparent);
+  display: grid;
+  gap: 12px;
+}
+
+.ins-purity-kicker {
+  margin: 0;
+  font: 600 0.64rem/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--sine-crimson);
+}
+
+/* Layer 3: Leaf Controls, Script SVG Comparison & Common Quire */
+.ins-leaf-action-row,
+.ins-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ins-mini-btn,
+.ins-gate-btn {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--sine-aqua) 46%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sine-pearl);
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--control) var(--ease), background-color var(--control) var(--ease);
+}
+
+.ins-mini-btn:is(:hover, :focus-visible) {
+  border-color: var(--sine-aqua);
+  background: color-mix(in srgb, var(--sine-aqua) 12%, transparent);
+}
+
+.ins-gate-btn {
+  border-color: color-mix(in srgb, var(--sine-lilac) 52%, transparent);
+  color: var(--sine-lilac);
+  justify-self: start;
+}
+
+.ins-gate-btn:is(:hover, :focus-visible),
+.ins-gate-btn[data-open='true'] {
+  border-color: var(--sine-lilac);
+  background: color-mix(in srgb, var(--sine-lilac) 12%, transparent);
+  color: var(--sine-pearl);
+}
+
+.ins-sub-section {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-border-subtle);
+}
+
+.ins-prescriptive-bar {
+  display: grid;
+  gap: 10px;
+}
+
+/* Script Comparison Frameless SVG */
+.ins-script-diagram {
+  border-block: 1px solid var(--glass-border-subtle);
+  padding-block: 4px;
+}
+
+.ins-script-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--sine-platinum);
+}
+
+.ins-datum-axis {
+  stroke: var(--sine-platinum);
+  stroke-width: 0.7;
+  stroke-opacity: 0.24;
+  stroke-dasharray: 2 5;
+}
+
+.ins-route-halo {
+  fill: none;
+  stroke: var(--sine-platinum);
+  stroke-width: 0.9;
+  stroke-opacity: 0.4;
+}
+
+.ins-route-node {
+  fill: var(--sine-pearl);
+}
+
+.ins-route-target {
+  fill: none;
+  stroke: var(--sine-pearl);
+  stroke-width: 1;
+  stroke-opacity: 0.72;
+}
+
+.ins-svg-micro {
+  fill: var(--sine-platinum);
+  fill-opacity: 0.72;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+}
+
+.ins-svg-micro--aqua {
+  fill: var(--sine-aqua);
+  fill-opacity: 0.92;
+}
+
+.ins-svg-micro--lilac {
+  fill: var(--sine-lilac);
+  fill-opacity: 0.95;
+}
+
+.ins-route-layer {
+  opacity: 0;
+  transition: opacity var(--selection) var(--ease);
+}
+
+.ins-route-layer[data-visible='true'] {
+  opacity: 1;
+}
+
+.ins-broad-envelope {
+  fill: color-mix(in srgb, var(--sine-aqua) 4%, transparent);
+  stroke: var(--sine-platinum);
+  stroke-width: 0.8;
+  stroke-opacity: 0.34;
+  stroke-dasharray: 3 5;
+}
+
+.ins-broad-path {
+  fill: none;
+  stroke: var(--sine-aqua);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.ins-broad-secondary {
+  fill: none;
+  stroke: var(--sine-pearl);
+  stroke-width: 1;
+  stroke-opacity: 0.45;
+  stroke-dasharray: 2 4;
+}
+
+.ins-route-dot {
+  fill: var(--sine-aqua);
+}
+
+.ins-presc-rail {
+  stroke: var(--sine-platinum);
+  stroke-width: 0.8;
+  stroke-opacity: 0.36;
+}
+
+.ins-presc-tick {
+  stroke: var(--sine-platinum);
+  stroke-width: 0.9;
+  stroke-opacity: 0.56;
+}
+
+.ins-presc-path {
+  fill: none;
+  stroke: var(--sine-pearl);
+  stroke-width: 1.6;
+  transition: stroke var(--selection) var(--ease), stroke-opacity var(--selection) var(--ease);
+}
+
+.ins-presc-path[data-authenticated='false'] {
+  stroke-opacity: 0.24;
+  stroke-dasharray: 3 5;
+}
+
+.ins-presc-path[data-authenticated='true'] {
+  stroke: var(--sine-aqua);
+}
+
+.ins-gate-stem {
+  stroke: var(--sine-lilac);
+  stroke-width: 0.9;
+  stroke-opacity: 0.48;
+}
+
+.ins-gate-outer {
+  fill: color-mix(in srgb, var(--sine-lilac) 8%, var(--bg));
+  stroke: var(--sine-lilac);
+  stroke-width: 1.3;
+  transition: transform var(--selection) var(--ease), fill var(--selection) var(--ease);
+}
+
+.ins-opening-gate[data-open='true'] .ins-gate-outer {
+  fill: color-mix(in srgb, var(--sine-lilac) 16%, var(--bg));
+}
+
+.ins-gate-leaf {
+  fill: none;
+  stroke: var(--sine-pearl);
+  stroke-width: 1.25;
+  transition: transform var(--selection) var(--ease);
+}
+
+.ins-opening-gate[data-open='true'] .ins-gate-leaf--left {
+  transform: translateX(-5px);
+}
+
+.ins-opening-gate[data-open='true'] .ins-gate-leaf--right {
+  transform: translateX(5px);
+}
+
+.ins-gate-core {
+  fill: var(--sine-lilac);
+  transition: opacity var(--selection) var(--ease);
+}
+
+/* Common Quire 10-Slot Hairline Tray */
+.ins-quire-counter {
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--sine-aqua);
+}
+
+.ins-quire-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--glass-border-subtle);
+  border-inline-start: 1px solid var(--glass-border-subtle);
+}
+
+.ins-quire-slot {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 0;
+  border-inline-end: 1px solid var(--glass-border-subtle);
+  border-bottom: 1px solid var(--glass-border-subtle);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sine-platinum);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--control) var(--ease), background-color var(--control) var(--ease);
+}
+
+.ins-quire-slot:is(:hover, :focus-visible) {
+  color: var(--sine-pearl);
+  background: var(--mark-ghost);
+}
+
+.ins-quire-slot[data-selected='true'] {
+  color: var(--sine-pearl);
+  background: color-mix(in srgb, var(--sine-aqua) 10%, transparent);
+  box-shadow: inset 2px 0 var(--sine-aqua);
+}
+
+.ins-quire-num {
+  font: 500 0.6rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--mark-annotation);
+  flex: none;
+}
+
+.ins-quire-slot[data-selected='true'] .ins-quire-num {
+  color: var(--sine-aqua);
+}
+
+.ins-quire-name {
+  font: 400 0.8rem/1.25 var(--font-sans);
+  min-width: 0;
+}
+
+.ins-quire-readout {
+  display: grid;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.ins-quire-readout-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ins-quire-readout-head strong {
+  font: 400 1.05rem/1.2 var(--font-serif);
+  color: var(--sine-pearl);
+}
+
+.ins-quire-tags {
+  display: inline-flex;
+  gap: 6px;
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--sine-aqua);
+}
+
+/* Articulated Chair Anchor Lens Box */
+.ins-lens-box {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--glass-border-subtle);
+  display: grid;
+  gap: 10px;
+}
+
+.ins-lens-result {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.ins-lens-visual {
+  border: 1px solid var(--glass-border-subtle);
+  padding: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.ins-chair-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--sine-pearl);
+}
+
+.ins-chair-frame {
+  fill: none;
+  stroke: var(--sine-pearl);
+  stroke-width: 1.5;
+}
+
+.ins-chair-slat,
+.ins-chair-brace {
+  stroke: var(--sine-platinum);
+  stroke-width: 1;
+  stroke-opacity: 0.72;
+}
+
+.ins-chair-accent {
+  stroke: var(--sine-aqua);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.ins-chair-joint {
+  fill: var(--sine-aqua);
+}
+
+.ins-chair-plate {
+  stroke: var(--sine-ivory);
+  stroke-width: 1;
+  color: var(--sine-ivory);
+}
+
+.ins-chair-heat {
+  fill: none;
+  stroke: var(--sine-ivory);
+  stroke-width: 1;
+  stroke-opacity: 0.82;
+}
+
+.ins-chair-prism {
+  fill: color-mix(in srgb, var(--sine-aqua) 10%, transparent);
+  stroke: var(--sine-aqua);
+  stroke-width: 1;
+}
+
+.ins-chair-ray {
+  stroke: var(--sine-aqua);
+  stroke-width: 0.9;
+  stroke-opacity: 0.8;
+}
+
+.ins-chair-ray--lilac {
+  stroke: var(--sine-lilac);
+}
+
+.ins-lens-copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ins-lens-class {
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--sine-aqua);
+}
+
+.ins-lens-manifest {
+  margin: 0;
+  font: 400 0.82rem/1.5 var(--font-sans);
+  color: var(--sine-pearl);
+}
+
+.ins-lens-specs {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.ins-lens-specs > div {
+  display: flex;
+  gap: 8px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.ins-lens-specs dt {
+  font: 500 0.6rem/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--mark-meta);
+  flex: none;
+}
+
+.ins-lens-specs dd {
+  margin: 0;
+  color: var(--sine-platinum);
+}
+
+/* Layer 4: Protected Register Telemetry & Margin Emblem */
+.ins-telemetry-strip {
+  border: 1px solid var(--glass-border-subtle);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.ins-telemetry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--glass-border-subtle);
+}
+
+.ins-telemetry-id {
+  display: grid;
+  gap: 4px;
+}
+
+.ins-telemetry-sub {
+  font: 500 0.6rem/1.2 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--sine-platinum);
+}
+
+.ins-margin-emblem {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border: 1px solid var(--glass-border-subtle);
+  display: grid;
+  place-items: center;
+}
+
+.ins-margin-emblem img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.ins-telemetry-table {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.ins-telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--sine-platinum) 16%, transparent);
+  font: 500 0.68rem/1.35 var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+.ins-telemetry-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ins-telemetry-row dt {
+  color: var(--mark-meta);
+}
+
+.ins-telemetry-row dd {
+  margin: 0;
+  color: var(--sine-pearl);
+  text-align: right;
+}
+
+.ins-telemetry-row[data-tone='aqua'] dd {
+  color: var(--sine-aqua);
+}
+
+.ins-telemetry-row[data-tone='lilac'] dd {
+  color: var(--sine-lilac);
+}
+
+/* Keyboard Focus Ring across all interactive controls */
+.ins-layer-tab:focus-visible,
+.ins-hotspot:focus-visible,
+.ins-seg-btn:focus-visible,
+.ins-explode-btn:focus-visible,
+.ins-purity-flag:focus-visible,
+.ins-mini-btn:focus-visible,
+.ins-gate-btn:focus-visible,
+.ins-quire-slot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* ============================================================================
+ * Responsive Breakpoints (Tablet, Phone, Narrow 320px)
+ * ========================================================================== */
+
+@media (max-width: 1023px) {
+  .ins-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ins-inner { gap: 14px; }
+  .ins-bench-grid { display: contents; }
+  .ins-stage-column { grid-row: 3; }
+  .ins-layer-strip { grid-row: 4; }
+  .ins-stage { padding: 8px; }
+  .ins-svg-frame { width: min(100%, 305px); }
+  .ins-stage-telemetry span:first-child { display: none; }
+  .ins-stage-telemetry { justify-content: center; }
+  .ins-global-bar { justify-content: center; }
+  .ins-control-label { display: none; }
+  .ins-seg-btn { padding-inline: 8px; }
+  .ins-explode-btn { padding-inline: 8px; }
+  .ins-hotspot-code { display: none; }
+
+  .ins-stage-column {
+    padding-inline-end: 0;
+  }
+
+  .ins-readout-column {
+    padding-inline-start: 0;
+    padding-top: 22px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--glass-border-subtle);
+  }
+}
+
+@media (max-width: 760px) {
+  .ins-layer-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ins-layer-tab { padding: 10px 8px; gap: 6px; font-size: .86rem; }
+
+  .ins-layer-tab:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .ins-layer-tab:nth-child(n + 3) {
+    border-top: 1px solid var(--glass-border-subtle);
+  }
+
+  .ins-hotspot {
+    padding: 3px 6px;
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    min-height: 30px;
+    gap: 5px;
+  }
+
+  .ins-dual-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ins-matrix-col,
+  .ins-matrix-col + .ins-matrix-col {
+    padding: 12px 0;
+    border-inline-start: 0;
+  }
+
+  .ins-matrix-col + .ins-matrix-col {
+    border-top: 1px solid var(--glass-border-subtle);
+  }
+
+  .ins-lens-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ins-lens-visual {
+    width: 104px;
+  }
+}
+
+@media (max-width: 440px) {
+  .ins-quire-slot { padding: 7px; gap: 5px; }
+  .ins-hotspot { padding-inline: 5px; font-size: .56rem; min-height: 34px; }
+  .ins-global-bar { gap: 8px; }
+  .ins-explode-btn { font-size: .56rem; letter-spacing: .04em; padding: 0 6px; }
+
+  .ins-seg-btn {
+    padding: 0 8px;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ============================================================================
+ * Reduced Motion & Forced Colors Accessibility
+ * ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ins-part,
+  .ins-chassis,
+  .ins-leaf-chip,
+  .ins-hotspot,
+  .ins-route-layer,
+  .ins-gate-leaf,
+  .ins-gate-outer,
+  .ins-purity-overlay,
+  .ins-core-gate-halo,
+  .ins-layer-tab::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ins-layer-tab,
+  .ins-hotspot,
+  .ins-seg-btn,
+  .ins-explode-btn,
+  .ins-purity-block,
+  .ins-quire-slot {
+    border-color: CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .ins-layer-tab[data-selected='true'],
+  .ins-seg-btn[data-selected='true'],
+  .ins-quire-slot[data-selected='true'] {
+    text-decoration: underline;
+  }
+}

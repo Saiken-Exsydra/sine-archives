@@ -1,0 +1,22 @@
+{
+  "status": "published",
+  "references": [
+    "index-theorem"
+  ],
+  "editions": {
+    "en": {
+      "title": "A Correction Concerning the Hammer",
+      "description": "In which a professor is corrected by a carpenter, and the carpenter turns out to have the better example.",
+      "attribution": "Professor Cor'ven Hale & Odile Fenn · The Civic Almanac",
+      "type": "Public correspondence",
+      "keywords": [
+        "redactory",
+        "hammer",
+        "instancing",
+        "stable reconfiguration",
+        "causal closure",
+        "correspondence"
+      ]
+    }
+  }
+}

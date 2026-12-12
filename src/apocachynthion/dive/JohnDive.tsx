@@ -1,4 +1,4 @@
-import { useSyncExternalStore, type RefObject } from 'react';
+import { useId, useState, useSyncExternalStore, type RefObject } from 'react';
 import { divePath } from '../../navigation';
 import { useLocale } from '../../site';
 import { AcademyFigure } from '../illustrations/AcademyFigure';
@@ -25,6 +25,8 @@ export function JohnDive({ title, scrollCue, surface, reduced }: {
   const text = lessonCopy[locale];
   const narrow = useSyncExternalStore(subscribeToLayout, () => narrowLayout.matches);
   const Sequence = reduced ? StillSequence : ScrollSequence;
+  const [techNoteOpen, setTechNoteOpen] = useState(false);
+  const techNoteId = useId();
 
   return <article className="dive-lesson" aria-labelledby="dive-assignment">
     <section className="dive-entry dive-frame">
@@ -47,6 +49,20 @@ export function JohnDive({ title, scrollCue, surface, reduced }: {
         <div className="dive-anchor dive-prose" data-dive-lesson="anchor-line">
           <h4 tabIndex={-1}>{text.anchorTitle}</h4>
           <p>{text.anchor}</p>
+          <div className="dive-tech-note" data-open={techNoteOpen}>
+            <button
+              type="button"
+              className="dive-tech-trigger"
+              aria-expanded={techNoteOpen}
+              aria-controls={techNoteId}
+              onClick={() => setTechNoteOpen(open => !open)}>
+              <span className="dive-tech-mark" aria-hidden="true">{techNoteOpen ? '−' : '+'}</span>
+              <span>{text.anchorTechTrigger}</span>
+            </button>
+            <div id={techNoteId} className="dive-tech-drawer" hidden={!techNoteOpen}>
+              <p>{text.anchorTechNote}</p>
+            </div>
+          </div>
         </div>
       </div>
       <div className="dive-surface-approach" data-dive-light=".09" data-dive-mood="0" data-dive-strata="0" aria-hidden="true" />
