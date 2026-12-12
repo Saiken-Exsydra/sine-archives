@@ -1,58 +1,201 @@
-.nacre-switch {position:absolute;right:5%;bottom:2.8%;border:0;background:transparent;color:var(--sine-platinum);font:500 11px/1.3 'Segoe UI',sans-serif;letter-spacing:.07em;min-height:44px;padding:0 5px;cursor:pointer;}
-.nacre-switch span {padding-right:7px;}
-.nacre-switch:focus-visible {outline:2px solid var(--sine-aqua);outline-offset:2px;}
-.nacre-sphere {display:block;width:100%;overflow:visible;}
 .atlas.nacre {
-  background:
-    radial-gradient(ellipse at 45% 44%,#24242f88,transparent 36%),
-    linear-gradient(158deg,transparent 36%,#51475622 45%,#7487961a 47%,#11151d44 50%,#4c56681e 53%,transparent 60%),
-    radial-gradient(ellipse at 72% 24%,#1a1e29,#10121a 59%,#090b10);
+  --seat: clamp(100px, min(12vw, 19svh), 224px);
+  --system-size: clamp(30px, min(3.14vw, 5.4svh), 61px);
+  background: radial-gradient(ellipse at 46% 46%, #1d2332, #080a12 70%);
 }
-.nacre-sky,.nacre-routes {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.nacre-sky {z-index:-1;}
-.nacre-signal {opacity:.77;stroke-linecap:round;}
-@media (prefers-reduced-motion:no-preference) {
-  .nacre[data-ambient="live"] .nacre-track {animation-iteration-count:infinite;animation-play-state:paused;}
-  .nacre[data-ambient="live"][data-playing="true"] .nacre-track {animation-play-state:running;}
-  .nacre-outer {animation-name:nacre-orbit;animation-duration:38s;}
-  .nacre-inner {animation-name:nacre-orbit;animation-duration:29s;animation-direction:reverse;}
-  .nacre-stars {animation-name:nacre-starlight;animation-duration:19s;}
-  .nacre-signal {animation-name:nacre-transit;animation-duration:11s;animation-timing-function:linear;}
-  .nacre-routes g:nth-child(2) .nacre-signal {animation-duration:13s;animation-delay:-3s;}
-  .nacre-routes g:nth-child(3) .nacre-signal {animation-duration:16s;animation-delay:-8s;}
-  .nacre[data-ambient="still"] .nacre-track {animation:none;}
+.nacre-sky, .nacre-stars, .nacre-routes {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
-@keyframes nacre-orbit {0%,100% {transform:none;} 50% {transform:rotate(13deg) scaleY(.82);}}
-@keyframes nacre-starlight {0%,100% {opacity:.63;} 50% {opacity:.30;}}
-@keyframes nacre-transit {from {stroke-dashoffset:0;} to {stroke-dashoffset:-100;}}
-@media(max-width:700px) {.nacre-switch {bottom:1%;}}
-.nacre .archive-label {position:absolute;inset:83% 0 auto;}
-@media(max-width:700px) {.nacre .archive-label {top:5%;}}
+.nacre-sky, .nacre-stars { z-index: -1; }
+.nacre-stars { font-size: clamp(16px, 2vw, 31px); fill: var(--sine-ivory); }
+.nacre-stars svg { position: absolute; translate: -50% -50%; opacity: .68; }
+.nacre::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 45% 50%, transparent 37%, #02040b70 96%);
+}
+.nacre .atlas-title { text-shadow: 0 2px 18px #050711; }
+.nacre :is(h1,h2) { font-size: clamp(38px, 4.2vw, 84px); letter-spacing: -.065em; }
+.nacre :is(h1,h2) em { color: var(--sine-ivory); }
+.nacre-switch {
+  position: absolute; right: 5%; bottom: 2.8%; border: 0; background: transparent;
+  color: var(--sine-platinum); font: 500 11px/1.3 var(--font-sans); letter-spacing: .07em;
+  min-height: 44px; padding: 0 5px; cursor: pointer;
+}
+.nacre-switch span { padding-right: 7px; color: var(--sine-ivory); }
+.nacre-switch:focus-visible { outline: 2px solid var(--sine-aqua); outline-offset: 2px; }
+.nacre-switch:hover { color: white; }
 
-.archive-entry {pointer-events:none;cursor:pointer;}
+/* The central sight and its rotating scale share a fixed optical axis. */
+.atlas.nacre .archive { left: 46%; top: 46%; width: min(50vw, 82svh, 1030px); aspect-ratio: 1; }
+.nacre-sphere {
+  display: block; position: relative; aspect-ratio: 1;
+  background: radial-gradient(closest-side, #121421 30%, #878ac62b 43%, transparent 83%);
+}
+.nacre-sphere svg, .nacre-inner, .nacre-inner canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+}
+.nacre-inner { top: 25%; height: 50%; transform: rotate(-16deg); }
+.nacre[data-ambient=still] .nacre-grains { display: none; }
+.nacre .archive-label {
+  position: absolute; inset: 91% 0 auto; width: max-content; margin: 0 auto;
+  display: flex; align-items: center; gap: .55em; min-height: 44px;
+  font-size: clamp(22px, 2.13vw, 40px);
+}
+.nacre .archive-label::before, .nacre .archive-label::after {
+  content: ''; width: 1.3em; height: 1px;
+  background: linear-gradient(90deg, transparent, #f5e9d0a3);
+}
+.nacre .archive-label::after { transform: scaleX(-1); }
+.archive-entry { pointer-events: none; cursor: pointer; }
 .archive-entry::before {
-  content:'';
-  position:absolute;
-  z-index:1;
-  inset:23% 0;
-  pointer-events:auto;
+  content: ''; position: absolute; z-index: 1; inset: 16%; pointer-events: auto;
 }
-.nacre .archive-entry .archive-label {
-  display:grid;
-  align-items:center;
-  width:max-content;
-  min-height:44px;
-  margin:-10px auto 0;
-  pointer-events:auto;
-}
-.archive-entry:focus-visible {outline:none;}
-.archive-entry:focus-visible::before {outline:2px solid var(--focus);outline-offset:4px;}
-.archive-entry:is(:focus-visible,:active) .nacre-sphere {filter:brightness(1.5);}
+.archive-entry .archive-label { pointer-events: auto; }
+.archive-entry:focus-visible { outline: none; }
+.archive-entry:focus-visible::before { outline: 2px solid var(--focus); outline-offset: 4px; }
+.archive-entry:is(:focus-visible,:active) .nacre-sphere { filter: brightness(1.5); }
 @media (hover:hover) {
-  .archive-entry:hover .nacre-sphere {filter:brightness(1.5);}
+  .archive-entry:hover .nacre-sphere { filter: brightness(1.5); }
 }
+
+/* The silhouettes never leave their link targets. */
+.nacre .door { gap: 0; min-width: 0; padding: 4px; }
+.nacre .door-0 { left: 16%; top: 62%; color: var(--sine-aqua); }
+.nacre .door-1 { left: 79%; top: 28%; color: #efcd91; }
+.nacre .door-2 { left: 75%; top: 76%; color: #d5dfba; }
+.nacre .system-name { font-size: var(--system-size); line-height: 1.15; }
+.nacre .door small {
+  font: 500 clamp(9px, .76vw, 13px)/1.5 var(--font-sans);
+  letter-spacing: .22em; margin-top: .65em;
+}
+.nacre-seat {
+  display: grid; place-items: center; position: relative;
+  width: var(--seat); aspect-ratio: 1; margin-bottom: calc(var(--seat) * .07);
+  background: radial-gradient(closest-side, #090d16 54%, #0c0f18ed 87%, transparent);
+}
+.nacre-seat::before {
+  content: ''; position: absolute; inset: -43%; z-index: -1;
+  background: radial-gradient(closest-side, currentColor, transparent);
+  opacity: .14;
+}
+.door-0 .nacre-seat::before { color: var(--sine-platinum); }
+.door-0 .nacre-seat::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(closest-side, #f8f7f44a, #cdd2de22 54%, transparent 94%);
+  opacity: var(--lit, 0);
+}
+.nacre-inscription { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nacre .nacre-seat .phenomenon, .nacre .nacre-seat .church-emblem {
+  position: relative; display: block; width: 64%; height: auto; aspect-ratio: 1;
+}
+.nacre-seat .phenomenon svg { width: 100%; display: block; }
+.nacre .nacre-seat .church-emblem { width: 76%; }
+.nacre .nacre-seat .bloom-emblem { width: 78%; }
+.nacre-route { opacity: .82; }
+.nacre-response { filter: drop-shadow(0 0 4px currentColor); }
+.nacre-signal {
+  position: absolute; top: 0; left: 0; width: 46px; height: 2px; pointer-events: none;
+  opacity: 0; background: linear-gradient(90deg, transparent, currentColor 80%, transparent);
+  color: var(--sine-aqua);
+}
+.nacre-signal.route-1 { color: var(--sine-ivory); animation-delay: -3s; animation-direction: reverse; offset-rotate: auto 180deg; }
+.nacre-signal.route-2 { color: #d5dfba; animation-delay: -5s; }
+
+.nacre .door:is(:focus-visible,:active) { --lit: 1; }
+.atlas-room:has(.door-0:is(:focus-visible,:active)) .route-0,
+.atlas-room:has(.door-1:is(:focus-visible,:active)) .route-1,
+.atlas-room:has(.door-2:is(:focus-visible,:active)) .route-2 { --lit: 1; }
+@media (hover:hover) {
+  .nacre .door:hover,
+  .atlas-room:has(.door-0:hover) .route-0,
+  .atlas-room:has(.door-1:hover) .route-1,
+  .atlas-room:has(.door-2:hover) .route-2 { --lit: 1; }
+}
+.nacre-response { stroke-dashoffset: calc(var(--lit, 0) - 1); }
+.nacre-script { opacity: calc(var(--lit, 0) * .75); }
+.nacre-seat::before { opacity: calc(.14 + var(--lit, 0) * .28); }
+/* Shared Academy and Bloom marks keep the same view-transition bounds on return. */
+.nacre-seat > .church-emblem { scale: calc(1 + var(--lit, 0) * .09); }
+
 @media (prefers-reduced-motion:no-preference) {
-  .nacre[data-playing="true"] .archive-entry .nacre-sphere {transition:filter var(--selection) var(--ease);}
+  .nacre[data-ambient=live] .nacre-inscription {
+    animation: nacre-register var(--settle) var(--ease) backwards paused;
+  }
+  .nacre[data-ambient=live] .door-1 .nacre-inscription { animation-delay: .1s; }
+  .nacre[data-ambient=live] .door-2 .nacre-inscription { animation-delay: .2s; }
+  .nacre[data-ambient=live][data-playing=true] .nacre-inscription { animation-play-state: running; }
+  .nacre[data-ambient=live] .nacre-track { animation-iteration-count: infinite; animation-play-state: paused; }
+  .nacre[data-ambient=live][data-playing=true] .nacre-track { animation-play-state: running; }
+  .nacre[data-ambient=live] .nacre-outer { animation-name: nacre-revolve; animation-duration: 64s; animation-timing-function: linear; }
+  .nacre[data-ambient=live] .nacre-inner { animation-name: nacre-precess; animation-duration: 22s; animation-timing-function: ease-in-out; }
+  .nacre[data-ambient=live] .nacre-starlight { animation-name: nacre-glimmer; animation-duration: 6s; }
+  .nacre[data-ambient=live] .nacre-signal { animation-name: nacre-transit; animation-duration: 7s; animation-timing-function: linear; }
+  .nacre[data-playing=true] .nacre-sphere { transition: filter var(--selection) var(--ease); }
+  .nacre[data-playing=true] .nacre-response { transition: stroke-dashoffset var(--settle) var(--ease); }
+  .nacre[data-playing=true] .nacre-seat > .church-emblem { transition: scale var(--settle) var(--ease); }
+  .nacre[data-playing=true] .nacre-script, .nacre[data-playing=true] .nacre-seat::before,
+  .nacre[data-playing=true] .door-0 .nacre-seat::after {
+    transition: opacity var(--selection) var(--ease), scale var(--settle) var(--ease);
+  }
+  .nacre[data-playing=true] .nacre-script > * {
+    transition: translate var(--settle) var(--ease);
+  }
+  .nacre .door-2 .nacre-script { scale: calc(.6 + var(--lit, 0) * .4); }
+}
+@keyframes nacre-register { from { opacity: 0; transform: rotate(-36deg) scale(1.24); } }
+@keyframes nacre-revolve { to { transform: rotate(360deg); } }
+@keyframes nacre-precess { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(-5deg); } }
+@keyframes nacre-glimmer { 0%,100% { opacity: .96; scale: 1.3; } 50% { opacity: .35; scale: .6; } }
+@keyframes nacre-transit {
+  from { offset-distance: 18%; }
+  30%, 72% { opacity: 1; }
+  to { offset-distance: 95%; }
+}
+
+@media (max-width: 700px) {
+  .atlas.nacre {
+    --seat: min(24vw, 12svh);
+    --system-size: clamp(23px, min(7vw, 3.6svh), 36px);
+  }
+  .nacre :is(h1,h2) { font-size: clamp(29px, 9.3vw, 46px); }
+  .atlas.nacre .archive { left: 50%; top: 32%; width: min(90vw, 42svh); }
+  .nacre .archive-label { top: 89%; font-size: 19px; filter: drop-shadow(0 0 3px #000); }
+  .nacre .archive::after {
+    content: ''; position: absolute; top: 89%; left: 50%; translate: -50% 0;
+    width: 170px; height: 44px; pointer-events: none; z-index: -1;
+    background: radial-gradient(ellipse closest-side, #080a12ed 30%, transparent);
+  }
+  .nacre .archive-label::before, .nacre .archive-label::after { width: .68em; }
+  .nacre .door-0 { left: 22%; top: 64%; }
+  .nacre .door-1 { left: 78%; top: 61%; }
+  .nacre .door-2 { left: 50%; top: 82%; }
+  .nacre[data-embedded] .door-2 { top: min(81%, calc(100% - 62px - var(--seat) * .54 - 30px)); }
+  .nacre .door small { font-size: clamp(8px, 2.1vw, 10px); letter-spacing: .14em; }
+  .nacre-switch { bottom: 1%; }
+}
+@media (max-width: 700px) and (min-height: 540px) and (max-height: 700px) {
+  .atlas.nacre:not([data-embedded]) .atlas-room { min-height: 510px; }
+  .atlas.nacre:not([data-embedded]) .archive { width: min(86vw, 36svh); top: 33%; }
+  .nacre:not([data-embedded]) .door-2 { top: 80%; }
+  .nacre:not([data-embedded]) .nacre-switch { bottom: 0; }
+  .nacre :is(h1,h2) { font-size: 29px; }
+}
+@media (max-width: 700px) and (max-height: 490px) {
+  .atlas.nacre[data-embedded] { --seat: 17svh; --system-size: 21px; }
+  .nacre[data-embedded] :is(h1,h2) { font-size: 25px; }
+  .atlas.nacre[data-embedded] .archive { top: 46%; left: 46%; width: min(46vw, 69svh); }
+  .nacre[data-embedded] .door-0 { top: 55%; left: 17%; }
+  .nacre[data-embedded] .door-1 { top: 30%; left: 79%; }
+  .nacre[data-embedded] .door-2 { top: 68%; left: 76%; }
+  .nacre[data-embedded] .door small { margin-top: 0; }
+}
+@media (max-height: 560px) and (min-width: 701px) {
+  .atlas.nacre { --seat: min(12vw, 21svh); --system-size: 24px; }
+  .nacre :is(h1,h2) { font-size: 32px; }
+  .nacre .door small { margin-top: 2px; }
+  .nacre .archive-label { font-size: 18px; }
+  .atlas.nacre[data-embedded] .nacre-switch { left: var(--margin); right: auto; bottom: 1%; }
+  .atlas.nacre[data-embedded] .door-2 { top: 74%; }
 }
 
 .academy-crescent, .bloom-pollen-reveal, .bloom-pollen-vivid {opacity:0;}

@@ -181,7 +181,7 @@ test('the resting Index keeps its route and paused motion when toggling motion',
   await expect(room).toHaveAttribute('data-ambient', 'still');
 });
 
-test('the Archive brightens and briefly accelerates its ribbons before opening its own page', async ({ page }) => {
+test('the Archive brightens and briefly accelerates its orbits before opening its own page', async ({ page }) => {
   await page.goto('/?lang=en#/systems');
   const room = page.locator('.nacre');
   const link = page.getByRole('link', { name: 'The Archive', exact: true });
@@ -202,6 +202,51 @@ test('the Archive brightens and briefly accelerates its ribbons before opening i
   await link.hover();
   await expect(art).toHaveCSS('filter', 'brightness(1.5)');
   await expect.poll(rates).toEqual([1, 1]);
+});
+
+test('the sky ignores pointer movement, suspends its grains and keeps all three paths registered after resize', async ({ page }) => {
+  await page.goto('/?lang=en#/systems');
+  const field = page.locator('.nacre');
+  await expect(field).toHaveAttribute('data-playing', 'true');
+  const church = page.locator('.church-emblem');
+  await expect(church).toHaveAttribute('src', /church-emblem-.*\.svg$/);
+  await church.evaluate(image => (image as HTMLImageElement).decode());
+  const sky = () => field.evaluate(el => el.querySelector('.nacre-stars')!.outerHTML + el.querySelector('.nacre-sphere')!.outerHTML);
+  const initialSky = await sky();
+  await page.mouse.move(360, 300, { steps: 5 });
+  expect(await sky() === initialSky).toBe(true);
+  await expect(field.locator('.nacre-lens')).toHaveCount(0);
+  const grains = () => page.locator('.nacre-grains').evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  const first = await grains();
+  await expect.poll(async () => await grains() !== first).toBe(true);
+  await page.getByRole('button', { name: /Pause motion/ }).click();
+  await expect(field).not.toHaveAttribute('data-playing', 'true');
+  const held = await grains();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  expect(await grains() === held).toBe(true);
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => field.evaluate(room => {
+      const seats = room.querySelectorAll('.nacre-seat');
+      const paths = Array.from(room.querySelectorAll<SVGPathElement>('.nacre-response'));
+      return paths.filter((path, i) => {
+        const end = path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM()!);
+        const box = seats[i].getBoundingClientRect();
+        return Math.hypot(end.x - box.x - box.width / 2, end.y - box.y - box.height / 2) < 1;
+      }).length;
+    })).toBe(3);
+  }
+});
+
+test('systems remain navigable if the Church image and canvas rendering are unavailable', async ({ page }) => {
+  await page.route('**/media/church-emblem-*.svg', route => route.abort());
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });
+  });
+  await page.goto('/?lang=en#/systems');
+  await expect(page.locator('.nacre-sphere svg').first()).toBeVisible();
+  await page.getByRole('link', { name: 'Divination', exact: true }).click();
+  await expect(page).toHaveURL(/#\/systems\/divination\/threshold$/);
 });
 
 test('work-in-progress routes show one keyboard-accessible return link in both locales', async ({ page }) => {

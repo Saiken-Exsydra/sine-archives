@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
+  <title id="title">Church — Tenfold Firmament</title>
+  <desc id="desc">Ten orbital marks: seven filled, three hollow; a central singularity within two opposed curves and an axial ring.</desc>
+  <circle id="outer-boundary" cx="625" cy="613" r="550" fill="none" stroke="#C4A05D" stroke-width="17"/>
+  <path id="firmament-arc-01" d="M 667.951 159.045 A 452 452 0 0 1 854.728 219.733" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-02" d="M 924.225 270.225 A 452 452 0 0 1 1033.129 414.745" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-03" d="M 1062.509 495.467 A 452 452 0 0 1 1071.980 676.178" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-04" d="M 1051.198 759.529 A 452 452 0 0 1 963.281 908.783" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-05" d="M 900.456 967.369 A 452 452 0 0 1 667.951 1058.955" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-06" d="M 582.049 1058.955 A 452 452 0 0 1 349.544 967.369" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-07" d="M 286.719 908.783 A 452 452 0 0 1 198.802 759.529" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-08" d="M 178.020 676.178 A 452 452 0 0 1 187.491 495.467" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-09" d="M 216.871 414.745 A 452 452 0 0 1 325.775 270.225" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <path id="firmament-arc-10" d="M 395.272 219.733 A 452 452 0 0 1 582.049 159.045" fill="none" stroke="#C4A05D" stroke-width="5.5"/>
+  <circle id="answer-01" cx="625.0" cy="157.0" r="40" fill="#EBD39C" stroke="#FFF6DF" stroke-width="6"/>
+  <circle id="answer-02" cx="890.679" cy="243.324" r="40" fill="#EBD39C" stroke="#FFF6DF" stroke-width="6"/>
+  <circle id="answer-03" cx="1049.741" cy="454.407" r="40" fill="#EBD39C" stroke="#FFF6DF" stroke-width="6"/>
+  <circle id="answer-04" cx="1063.574" cy="718.349" r="40" fill="#EBD39C" stroke="#FFF6DF" stroke-width="6"/>
+  <circle id="missing-05" cx="933.263" cy="939.572" r="40" fill="none" stroke="#95703B" stroke-width="6"/>
+  <circle id="missing-06" cx="625.0" cy="1061.0" r="40" fill="none" stroke="#95703B" stroke-width="6"/>
+  <circle id="missing-07" cx="316.737" cy="939.572" r="40" fill="none" stroke="#95703B" stroke-width="6"/>
+  <circle id="answer-08" cx="186.426" cy="718.349" r="40" fill="#EBD39C" stroke="#FFF6DF" stroke-width="6"/>
+  <circle id="answer-09" cx="200.259" cy="454.407" r="40" fill="#EBD39C" stroke="#FFF6DF" stroke-width="6"/>
+  <circle id="answer-10" cx="359.321" cy="243.324" r="40" fill="#EBD39C" stroke="#FFF6DF" stroke-width="6"/>
+  <g id="sovereign-duality" transform="translate(277 179)">
+  <path id="crown-frame" d="M348 22 C345 81 337 106 286 116 C133 145 23 276 23 430 C23 590 138 724 291 751 C332 759 344 788 348 839 C352 787 366 759 405 751 C554 724 662 590 662 430 C662 276 554 145 410 116 C364 108 353 82 348 22 Z
+M337 145 C335 128 321 119 295 125 C145 150 35 278 35 430 C35 584 147 714 294 742 C321 749 337 735 337 712 L337 499 L359 499 L359 712 C359 735 376 749 402 742 C548 714 650 584 650 430 C650 278 548 150 402 125 C376 119 361 128 359 145 L359 364 L337 364 Z" fill="#C4A05D" fill-rule="evenodd"/>
+  <path id="radiant-sail" d="M337 146 C222 154 99 255 73 374 C42 517 134 664 257 703 C286 713 310 718 334 718 C248 709 194 647 178 590 C157 511 193 445 254 398 C287 373 320 364 348 364 L348 27 C345 73 342 116 337 146 Z" fill="#95703B" />
+  <path id="radiant-sail-highlight" d="M337 146 C222 154 99 255 73 374 C42 517 134 664 257 703 C198 681 151 624 128 562 C95 472 141 392 214 353 C266 325 307 330 324 292 C337 263 337 195 337 146 Z" fill="#FFF6DF" />
+  <path id="inverse-outer-crescent" d="M380 147 C526 170 616 289 617 430 C618 571 514 688 375 712 C501 684 608 566 608 430 C608 298 521 181 380 147 Z" fill="#95703B" />
+  <path id="inverse-curl" d="M380 147 C483 165 565 247 561 348 C556 454 461 517 365 513 C343 512 324 503 307 488 C338 509 383 508 421 493 C502 461 542 389 532 311 C522 232 468 175 380 147 Z" fill="#C4A05D" />
+  <path id="upper-blade" d="M348 22 C354 94 355 199 363 255 C370 303 383 324 405 357 C433 399 429 440 378 483 C414 458 427 419 405 390 C391 372 369 363 348 364 L348 22 Z" fill="#EBD39C" />
+  <path id="lower-blade" d="M284 421 C274 451 275 478 295 507 C320 541 333 581 337 630 C342 684 342 773 348 839 L348 499 C312 498 275 468 284 421 Z" fill="#EBD39C" />
+  <path id="lower-inverse-spine" d="M348 499 C380 516 419 504 448 490 C400 516 371 540 363 587 C354 641 355 766 348 839 Z" fill="#95703B" />
+  <circle id="sovereign-singularity" cx="348" cy="430" r="21" fill="#FFF6DF" />
+  </g>
+</svg>

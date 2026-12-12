@@ -1223,6 +1223,23 @@
       }
     ]
   },
+  "church-emblem": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "9bda31dcd85bf7b2995cab69cfc5780ce2b050d29ebad05b1d7c04097471e1ab",
+    "sourceBytes": 4836,
+    "sourceWidth": 1254,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "church-emblem-1254-3e073542e248f8cf.svg",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 4836,
+        "sha256": "3e073542e248f8cff0ecf13bb03ad90d23921341c596a61b2aaf9ba96aee8b07"
+      }
+    ]
+  },
   "bloom-emblem": {
     "category": "institution",
     "profile": "symbol",

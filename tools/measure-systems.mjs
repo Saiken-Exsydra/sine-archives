@@ -41,7 +41,10 @@ async function measurePlayback(page, name) {
       const before = tracks().map(animation => animation.currentTime);
       await new Promise(resolve => setTimeout(resolve, 600));
       const after = tracks().map(animation => animation.currentTime);
-      if (after.length !== 6) throw Error('Missing ambient tracks');
+      if (!['.nacre-starlight', '.nacre-signal', '.nacre-inner', '.nacre-outer'].every(selector =>
+        document.querySelector(selector)?.getAnimations().length) || after.length !== before.length) {
+        throw Error('Missing ambient tracks');
+      }
       return { pauseTwoFramesMs, hiddenClockDeltaMs: Math.max(...after.map((time,i) => Math.abs(time-before[i]))) };
     } finally {
       delete document.hidden;

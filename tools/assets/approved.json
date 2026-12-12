@@ -225,6 +225,13 @@
     "publishOriginalSvg": true
   },
   {
+    "id": "church-emblem",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "3e073542e248f8cff0ecf13bb03ad90d23921341c596a61b2aaf9ba96aee8b07",
+    "publishOriginalSvg": true
+  },
+  {
     "id": "bloom-emblem",
     "category": "institution",
     "profile": "symbol",

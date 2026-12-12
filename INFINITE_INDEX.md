@@ -1,6 +1,6 @@
 # The Infinite Index
 
-The Infinite Index serves the Grand Index Systems room and the direct Systems entrance (scope approved 2026-12-01). Redactory opens the Apocachynthion Threshold; Divination and Bloom lead to their own entries and reading records.
+The Infinite Index serves the Grand Index Systems room and the direct Systems entrance. Redactory opens the Apocachynthion Threshold. Bloom opens its own entrance. The Archive and Divination retain their work-in-progress pages.
 
 Quick links: [Acceptance and performance record](#final-acceptance-and-academy-entrance) · [Motion and replay instructions](MOTION_ARCHITECTURE.md#nacre--resting-systems-entrance) · [Website development and review](README.md#run-locally) · [Historical Phase I–X ledger](docs/history/INFINITE_INDEX_HISTORY.md).
 
@@ -8,9 +8,20 @@ Use the Imperial Obsidian design philosophy, the Pearl Spectrum precedents, and 
 
 ## Final acceptance and Academy entrance
 
-The Academy emblem opens the Apocachynthion Threshold from the Grand Index. The Academy uses a charcoal field with silver details. The Divination and Bloom illustrations open their named entries and link to their records.
+An engraved scale surrounds the fixed singularity. Light travels along the three curves in both directions across the composition. The Academy and Bloom emblems retain their shared transitions. Divination uses the Church’s Tenfold Firmament master through the publication pipeline.
 
-### Performance review
+Hover or focus Redactory to reveal the Academy crescent in a soft silver glow. Divination brings two rings together. Bloom unfolds one repeated petal around the inherited form. The sky and the central plane move independently of the pointer.
+
+### Motion check for the inclined ring
+
+Run `node tools/measure-systems.mjs firmament nacre` against the live local study. Three samples of three seconds each in headless Chromium gave these results. The hidden clock check measures 600 ms of simulated tab inactivity.
+
+| Profile | Median p95 frame interval | Gaps above 33.4 ms | Hidden clock advance |
+| --- | ---: | ---: | ---: |
+| Desktop, 1440 × 900 | 16.8 ms | 4 of 528 | 0 ms |
+| Emulated phone, 390 × 844, DPR 2 | 16.7 ms | 0 of 543 | 0 ms |
+
+### Performance review of the previous ribbon composition
 
 Tested the production build in headless Chromium with locally fulfilled requests. Each profile ran three five-second samples in the moving Systems room, followed by ten visits to Redactory and returns via browser Back after a warm-up trip. DOM counts below are for the returned page. Heap was sampled after forced garbage collection.
 
@@ -31,7 +42,7 @@ Run `npm run verify` for the build and unit checks, and `npm test` for headless 
 
 The Grand Index exhibition in `src/grand-index/SystemsShowcase.tsx` offers the Systems entrance and three destinations. `src/infinite-index/atlas.tsx` presents the Nacre Infinite Index. The lazy-loaded `src/Systems.tsx` presents the Divination, Bloom, and Anchor reading records.
 
-Preserve `#/systems/redactory`, `#/systems/divination`, `#/systems/bloom`, and `#/systems/redactory/anchor`, including direct visits, Back, breadcrumb returns, the unavailable-path message and focus on arrival. `src/navigation.ts` parses these routes. `src/content.ts` reads six checked-in Markdown editions, including the Anchor extract. `src/site.tsx` owns shared locale and header controls.
+Preserve `#/systems/archive`, `#/systems/redactory`, `#/systems/divination/threshold`, `#/systems/divination`, `#/systems/bloom`, and `#/systems/redactory/anchor`, including direct visits, Back, breadcrumb returns, the unavailable-path message and focus on arrival. `src/navigation.ts` parses these routes. `src/content.ts` reads six checked-in Markdown editions, including the Anchor extract. `src/site.tsx` owns shared locale and header controls.
 
 The reading pages keep their illustrated links across layout changes. GSAP Flip measures those elements. Keep reading routes and focus behavior independent of the Index artwork.
 
