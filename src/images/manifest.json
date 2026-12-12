@@ -2061,69 +2061,69 @@
   "vaeltheryn-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "395b2cceea9d1303fea80dcbacf75d5ab91335ba571d767ab67fc8dd916643ad",
-    "sourceBytes": 3340395,
+    "approval": "77a1253d77ad16dccacc7de19b9fce62b795c764fa75b39dde67c38acd1a83e9",
+    "sourceBytes": 2474933,
     "sourceWidth": 2560,
     "format": "webp",
     "variants": [
       {
-        "file": "vaeltheryn-hero-1280-8d154e30805ec070.webp",
+        "file": "vaeltheryn-hero-1280-c402d799d5b84849.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 75224,
-        "sha256": "8d154e30805ec070634fe036f8374454ffa89554e60e3c39db820b5ec31bcc73"
+        "bytes": 63328,
+        "sha256": "c402d799d5b848490fd25a6c8f5414ec7a4eb3d9ed85f752b00c47f6b353da16"
       },
       {
-        "file": "vaeltheryn-hero-1920-0a44cdf2a445620c.webp",
+        "file": "vaeltheryn-hero-1920-be3996f90770140d.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 132528,
-        "sha256": "0a44cdf2a445620c74b9069e0c90627ac093122fe4264b42b67128f3b1cf93b7"
+        "bytes": 103994,
+        "sha256": "be3996f90770140d02867a732181bfde92db518f86cc9810c282a3c9d15d869a"
       },
       {
-        "file": "vaeltheryn-hero-2560-70b468a0c5a4458b.webp",
+        "file": "vaeltheryn-hero-2560-bf327a40aa6e16b7.webp",
         "width": 2560,
         "height": 1440,
-        "bytes": 184434,
-        "sha256": "70b468a0c5a4458b01ded2af82afb4ab10638ed94ba2ec00eb36d910d23a780a"
+        "bytes": 146490,
+        "sha256": "bf327a40aa6e16b72a1c9be29d2397940f14508436d87e9b6d1cb07cc553783c"
       }
     ]
   },
   "vaeltheryn-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "0062ad17efb8538b1552ee02076d25f760013c5b16c11b482e875c87917aa063",
-    "sourceBytes": 3940143,
-    "sourceWidth": 1620,
+    "approval": "e29f42a042792a47d163936da74177c7d8665bdb34d0689a9bd673f929d7c315",
+    "sourceBytes": 195757,
+    "sourceWidth": 810,
     "format": "webp",
     "variants": [
       {
-        "file": "vaeltheryn-portrait-96-386b47e978b62573.webp",
+        "file": "vaeltheryn-portrait-96-b9a62bdac0d897b0.webp",
         "width": 96,
-        "height": 121,
-        "bytes": 5072,
-        "sha256": "386b47e978b62573d55e4283a08ef8adf4b9760c86b91dc35f8ac76d2d8da7f3"
+        "height": 122,
+        "bytes": 4296,
+        "sha256": "b9a62bdac0d897b09db087bb45a149c33b167e10085e4ec6cbd7ba50274fe285"
       },
       {
-        "file": "vaeltheryn-portrait-320-947b5b67e94914b0.webp",
+        "file": "vaeltheryn-portrait-320-6b945194fba6bc56.webp",
         "width": 320,
         "height": 405,
-        "bytes": 42744,
-        "sha256": "947b5b67e94914b05f450f230c4f0c733e69cdc425383ff3d01dde2f9d191682"
+        "bytes": 34192,
+        "sha256": "6b945194fba6bc5662751b607128e833163e49da29922180395810e71d096daa"
       },
       {
-        "file": "vaeltheryn-portrait-640-eec2f212a84ddec2.webp",
+        "file": "vaeltheryn-portrait-640-c33f356399f50616.webp",
         "width": 640,
         "height": 809,
-        "bytes": 125228,
-        "sha256": "eec2f212a84ddec2c6c9482bea2149b96a5d1adb7c3261ace3c870861b38bbc4"
+        "bytes": 96658,
+        "sha256": "c33f356399f50616ff3ee3b4347eabbbc67e820abda4e86e7abd913315a4ae73"
       },
       {
-        "file": "vaeltheryn-portrait-960-f55df4f09c4e064f.webp",
-        "width": 960,
-        "height": 1214,
-        "bytes": 213836,
-        "sha256": "f55df4f09c4e064fe31f899172d927abdd8c7e3b9ed70b58a15528d012ee3fe1"
+        "file": "vaeltheryn-portrait-810-e50954b2e1621faa.webp",
+        "width": 810,
+        "height": 1024,
+        "bytes": 132126,
+        "sha256": "e50954b2e1621faa087482acf5e492a9728ac656da748eebfba06932e88900a6"
       }
     ]
   }
