@@ -1,5 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useIsPresent } from 'motion/react';
+import { sectionFolio, usePublishFrameState } from '../../chrome/frameState';
+import { SiNECalibratedRule, SiNERecordSeal } from '../../chrome/markers';
 import { SiNEWindow } from '../../chrome/SiNEWindow';
 import { useLocale } from '../../site';
 import { type LibraryEdition, libraryPath } from '../../content/library';
@@ -32,6 +34,7 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
   const contents = pt ? 'Sumário' : 'Contents';
   const back = pt ? 'Voltar à Biblioteca' : 'Return to the Library';
   const route = '#' + libraryPath + '/' + documentId;
+  usePublishFrameState(present ? { folio: sectionFolio(headings, active) } : undefined);
   const minimumDepth = Math.min(...headings.map(h => h.depth));
 
   useEffect(() => {
@@ -89,6 +92,8 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
             <h2 id={readerId + '-title'} tabIndex={-1} data-academy-heading>{edition.title}</h2>
             <p className="manuscript-subtitle">{edition.description}</p>
           </div>
+          <SiNECalibratedRule diamond />
+          <SiNERecordSeal ring="APOCACHYNTHION LIBRARY" />
           <PublicationImage className="manuscript-seal" asset="apocachynthion-emblem" alt="" sizes="200px" />
         </div>
       </SiNEWindow>

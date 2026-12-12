@@ -2126,5 +2126,345 @@
         "sha256": "e50954b2e1621faa087482acf5e492a9728ac656da748eebfba06932e88900a6"
       }
     ]
+  },
+  "apocachynthion-anchor-shallow": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "3f84c720b30e87482e9745517d768f8c998d6c7de2f7dd4facd2950dac0a81df",
+    "sourceBytes": 2781,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-anchor-shallow-1024-155f79a34ef435b0.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2781,
+        "sha256": "155f79a34ef435b0d69cafced693e14294f7d1d4c9b7ba88ed16a7ce6175e7f2"
+      }
+    ]
+  },
+  "apocachynthion-anchor-deep": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "d9ec07d6ae997e170b8ebc74ed26c7809f7daef12292876c06169939b86cddb1",
+    "sourceBytes": 2781,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-anchor-deep-1024-ad014558885b39b2.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2781,
+        "sha256": "ad014558885b39b27b8721859dfadb7156e0e4aa2d64e83ed58111b27115f20e"
+      }
+    ]
+  },
+  "apocachynthion-anchor-abyssal": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "179a20d7358a5ac23cadeeb5400c15f02a44c1a6a1cc99bb1e90853bd96dc5f0",
+    "sourceBytes": 2783,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-anchor-abyssal-1024-eeecc151a95afd52.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2783,
+        "sha256": "eeecc151a95afd5227c3b97d0f690267734e1b6bf37c142b4241aa3dc4031b8b"
+      }
+    ]
+  },
+  "apocachynthion-depth-shallow": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "3ccaebfa744f71741f0355dee66f3d1074955dd5f34b92bc61f272737de0abce",
+    "sourceBytes": 899,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-depth-shallow-512-96af46bea23425f8.svg",
+        "width": 512,
+        "height": 944,
+        "bytes": 899,
+        "sha256": "96af46bea23425f82b8f2b5ca497a755fda04bc8f7f9e75fae257bb7c1b72174"
+      }
+    ]
+  },
+  "apocachynthion-depth-deep": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "99da6e70edf4649b7b19591604721d426815dde0411a564a5ac0e4c618d2d02f",
+    "sourceBytes": 894,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-depth-deep-512-ab3eea7c1ae2996f.svg",
+        "width": 512,
+        "height": 944,
+        "bytes": 894,
+        "sha256": "ab3eea7c1ae2996f0f2c3729a9c7e793bf976f0b6c223cd0480a940baad2cf78"
+      }
+    ]
+  },
+  "apocachynthion-depth-abyssal": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "02031a6c3edc6ef0a2ea436980394fa6258bc4efb9a4ef271bc8b1b086c5fe49",
+    "sourceBytes": 899,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-depth-abyssal-512-1e57be336c734aae.svg",
+        "width": 512,
+        "height": 944,
+        "bytes": 899,
+        "sha256": "1e57be336c734aae0b98a7d69e37d45a885fab88d2d293a9360c35be3de8ad85"
+      }
+    ]
+  },
+  "apocachynthion-rank-nib": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "28f17aa5cce17f3ebcbab904bbc145c378d9bcb282af50b461bb93d94498244f",
+    "sourceBytes": 694,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-rank-nib-1024-9d960f280cb07968.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 694,
+        "sha256": "9d960f280cb0796887e256daae53bd04e57943e08c13d03f1142fb0ab38752d0"
+      }
+    ]
+  },
+  "apocachynthion-rank-quill": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "897c5b2d8a479bbbec7f3fc3c703eba502fad99411e8d1706d82405b15410501",
+    "sourceBytes": 1450,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-rank-quill-1024-6d275018569ab6f9.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1450,
+        "sha256": "6d275018569ab6f964cf8b56e56c78ef92b0ee3bab7bf146cc6734d0622332aa"
+      }
+    ]
+  },
+  "apocachynthion-rank-stylus": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "f54745b81f8e89328e57dc2ba042cca96cc6c3a5c80b85a597ff820103aa5654",
+    "sourceBytes": 1499,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-rank-stylus-1024-5bdf4fe0dc1210e3.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1499,
+        "sha256": "5bdf4fe0dc1210e34181a27db213880c01793e2f837959a4372225e389c774d7"
+      }
+    ]
+  },
+  "apocachynthion-mark-open": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "c21d035e424308fc19b2164124eaebd4a04d506ad44e03fad0da961901562935",
+    "sourceBytes": 513,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-mark-open-1024-6ab644a169b8d2d8.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 513,
+        "sha256": "6ab644a169b8d2d89d2de1b7e9dda44c8e6f755192b711a838fd9f93d21be9be"
+      }
+    ]
+  },
+  "apocachynthion-mark-1": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "ad413e21c74cb745e20d72761099e3ae7c14ad8f466dd0b1a37ec8f682943ca6",
+    "sourceBytes": 439,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-mark-1-1024-6bf5161ed9f2c242.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 439,
+        "sha256": "6bf5161ed9f2c2427baeefe4a8b8ae951da49b7bf90be8aea6cd2740f8f025ef"
+      }
+    ]
+  },
+  "apocachynthion-mark-2": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "e7747dfea83be95af94de96e9d74e55d7c70b01e9e4685ef0e23db55fb247262",
+    "sourceBytes": 535,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-mark-2-1024-e61d0f49c80f88d8.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 535,
+        "sha256": "e61d0f49c80f88d8f72ff116bac04ba7cdad92c1783108f790420b6198618ae5"
+      }
+    ]
+  },
+  "apocachynthion-mark-3": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "0ae528c14de38ff1523beb2b8aeb9be38606da524f2bfc2cae84b59f4b39bf66",
+    "sourceBytes": 629,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-mark-3-1024-527428fffe12dcc2.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 629,
+        "sha256": "527428fffe12dcc23435e877cb380600925604ee72173895c1bde0acaf43ed29"
+      }
+    ]
+  },
+  "apocachynthion-mark-4": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "0f7e586c59b12f8f74c73cbcfee0443109e3b77f2507892379f9b89facbd7faa",
+    "sourceBytes": 559,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-mark-4-1024-2c953e93e9ceee82.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 559,
+        "sha256": "2c953e93e9ceee82e6012b5e7911ef0b0161b4a06bfec10b1f6b2dce01ca2fa3"
+      }
+    ]
+  },
+  "apocachynthion-mark-5": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "426719423a32e5313de851145fbda7d6d33830891b75063dda82741711ccdf2b",
+    "sourceBytes": 463,
+    "sourceWidth": 1024,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-mark-5-1024-70aa787edab201f4.svg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 463,
+        "sha256": "70aa787edab201f4a61a69686fa89676a2ba4df22672b62041b86d2d1f7512ce"
+      }
+    ]
+  },
+  "apocachynthion-reach-bound": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "a44591f1e5de002511d4558a91a9cabc30c4605b6559535236850a159d56c1f1",
+    "sourceBytes": 1122,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-reach-bound-512-19cd2a621075469d.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 1122,
+        "sha256": "19cd2a621075469dba16583f206be820487cc634177683d2ab0def0d679ac6b6"
+      }
+    ]
+  },
+  "apocachynthion-reach-near": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "47fea8e4675afca408a9a1c466fb02794193e82b8a5a3f8d563c0c712f5cf7b8",
+    "sourceBytes": 1121,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-reach-near-512-aa6601c0e17003ac.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 1121,
+        "sha256": "aa6601c0e17003ac32a7f4c7fe17ae677727f2765c0f10d38c43c61b124f3b41"
+      }
+    ]
+  },
+  "apocachynthion-reach-working": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "8be589a5927b71ff2e621acc3d5c1ba7878523d36823ad78985ef37c0fae40af",
+    "sourceBytes": 1124,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-reach-working-512-9601faad6b37d353.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 1124,
+        "sha256": "9601faad6b37d353779bfc41c9b83e262e548cc72c3b76b12da7c6ea6ef0dda5"
+      }
+    ]
+  },
+  "apocachynthion-reach-wide": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "92666131c967c44ae44c7fd69953912c683c55e24466f95d9017baf1384eba20",
+    "sourceBytes": 1121,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-reach-wide-512-40b616bd75319371.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 1121,
+        "sha256": "40b616bd75319371c2df8a0db0e59c4c73ffe197099c3fcb8be3f2674864c431"
+      }
+    ]
+  },
+  "apocachynthion-reach-unmoored": {
+    "category": "classification",
+    "profile": "symbol",
+    "approval": "e4b5ec90fbf750fb65fb2cc426b9fb0838524d0d87aba2668aca01b9d8f69010",
+    "sourceBytes": 1149,
+    "sourceWidth": 512,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "apocachynthion-reach-unmoored-512-f3821f8c61b87762.svg",
+        "width": 512,
+        "height": 512,
+        "bytes": 1149,
+        "sha256": "f3821f8c61b877621346bd2dc9cac4bac2777b1d05af197d998fed47379a387b"
+      }
+    ]
   }
 }

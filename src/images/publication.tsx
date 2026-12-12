@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { preload } from 'react-dom';
 import type { CSSProperties, ImgHTMLAttributes } from 'react';
 import manifest from './manifest.json';
@@ -82,4 +83,38 @@ interface Props extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'srcSe
 export function PublicationImage({ asset, sizes, alt, fit, focalPoint, style, loading = 'lazy', ...props }: Props) {
   return <img {...imageProps(asset, sizes, alt)} {...props} loading={loading}
     style={{ objectFit: fit, objectPosition: focalPoint, ...style }} />;
+}
+
+// The Registry and successive reading panels mount the same small SVGs.
+// Share just the requested symbols for the lifetime of this page, even when
+// HTTP caching is off. A failed request can be retried on the next mount.
+const symbolSources = new Map<AssetId, Promise<string | undefined>>();
+
+function symbolSource(asset: AssetId) {
+  const cached = symbolSources.get(asset);
+  if (cached) return cached;
+  const source = fetch(imageProps(asset, '18px', '').src)
+    .then(response => {
+      if (!response.ok) throw new Error(response.statusText);
+      return response.text();
+    })
+    .then(svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg))
+    .catch(() => { symbolSources.delete(asset); return undefined; });
+  symbolSources.set(asset, source);
+  return source;
+}
+
+/** Decorative classification symbol. The plate variant keeps its artwork in an SVG layer. */
+export function PublicationSymbol({ asset, size, plate = false }: { asset: AssetId; size: number; plate?: boolean }) {
+  const [source, setSource] = useState<string>();
+  useEffect(() => {
+    let live = true;
+    symbolSource(asset).then(url => { if (live) setSource(url); });
+    return () => { live = false; };
+  }, [asset]);
+  if (!source) return null;
+  return plate ? <svg aria-hidden="true" width={size} height={size}>
+    <image width={size} height={size} href={source} />
+  </svg> : <img alt="" data-asset={asset} width={size} height={size} src={source}
+    style={{ objectFit: 'contain' }} />;
 }

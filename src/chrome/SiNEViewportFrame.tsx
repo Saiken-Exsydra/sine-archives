@@ -5,10 +5,13 @@ import { useMotionPreference } from '../motion/system';
 import { usePlayer } from '../soundtracks/Playback';
 import { SiNECircularEmblem } from './SiNECircularEmblem';
 import { resolveArchiveTelemetry } from './telemetry';
+import { useFrameOverrides } from './frameState';
+import { SiNEFocalTicks } from './markers';
 import './chrome.css';
 
 export function SiNEViewportFrame() {
   const hash = useSyncExternalStore(subscribeToAppHash, getAppHash);
+  const { sideLabel, focal, folio, statusOverride } = useFrameOverrides();
   const player = usePlayer();
   const reduced = useMotionPreference();
   const { scrollYProgress } = useScroll();
@@ -87,10 +90,12 @@ export function SiNEViewportFrame() {
       </div>
       <span className="sine-vf-edge-ticks sine-vf-edge-ticks--left sine-ticks-v" />
       <span className="sine-vf-edge-ticks sine-vf-edge-ticks--right sine-ticks-v" />
+      {sideLabel && <span className="sine-vf-side mark-note">{sideLabel}</span>}
+      {focal && <SiNEFocalTicks {...focal} />}
       <div className="sine-vf-bottom">
         <span className="sine-vf-status">
           <SiNECircularEmblem mode="seal" size={12} decorative />
-          <span>{telemetry.status}</span>
+          <span>{statusOverride ?? telemetry.status}</span>
         </span>
         <span className="sine-vf-calibration">
           <span className="sine-vf-code">{telemetry.indexCode}</span>
@@ -100,7 +105,7 @@ export function SiNEViewportFrame() {
               style={{ scaleX: reduced ? 1 : localProgress }}
             />
           </span>
-          <span className="sine-vf-code">{readout}</span>
+          <span className="sine-vf-code">{folio ?? readout}</span>
         </span>
       </div>
     </div>

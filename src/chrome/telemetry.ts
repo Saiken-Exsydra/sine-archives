@@ -7,7 +7,7 @@ export type ArchiveTelemetry = {
   indexCode: string;
 };
 
-function shortSlug(value?: string, fallback = '001'): string {
+export function shortSlug(value?: string, fallback = '001'): string {
   if (!value) return fallback;
   const cleaned = value.replace(/[^a-z0-9]/gi, '').toUpperCase();
   return cleaned.slice(0, 6) || fallback;

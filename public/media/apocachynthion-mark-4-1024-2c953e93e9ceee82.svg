@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Apocachynthion — Mark IV</title>
+  <desc id="desc">Fourth authorization grade. Engraved silver glyph on a transparent background.</desc>
+  <g fill="#C9C9C9" transform="translate(165.380 88.000) scale(1.06)">
+    <path transform="translate(0 0)" d="M0 0 H172 L128 65 V735 L172 800 H0 L44 735 V65 Z"/>
+    <path transform="translate(222 0)" d="M0 0 H176 L127 66 L216 542 L305 66 L256 0 H432 L367 66 L216 800 L65 66 Z"/>
+  </g>
+</svg>

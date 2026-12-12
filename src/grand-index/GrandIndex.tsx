@@ -4,8 +4,12 @@ import { ArchiveUtilities, useLocale } from '../site';
 import { Fullscreen } from '../landing/Fullscreen';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { characters, featuredCharacter, type Character, type CharacterRoute } from './characters';
+import { usePublishFrameState } from '../chrome/frameState';
+import { SiNEDiamond } from '../chrome/markers';
 import { domains } from './domains';
 import './grand-index.css';
+
+const rotationMs = 8000;
 
 function ExaminationTools() {
   const pt = useLocale() === 'pt-br';
@@ -35,27 +39,35 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
   const [preview, setPreview] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const examining = Boolean(character);
+  const domainCode = 'DOM-' + String(active + 1).padStart(2, '0') + ' · ' + domains[active].id.toUpperCase();
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    if (!section.current) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= .5), { threshold: .5 });
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, [section]);
+  usePublishFrameState(ready && inView && !examining ? { sideLabel: domainCode } : undefined);
   const [galleryCharacter, setGalleryCharacter] = useState(featuredCharacter);
-  const showingGallery = ready && !examining && domains[active].id === 'characters' && !featured;
+  const showingGallery = ready && inView && !examining && domains[active].id === 'characters' && !featured;
   useEffect(() => {
     if (!showingGallery || !section.current || characters.length < 2) return;
+    const node = section.current;
+    node.style.setProperty('--gallery-cycle', rotationMs + 'ms');
     let timer: number | undefined;
-    let visible = false;
     const schedule = () => {
       window.clearInterval(timer);
-      if (visible && !document.hidden) {
+      node.toggleAttribute('data-rotating', !document.hidden);
+      if (!document.hidden) {
         timer = window.setInterval(() => setGalleryCharacter(current =>
-          characters[(characters.indexOf(current) + 1) % characters.length]), 8000);
+          characters[(characters.indexOf(current) + 1) % characters.length]), rotationMs);
       }
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= 0.5;
-      schedule();
-    }, { threshold: 0.5 });
-    observer.observe(section.current);
+    schedule();
     document.addEventListener('visibilitychange', schedule);
     return () => {
-      observer.disconnect();
+      node.removeAttribute('data-rotating');
+      node.style.removeProperty('--gallery-cycle');
       document.removeEventListener('visibilitychange', schedule);
       window.clearInterval(timer);
     };
@@ -95,11 +107,15 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
       const dy = event.changedTouches[0].clientY - start.y;
       if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) select(active - Math.sign(dx));
     }}>
-    <p className="index-folio catalog-label index-chrome" aria-hidden={examining}>{pt ? 'Arquivos' : 'Archives'} <span>/</span> {pt ? 'Índice de domínios' : 'Domain index'}</p>
+    <p className="index-folio catalog-label index-chrome" aria-hidden={examining}>{pt ? 'Arquivos' : 'Archives'} <span>/</span> {pt ? 'Índice de domínios' : 'Domain index'}
+      <span aria-hidden="true" className="mark-meta domain-code">{domainCode}</span>
+    </p>
     {!examining && <div className="sound-index-access"><ArchiveUtilities/></div>}
     <AnimatePresence initial={false}>{examining && <ExaminationTools/>}</AnimatePresence>
     <div className="domain-track" style={{ transform: 'translate3d(' + offset + '%,0,0)' }}>{domains.map(({id, Showcase, href}, i) =>
-      <div className="domain-room" key={id} inert={i !== active} aria-hidden={i !== active}><Showcase active={ready && i === active} href={href} route={character} featured={featured ?? galleryCharacter}/></div>
+      <div className="domain-room" key={id} inert={i !== active} aria-hidden={i !== active}>
+        <Showcase active={ready && i === active && (id !== 'characters' || inView)} href={href} route={character} featured={featured ?? galleryCharacter}/>
+      </div>
     )}</div>
     {[-1, 1].map(step => {
       const neighbor = domains[active + step];
@@ -108,7 +124,7 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
         aria-label={(pt ? 'Mostrar ' : 'Show ') + neighbor.label[locale]}
         onPointerMove={event => { if (event.pointerType === 'mouse') setPreview(step); }}
         onPointerLeave={() => setPreview(0)} onClick={() => select(active + step)}>
-        <span aria-hidden="true">{step < 0 ? '←' : '→'}</span><b className="pearl-text">{neighbor.label[locale]}</b>
+        <SiNEDiamond /><span aria-hidden="true">{step < 0 ? '←' : '→'}</span><b className="pearl-text">{neighbor.label[locale]}</b>
       </button>;
     })}
     <span className="domain-status" role="status">{domains[active].label[locale]}</span>

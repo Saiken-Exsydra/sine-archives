@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Apocachynthion — Wide Reach Notation</title>
+  <desc id="desc">Scientific Reach notation. Four concentric reference rings surround the Anchor. A continuous radial route ends on reference ring 4 of four. No numerical scale. Transparent background.</desc>
+  <g id="reach-bands" fill="none">
+    <circle id="band-1" cx="256" cy="256" r="56" stroke="#898989" stroke-width="3.6" stroke-opacity="0.56"/>
+    <circle id="band-2" cx="256" cy="256" r="112" stroke="#898989" stroke-width="3.6" stroke-opacity="0.56"/>
+    <circle id="band-3" cx="256" cy="256" r="168" stroke="#898989" stroke-width="3.6" stroke-opacity="0.56"/>
+    <circle id="band-4" cx="256" cy="256" r="224" stroke="#C9C9C9" stroke-width="7.2"/>
+  </g>
+  <line id="route" x1="256" y1="256" x2="427.593955" y2="112.015575" stroke="#E6E6E6" stroke-width="8" stroke-linecap="round"/>
+  <circle id="anchor" cx="256" cy="256" r="16" fill="#E6E6E6"/>
+  <circle id="route-marker" cx="427.593955" cy="112.015575" r="16" fill="#E6E6E6"/>
+</svg>

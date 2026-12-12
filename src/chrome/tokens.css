@@ -22,8 +22,13 @@
   --glass-highlight: color-mix(in srgb, var(--sine-pearl) 9%, transparent);
 
   /* Archival Perimeter & Institutional Telemetry Chrome */
+  --mark-meta: color-mix(in srgb, var(--sine-platinum) 62%, transparent);
+  --mark-annotation: color-mix(in srgb, var(--sine-platinum) 40%, transparent);
+  --mark-registration: color-mix(in srgb, var(--sine-platinum) 24%, transparent);
+  --mark-ghost: color-mix(in srgb, var(--sine-platinum) 7%, transparent);
+  --mark-accent: color-mix(in srgb, var(--sine-aqua) 72%, var(--sine-pearl));
   --chrome-reticle: color-mix(in srgb, var(--sine-platinum) 45%, transparent);
-  --chrome-tick: color-mix(in srgb, var(--sine-platinum) 25%, transparent);
-  --chrome-meta: color-mix(in srgb, var(--sine-platinum) 62%, transparent);
+  --chrome-tick: var(--mark-registration);
+  --chrome-meta: var(--mark-meta);
   --chrome-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }

@@ -27,6 +27,18 @@ All routes are parsed by [src/navigation.ts](../src/navigation.ts) and dispatche
 | `/__review/` (dev server only) | Loopback character preview plugin (`tools/content/review-preview.mjs`) | Staged private site outside repo | Dev-only |
 | `/studies/infinite-index/` (dev server only) | `studies/infinite-index/study.tsx` + `study-atlas.tsx` | Procedural comparison studies (`fold`, `leaves`, `tide`, `engraving`, `nacre`, `section`) | Dev-only |
 
+## Institutional Marking
+
+The [marking guide](INSTITUTIONAL_MARKING.md) describes the shared chrome, approved symbols and room behavior.
+
+| Module | Responsibility |
+| --- | --- |
+| `src/chrome/markers/` | Decorative geometry, calibrated rules, tabs, seals and focal ticks |
+| `src/chrome/frameState.ts` | Active room contributions to the viewport frame and shared section numbering |
+| `src/grand-index/recordMeta.ts` | Stable file identifiers, live positions, year, coordinates, affiliation and capability symbols |
+| `src/grand-index/registryFilters.ts` | Nonempty institution, system and anomaly filters from the supplied collection |
+| `src/content/classifications.json` | Systems, Anchor types and depths, ranks and other classifications with optional `anchorEmblems`, `redactorMarks` and `reachNotations` |
+
 ## Typography & Bundled Assets
 
 - **Font stacks (`src/styles.css`):** Standardized on system stacks via CSS custom properties `--font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif` and `--font-serif: Georgia, 'Times New Roman', serif` (the Apocachynthion Academy defines `--academy-serif` locally). No external web fonts are loaded.

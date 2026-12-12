@@ -25,7 +25,7 @@ export function fold(text: string) {
 
 function indexCatalog(locale: Locale) {
   return publications
-    .flatMap((publication) => {
+    .flatMap((publication, index) => {
       const edition = publication.editions[locale];
       if (!edition) return [];
       const search = fold(
@@ -39,7 +39,7 @@ function indexCatalog(locale: Locale) {
           edition.markdown,
         ].join(' '),
       );
-      return [{ id: publication.id, edition, search }];
+      return [{ id: publication.id, serial: String(index + 1).padStart(2, '0'), edition, search }];
     })
     .sort((a, b) => a.edition.title.localeCompare(b.edition.title, locale));
 }

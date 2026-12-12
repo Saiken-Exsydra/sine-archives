@@ -104,12 +104,12 @@
   border-image: linear-gradient(90deg, transparent 15%, var(--border) 50%, transparent 85%) 1;
   background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--sine-platinum) 7%, transparent), transparent 60%);
 }
-.registry-status:not(:empty) {
+.registry-status[data-pending=true] {
   position: absolute; bottom: 100%; max-width: calc(100% - 2 * var(--side-space));
   padding: 5px 10px; background: var(--bg); border: 1px solid var(--border);
   font-size: 12px; color: var(--sine-platinum); text-align: center;
 }
-.registry-status:empty { position: absolute; }
+.registry-status[data-pending=false] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .registry-threshold {
   min-width: min(240px, 80vw); min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 5px;
   padding: 0 1em 5px; border: 0; background: transparent; color: var(--sine-platinum); cursor: pointer;
@@ -141,4 +141,75 @@
 @media (forced-colors: active) {
   .registry-portrait[aria-current] .registry-card { border-color: Highlight; }
   .registry-portrait[aria-current] .registry-card::after { background: Highlight; forced-color-adjust: none; }
+}
+
+.registry-header { min-width: 0; z-index: 2; background: rgb(16 17 21 / .72); }
+.registry-header .registry-chrome-bar { padding-block: 8px; }
+.registry-counters { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.registry-counters .sine-diamond { width: 6px; }
+.registry-counters > :last-child { color: var(--sine-pearl); }
+.registry-filters {
+  display: flex; justify-content: safe center; gap: clamp(4px, .7vw, 14px); overflow-x: auto;
+  padding-inline: 12px; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent;
+  border-bottom: 1px solid var(--glass-border-subtle);
+}
+.registry-filters button {
+  position: relative; flex: none; min-height: 42px; padding: 0 12px 0 20px;
+  background: transparent; border: none; border-bottom: 2px solid transparent;
+  color: var(--sine-platinum); font: 500 10px/1.2 var(--font-mono); letter-spacing: .09em;
+  text-transform: uppercase; cursor: pointer;
+}
+.registry-filters button span { color: var(--mark-meta); }
+.registry-filters button[aria-pressed=true] {
+  color: var(--sine-pearl); border-color: var(--mark-accent);
+  background: linear-gradient(transparent, var(--glass-highlight));
+}
+.registry-filters .sine-diamond { position: absolute; width: 7px; left: 7px; top: calc(50% - 5px); }
+.registry-filters button:focus-visible { outline-offset: -3px; }
+.registry-filters button:hover { background-color: var(--mark-ghost); }
+.registry-track, .registry-margins { grid-area: 2 / 1; }
+.registry-marks, .registry-serial, .registry-marks .sine-cross, .registry-strip { position: absolute; }
+.registry-marks { inset: 0; }
+.registry-marks .sine-cross { top: 5px; right: 5px; color: rgb(255 255 255 / .45); filter: drop-shadow(0 1px 1px black); }
+.registry-marks .mark-meta { color: var(--sine-platinum); font-size: 9px; text-shadow: 0 1px 3px black; }
+.registry-serial {
+  left: 0; top: 0; padding: 3px 16px 4px 5px;
+  background: linear-gradient(110deg, rgb(10 11 15 / .92), rgb(10 11 15 / .65) 72%, transparent);
+}
+.registry-strip {
+  inset: auto 0 0; padding: 12px 5px 3px; gap: 3px;
+  display: flex; align-items: center; min-height: 30px;
+  background: linear-gradient(transparent, rgb(10 11 15 / .84) 74%);
+}
+.registry-strip > span { margin-right: auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.registry-strip svg { flex: none; }
+.registry-margins { display: none; }
+@media (min-width: 1180px) {
+  .registry-margins {
+    position: relative; display: block; overflow: clip; pointer-events: none;
+    width: min(calc(100% - 2 * var(--side-space) + 44px), calc(6 * var(--portrait-limit) + 5 * var(--portrait-gap) + 60px));
+    justify-self: center;
+  }
+  .registry-margins .sine-plus-column { left: 6px; top: 36px; }
+  .registry-margins div span { position: absolute; padding: 4px 6px; background: var(--bg); color: var(--mark-meta); }
+  .registry-margins > span:last-child {
+    position: absolute; right: 3px; top: 50%; transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl; white-space: nowrap; letter-spacing: .22em;
+  }
+}
+@media (max-width: 760px) {
+  .registry-chrome-bar .sine-window-meta-item:last-child { display: none; }
+  .registry-header .registry-chrome-bar { font-size: 9px; letter-spacing: .06em; padding-inline: 12px; gap: 4px; }
+  .registry-counters { gap: 6px; }
+  .registry-filters { padding-inline: 4px; }
+}
+@media (max-width: 369px) {
+  .registry-chrome-bar .sine-window-meta { display: none; }
+}
+@media (max-height: 480px) {
+  .registry-header .registry-chrome-bar { display: none; }
+  .registry-filters button { min-height: 34px; }
+}
+@media (forced-colors: active) {
+  .registry-marks, .registry-margins, .registry-chrome-bar { display: none; }
 }

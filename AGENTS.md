@@ -29,6 +29,7 @@ Push website commits directly to `origin/main` (Cloudflare Pages builds and publ
 | Topic | Reference / Skill |
 | --- | --- |
 | Routes, components, fonts & Windows caveats | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Institutional Marking, symbols and Registry filters | [docs/INSTITUTIONAL_MARKING.md](docs/INSTITUTIONAL_MARKING.md) |
 | Content pipelines (History, Library, Soundtracks & lifecycle) | [.agent/skills/content-authoring/SKILL.md](.agent/skills/content-authoring/SKILL.md) · [docs/CONTENT_PIPELINES.md](docs/CONTENT_PIPELINES.md) |
 | Character staging, dossier refresh & promotion | [.agent/skills/character-publication/SKILL.md](.agent/skills/character-publication/SKILL.md) · [CHARACTER_PUBLICATION.md](CHARACTER_PUBLICATION.md) |
 | Asset approvals, sync & `PublicationImage` | [.agent/skills/asset-pipeline/SKILL.md](.agent/skills/asset-pipeline/SKILL.md) · [ASSET_PIPELINE.md](ASSET_PIPELINE.md) |

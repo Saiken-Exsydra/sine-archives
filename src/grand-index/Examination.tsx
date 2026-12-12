@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type Ref } from 'react';
 import { AnimatePresence, m, useIsPresent } from 'motion/react';
+import { SiNECalibratedRule, SiNEDiamond, SiNEPlusColumn } from '../chrome/markers';
 import type { Locale } from '../content';
 import { proseSections, type Passage } from '../content/character-model';
 import { PublicationImage } from '../images/publication';
@@ -27,6 +28,7 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
   const primary = character.affiliations?.find(entry => entry.primary);
   return <div className="examination-nav examination-chrome" inert={inert} aria-hidden={inert}>
     {!horizontal && primary && <AffiliationInsignia affiliation={primary} locale={locale}/>}
+    <SiNEPlusColumn />
     <div role="tablist" aria-label={locale === 'en' ? 'Record sections' : 'Seções do registro'}
       aria-orientation={horizontal ? 'horizontal' : 'vertical'}>
       {sections.map((item, index) => <a key={item} href={characterHref(character.id, item)} role="tab" className="pearl-interaction"
@@ -44,7 +46,11 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
           tab?.focus({ preventScroll: true });
           tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
           tab?.click();
-        }}>{sectionNames[item][locale]}</a>)}
+        }}>
+          {item === section && <span className="tab-diamond" aria-hidden="true"><SiNEDiamond /></span>}
+          {sectionNames[item][locale]}
+          <span className="tab-code mark-note" aria-hidden="true">§{String(index + 1).padStart(2, '0')}</span>
+        </a>)}
     </div>
     {(character.dossier || character.anomaly === 'singularity') && <div className="dossier-threshold">
       <DossierControl className="dossier-entry" ref={entryRef} href={characterHref(character.id, 'dossier')}
@@ -55,13 +61,18 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
           history.pushState({ dossierSection: section }, '', event.currentTarget.href);
           window.dispatchEvent(new HashChangeEvent('hashchange'));
         }}>{locale === 'en' ? 'Complete Dossier' : 'Dossiê completo'}</DossierControl>
+      <span className="dossier-status-tag mark-note" aria-hidden="true">
+        {character.anomaly === 'singularity' ? 'Unindexed · Singularity' : 'Restricted · EN edition'}
+      </span>
     </div>}
   </div>;
 }
 
-function Particulars({ facts, locale }: { facts: Props['character']['overview']['standard']; locale: Locale }) {
-  return <dl className="personal-particulars">{facts.map(([label, value]) =>
-    <div key={label.en}><dt className="exam-label">{label[locale]}</dt><dd>{value[locale]}</dd></div>)}</dl>;
+function Particulars({ facts, locale, standard }: { standard?: boolean; facts: Props['character']['overview']['standard']; locale: Locale }) {
+  return <dl className="personal-particulars">{facts.map(([label, value], index) =>
+    <div key={label.en}><dt className="exam-label">{label[locale]}</dt>
+      {standard && <span className="field-serial mark-note" aria-hidden="true">F{String(index + 1).padStart(2, '0')}</span>}
+      <dd>{value[locale]}</dd></div>)}</dl>;
 }
 
 function ReadingContent({ character, section, locale }: Props) {
@@ -83,7 +94,7 @@ function ReadingContent({ character, section, locale }: Props) {
     exit={{ opacity: 0, transition: { duration: reduced ? 0 : motionTokens.control } }}
     transition={{ duration: reduced ? 0 : motionTokens.selection, ease: motionTokens.ease }}>
     {section === 'overview' && <div className="overview-particulars">
-      <Particulars facts={character.overview.standard} locale={locale}/>
+      <Particulars standard facts={character.overview.standard} locale={locale}/>
       {character.overview.details.length > 0 && <details className="overview-details">
         <summary className="pearl-interaction">
           <span className="exam-label pearl-text">{locale === 'en' ? 'More details' : 'Mais detalhes'}</span>
@@ -137,7 +148,9 @@ export function ExaminationReading({ active, ...props }: Props & { active: boole
     const frame = requestAnimationFrame(reset);
     return () => cancelAnimationFrame(frame);
   }, [active, props.character, props.section, props.locale]);
-  return <><div ref={panel} className="examination-reading examination-chrome" id="character-reading" role="tabpanel"
+  return <>
+    <div className="examination-divider examination-chrome"><SiNECalibratedRule diamond /></div>
+    <div ref={panel} className="examination-reading examination-chrome" id="character-reading" role="tabpanel"
     aria-labelledby={'tab-' + props.section} tabIndex={0}
     onKeyDown={event => {
       if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

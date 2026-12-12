@@ -1,3 +1,4 @@
+import { SiNEDiamond, SiNEPlusColumn } from '../chrome/markers';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, LayoutGroup, m, useIsPresent } from 'motion/react';
 import { SiNEWindow } from '../chrome/SiNEWindow';
@@ -89,6 +90,9 @@ function ListeningRoom() {
         surface="obsidian"
         refCode="SINE-AUD-008"
         cat={pt ? 'SALA DE AUDIÇÃO' : 'LISTENING ROOM'}
+        headerSlot={<span className="mark-meta sound-track-count" aria-hidden="true">
+          Tracks {String(index + 1).padStart(2, '0')} / {String(recordings.length).padStart(2, '0')}
+        </span>}
         status={p.playing ? 'AUDIO // LIVE' : 'CHANNEL // READY'}
         watermark
         ticks
@@ -127,6 +131,7 @@ function ListeningRoom() {
             <h1 id="sound-heading">{title}</h1>
           </div>
           <div className="sound-list-label"><span>{recordings.length} {pt ? 'faixas' : 'tracks'}</span><span>{pt ? 'Duração' : 'Duration'}</span></div>
+          <div className="sound-register"><SiNEPlusColumn />
           <LayoutGroup id="soundtrack-catalog"><m.ol className="sound-list" role="list" initial="closed" animate="open"
             variants={{ open: { transition: { staggerChildren: reduced ? 0 : .04 } } }}>
           {recordings.map((entry, i) => {
@@ -145,11 +150,7 @@ function ListeningRoom() {
                   <m.span className="sound-active-indicator" aria-hidden="true" layoutId={reduced ? undefined : 'active-indicator'} transition={{ layout: selectionSpring }} />
                 </>}
                 <span className="sound-index" aria-hidden="true">
-                  <AnimatePresence initial={false}>
-                    <m.span key={selected ? 'waveform' : 'number'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                      {selected ? <span className="sound-wave" data-playing={pause}><SoundIcon name="waveform" /></span> : String(i + 1).padStart(2, '0')}
-                    </m.span>
-                  </AnimatePresence>
+                  {pause && <SiNEDiamond />}TRK-{String(i + 1).padStart(2, '0')}
                 </span>
                 <PublicationImage className="sound-thumb" asset={entry.cover} alt="" sizes="auto, 64px" fit="cover" />
                 <span className="sound-track-info"><strong className="pearl-text">{entry.title}</strong>
@@ -159,6 +160,7 @@ function ListeningRoom() {
               </button>
             </m.li>;
           })}</m.ol></LayoutGroup>
+          </div>
         </section>
         <section className="sound-details" aria-labelledby="sound-details-heading">
           <h2 id="sound-details-heading">{pt ? 'Detalhes da faixa' : 'Track details'}</h2>

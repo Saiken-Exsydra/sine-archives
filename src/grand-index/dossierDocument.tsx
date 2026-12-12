@@ -10,6 +10,7 @@ function plain(tokens: Token[] = []): string {
 // Build the contents and the React document in the same traversal.
 export function parseDossier(source: string, renderImage?: (source: string, alt: string) => ReactNode, headingPrefix = 'dossier-') {
   const headings: DocumentHeading[] = [];
+  let paragraphs = 0;
   const ids = new Set<string>();
   function children(tokens: Token[] = []): ReactNode {
     return tokens.map((token, index) => <Fragment key={index}>{render(token)}</Fragment>);
@@ -37,7 +38,10 @@ export function parseDossier(source: string, renderImage?: (source: string, alt:
       }
       case 'paragraph':
         if (renderImage && token.tokens?.some((child: Token) => child.type === 'image')) return <div>{children(token.tokens)}</div>;
-        return <p>{children(token.tokens)}</p>;
+        paragraphs++;
+        return <p data-para-mark={paragraphs % 5 === 0 ? '¶ ' + String(paragraphs).padStart(3, '0') : undefined}>
+          {children(token.tokens)}
+        </p>;
       case 'blockquote': return <blockquote>{children(token.tokens)}</blockquote>;
       case 'strong': case 'em': case 'del': return createElement(token.type, null, children(token.tokens));
       case 'link': {

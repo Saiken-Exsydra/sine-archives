@@ -96,7 +96,8 @@ export interface Institution {
 }
 
 export type SymbolRecord = { name: Localized; insignia?: AssetId };
-export type ClassificationGroup = 'systems' | 'anchorTypes' | 'anchorDepths' | 'redactorRanks' | 'other';
+export type ClassificationGroup = 'systems' | 'anchorTypes' | 'anchorDepths' | 'redactorRanks'
+  | 'anchorEmblems' | 'redactorMarks' | 'reachNotations' | 'other';
 
 export interface CharacterOverviewData {
   referenceImperialYear?: number;

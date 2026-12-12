@@ -1,3 +1,4 @@
+import { SiNECalibratedRule } from '../chrome/markers';
 import { type CSSProperties } from 'react';
 import { PublicationImage } from '../images/publication';
 import { HISTORY_ERAS, type EraId } from '../history/timeline';
@@ -43,7 +44,7 @@ export function HistoryShowcase({ href }: { href: string }) {
             </h2>
           </a>
 
-          <span className="history-hero-rule" aria-hidden="true" />
+          <span className="history-hero-rule"><SiNECalibratedRule diamond /></span>
 
           <p className="history-subtext">
             From the Twelvefold Fracture of the Moon to the Long Green of 1568 — seven eras of crowns, compacts, and surviving records.

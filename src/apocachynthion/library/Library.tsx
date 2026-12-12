@@ -89,12 +89,14 @@ function Collection() {
       )}
       {results.length ? (
         <ul>
-          {results.map(({ id, edition: e }, idx) => (
+          {results.map(({ id, edition: e, serial }) => (
             <SiNEPanel as="li" key={id} surface="clear" interactive className="lib-catalog-card">
               {e.illustration && <PublicationImage {...e.illustration} sizes={illustrationSizes} />}
               <div className="lib-catalog-copy">
                 <span className="sine-panel-tag lib-entry-ref">
-                  REF: SINE-LIB-{String(idx + 1).padStart(2, '0')}
+                  <span className="lib-serial" aria-hidden="true">
+                    REF: SINE-LIB-{serial}
+                  </span>
                   {e.type ? ` · CAT. ${e.type}` : ''}
                 </span>
                 <h3>

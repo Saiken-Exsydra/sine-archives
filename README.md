@@ -55,6 +55,8 @@ The website keeps its bundled runtime illustrations in `src/art/` (`ardeatus.web
 
 ## Archive index and visual identity
 
+[Institutional Marking](docs/INSTITUTIONAL_MARKING.md) explains the archive’s file numbers, seals, live Registry filters and shared reading folios.
+
 The root URL and `#/` open Obsidian Awakening. Move the pointer, touch the surface, or scroll to awaken the Circular Emblem. Keyboard navigation and reduced motion give immediate access. Select **Index** or **Índice** to reach the Grand Index. Hover at an edge to see the adjacent domain. Select its name, swipe horizontally, or use the arrow keys within the index to move across. Follow a domain link to open its reading page.
 
 `#archive-index` opens the exhibition directly. The ordered registry in `src/grand-index/domains.ts` pairs each independent showcase with its reading route. `#/systems` retains all three system records. `#/characters` expands the featured record in place and `#/history` opens two entries in the imperial chronology. The character summary follows the public Le’nore record. Classification and dates follow the [current dossier](https://drive.google.com/file/d/17Z3xRUi6Q8EOQuxfunQM7CXM2DTmXJDH/view) and [Timeline](https://drive.google.com/file/d/1BAVfjlo4wEWzo_htMq8sIX7kK9jwA92J/view).

@@ -98,9 +98,7 @@
 .history-hero-rule {
   display: block;
   width: clamp(56px, 8vw, 112px);
-  height: 1px;
   margin: clamp(14px, 2.2vh, 24px) 0 clamp(12px, 1.8vh, 20px);
-  background: var(--sine-pearl-spectrum);
   opacity: .72;
 }
 .history-subtext {
@@ -431,4 +429,15 @@
 }
 @keyframes history-passage-in {
   from { opacity: 0; }
+}
+
+.index-folio .domain-code { margin-left: 24px; opacity: 1; }
+.domain-edge .sine-diamond { position: absolute; top: 6px; opacity: 0; }
+.domain-edge:is(:hover, :focus-visible) .sine-diamond { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .domain-edge .sine-diamond { transition: opacity var(--control) var(--ease); }
+}
+@media (max-width: 700px) {
+  .index-folio .domain-code { display: none; }
+  .domain-edge .sine-diamond { top: 0; }
 }

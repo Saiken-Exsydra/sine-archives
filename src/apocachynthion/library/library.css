@@ -440,3 +440,5 @@
   from { opacity: 0; transform: translateY(.55em); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.lib-serial { color: var(--mark-meta); letter-spacing: .14em; }

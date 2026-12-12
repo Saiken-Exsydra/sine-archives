@@ -99,3 +99,8 @@
   .character-exhibit[data-expanded=true] .examination-nav [role=tablist] { flex: none; overflow: visible; }
   .character-exhibit[data-expanded=true] .affiliation-insignia { margin-block-end: 12px; }
 }
+
+@media (min-width: 1000px) and (min-aspect-ratio: 2/1) {
+  .examination-seal { width: clamp(80px, 8dvh, 114px); bottom: -50px; }
+  .examination-plate-caption { left: clamp(-72px, -4dvh, -38px); }
+}

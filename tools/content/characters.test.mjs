@@ -48,6 +48,24 @@ test('discovers and orders records independently of the featured choice', () => 
   assert.equal(characters[0].dossier, undefined);
 });
 
+test('optional classification groups accept only published symbol assets', () => {
+  const f = fixture();
+  f.register('example', { featured: true });
+  const path = './classifications.json';
+  const base = JSON.parse(f.files[path]);
+  for (const group of ['anchorEmblems', 'redactorMarks', 'reachNotations']) {
+    const setSymbol = insignia => f.set(path, { ...base, [group]: { example: { name: 'Example', insignia } } });
+    assert.equal(f.load().insignia.has(group), false);
+    setSymbol('demo-symbol');
+    assert.equal(f.load().insignia.get(group).get('example').insignia, 'demo-symbol');
+    for (const invalid of ['missing', 'demo-hero']) {
+      setSymbol(invalid);
+      assert.throws(f.load, /example.insignia must reference a published symbol/);
+    }
+    f.set(path, base);
+  }
+});
+
 test('resolves affiliations, insignia, structured facts and the English dossier', async () => {
   const f = fixture();
   f.register('friend');

@@ -8,6 +8,8 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
+import { usePublishFrameState } from '../chrome/frameState';
+import { SiNECalibratedRule, SiNEDiamond, SiNERecordSeal } from '../chrome/markers';
 import { SiNEWindow } from '../chrome/SiNEWindow';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
@@ -69,12 +71,15 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
 
   const activeEra = useMemo(() => getEra(activeEraId), [activeEraId]);
 
+  usePublishFrameState({ sideLabel: 'Era ' + activeEra.roman + ' · ' + activeEra.label });
+
   const eventsByEra = useMemo(() => {
     let runningIndex = 0;
     return HISTORY_ERAS.map(era => ({
       era,
       events: HISTORY_EVENTS.filter(ev => ev.era === era.id).map(ev => ({
         event: ev,
+        serial: 'CHR-' + String(runningIndex + 1).padStart(2, '0'),
         position: runningIndex++ % 2 === 0 ? ('top' as const) : ('bottom' as const),
       })),
     }));
@@ -427,7 +432,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                   <p className="history-era-marker-summary">{era.summary}</p>
                 </div>
 
-                {events.map(({ event, position }) => {
+                {events.map(({ event, position, serial }) => {
                   const isSelected = selectedEvent?.id === event.id;
                   return (
                     <div
@@ -472,6 +477,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
 
                         <span className="history-card-cta">
                           {isSelected ? 'Reading entry' : 'Read summary'} <span aria-hidden="true">→</span>
+                          <span className="mark-meta history-serial" aria-hidden="true">{serial}</span>
                         </span>
                       </button>
                     </div>
@@ -537,7 +543,8 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                     {selectedEvent.year} · {selectedEvent.category}
                   </p>
                   <h2 className="history-inspector-title">{selectedEvent.title}</h2>
-                  <div className="history-inspector-rule" aria-hidden="true" />
+                  <SiNECalibratedRule diamond />
+                  <SiNERecordSeal ring="IMPERIAL CHRONOLOGY" />
 
                   {selectedEvent.image && (
                     <figure className="history-inspector-figure">
@@ -599,7 +606,9 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                   aria-current={activeEraId === era.id ? 'true' : undefined}
                   onClick={() => jumpToEra(era.id)}
                 >
-                  <span className="history-scrubber-roman">{era.roman}</span>
+                  <span className="history-scrubber-roman">
+                    {activeEraId === era.id && <SiNEDiamond />}{era.roman}
+                  </span>
                   <span className="history-scrubber-label">{era.label}</span>
                   <span className="history-scrubber-span">{era.span}</span>
                 </button>

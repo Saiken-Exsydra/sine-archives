@@ -1,0 +1,89 @@
+.mark-meta, .mark-note, .sine-focal {
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--mark-meta);
+}
+.mark-note, .sine-focal { font-size: 9px; color: var(--mark-annotation); }
+.sine-diamond { flex: none; color: var(--mark-accent); }
+.sine-cross { color: var(--mark-registration); }
+.sine-crop {
+  position: absolute;
+  inset: 0;
+  --bracket-size: 9px;
+  --bracket-color: var(--mark-registration);
+  pointer-events: none;
+}
+.sine-plus-column {
+  pointer-events: none;
+  position: absolute;
+  width: 7px;
+  top: 0;
+  bottom: 0;
+  background:
+    linear-gradient(var(--mark-registration) 0 0) center top / 1px 100%,
+    repeating-linear-gradient(transparent 0 3px, var(--mark-registration) 3px 4px, transparent 4px 20px);
+  background-repeat: no-repeat;
+  mask-image: repeating-linear-gradient(black 0 7px, transparent 7px 20px);
+}
+.sine-calibrated {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 9px;
+  pointer-events: none;
+  transform-origin: left;
+  background:
+    linear-gradient(var(--mark-registration) 0 0) center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--mark-registration) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, var(--mark-registration) 0 1px, transparent 1px 12px) center left / 100% 5px no-repeat;
+}
+.sine-calibrated .sine-diamond { width: 7px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sine-calibrated { animation: sine-register var(--settle) var(--ease) both; }
+}
+@keyframes sine-register { from { transform: scaleX(0); } }
+.sine-record-seal {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  aspect-ratio: 1;
+  color: var(--sine-platinum);
+  font-family: var(--font-mono);
+  opacity: .14;
+  pointer-events: none;
+}
+.sine-record-seal > svg { grid-area: 1/1; width: 100%; }
+.sine-record-seal > .sine-circular-emblem { width: 41%; height: auto; }
+.sine-file-tab { display: block; position: relative; border: 1px solid var(--glass-border-strong); }
+.sine-file-tab::before {
+  content: '';
+  position: absolute;
+  inset: -8px 12% 100% 8%;
+  background: var(--glass-border-strong);
+  clip-path: polygon(0 100%, 8px 0, 65% 0, calc(65% + 8px) 100%, calc(65% + 6px) 100%, 65% 1px, 8px 1px, 2px 100%);
+}
+@media (max-width: 1023px) {
+  .sine-cross, .sine-crop, .sine-plus-column, .sine-record-seal, .sine-focal, .mark-note { display: none !important; }
+  .sine-calibrated { background: linear-gradient(var(--mark-registration) 0 0) center / 100% 1px no-repeat; }
+}
+@media (forced-colors: active) {
+  .sine-diamond, .sine-cross, .sine-crop, .sine-plus-column, .sine-calibrated,
+  .sine-record-seal, .sine-viewport-frame, .sine-file-tab::before,
+  .sound-index, .lib-serial, .dossier-telemetry-bar, .archival-insignia .exam-label span,
+  .mark-meta[aria-hidden], .mark-note[aria-hidden] { display: none !important; }
+  [role="tab"][aria-selected="true"], .registry-filters button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+@media (min-width: 1024px) and (forced-colors: none) {
+  :is(.dossier-scroll article, .manuscript-body) > p[data-para-mark] { position: relative; }
+  :is(.dossier-scroll article, .manuscript-body) > p[data-para-mark]::before {
+    content: attr(data-para-mark) / "";
+    position: absolute; top: .65em; right: calc(100% + 8px);
+    white-space: nowrap; color: var(--mark-registration);
+    font: 500 9px/1 var(--font-mono); pointer-events: none; user-select: none;
+  }
+}

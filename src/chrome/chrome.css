@@ -167,6 +167,28 @@
 .sine-vf-edge-ticks--left { left: 2px; }
 .sine-vf-edge-ticks--right { right: 2px; }
 
+.sine-vf-side {
+  position: absolute;
+  left: 0;
+  top: calc(50% + 58px);
+  max-height: calc(50% - 102px);
+  overflow: hidden; text-overflow: ellipsis;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+.sine-focal > span { position: absolute; white-space: nowrap; }
+.sine-focal > :first-child { top: 16px; transform: translateX(-50%); }
+.sine-focal > :first-child::before, .sine-focal > :last-child::before {
+  content: '';
+  position: absolute;
+  background: var(--mark-annotation);
+}
+.sine-focal > :first-child::before { bottom: 100%; left: 50%; height: 3px; width: 1px; }
+.sine-focal > :last-child { left: 18px; transform: translateY(-50%); }
+.sine-focal > :last-child::before { right: calc(100% + 3px); top: 50%; width: 15px; height: 1px; }
+@media (max-height: 690px) { .sine-vf-side { display: none; } }
+
 .sine-vf-bottom {
   position: absolute;
   inset: auto 18px 2px;
@@ -419,7 +441,7 @@
   border-color: var(--glass-border-strong);
 }
 .sine-panel--interactive:is(:hover, :focus-within)::before {
-  --bracket-color: color-mix(in srgb, var(--sine-aqua) 72%, var(--sine-pearl));
+  --bracket-color: var(--mark-accent);
   opacity: 1;
 }
 

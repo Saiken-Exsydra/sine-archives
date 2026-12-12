@@ -1,16 +1,19 @@
 {
   "systems": {
     "redactory": {
-      "name": "Redactory"
+      "name": "Redactory",
+      "insignia": "apocachynthion-emblem"
     },
     "divination": {
       "name": {
         "en": "Divination",
         "pt-BR": "Divinação"
-      }
+      },
+      "insignia": "church-emblem"
     },
     "bloom": {
-      "name": "Bloom"
+      "name": "Bloom",
+      "insignia": "bloom-emblem"
     }
   },
   "anchorTypes": {
@@ -68,37 +71,125 @@
       "name": {
         "en": "Shallow Anchor",
         "pt-BR": "Âncora rasa"
-      }
+      },
+      "insignia": "apocachynthion-depth-shallow"
     },
     "deep": {
       "name": {
         "en": "Deep Anchor",
         "pt-BR": "Âncora profunda"
-      }
+      },
+      "insignia": "apocachynthion-depth-deep"
     },
     "abyssal": {
       "name": {
         "en": "Abyssal Anchor",
         "pt-BR": "Âncora abissal"
-      }
+      },
+      "insignia": "apocachynthion-depth-abyssal"
     },
     "abyssal-review-pending": {
       "name": {
         "en": "Abyssal review pending",
         "pt-BR": "Avaliação abissal pendente"
-      }
+      },
+      "insignia": "apocachynthion-depth-abyssal"
     }
   },
   "redactorRanks": {
     "quill": {
-      "name": "Quill"
+      "name": "Quill",
+      "insignia": "apocachynthion-rank-quill"
     },
     "stylus": {
-      "name": "Stylus"
+      "name": "Stylus",
+      "insignia": "apocachynthion-rank-stylus"
     },
     "archtype": {
       "name": "Archtype"
+    },
+    "nib": {
+      "name": "Nib",
+      "insignia": "apocachynthion-rank-nib"
     }
   },
-  "other": {}
+  "other": {},
+  "anchorEmblems": {
+    "shallow": {
+      "name": {
+        "en": "Shallow Anchor",
+        "pt-BR": "Âncora rasa"
+      },
+      "insignia": "apocachynthion-anchor-shallow"
+    },
+    "deep": {
+      "name": {
+        "en": "Deep Anchor",
+        "pt-BR": "Âncora profunda"
+      },
+      "insignia": "apocachynthion-anchor-deep"
+    },
+    "abyssal": {
+      "name": {
+        "en": "Abyssal Anchor",
+        "pt-BR": "Âncora abissal"
+      },
+      "insignia": "apocachynthion-anchor-abyssal"
+    },
+    "abyssal-review-pending": {
+      "name": {
+        "en": "Abyssal review pending",
+        "pt-BR": "Avaliação abissal pendente"
+      },
+      "insignia": "apocachynthion-anchor-abyssal"
+    }
+  },
+  "redactorMarks": {
+    "1": {
+      "name": "Mark 1",
+      "insignia": "apocachynthion-mark-1"
+    },
+    "2": {
+      "name": "Mark 2",
+      "insignia": "apocachynthion-mark-2"
+    },
+    "3": {
+      "name": "Mark 3",
+      "insignia": "apocachynthion-mark-3"
+    },
+    "4": {
+      "name": "Mark 4",
+      "insignia": "apocachynthion-mark-4"
+    },
+    "5": {
+      "name": "Mark 5",
+      "insignia": "apocachynthion-mark-5"
+    },
+    "open": {
+      "name": "Open Mark",
+      "insignia": "apocachynthion-mark-open"
+    }
+  },
+  "reachNotations": {
+    "bound": {
+      "name": "Bound",
+      "insignia": "apocachynthion-reach-bound"
+    },
+    "near": {
+      "name": "Near",
+      "insignia": "apocachynthion-reach-near"
+    },
+    "working": {
+      "name": "Working",
+      "insignia": "apocachynthion-reach-working"
+    },
+    "wide": {
+      "name": "Wide",
+      "insignia": "apocachynthion-reach-wide"
+    },
+    "unmoored": {
+      "name": "Unmoored",
+      "insignia": "apocachynthion-reach-unmoored"
+    }
+  }
 }

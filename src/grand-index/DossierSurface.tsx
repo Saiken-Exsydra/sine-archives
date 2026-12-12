@@ -2,6 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type
 import { m, useIsPresent } from 'motion/react';
 import type { Locale } from '../content';
 import { motionTokens, useMotionPreference } from '../motion/system';
+import { SiNEPrincipalLogo } from '../chrome/SiNEPrincipalLogo';
+import { shortSlug } from '../chrome/telemetry';
+import { sectionFolio, usePublishFrameState } from '../chrome/frameState';
+import { SiNECalibratedRule, SiNERecordSeal, SiNERegistrationMark } from '../chrome/markers';
+import { primaryAffiliationSummary } from './recordMeta';
+import { PublicationImage } from '../images/publication';
 import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
 import { characterHref, type CharacterRoute } from './characters';
 import type { parseDossier } from './dossierDocument';
@@ -23,7 +29,7 @@ export function DossierControl({ children, className, glyph = 'document', ...pro
   </a>;
 }
 
-function DossierReader({ load, locale }: ReaderProps) {
+function DossierReader({ load, locale, character }: ReaderProps & Pick<CharacterRoute, 'character'>) {
   const pt = locale === 'pt-br';
   const reduced = useMotionPreference();
   const reader = useRef<HTMLElement>(null);
@@ -33,6 +39,9 @@ function DossierReader({ load, locale }: ReaderProps) {
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [active, setActive] = useState('');
+  const present = useIsPresent();
+  const folio = sectionFolio(edition?.headings ?? [], active);
+  usePublishFrameState(present ? { folio } : undefined);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     let current = true;
@@ -103,29 +112,47 @@ function DossierReader({ load, locale }: ReaderProps) {
   }, [edition]);
   const dossierPath = location.hash.split('?')[0];
   const label = pt ? 'Sumário' : 'Contents';
-  return <div className="dossier-columns" data-contents={Boolean(edition?.headings.length)}>
-    <section className="dossier-scroll" ref={reader} tabIndex={0} aria-label={pt ? 'Documento' : 'Document'}>
-      {edition ? <article lang="en" onClick={event => {
-        const link = (event.target as Element).closest('a[data-document-link]');
-        if (link) go(event, link.getAttribute('data-document-link')!);
-      }}>{edition.body}</article> : <p className="dossier-loading-status" role="status">{failed
-        ? <button onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{pt ? 'Tentar carregar novamente' : 'Retry loading dossier'}</button>
-        : <span className="dossier-loading-inner"><SiNECircularEmblem mode="loading" size={24} decorative /><span>{pt ? 'Carregando dossiê…' : 'Loading dossier…'}</span></span>}</p>}
-    </section>
-    {Boolean(edition?.headings.length) && <aside className="dossier-contents" data-open={expanded}
-      onKeyDown={event => {
-        if (expanded && event.key === 'Escape') { setExpanded(false); toggle.current?.focus(); }
-      }}>
-      <button className="contents-toggle pearl-interaction" ref={toggle} aria-expanded={expanded} aria-controls="dossier-contents"
-        onClick={() => setExpanded(!expanded)}><span className="pearl-text">{label}</span> <span aria-hidden="true">{expanded ? '−' : '+'}</span></button>
-      <span className="contents-title exam-label">{label}</span>
-      <nav id="dossier-contents" aria-label={label} ref={contents}>
-        {edition!.headings.map(({ id, depth, label }) => <a key={id} className="pearl-interaction" lang="en" href={dossierPath + '?heading=' + encodeURIComponent(id)}
-          style={{ paddingInlineStart: Math.min(depth - 1, 4) * .55 + .6 + 'em' }}
-          aria-current={active === id ? 'location' : undefined} onClick={event => go(event, id)}><span className="pearl-text">{label}</span></a>)}
-      </nav>
-    </aside>}
-  </div>;
+  return <>
+    <div className="dossier-telemetry-bar" aria-hidden="true">
+      <span>REF: SINE-DOS-{shortSlug(character.id)}</span>
+      <span>CAT. COMPLETE DOSSIER</span>
+      {folio && <span className="dossier-folio">{folio}</span>}
+      <span>EN EDITION</span>
+    </div>
+    <header className="dossier-mast">
+      <div className="dossier-letterhead mark-meta" aria-hidden="true">
+        <SiNEPrincipalLogo decorative className="dossier-letterhead-logo" />
+        Clearance · Archive copy
+      </div>
+      <SiNERecordSeal ring="COMPLETE DOSSIER" />
+      <span className="exam-label">{pt ? 'Dossiê completo · Texto em inglês' : 'Complete Dossier'}</span>
+      <h1 id="dossier-name">{character.name}</h1>
+      <SiNECalibratedRule diamond />
+    </header>
+    <div className="dossier-columns" data-contents={Boolean(edition?.headings.length)}>
+      <section className="dossier-scroll" ref={reader} tabIndex={0} aria-label={pt ? 'Documento' : 'Document'}>
+        {edition ? <article lang="en" onClick={event => {
+          const link = (event.target as Element).closest('a[data-document-link]');
+          if (link) go(event, link.getAttribute('data-document-link')!);
+        }}>{edition.body}</article> : <p className="dossier-loading-status" role="status">{failed
+          ? <button onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{pt ? 'Tentar carregar novamente' : 'Retry loading dossier'}</button>
+          : <span className="dossier-loading-inner"><SiNECircularEmblem mode="loading" size={24} decorative /><span>{pt ? 'Carregando dossiê…' : 'Loading dossier…'}</span></span>}</p>}
+      </section>
+      {Boolean(edition?.headings.length) && <aside className="dossier-contents" data-open={expanded}
+        onKeyDown={event => {
+          if (expanded && event.key === 'Escape') { setExpanded(false); toggle.current?.focus(); }
+        }}>
+        <button className="contents-toggle pearl-interaction" ref={toggle} aria-expanded={expanded} aria-controls="dossier-contents"
+          onClick={() => setExpanded(!expanded)}><span className="pearl-text">{label}</span> <span aria-hidden="true">{expanded ? '−' : '+'}</span></button>
+        <span className="contents-title exam-label">{label}</span>
+        <nav id="dossier-contents" aria-label={label} ref={contents}>
+          {edition!.headings.map(({ id, depth, label }) => <a key={id} className="pearl-interaction" lang="en" href={dossierPath + '?heading=' + encodeURIComponent(id)}
+            style={{ paddingInlineStart: Math.min(depth - 1, 4) * .55 + .6 + 'em' }}
+            aria-current={active === id ? 'location' : undefined} onClick={event => go(event, id)}><span className="pearl-text">{label}</span></a>)}
+        </nav>
+      </aside>}
+    </div>
+  </>;
 }
 
 export function DossierSurface({ character, section, locale, load, closeRef }: CharacterRoute & ReaderProps & {
@@ -135,8 +162,15 @@ export function DossierSurface({ character, section, locale, load, closeRef }: C
   const present = useIsPresent();
   const reduced = useMotionPreference();
   const retracted = { '--dossier-cut': '100%' };
-  const refCode = 'SINE-DOS-' + character.id.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6);
+  const emblem = primaryAffiliationSummary(character)?.emblem;
   return <>
+    <m.div className="dossier-plate" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : motionTokens.settle }}>
+      <SiNERegistrationMark variant="crop" />
+      <span className="mark-note">Plate I · Filed portrait</span>
+      {emblem && emblem !== 'sine' && emblem.endsWith('-quill') &&
+        <PublicationImage asset={emblem} alt="" sizes="72px" fit="contain" />}
+    </m.div>
     <m.div className="dossier-close-station" inert={!present}
       initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       transition={{ duration: reduced ? 0 : motionTokens.control, ease: motionTokens.ease }}>
@@ -152,16 +186,7 @@ export function DossierSurface({ character, section, locale, load, closeRef }: C
         <SiNECircularEmblem mode="watermark" className="sine-window-watermark-svg" decorative />
       </div>
       <div className="dossier-layout">
-        <div className="dossier-telemetry-bar" aria-hidden="true">
-          <span>REF: {refCode}</span>
-          <span>CAT. COMPLETE DOSSIER</span>
-          <span>EN EDITION</span>
-        </div>
-        <header className="dossier-mast">
-          <span className="exam-label">{pt ? 'Dossiê completo · Texto em inglês' : 'Complete Dossier'}</span>
-          <h1 id="dossier-name">{character.name}</h1>
-        </header>
-        <DossierReader locale={locale} load={load}/>
+        <DossierReader character={character} locale={locale} load={load}/>
       </div>
     </m.section>
   </>;

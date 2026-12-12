@@ -127,7 +127,7 @@
 .dossier-contents { display: flex; flex-direction: column; min-height: 0; border-inline-start: 1px solid var(--border); padding-inline-start: clamp(10px, 1.15vw, 18px); }
 .contents-title { margin: 4px 0 12px; }
 .contents-toggle { display: none; }
-.dossier-contents nav a { display: block; border-left: 1px solid transparent; color: var(--sine-platinum);
+.dossier-contents nav a { position: relative; display: block; border-left: 1px solid transparent; color: var(--sine-platinum);
   font: 400 clamp(12px, .9vw, 16px)/1.4 var(--font-sans); padding: .55em .3em; overflow-wrap: anywhere; }
 .dossier-contents nav a { --pearl-ink: var(--sine-platinum); }
 .dossier-contents nav a[aria-current] { --pearl-cover: 0%; border-color: var(--accent-selected); color: var(--sine-pearl); background: linear-gradient(90deg, var(--wash-selected), transparent); }
@@ -179,4 +179,32 @@
   }
   .dossier-columns { margin-block-start: 2px; }
   .dossier-scroll { padding-inline-end: 0; }
+}
+
+.dossier-layout .dossier-mast { position: relative; padding: 0; border: 0; }
+.dossier-mast .sine-calibrated { margin-top: 10px; }
+.dossier-mast .sine-record-seal { position: absolute; right: 10px; top: 0; width: 84px; }
+.dossier-letterhead { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.dossier-letterhead-logo { width: 70px; height: auto; }
+.dossier-plate {
+  position: absolute; pointer-events: none;
+  inset: 10% calc(100% - var(--dossier-start) + 28px) 8% max(4vw, var(--wide-edge, 0px));
+}
+.dossier-plate .mark-note { position: absolute; right: 3px; bottom: 20%; writing-mode: vertical-rl; }
+.dossier-plate img { position: absolute; right: 16px; bottom: 16px; width: 72px; height: 72px; opacity: .14; }
+@media (min-width: 1024px) {
+  .dossier-layout { padding-inline-start: 42px; }
+  .dossier-layout .dossier-mast h1 { padding-inline-end: 100px; }
+  .dossier-scroll { margin-inline-start: -42px; padding-inline-start: 42px; }
+  #dossier-contents a[aria-current]::before {
+    content: ''; position: absolute; top: 1.05em; left: 1px; width: 5px; height: 5px;
+    background: var(--mark-accent); transform: rotate(45deg); mask: none; clip-path: none;
+  }
+}
+@media (max-width: 1023px), (max-height: 620px), (forced-colors: active) {
+  .dossier-letterhead, .dossier-plate, .dossier-mast .sine-record-seal { display: none; }
+}
+@media (max-width: 700px) {
+  .dossier-telemetry-bar { font-size: 9px; gap: 6px; letter-spacing: .08em; }
+  .dossier-telemetry-bar > :nth-child(2) { display: none; }
 }

@@ -116,6 +116,9 @@ const classificationRegistry = z.strictObject({
   anchorTypes: symbolGroup,
   anchorDepths: symbolGroup,
   redactorRanks: symbolGroup,
+  anchorEmblems: z.optional(symbolGroup),
+  redactorMarks: z.optional(symbolGroup),
+  reachNotations: z.optional(symbolGroup),
   other: symbolGroup,
 });
 const characterRecord = z.strictObject({
@@ -215,8 +218,10 @@ export function loadCharacterPublication(
   const classifications = parse(classificationRegistry, files[classificationFile], classificationFile);
   const insignia = new Map<ClassificationGroup, ReadonlyMap<string, SymbolRecord>>();
   for (const group of Object.keys(classifications) as ClassificationGroup[]) {
+    const symbols = classifications[group];
+    if (!symbols) continue;
     const entries = new Map<string, SymbolRecord>();
-    for (const [id, { name, insignia }] of Object.entries(classifications[group])) {
+    for (const [id, { name, insignia }] of Object.entries(symbols)) {
       entries.set(id, {
         name,
         insignia: insignia ? checkedAsset(insignia, 'symbol', classificationFile, `${group}.${id}.insignia`) : undefined,

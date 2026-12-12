@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type Ref } from 'react';
 import { m, useIsPresent } from 'motion/react';
+import { shortSlug } from '../chrome/telemetry';
+import { usePublishFrameState } from '../chrome/frameState';
 import type { Locale } from '../content';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { characterHref, type CharacterRoute } from './characters';
@@ -27,6 +29,7 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
 }) {
   const pt = locale === 'pt-br';
   const present = useIsPresent();
+  usePublishFrameState(present ? { statusOverride: 'ANOMALY // SINGULARITY' } : undefined);
   const reduced = useMotionPreference();
   const filterId = useId().replace(/:/g, '');
   const surfaceRef = useRef<HTMLElement>(null);
@@ -133,6 +136,9 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
 
       <div className="singularity-layout">
         <header className="dossier-mast singularity-mast">
+          <div className="singularity-register mark-meta" aria-hidden="true">
+            <s>REF: SINE-DOS-{shortSlug(character.id)}</s> · Anomaly · Singularity · Dossier · Not filed
+          </div>
           <span className="exam-label">Index Discrepancy · Unreadable Record</span>
           <h1 id="dossier-name" data-ghost={character.name}>{character.name}</h1>
         </header>

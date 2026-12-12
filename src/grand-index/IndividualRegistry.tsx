@@ -1,8 +1,11 @@
-import { useId, useLayoutEffect, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react';
 import { m, useIsPresent } from 'motion/react';
 import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
 import { SoundtrackControl } from '../soundtracks/SoundtrackControl';
-import { PublicationImage } from '../images/publication';
+import { SiNEDiamond, SiNEPlusColumn, SiNERegistrationMark } from '../chrome/markers';
+import { buildRegistryFilters } from './registryFilters';
+import { capabilitySystemEmblems, characterSerial, primaryAffiliationSummary } from './recordMeta';
+import { PublicationSymbol, PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
 import { characterHref, characters, type Character } from './characters';
@@ -124,27 +127,76 @@ function browseCards(event: KeyboardEvent<HTMLUListElement>, scroller: HTMLDivEl
   }
 }
 
-export function IndividualRegistry({ current, pending, position, onSelect, onAnticipate, collection = characters }: {
+function PlateMarks({ person, serial }: { person: Character; serial: string }) {
+  const affiliation = primaryAffiliationSummary(person);
+  const systems = capabilitySystemEmblems(person);
+  return <span className="registry-marks" aria-hidden="true">
+    <span className="registry-serial mark-meta">{person.anomaly ? <s>{serial}</s> : serial}</span>
+    <SiNERegistrationMark />
+    <span className="registry-strip mark-meta">
+      <span>{person.anomaly ?? affiliation?.label}</span>
+      {affiliation?.emblem === 'sine' && <SiNECircularEmblem mode="seal" size={11} decorative />}
+      {systems.map(asset => <PublicationSymbol key={asset} asset={asset} size={15} plate />)}
+    </span>
+  </span>;
+}
+
+// Track the actual row offsets as fonts, column count and results change.
+function RegistryMargins({ track, results }: { track: RefObject<HTMLDivElement | null>; results: readonly Character[] }) {
+  const ruler = useRef<HTMLDivElement>(null);
+  const [rows, setRows] = useState<number[]>([]);
+  useLayoutEffect(() => {
+    const scroller = track.current!;
+    const grid = scroller.querySelector('ul')!;
+    const scale = ruler.current!;
+    const sync = () => { scale.style.transform = 'translateY(' + -scroller.scrollTop + 'px)'; };
+    const observer = new ResizeObserver(() => {
+      setRows([...new Set([...grid.children].map(item => (item as HTMLElement).offsetTop))]);
+      sync();
+    });
+    observer.observe(grid);
+    sync();
+    scroller.addEventListener('scroll', sync, { passive: true });
+    return () => { observer.disconnect(); scroller.removeEventListener('scroll', sync); };
+  }, [results, track]);
+  return <div className="registry-margins mark-note" aria-hidden="true">
+    <SiNEPlusColumn />
+    <div ref={ruler}>{rows.map((top, index) => <span key={top} style={{ top }}>{String.fromCharCode(65 + index)}</span>)}</div>
+    <span>Sort · Registry order — View · Plates</span>
+  </div>;
+}
+
+export function IndividualRegistry({ current, pending, position, onSelect, onAnticipate, onFilterChange, collection = characters }: {
   current: Character; pending?: Character; collection?: readonly Character[];
   position: RefObject<RegistryPosition | null>;
   onSelect: (character: Character, reveal: () => string[] | undefined) => void;
   onAnticipate: (character: Character) => void;
+  onFilterChange: () => void;
 }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
   const reduced = useMotionPreference();
   const present = useIsPresent();
   const id = useId();
+  const [selectionId, setSelectionId] = useState('all');
+  const filters = useMemo(() => buildRegistryFilters(collection), [collection]);
+  const filter = filters.find(entry => entry.id === selectionId) ?? filters[0];
+  const all = filter.id === 'all';
+  const results = useMemo(() => collection.filter(filter.match), [collection, filter]);
+  const filed = collection.filter(person => person.dossier).length;
+  const counter = all ? collection.length + ' records' : 'Showing ' + results.length + ' / ' + collection.length;
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
     const modal = dialog.current!;
+    close.current!.autofocus = true;
     modal.showModal();
     return () => modal.close();
   }, []);
   useLayoutEffect(() => {
     if (!present) return;
+    setSelectionId('all');
     const scroller = track.current!;
     const active = scroller.querySelector<HTMLAnchorElement>('[aria-current="true"]');
     const saved = position.current;
@@ -190,24 +242,38 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
           <SiNECircularEmblem mode="watermark" className="sine-window-watermark-svg" decorative />
         </div>
         <span className="sine-window-frame sine-brackets" aria-hidden="true" />
-        <div className="sine-window-bar registry-chrome-bar" aria-hidden="true">
-          <div className="sine-window-meta">
-            <span className="sine-window-meta-item">
-              <span className="sine-window-meta-key">REF:</span>
-              <span className="sine-window-meta-val">SINE-REG-001</span>
-            </span>
-            <span className="sine-window-meta-item">
-              <span className="sine-window-meta-key">CAT.</span>
-              <span className="sine-window-meta-val">{pt ? 'REGISTRO DE INDIVÍDUOS' : 'REGISTRY OF INDIVIDUALS'}</span>
+        <div className="registry-header">
+          <div className="sine-window-bar registry-chrome-bar" aria-hidden="true">
+            <div className="sine-window-meta">
+              <span className="sine-window-meta-item">
+                <span className="sine-window-meta-key">REF:</span>
+                <span className="sine-window-meta-val">SINE-REG-001</span>
+              </span>
+              <span className="sine-window-meta-item">
+                <span className="sine-window-meta-key">CAT.</span>
+                <span className="sine-window-meta-val">{pt ? 'REGISTRO DE INDIVÍDUOS' : 'REGISTRY OF INDIVIDUALS'}</span>
+              </span>
+            </div>
+            <span className="registry-counters">
+              <span>Dossiers filed {filed} / {collection.length}</span><SiNEDiamond /><span>{counter}</span>
             </span>
           </div>
-          <span className="sine-window-meta-val">{String(collection.length).padStart(2, '0')} RECORDS</span>
+          <div className="registry-filters" role="group" aria-label="Filter individuals">
+            {filters.map(entry => <button key={entry.id} type="button" aria-pressed={filter === entry}
+              onClick={() => {
+                onFilterChange();
+                setSelectionId(entry.id);
+                track.current!.scrollTop = 0;
+              }}>
+              {filter === entry && <SiNEDiamond />}{entry.label} <span>· {entry.count}</span>
+            </button>)}
+          </div>
         </div>
         <div className="registry-track" ref={track} onScroll={event => {
-          if (present) position.current = { characterId: current.id, top: event.currentTarget.scrollTop };
+          if (present && all) position.current = { characterId: current.id, top: event.currentTarget.scrollTop };
         }}>
           <ul className="registry-grid" role="list" onKeyDown={event => browseCards(event, track.current!)}>
-            {collection.map(person => {
+            {results.map(person => {
               const designation = person.designation[locale];
               const description = id + '-' + person.id;
               const warm = () => { if (person.art !== current.art) onAnticipate(person); };
@@ -232,6 +298,7 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
                       <PublicationImage asset={person.portrait} alt=""
                         sizes="auto, (max-width: 569px) min(45vw, 198px), clamp(138px, 20dvh, 198px)"
                         fit="cover" focalPoint={person.portraitFocal ?? 'center'}/>
+                      <PlateMarks person={person} serial={characterSerial(person, collection)} />
                     </span>
                     <span className="registry-caption"><span className="registry-name pearl-text">{person.name}</span></span>
                   </span>
@@ -241,8 +308,11 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
             })}
           </ul>
         </div>
+        <RegistryMargins track={track} results={results} />
         <footer className="registry-footer">
-          <span className="registry-status" role="status">{pending && (pt ? 'Abrindo ' : 'Opening ') + pending.name + '.'}</span>
+          <span className="registry-status" role="status" data-pending={Boolean(pending)}>
+            {pending ? (pt ? 'Abrindo ' : 'Opening ') + pending.name + '.' : filter.label + ' · ' + counter}
+          </span>
           <button ref={close} type="button" className="registry-threshold pearl-interaction" onClick={dismissRegistry}>
             <span className="pearl-text">{pt ? 'Voltar ao registro' : 'Return to record'}</span><i aria-hidden="true"/>
           </button>

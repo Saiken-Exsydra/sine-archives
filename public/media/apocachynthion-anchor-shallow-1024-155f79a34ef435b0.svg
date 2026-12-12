@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Apocachynthion — Shallow Anchor</title>
+  <desc id="desc">Universal silver Anchor emblem. The ink drop occupies the upper of three fixed positions. The other two positions are circular dots. Transparent background.</desc>
+  <g transform="scale(0.8205128205128205)">
+<g id="anchor-body" fill="#C9C9C9">
+  <path fill-rule="evenodd" d="M624 149 A91 91 0 1 1 624 331 A91 91 0 1 1 624 149 Z M624 164 A76 76 0 1 0 624 316 A76 76 0 1 0 624 164 Z"/>
+  <path d="M624 41 C619 65 613 85 607.5 104 C613 116 617 126 618 142 C619 212 615 279 608 320 C602 355 589 385 568 406 L566 406 A14 14 0 0 0 566 434 L682 434 A14 14 0 0 0 682 406 L680 406 C659 385 646 355 640 320 C633 279 629 212 630 142 C631 126 635 116 640.5 104 C635 85 629 65 624 41 Z"/>
+  <g id="surface-and-ripples">
+    <path id="surface-half" d="M112 407 C229 354 403 340 589 339 L584 352 C405 351 237 367 112 407 Z"/>
+    <path d="M112 407 C229 354 403 340 589 339 L584 352 C405 351 237 367 112 407 Z" transform="translate(1248 0) scale(-1 1)"/>
+    <path d="M372 390 C325 398 297 408 297 420 C297 445 410 464 514 455 C405 451 327 432 327 415 C327 406 347 398 372 390 Z"/>
+    <path d="M372 390 C325 398 297 408 297 420 C297 445 410 464 514 455 C405 451 327 432 327 415 C327 406 347 398 372 390 Z" transform="translate(1248 0) scale(-1 1)"/>
+    <path d="M489 389 C434 392 403 402 403 411 C403 426 467 436 518 434 C462 428 428 418 428 409 C428 401 453 394 489 389 Z"/>
+    <path d="M489 389 C434 392 403 402 403 411 C403 426 467 436 518 434 C462 428 428 418 428 409 C428 401 453 394 489 389 Z" transform="translate(1248 0) scale(-1 1)"/>
+  </g>
+  <rect x="553" y="441" width="142" height="28" rx="14"/>
+  <g id="nib">
+    <path d="M574 477 L619 477 L619 596 A24 24 0 0 0 619 643 L619 852 L624 881 C601 779 570 675 520 601 C543 568 563 526 574 477 Z"/>
+    <path d="M574 477 L619 477 L619 596 A24 24 0 0 0 619 643 L619 852 L624 881 C601 779 570 675 520 601 C543 568 563 526 574 477 Z" transform="translate(1248 0) scale(-1 1)"/>
+  </g>
+  <path id="flukes" d="M264 552 C289 594 337 641 400 671 C375 669 352 673 341 683 C393 763 504 842 624 894 C744 842 855 763 907 683 C896 673 873 669 848 671 C911 641 959 594 984 552 C989 621 969 696 928 751 C933 728 931 714 923 705 C872 780 768 851 680 907 C651 925 634 950 624 979 C614 950 597 925 568 907 C480 851 376 780 325 705 C317 714 315 728 320 751 C279 696 259 621 264 552 Z"/>
+</g>
+<g id="depth-register" fill="#C9C9C9">
+<path id="ink-drop" d="M624 989 C617 1009 598 1029 598 1037 A26 26 0 0 0 650 1037 C650 1029 631 1009 624 989 Z"/>
+<circle id="position-2" cx="624" cy="1096" r="10"/>
+<circle id="position-3" cx="624" cy="1170" r="10"/>
+</g>
+  </g>
+</svg>

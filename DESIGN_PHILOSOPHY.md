@@ -6,6 +6,14 @@ Imperial Obsidian governs the visual and interaction language of the SiNE Archiv
 
 The archive should feel like an exceptionally sophisticated institution in an advanced civilization. Architectural precision, disciplined typography, and carefully finished materials convey authority, intellectual sophistication, and quiet grandeur. The interface should feel physically constructed, with the understated luxury of a finely made optical instrument. Its technology should be apparent in the precision of its behavior. Avoid the visual conventions of gaming interfaces, cyberpunk terminals, generic science-fiction dashboards, consumer apps, and commercial SaaS.
 
+An institution leaves evidence of how it files and reads its records. Use registration, stamps, serials and calibrated rules where the reader can trace them to a source.
+
+## Institutional Marking
+
+Derive identifiers, counts and coordinates from published data. Preserve clear space around faces, controls and prose. Budget roughly three annotation groups per desktop quadrant. Below 1024px retain identifiers and essential controls, clearing the margins. File tabs use only square and 45° cuts.
+
+Platinum carries metadata at 62%, annotations at 40%, registration at 24% and ghost frames at 7%. Reserve Ice Aqua for the active mark and Pearl for the reading hierarchy. A calibrated rule draws once on the shared settle. Reduced motion shows the finished state. Hide decorations from assistive technology and forced colors, preserving system selection cues. See [Institutional Marking](docs/INSTITUTIONAL_MARKING.md).
+
 ## Identity and color
 
 | Role | Governing reference |

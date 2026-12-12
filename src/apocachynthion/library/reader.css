@@ -159,3 +159,8 @@
 @media (forced-colors: active) {
   .manuscript-contents a[aria-current] { border-inline-start-color: Highlight; text-decoration: underline; }
 }
+
+.manuscript-front-inner .sine-record-seal {
+  position: absolute; top: 20px; right: 4%; width: 80px;
+}
+.manuscript-front-inner .sine-calibrated { margin-top: 28px; }

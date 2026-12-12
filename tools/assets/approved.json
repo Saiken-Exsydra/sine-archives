@@ -455,5 +455,145 @@
     "category": "character",
     "profile": "portrait",
     "approvedSha256": "57605f9e65efedb1b98a7f93ee4c4784e66434ad3a1a4dc0063159c2ec0a6ffc"
+  },
+  {
+    "id": "apocachynthion-anchor-shallow",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "155f79a34ef435b0d69cafced693e14294f7d1d4c9b7ba88ed16a7ce6175e7f2",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-anchor-deep",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "ad014558885b39b27b8721859dfadb7156e0e4aa2d64e83ed58111b27115f20e",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-anchor-abyssal",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "eeecc151a95afd5227c3b97d0f690267734e1b6bf37c142b4241aa3dc4031b8b",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-depth-shallow",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "96af46bea23425f82b8f2b5ca497a755fda04bc8f7f9e75fae257bb7c1b72174",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-depth-deep",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "ab3eea7c1ae2996f0f2c3729a9c7e793bf976f0b6c223cd0480a940baad2cf78",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-depth-abyssal",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "1e57be336c734aae0b98a7d69e37d45a885fab88d2d293a9360c35be3de8ad85",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-rank-nib",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "9d960f280cb0796887e256daae53bd04e57943e08c13d03f1142fb0ab38752d0",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-rank-quill",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "6d275018569ab6f964cf8b56e56c78ef92b0ee3bab7bf146cc6734d0622332aa",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-rank-stylus",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "5bdf4fe0dc1210e34181a27db213880c01793e2f837959a4372225e389c774d7",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-mark-open",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "6ab644a169b8d2d89d2de1b7e9dda44c8e6f755192b711a838fd9f93d21be9be",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-mark-1",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "6bf5161ed9f2c2427baeefe4a8b8ae951da49b7bf90be8aea6cd2740f8f025ef",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-mark-2",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "e61d0f49c80f88d8f72ff116bac04ba7cdad92c1783108f790420b6198618ae5",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-mark-3",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "527428fffe12dcc23435e877cb380600925604ee72173895c1bde0acaf43ed29",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-mark-4",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "2c953e93e9ceee82e6012b5e7911ef0b0161b4a06bfec10b1f6b2dce01ca2fa3",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-mark-5",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "70aa787edab201f4a61a69686fa89676a2ba4df22672b62041b86d2d1f7512ce",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-reach-bound",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "19cd2a621075469dba16583f206be820487cc634177683d2ab0def0d679ac6b6",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-reach-near",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "aa6601c0e17003ac32a7f4c7fe17ae677727f2765c0f10d38c43c61b124f3b41",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-reach-working",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "9601faad6b37d353779bfc41c9b83e262e548cc72c3b76b12da7c6ea6ef0dda5",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-reach-wide",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "40b616bd75319371c2df8a0db0e59c4c73ffe197099c3fcb8be3f2674864c431",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "apocachynthion-reach-unmoored",
+    "category": "classification",
+    "profile": "symbol",
+    "approvedSha256": "f3821f8c61b877621346bd2dc9cac4bac2777b1d05af197d998fed47379a387b",
+    "publishOriginalSvg": true
   }
 ]

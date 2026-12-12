@@ -1,5 +1,10 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, m } from 'motion/react';
+import { usePublishFrameState } from '../chrome/frameState';
+import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
+import { SymbolImage } from './ExaminationInsignia';
+import { SiNEFileTab, SiNEDiamond, SiNERecordSeal, SiNERegistrationMark } from '../chrome/markers';
+import { characterPosition, characterRefCode, characterNumber, filedImperialYear, primaryAffiliationSummary, parseFocalPoint } from './recordMeta';
 import { useLocale } from '../site';
 import { imageProps, imageReady } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
@@ -24,19 +29,29 @@ function FeaturedCaption({ character, hidden = false, outgoing = false, unavaila
 }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
+  const affiliation = primaryAffiliationSummary(character);
+  const { paddedIndex, paddedTotal } = characterPosition(character, characters);
   return <div className={outgoing ? "featured-panel outgoing-caption" : "featured-panel featured-caption"} inert={hidden || outgoing} aria-hidden={hidden || outgoing}
       tabIndex={outgoing ? undefined : 0} role={outgoing ? undefined : "region"} aria-labelledby={outgoing ? undefined : "featured-individual"}>
+      <div className="featured-meter mark-meta index-chrome" aria-hidden="true">
+        <span />Nº {characterNumber(character, characters)} · {paddedIndex} / {paddedTotal}
+      </div>
       <p className="catalog-label index-chrome" id={outgoing ? undefined : "featured-individual"}>{pt ? 'Pessoa em destaque' : 'Featured individual'}</p>
       <div className="featured-identity">
         <CharacterName name={character.name}/>
         <p className="featured-rank" data-identity-travel>{character.designation[locale]}</p>
+        {affiliation && <span className="featured-institution index-chrome mark-meta" aria-hidden="true">
+          {affiliation.emblem === 'sine' ? <SiNECircularEmblem mode="seal" decorative size={12} />
+            : affiliation.emblem && <SymbolImage asset={affiliation.emblem} size={16} />}
+          {affiliation.label}
+        </span>}
         {unavailable && <p role="status">{unavailable}</p>}
       </div>
       <p className="character-summary index-chrome">{character.summary[locale]}</p>
     </div>;
 }
 
-export function CharactersShowcase({ route, featured }: { href: string; route?: CharacterRoute; featured: Character }) {
+export function CharactersShowcase({ active, route, featured }: { active: boolean; href: string; route?: CharacterRoute; featured: Character }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
   const expanded = Boolean(route);
@@ -153,6 +168,14 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
   }, [dossier, route?.dossier, pending, edition, singularity, character.id, section]);
   const domain = pt ? 'Personagens' : 'Characters';
   const examined = featuredHandoff && previous ? previous : character;
+  const number = characterNumber(examined, characters);
+  const { paddedIndex, paddedTotal } = characterPosition(examined, characters);
+  const year = filedImperialYear(examined);
+  usePublishFrameState(expanded && !dossier ? {
+    focal: parseFocalPoint(examined.focal),
+    sideLabel: singularity ? 'INDEX DISCREPANCY — UNINDEXED' : 'REGISTRY OF INDIVIDUALS — FILE ' + number,
+    statusOverride: singularity ? 'ANOMALY // SINGULARITY' : undefined,
+  } : active && !expanded ? { focal: parseFocalPoint(character.focal) } : undefined);
   const unavailable = pt ? 'Ilustração indisponível.' : 'Artwork unavailable.';
   const layers: Character[] = [];
   if (previous && previous !== requested) layers.push(previous);
@@ -206,7 +229,20 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
     <div className="character-lighting" aria-hidden="true"/>
     <ExaminationNavigation inert={!expanded || dossier} entryRef={dossierEntry} character={examined} section={section} locale={locale}/>
     <div className="character-caption" ref={caption} inert={!expanded || dossier} aria-hidden={!expanded || dossier}>
+      <div className="examination-ghost-file examination-chrome" aria-hidden="true">
+        <SiNERegistrationMark variant="crop" />
+        <span className="examination-plate-caption mark-note">Plate {number}-A · Archive illustration</span>
+        <SiNERecordSeal ring="REGISTRY OF INDIVIDUALS" className="examination-seal" />
+      </div>
       <div className="character-identity" ref={identity}>
+        <div className="examination-file-strip examination-chrome mark-meta" aria-hidden="true">
+          {singularity ? <><s>IND-{number}</s><SiNEDiamond />Anomaly · Singularity</> : <>
+            <span>{characterRefCode(examined)}</span><SiNEDiamond />
+            <span>Nº {number} · {paddedIndex} / {paddedTotal}</span><SiNEDiamond />
+            <span>{pt ? 'PT-BR' : 'EN'} ed.</span>
+            {year !== undefined && <span className="file-year">Filed IY {year}</span>}
+          </>}
+        </div>
         <h1 className="catalog-label examination-chrome" tabIndex={-1} ref={title}>{domain}</h1>
         <CharacterName name={examined.name} expanded/>
         <p className="character-rank" data-identity-travel>{examined.designation[locale]}</p>
@@ -218,10 +254,13 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
     <FeaturedCaption character={character} hidden={expanded || featuredPending}
       unavailable={!expanded && !featuredPending && failed ? unavailable : undefined}/>
     <h2 className="character-domain index-chrome" inert={expanded} aria-hidden={expanded}>
-      <a className="pearl-interaction" href={characterHref(character.id)}>
-        <span className="pearl-text">{domain}</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+      <SiNEFileTab>
+        <a className="pearl-interaction" href={characterHref(character.id)}>
+          <span className="pearl-text">{domain}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <span className="file-tab-meta mark-meta" aria-hidden="true">SINE-REG-001 · Open registry</span>
+      </SiNEFileTab>
     </h2>
     <AnimatePresence initial={false}>
       {dossier && singularity && <SingularityDossier key={character.id} character={character} section={section} locale={locale}
@@ -233,6 +272,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       onClick={openRegistry}>
       <span className="registry-threshold-mark">
         <i aria-hidden="true"/><span className="pearl-text">{domain}</span>
+        <small className="registry-count mark-meta" aria-hidden="true">{characters.length} records</small>
       </span>
     </button>
     <AnimatePresence custom={registryReveal.current} onExitComplete={() => {
@@ -240,6 +280,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       trigger.current?.focus({ preventScroll: true });
     }}>
       {route && open && <IndividualRegistry key="registry" current={character} pending={intended?.person} position={registryPosition}
+        onFilterChange={() => setSelection(undefined)}
         onAnticipate={person => { if (!registryPreloads.has(person)) setAnticipated(person); }}
         onSelect={(person, reveal) => {
           if (person === character) { setSelection(undefined); dismissRegistry(); return; }
