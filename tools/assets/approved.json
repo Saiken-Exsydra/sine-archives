@@ -443,5 +443,17 @@
       "width": 1184,
       "height": 1776
     }
+  },
+  {
+    "id": "vaeltheryn-hero",
+    "category": "character",
+    "profile": "hero",
+    "approvedSha256": "1b01707c0221ffd691d5c20c65d354c91ed2fa8c1b540688a19140ba1acf5cfc"
+  },
+  {
+    "id": "vaeltheryn-portrait",
+    "category": "character",
+    "profile": "portrait",
+    "approvedSha256": "63934cef434a30cfb88319c904c1be2ab4c63a255161f600993a77aec1b7c9bb"
   }
 ]

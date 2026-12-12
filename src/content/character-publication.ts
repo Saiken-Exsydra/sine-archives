@@ -169,6 +169,7 @@ const characterRecord = z.strictObject({
     profiles: z.optional(capabilityProfiles),
   })),
   dossier: z.optional(z.tuple([z.literal('en')])),
+  anomaly: z.optional(z.literal('singularity')),
 });
 
 export type ValidatedCharacter = Character & Record<ProseSection, Record<Locale, Passage[]>>;

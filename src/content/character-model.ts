@@ -151,6 +151,7 @@ export interface CharacterRecordData {
     profiles?: CapabilityProfile[];
   };
   dossier?: ['en'];
+  anomaly?: 'singularity';
 }
 
 export type Character = Omit<CharacterRecordData, 'hero' | 'portrait' | 'overview' | 'designation' | 'summary' | 'dossier'> & {

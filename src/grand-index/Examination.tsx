@@ -46,8 +46,9 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
           tab?.click();
         }}>{sectionNames[item][locale]}</a>)}
     </div>
-    {character.dossier && <div className="dossier-threshold">
+    {(character.dossier || character.anomaly === 'singularity') && <div className="dossier-threshold">
       <DossierControl className="dossier-entry" ref={entryRef} href={characterHref(character.id, 'dossier')}
+        glyph={character.anomaly === 'singularity' ? 'singularity' : 'document'}
         onClick={event => {
           if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
           event.preventDefault();

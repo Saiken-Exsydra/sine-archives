@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 const hero = '.character-exhibit .scene-art';
 const hisui = '**/media/hisui-kirasagi-hero-*.webp';
 const priorityHeroes = [
-  'lenore-engelmeyer', 'hisui-kirasagi', 'alithia-wonderwall', 'vaey-viktor', 'solytra', 'velvet',
+  'lenore-engelmeyer', 'hisui-kirasagi', 'alithia-wonderwall', 'solytra', 'vaeltheryn', 'velvet',
 ];
 
 async function sectionGeometry(page: Page) {

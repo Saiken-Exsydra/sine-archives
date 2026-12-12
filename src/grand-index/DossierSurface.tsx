@@ -2,16 +2,21 @@ import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type
 import { m, useIsPresent } from 'motion/react';
 import type { Locale } from '../content';
 import { motionTokens, useMotionPreference } from '../motion/system';
+import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
 import { characterHref, type CharacterRoute } from './characters';
 import type { parseDossier } from './dossierDocument';
 
 type Edition = ReturnType<typeof parseDossier>;
 type ReaderProps = { load: () => Promise<string>; locale: Locale };
 
-export function DossierControl({ children, className, ...props }: ComponentProps<'a'>) {
+export function DossierControl({ children, className, glyph = 'document', ...props }: ComponentProps<'a'> & {
+  glyph?: 'document' | 'singularity';
+}) {
   return <a {...props} className={'dossier-control pearl-interaction ' + className}>
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" aria-hidden="true">
-      <path d="M4.5 1.5h7l4 4v13h-11z M11.5 1.5v4h4 M7 9h6 M7 12h6 M7 15h4"/>
+      {glyph === 'singularity'
+        ? <><circle cx="10" cy="10" r="7" strokeOpacity=".42"/><circle cx="10" cy="10" r="3.6" strokeOpacity=".78"/><circle cx="10" cy="10" r="1.25" fill="currentColor" stroke="none"/></>
+        : <path d="M4.5 1.5h7l4 4v13h-11z M11.5 1.5v4h4 M7 9h6 M7 12h6 M7 15h4"/>}
     </svg>
     <span>{children}</span>
     <i aria-hidden="true"/>
@@ -103,9 +108,9 @@ function DossierReader({ load, locale }: ReaderProps) {
       {edition ? <article lang="en" onClick={event => {
         const link = (event.target as Element).closest('a[data-document-link]');
         if (link) go(event, link.getAttribute('data-document-link')!);
-      }}>{edition.body}</article> : <p role="status">{failed
+      }}>{edition.body}</article> : <p className="dossier-loading-status" role="status">{failed
         ? <button onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{pt ? 'Tentar carregar novamente' : 'Retry loading dossier'}</button>
-        : pt ? 'Carregando dossiê…' : 'Loading dossier…'}</p>}
+        : <span className="dossier-loading-inner"><SiNECircularEmblem mode="loading" size={24} decorative /><span>{pt ? 'Carregando dossiê…' : 'Loading dossier…'}</span></span>}</p>}
     </section>
     {Boolean(edition?.headings.length) && <aside className="dossier-contents" data-open={expanded}
       onKeyDown={event => {
@@ -130,6 +135,7 @@ export function DossierSurface({ character, section, locale, load, closeRef }: C
   const present = useIsPresent();
   const reduced = useMotionPreference();
   const retracted = { '--dossier-cut': '100%' };
+  const refCode = 'SINE-DOS-' + character.id.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6);
   return <>
     <m.div className="dossier-close-station" inert={!present}
       initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -141,7 +147,16 @@ export function DossierSurface({ character, section, locale, load, closeRef }: C
     <m.section className="dossier-surface" aria-labelledby="dossier-name" inert={!present}
       initial={reduced ? false : retracted} animate={{ '--dossier-cut': '0%' }} exit={retracted}
       transition={{ duration: reduced ? 0 : motionTokens.settle, ease: motionTokens.ease }}>
+      <span className="sine-grain-layer" aria-hidden="true" />
+      <div className="sine-window-watermark" aria-hidden="true">
+        <SiNECircularEmblem mode="watermark" className="sine-window-watermark-svg" decorative />
+      </div>
       <div className="dossier-layout">
+        <div className="dossier-telemetry-bar" aria-hidden="true">
+          <span>REF: {refCode}</span>
+          <span>CAT. COMPLETE DOSSIER</span>
+          <span>EN EDITION</span>
+        </div>
         <header className="dossier-mast">
           <span className="exam-label">{pt ? 'Dossiê completo · Texto em inglês' : 'Complete Dossier'}</span>
           <h1 id="dossier-name">{character.name}</h1>

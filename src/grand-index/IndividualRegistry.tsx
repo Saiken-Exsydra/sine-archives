@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useSyncExternalStore, type KeyboardEvent, type RefObject } from 'react';
 import { m, useIsPresent } from 'motion/react';
+import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
 import { SoundtrackControl } from '../soundtracks/SoundtrackControl';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
@@ -178,12 +179,30 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
       open: { clipPath: 'none', transition: { duration: 0 } },
       closed: (frames?: string[]) => revealGlass(frames) ?? {},
     }}>
-      <m.div className="registry-panel" inert={!present}
+      <m.div className="registry-panel sine-window" inert={!present}
         variants={{
           open: { y: '0%', transition: { duration: reduced ? 0 : selection + control, ease } },
           closed: (frames?: string[]) => frames && !reduced ? {}
             : { y: reduced ? '0%' : '100%', transition: { duration: reduced ? 0 : selection + control / 2, ease } },
         }}>
+        <span className="sine-grain-layer" aria-hidden="true" />
+        <div className="sine-window-watermark" aria-hidden="true">
+          <SiNECircularEmblem mode="watermark" className="sine-window-watermark-svg" decorative />
+        </div>
+        <span className="sine-window-frame sine-brackets" aria-hidden="true" />
+        <div className="sine-window-bar registry-chrome-bar" aria-hidden="true">
+          <div className="sine-window-meta">
+            <span className="sine-window-meta-item">
+              <span className="sine-window-meta-key">REF:</span>
+              <span className="sine-window-meta-val">SINE-REG-001</span>
+            </span>
+            <span className="sine-window-meta-item">
+              <span className="sine-window-meta-key">CAT.</span>
+              <span className="sine-window-meta-val">{pt ? 'REGISTRO DE INDIVÍDUOS' : 'REGISTRY OF INDIVIDUALS'}</span>
+            </span>
+          </div>
+          <span className="sine-window-meta-val">{String(collection.length).padStart(2, '0')} RECORDS</span>
+        </div>
         <div className="registry-track" ref={track} onScroll={event => {
           if (present) position.current = { characterId: current.id, top: event.currentTarget.scrollTop };
         }}>
@@ -194,6 +213,7 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
               const warm = () => { if (person.art !== current.art) onAnticipate(person); };
               return <li key={person.id}>
                 <a href={characterHref(person.id)} className="registry-portrait pearl-interaction" aria-label={person.name}
+                  data-anomaly={person.anomaly}
                   aria-current={current.id === person.id ? 'true' : undefined}
                   aria-describedby={designation ? description : undefined}
                   onPointerEnter={event => { if (event.pointerType !== 'touch') warm(); }}
@@ -207,7 +227,7 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
                     const origin = measure();
                     onSelect(person, () => measure() ?? origin);
                   }}>
-                  <span className="registry-card">
+                  <span className="registry-card sine-panel">
                     <span className="registry-frame">
                       <PublicationImage asset={person.portrait} alt=""
                         sizes="auto, (max-width: 569px) min(45vw, 198px), clamp(138px, 20dvh, 198px)"

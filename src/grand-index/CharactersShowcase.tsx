@@ -8,10 +8,12 @@ import { characterHref, characters, type Character, type CharacterRoute } from '
 import { IndividualRegistry, dismissRegistry, openRegistry, selectRegistryCharacter, useRegistryOpen, type RegistryPosition } from './IndividualRegistry';
 import { ExaminationNavigation, ExaminationReading } from './Examination';
 import { DossierSurface } from './DossierSurface';
+import { SingularityDossier } from './SingularityDossier';
 import { CharacterName, CharacterThreshold } from './CharacterThreshold';
 import './characters.css';
 import './examination.css';
 import './dossier.css';
+import './singularity.css';
 import './examination-wide.css';
 
 const registryPreloads = new Set([...characters.slice(0, 3), ...characters.slice(-3)]);
@@ -132,12 +134,13 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
     if (expanded) title.current?.focus({ preventScroll: true });
   }, [expanded]);
   const edition = character.dossier;
-  const dossier = Boolean(route?.dossier && edition && !pending);
+  const singularity = character.anomaly === 'singularity';
+  const dossier = Boolean(route?.dossier && (edition || singularity) && !pending);
   const dossierEntry = useRef<HTMLAnchorElement>(null);
   const dossierClose = useRef<HTMLAnchorElement>(null);
   const wasReading = useRef(false);
   useLayoutEffect(() => {
-    if (route?.dossier && !pending && !edition) {
+    if (route?.dossier && !pending && !edition && !singularity) {
       history.replaceState(null, '', characterHref(character.id, section));
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     }
@@ -147,7 +150,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       target?.focus({ preventScroll: true });
     }
     wasReading.current = dossier;
-  }, [dossier, route?.dossier, pending, edition, character.id, section]);
+  }, [dossier, route?.dossier, pending, edition, singularity, character.id, section]);
   const domain = pt ? 'Personagens' : 'Characters';
   const examined = featuredHandoff && previous ? previous : character;
   const unavailable = pt ? 'Ilustração indisponível.' : 'Artwork unavailable.';
@@ -167,6 +170,7 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
   }
   return <CharacterThreshold className="exhibition character-exhibit" expanded={expanded} reduced={reduced}
     subject={dossier || featuredHandoff || (expanded && pending) ? undefined : character.id}
+    data-anomaly={examined.anomaly}
     data-gallery-fade={fadingOut ? 'out' : fadingIn ? 'in' : undefined}
     data-dossier={dossier} data-section={section} data-registry={open && expanded}
     data-featured-pending={featuredPending} data-featured-handoff={featuredHandoff}>
@@ -220,7 +224,9 @@ export function CharactersShowcase({ route, featured }: { href: string; route?: 
       </a>
     </h2>
     <AnimatePresence initial={false}>
-      {dossier && edition && <DossierSurface key={character.id} character={character} section={section} locale={locale}
+      {dossier && singularity && <SingularityDossier key={character.id} character={character} section={section} locale={locale}
+        closeRef={dossierClose}/>}
+      {dossier && !singularity && edition && <DossierSurface key={character.id} character={character} section={section} locale={locale}
         load={edition} closeRef={dossierClose}/>}
     </AnimatePresence>
     <button inert={!expanded || dossier} aria-hidden={!expanded || dossier} ref={trigger} className="registry-trigger examination-chrome pearl-interaction" aria-haspopup="dialog" aria-expanded={open && expanded}

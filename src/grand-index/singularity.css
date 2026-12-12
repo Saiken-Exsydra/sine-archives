@@ -1,0 +1,542 @@
+/* Vael'Theryn — Primordial Margin Anomaly & Singularity Dossier
+ * Adheres to Imperial Obsidian: 90-degree interface geometry, obsidian glass,
+ * approved Pearl Spectrum accents, with circular geometry reserved strictly for
+ * the gravitational singularity instrument itself.
+ */
+
+/* --- Enigmatic Examination Surface (Vael'Theryn only) --- */
+
+.character-exhibit[data-anomaly=singularity] .character-rank {
+  letter-spacing: .04em;
+  color: color-mix(in srgb, var(--sine-ivory) 78%, var(--sine-platinum));
+}
+
+.character-exhibit[data-anomaly=singularity] .character-caption h3 {
+  text-shadow:
+    -1px 0 0 color-mix(in srgb, var(--sine-aqua) 18%, transparent),
+    1px 0 0 color-mix(in srgb, var(--sine-lilac) 16%, transparent);
+}
+
+.character-exhibit[data-anomaly=singularity] .examination-reading {
+  border-top-color: color-mix(in srgb, var(--sine-platinum) 36%, transparent);
+}
+
+.character-exhibit[data-anomaly=singularity] .personal-particulars dd {
+  color: color-mix(in srgb, var(--sine-platinum) 74%, transparent);
+  letter-spacing: .04em;
+  position: relative;
+  width: fit-content;
+}
+
+.character-exhibit[data-anomaly=singularity] .personal-particulars dd::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sine-platinum) 34%, transparent), transparent 88%);
+}
+
+.character-exhibit[data-anomaly=singularity] .examination-passage h4 {
+  letter-spacing: .06em;
+  color: color-mix(in srgb, var(--sine-ivory) 82%, var(--sine-pearl));
+  padding-bottom: .35em;
+  margin-bottom: .65em;
+  border-bottom: 1px solid color-mix(in srgb, var(--sine-platinum) 20%, transparent);
+}
+
+.character-exhibit[data-anomaly=singularity] .examination-passage p {
+  color: color-mix(in srgb, var(--sine-pearl) 90%, var(--sine-platinum));
+}
+
+.character-exhibit[data-anomaly=singularity] .dossier-entry {
+  border-color: color-mix(in srgb, var(--sine-platinum) 42%, transparent);
+  background:
+    linear-gradient(116deg, color-mix(in srgb, var(--sine-ivory) 9%, transparent), transparent 68%),
+    color-mix(in srgb, var(--bg) 94%, transparent);
+}
+
+.character-exhibit[data-anomaly=singularity] .dossier-entry svg {
+  color: var(--sine-ivory);
+}
+
+/* Subtle registry distinction without altering card geometry or name color */
+.registry-portrait[data-anomaly=singularity] .registry-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sine-ivory) 18%, transparent),
+    inset 0 0 24px rgb(0 0 0 / .42);
+}
+
+/* --- Singularity Dossier Surface --- */
+
+.singularity-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.singularity-surface {
+  --gx: 0px;
+  --gy: 0px;
+  --pull: 1;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at calc(50% + var(--gx) * 0.45) calc(50% + var(--gy) * 0.45),
+      #040407 0%,
+      #090a0e 24%,
+      #101115 58%,
+      #0b0c10 100%);
+}
+
+.singularity-surface[data-stage="1"] { --pull: 0.94; }
+.singularity-surface[data-stage="2"] { --pull: 0.87; }
+.singularity-surface[data-stage="3"] { --pull: 0.79; }
+.singularity-surface[data-stage="4"] { --pull: 0.68; }
+
+.singularity-surface::before {
+  background:
+    linear-gradient(180deg, rgb(16 17 21 / .9), transparent 20%, transparent 78%, rgb(16 17 21 / .85)),
+    linear-gradient(90deg, color-mix(in srgb, var(--sine-ivory) 36%, transparent) 1px, #2b2c33 1px, #16171d 3px, var(--bg) 5px, transparent);
+}
+
+.singularity-surface::after {
+  opacity: .34;
+}
+
+/* Warped book-page substrate */
+.singularity-page-warp {
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate3d(calc(var(--gx) * -0.45), calc(var(--gy) * -0.45), 0) scale(calc(1 + (1 - var(--pull)) * 0.16));
+  transition: transform 900ms var(--ease);
+  mask-image: radial-gradient(circle at 50% 50%,
+    transparent 0%,
+    transparent 9%,
+    rgb(0 0 0 / .72) 24%,
+    black 48%,
+    rgb(0 0 0 / .45) 78%,
+    transparent 98%);
+}
+
+.singularity-ruled-lines {
+  position: absolute;
+  inset: 0;
+  opacity: .22;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 27px,
+      color-mix(in srgb, var(--sine-platinum) 26%, transparent) 27px 28px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 111px,
+      color-mix(in srgb, var(--sine-ivory) 18%, transparent) 111px 112px
+    );
+  transform: perspective(760px) rotateX(8deg) skewY(-1.4deg);
+  animation: singularity-page-breathe 19s ease-in-out infinite;
+}
+
+.singularity-margin-rules {
+  position: absolute;
+  inset: 0;
+  opacity: .26;
+  background:
+    linear-gradient(90deg, transparent 14%, color-mix(in srgb, var(--sine-ivory) 34%, transparent) 14% calc(14% + 1px), transparent calc(14% + 1px)),
+    linear-gradient(90deg, transparent 86%, color-mix(in srgb, var(--sine-platinum) 26%, transparent) 86% calc(86% + 1px), transparent calc(86% + 1px));
+  transform: skewX(-1.5deg);
+}
+
+.singularity-redactions {
+  position: absolute;
+  inset: 0;
+}
+
+.singularity-redactions span {
+  position: absolute;
+  top: var(--row);
+  left: calc(50% + var(--shift));
+  width: var(--span);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--sine-platinum) 34%, transparent) 22%,
+    color-mix(in srgb, var(--sine-ivory) 42%, transparent) 55%,
+    transparent);
+  opacity: .42;
+  animation: singularity-drift 14s ease-in-out infinite alternate;
+}
+
+.singularity-redactions span:nth-child(even) {
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+
+/* Concentric optical horizon field — shares exact center with the singularity dot */
+.singularity-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transform: translate3d(calc(var(--gx) * 0.22), calc(var(--gy) * 0.22), 0);
+}
+
+.singularity-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transform: scale(var(--pull));
+  transition: transform 800ms var(--ease), opacity 600ms var(--ease);
+}
+
+.singularity-orbit-outer {
+  width: min(64vmin, 540px);
+  height: min(64vmin, 540px);
+  border-color: color-mix(in srgb, var(--sine-platinum) 10%, transparent);
+  background: conic-gradient(
+    from 18deg,
+    transparent 0deg 260deg,
+    color-mix(in srgb, var(--sine-platinum) 12%, transparent) 300deg,
+    color-mix(in srgb, var(--sine-aqua) 16%, transparent) 336deg,
+    transparent 360deg
+  );
+  mask-image: radial-gradient(circle, transparent calc(50% - 2px), black calc(50% - 1px), black 50%, transparent calc(50% + 1px));
+  animation: singularity-spin 97s linear infinite;
+}
+
+.singularity-orbit-mid {
+  width: min(40vmin, 330px);
+  height: min(40vmin, 330px);
+  border-color: color-mix(in srgb, var(--sine-ivory) 13%, transparent);
+  background: conic-gradient(
+    from 140deg,
+    transparent 0deg 210deg,
+    color-mix(in srgb, var(--sine-ivory) 22%, transparent) 275deg,
+    color-mix(in srgb, var(--sine-lilac) 18%, transparent) 325deg,
+    transparent 360deg
+  );
+  mask-image: radial-gradient(circle, transparent calc(50% - 2px), black calc(50% - 1px), black 50%, transparent calc(50% + 1px));
+  animation: singularity-spin-reverse 61s linear infinite;
+}
+
+.singularity-orbit-inner {
+  width: min(20vmin, 168px);
+  height: min(20vmin, 168px);
+  border-color: color-mix(in srgb, var(--sine-pearl) 18%, transparent);
+  box-shadow:
+    inset 0 0 28px rgb(0 0 0 / .92),
+    0 0 42px rgb(0 0 0 / .75);
+  animation: singularity-pulse 11s ease-in-out infinite;
+}
+
+.singularity-axis {
+  position: absolute;
+  pointer-events: none;
+  opacity: .22;
+}
+
+.singularity-axis-h {
+  width: min(76vmin, 660px);
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--sine-platinum) 42%, transparent) 34%,
+    transparent 45%,
+    transparent 55%,
+    color-mix(in srgb, var(--sine-platinum) 42%, transparent) 66%,
+    transparent);
+}
+
+.singularity-axis-v {
+  width: 1px;
+  height: min(64vmin, 540px);
+  background: linear-gradient(180deg,
+    transparent,
+    color-mix(in srgb, var(--sine-platinum) 34%, transparent) 30%,
+    transparent 44%,
+    transparent 56%,
+    color-mix(in srgb, var(--sine-platinum) 34%, transparent) 70%,
+    transparent);
+}
+
+/* Foreground architectural layout */
+.singularity-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.singularity-mast {
+  border-block-end-color: color-mix(in srgb, var(--sine-platinum) 16%, transparent);
+}
+
+.singularity-mast h1 {
+  position: relative;
+  width: fit-content;
+  color: color-mix(in srgb, var(--sine-pearl) 92%, var(--sine-platinum));
+  text-shadow:
+    -1.5px 0 0 color-mix(in srgb, var(--sine-aqua) 22%, transparent),
+    1.5px 0 0 color-mix(in srgb, var(--sine-lilac) 20%, transparent);
+}
+
+.singularity-chamber {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-block-size: 220px;
+}
+
+/* The Singularity Point Button */
+.singularity-core-button {
+  position: relative;
+  z-index: 1;
+  width: 136px;
+  height: 136px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transform: translate3d(calc(var(--gx) * 0.22), calc(var(--gy) * 0.22), 0);
+}
+
+.singularity-core-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+
+.singularity-lensing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle,
+      rgb(2 2 4 / .98) 0 18%,
+      rgb(6 7 11 / .88) 28%,
+      color-mix(in srgb, var(--sine-ivory) 8%, transparent) 44%,
+      color-mix(in srgb, var(--sine-aqua) 6%, transparent) 58%,
+      transparent 72%);
+  transform: scale(var(--pull));
+  transition: transform 650ms var(--ease), opacity 400ms var(--ease);
+}
+
+.singularity-shear {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 45deg,
+    color-mix(in srgb, var(--sine-pearl) 55%, transparent) 85deg,
+    color-mix(in srgb, var(--sine-ivory) 65%, transparent) 115deg,
+    color-mix(in srgb, var(--sine-aqua) 45%, transparent) 148deg,
+    color-mix(in srgb, var(--sine-lilac) 38%, transparent) 172deg,
+    transparent 205deg 360deg
+  );
+  mask-image: radial-gradient(circle, transparent 47%, black 48.5%, black 50%, transparent 52%);
+  opacity: .52;
+  animation: singularity-spin 23s linear infinite;
+  transition: transform 650ms var(--ease), opacity 400ms var(--ease);
+}
+
+.singularity-photon {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--sine-pearl) 42%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--sine-ivory) 24%, transparent),
+    0 0 28px color-mix(in srgb, var(--sine-aqua) 14%, transparent),
+    inset 0 0 10px rgb(0 0 0 / .96);
+  transition: transform 500ms var(--ease), border-color 400ms var(--ease), box-shadow 500ms var(--ease);
+}
+
+.singularity-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #020204;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--sine-pearl) 82%, transparent),
+    0 0 8px 1px color-mix(in srgb, var(--sine-ivory) 46%, transparent),
+    0 0 22px 2px color-mix(in srgb, var(--sine-aqua) 24%, transparent),
+    0 0 46px 6px rgb(0 0 0 / .95);
+  transition: transform 500ms var(--ease), box-shadow 500ms var(--ease);
+}
+
+/* Hover / focus / deep stage contraction */
+@media (hover: hover) {
+  .singularity-core-button:hover .singularity-shear {
+    opacity: .9;
+    transform: scale(0.92);
+  }
+  .singularity-core-button:hover .singularity-photon {
+    transform: scale(0.84);
+    border-color: color-mix(in srgb, var(--sine-aqua) 72%, var(--sine-pearl));
+  }
+  .singularity-core-button:hover .singularity-dot {
+    transform: scale(0.88);
+    box-shadow:
+      0 0 0 1px var(--sine-pearl),
+      0 0 12px 2px color-mix(in srgb, var(--sine-aqua) 58%, transparent),
+      0 0 30px 4px color-mix(in srgb, var(--sine-lilac) 28%, transparent);
+  }
+}
+
+.singularity-core-button:active .singularity-dot {
+  transform: scale(0.72);
+}
+
+.singularity-surface[data-stage="4"] .singularity-photon {
+  transform: scale(0.68);
+  border-color: color-mix(in srgb, var(--sine-ivory) 80%, var(--sine-pearl));
+}
+
+.singularity-surface[data-stage="4"] .singularity-dot {
+  transform: scale(0.76);
+  box-shadow:
+    0 0 0 1px var(--sine-pearl),
+    0 0 14px 2px color-mix(in srgb, var(--sine-ivory) 65%, transparent),
+    0 0 36px 4px color-mix(in srgb, var(--sine-aqua) 36%, transparent);
+}
+
+/* Whispered transmission below the singularity */
+.singularity-whisper {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 clamp(14px, 3.8dvh, 42px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+
+.singularity-coord {
+  font: 500 10px/1.4 var(--font-sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--sine-platinum) 60%, transparent);
+}
+
+.singularity-line {
+  margin: 0;
+  max-inline-size: 52ch;
+  font: italic 400 clamp(15px, 1.2vw, 19px)/1.55 var(--font-serif);
+  color: color-mix(in srgb, var(--sine-pearl) 94%, var(--sine-ivory));
+  text-shadow: 0 2px 16px rgb(0 0 0 / .96);
+  animation: singularity-text-reveal 380ms var(--ease) both;
+}
+
+.singularity-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid color-mix(in srgb, var(--sine-platinum) 14%, transparent);
+  font: 500 9px/1.4 var(--font-sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--sine-platinum) 42%, transparent);
+}
+
+/* Animations */
+@keyframes singularity-spin {
+  to { transform: scale(var(--pull)) rotate(360deg); }
+}
+
+@keyframes singularity-spin-reverse {
+  to { transform: scale(var(--pull)) rotate(-360deg); }
+}
+
+@keyframes singularity-pulse {
+  0%, 100% { opacity: .45; transform: scale(var(--pull)); }
+  50% { opacity: .82; transform: scale(calc(var(--pull) * 0.94)); }
+}
+
+@keyframes singularity-page-breathe {
+  0%, 100% { opacity: .20; transform: perspective(760px) rotateX(8deg) skewY(-1.4deg); }
+  50% { opacity: .30; transform: perspective(760px) rotateX(11deg) skewY(-2.1deg); }
+}
+
+@keyframes singularity-drift {
+  from { transform: translateX(-54%); opacity: .26; }
+  to { transform: translateX(-46%); opacity: .52; }
+}
+
+@keyframes singularity-text-reveal {
+  from { opacity: 0; transform: translateY(6px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+  .singularity-chamber {
+    min-block-size: 200px;
+  }
+  .singularity-core-button {
+    width: 112px;
+    height: 112px;
+  }
+  .singularity-whisper {
+    inset: auto 0 12px;
+    padding-inline: 8px;
+  }
+  .singularity-line {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .singularity-telemetry {
+    font-size: 8px;
+    letter-spacing: .14em;
+    gap: 6px 12px;
+    padding-block-end: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .singularity-surface *,
+  .singularity-surface *::before,
+  .singularity-surface *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .singularity-page-warp {
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .singularity-dot {
+    background: CanvasText;
+    border: 2px solid Highlight;
+  }
+  .singularity-photon,
+  .singularity-orbit-inner {
+    border-color: CanvasText;
+  }
+}

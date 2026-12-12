@@ -1,0 +1,14 @@
+{
+  "name": "Vael’Theryn",
+  "shortName": "Vael’Theryn",
+  "designation": "The Man Between the Lines",
+  "summary": "An unaccounted-for index entry. The page does not remember opening it, yet every margin in the Archive bends around its absence.",
+  "hero": "vaeltheryn-hero",
+  "portrait": "vaeltheryn-portrait",
+  "focal": "41% 25%",
+  "mobileFocal": "41% 22%",
+  "portraitFocal": "50% 24%",
+  "order": 190,
+  "overview": {},
+  "anomaly": "singularity"
+}
