@@ -35,7 +35,7 @@
 | **Program Designation** | KL-83 |
 | **Year of Birth** | c. Imperial Year 1557 (age 25 Lunar Years at time of filing, Imperial Year 1568) |
 | **Birth Status** | Final numbered subject of Project Kaleidoscope; a living person from birth, not a project asset or returned predecessor |
-| **Registered Birthplace** | Kalt'sen, imperial capital |
+| **Registered Birthplace** | Kaltsen, imperial capital |
 | **Actual Birthplace** | Project Kaleidoscope facility |
 | **Height** | 170 cm |
 | **Nationality** | Synesian |
@@ -49,7 +49,7 @@
 | **Remainder Status** | Perceptible but unresolved. She lacks the living Wonderwall interval-echo that would make her an immediately recognized hereditary route, yet her Light, White Desert scar, Shore contact, First Radiance relation, and Kaleidoscope convergence make her intensely legible to the Remainder without giving it one stable address for the living woman. |
 | **Institutional Position** | Legally eligible for future nomination to the Wonderwall Seat. No public nomination, completed House vote, Meridian vote, or court recognition exists. |
 | **Point Status** | Cloister-issued Point carried under Company custody; Point register access restricted by Seat authority and applicable Apocachynthion compact process. |
-| **Current Residence** | Hora'veil; Company work also takes her to Kalt'sen. |
+| **Current Residence** | Horaveil; Company work also takes her to Kaltsen. |
 | **Public Standing** | Recognized young member of House Wonderwall and a gifted practitioner; no public status as heiress or SiNE executive. |
 | **Private Standing (Seat's Assessment)** | Extraordinary person with an Abyssal Anchor of Light; living convergence of unresolved Project Kaleidoscope relations; latent Luminant Shorewalker; entitled to the truth, independent care, ordinary refusal, and a life not conditioned on institutional usefulness. |
 
@@ -730,7 +730,7 @@ She currently occupies a limited technical apprenticeship. It is not succession 
 
 Within the Company she is being shown BrightCrystal logistics, restricted materials governance, special-project review, and internal research triage at the level required by her work and interests. Access may not be conditioned on accepting a House office. She is learning quickly.
 
-Hora'veil matters to her more than Kalt'sen does. This is not ideological. It is temperamental. Kalt'sen rewards patience, abstraction, and institutional weight. Hora'veil rewards speed, industrial literacy, and a tolerance for machinery, noise, and practical compromise. She is more alive there.
+Horaveil matters to her more than Kaltsen does. This is not ideological. It is temperamental. Kaltsen rewards patience, abstraction, and institutional weight. Horaveil rewards speed, industrial literacy, and a tolerance for machinery, noise, and practical compromise. She is more alive there.
 
 Her current public image is that of a recognized young Wonderwall with taste, technical literacy, and a niche materials interest. Public rumor calls her an heiress; House law does not. Private discussion of her capacity has not become a nomination, and succession-directed training is suspended pending disclosure and consent.
 

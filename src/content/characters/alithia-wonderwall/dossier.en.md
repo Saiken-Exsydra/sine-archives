@@ -60,10 +60,10 @@ I am writing the file anyway.
  Lineage                                       Rae branch of the Wonderwall family; same ancestral family branch from which A’licia Rae Wonderwall descended
  Year of Birth                                 c. Imperial Year 1529
  Current Age                                   89 Lunar Years as of Imperial Year 1568
- Birthplace                                    Lu'mia, Southern Region, Empire of Synus (Athena Rae's birth)
+ Birthplace                                    Lumia, Southern Region, Empire of Synus (Athena Rae's birth)
  Height                                        175 cm
  Nationality                                   Synesian
- Current Residence                             Kalt'sen, imperial capital
+ Current Residence                             Kaltsen, imperial capital
  Apparent Age                                  Early to mid-thirties; stabilized Redactory longevity and post-fusion reconfiguration have preserved a young adult presentation
  Redactory Classification                      Radiance-class
  Anchor                                        Revelation
@@ -192,7 +192,7 @@ The fusion that produced Al’ithia was therefore not ordinary possession, not r
 
 ### III.3 Athena Rae
 
-Athena Rae was born c. Imperial Year 1529 in Lu'mia, in the Southern Region of Synus.
+Athena Rae was born c. Imperial Year 1529 in Lumia, in the Southern Region of Synus.
 
 That she was born a Rae matters.
 
@@ -736,7 +736,7 @@ The simplest inaccurate way to describe her would be tyrannical. The simplest ac
 
 ## XIV. CURRENT STATUS — YEAR 1568
 
-Al’ithia resides primarily in Kalt’sen, where she conducts Senate and state functions.
+Al’ithia resides primarily in Kaltsen, where she conducts Senate and state functions.
 
 She directs much of House Wonderwall’s public political work.
 

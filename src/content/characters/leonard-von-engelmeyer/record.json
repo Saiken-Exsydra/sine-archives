@@ -6,8 +6,8 @@
     "pt-BR": "Nova Serena"
   },
   "summary": {
-    "en": "A quiet teacher in Kalt'sen, Leonard notices a student's distress long before it interrupts a lesson. His mechanical crow Kerz sometimes supplies the words for both of them.",
-    "pt-BR": "Professor de poucas palavras em Kalt'sen, Leonard percebe o sofrimento de um aluno bem antes que a aula precise parar. Às vezes, seu corvo mecânico Kerz fala pelos dois."
+    "en": "A quiet teacher in Kaltsen, Leonard notices a student's distress long before it interrupts a lesson. His mechanical crow Kerz sometimes supplies the words for both of them.",
+    "pt-BR": "Professor de poucas palavras em Kaltsen, Leonard percebe o sofrimento de um aluno bem antes que a aula precise parar. Às vezes, seu corvo mecânico Kerz fala pelos dois."
   },
   "hero": "leonard-von-engelmeyer-hero",
   "portrait": "leonard-von-engelmeyer-portrait",
@@ -25,7 +25,7 @@
     "height": {
       "cm": 189
     },
-    "residence": "Kalt’sen",
+    "residence": "Kaltsen",
     "nationality": [
       {
         "en": "Ardeatan",

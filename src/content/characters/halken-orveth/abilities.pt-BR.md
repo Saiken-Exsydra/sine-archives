@@ -1,3 +1,7 @@
-Seu vínculo com Auctoriel se manifesta na Mão Sétupla. Cada mão cumpre uma função, entre elas reconhecer onde uma ordem tem autoridade legítima. Para Halk’en, todo exercício de domínio começa pela questão da permissão.
+Because the Covenant locked his Aperture permanently wide open, he no longer needs to invoke a manifestation to radiate ontological Dominion. Simply entering a room causes voices to fall silent, postures to straighten, and social hierarchies to stiffen around him; spoken directly, his commands land on mortal nervous systems like binding edicts. His soft voice, indirect phrasing, pale ordinary clothing, lowered bangs, and pocketed hands are not shyness—they are continuous, deliberate suppression so that the people around him retain their free will.
+
+When he acts in earnest, Auctoriel’s authority still expresses through the Sevenfold Hand—Permission, Witness, Restraint, Investiture, Judgment, Command, and the Sovereign Palm. To demonic manifestations, mimics, and Abyssal saturation, his open Aperture is a walking existential nightmare whose mere proximity causes false claims of ownership to buckle. That pressure meets a stark operational boundary on rotations to the War of the Threshold, where Stasis Residuals and Dark Ends remain notably deaf to Dominion.
 
 [Divination](#/systems/divination)
+
+He still bears Sundersaint, the Parting Mercy—a pre-Imperial BrightCrystal longsword aligned to a separate angelic fragment of Severance. After the Covenant, Sundersaint neither rejected the reconfigured vessel nor attempted to cleave Auctoriel from the body, offering quiet metaphysical proof that no separate mortal Halk’en remains to cut free.

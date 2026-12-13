@@ -6,8 +6,8 @@
     "pt-BR": "Vidro Espectral"
   },
   "summary": {
-    "en": "Rouxinol learned what her two Anchors could do while taking work in Vel'hara. Her clients now hire a registered contractor whose education began well outside the Academy.",
-    "pt-BR": "Rouxinol descobriu o que suas duas Anchors podiam fazer enquanto aceitava trabalhos em Vel'hara. Hoje seus clientes contratam uma profissional registrada cuja formação começou longe da Academia."
+    "en": "Rouxinol learned what her two Anchors could do while taking work in Velhara. Her clients now hire a registered contractor whose education began well outside the Academy.",
+    "pt-BR": "Rouxinol descobriu o que suas duas Anchors podiam fazer enquanto aceitava trabalhos em Velhara. Hoje seus clientes contratam uma profissional registrada cuja formação começou longe da Academia."
   },
   "hero": "rouxinol-kaise-hero",
   "portrait": "rouxinol-kaise-portrait",
@@ -21,13 +21,13 @@
       "imperialYear": 1556,
       "approximate": true
     },
-    "birthplace": "Vel’hara",
+    "birthplace": "Velhara",
     "height": {
       "cm": 189
     },
     "residence": {
-      "en": "Hora’veil (no fixed address on file)",
-      "pt-BR": "Hora’veil (sem endereço fixo no registro)"
+      "en": "Horaveil (no fixed address on file)",
+      "pt-BR": "Horaveil (sem endereço fixo no registro)"
     },
     "nationality": [
       {

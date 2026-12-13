@@ -15,13 +15,19 @@
     "id": "hisui-kirasagi-hero",
     "category": "character",
     "profile": "hero",
-    "approvedSha256": "9bf9b1ee17d4241956e3001d17d581932357dfa7ebecb0ad261ea1577116c15b"
+    "approvedSha256": "16bc66fd26f4f29548e94b75dc54cb17d079423bc0dd2d519e48f4344f52c4ae"
   },
   {
     "id": "hisui-kirasagi-portrait",
     "category": "character",
     "profile": "portrait",
-    "approvedSha256": "198127adc6b817782b9c413fdedf2ad7264710cd4d6d1d66805b1b524ce532f8"
+    "approvedSha256": "16bc66fd26f4f29548e94b75dc54cb17d079423bc0dd2d519e48f4344f52c4ae",
+    "crop": {
+      "left": 1530,
+      "top": 0,
+      "width": 2040,
+      "height": 3060
+    }
   },
   {
     "id": "lenore-engelmeyer-hero",
@@ -65,19 +71,19 @@
     "id": "ayanna-aedh-aibhilyn-portrait",
     "category": "character",
     "profile": "portrait",
-    "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89",
+    "approvedSha256": "d1e1fe5bed61ae8c88a8b49c509fc7e895373fee5480000518585c68f11d3fa6",
     "crop": {
-      "left": 624,
+      "left": 1658,
       "top": 0,
-      "width": 768,
-      "height": 1152
+      "width": 2040,
+      "height": 3060
     }
   },
   {
     "id": "ayanna-aedh-aibhilyn-hero",
     "category": "character",
     "profile": "hero",
-    "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89"
+    "approvedSha256": "d1e1fe5bed61ae8c88a8b49c509fc7e895373fee5480000518585c68f11d3fa6"
   },
   {
     "id": "daniel-degurechaff-portrait",
@@ -119,37 +125,55 @@
     "id": "eloi-du-corvane-portrait",
     "category": "character",
     "profile": "portrait",
-    "approvedSha256": "c06f53e1a264f29c93fc572f17442b731edccc6d7e7fb02e60ead49fee014e30"
+    "approvedSha256": "acbca7af41d781f8d0ae8b04ea926dac707a8c4c0f8e32131c27583c5d7a5890",
+    "crop": {
+      "left": 2420,
+      "top": 328,
+      "width": 1680,
+      "height": 2520
+    }
   },
   {
     "id": "eloi-du-corvane-hero",
     "category": "character",
     "profile": "hero",
-    "approvedSha256": "826c941d8feb4e574dd7bc3524c3b550a6f7dacb02d23d56440714e221ba3ab5"
+    "approvedSha256": "acbca7af41d781f8d0ae8b04ea926dac707a8c4c0f8e32131c27583c5d7a5890"
   },
   {
     "id": "emmanuel-wonderwall-portrait",
     "category": "character",
     "profile": "portrait",
-    "approvedSha256": "d2e5fb1e7b78b52415f3ad715ce795cd33afff406cdbe0f186cc75d728df86aa"
+    "approvedSha256": "e40f682163c28b46ded63e53eb59c1ab853f895b9ff3e73eac75f534ee8db1ee",
+    "crop": {
+      "left": 1220,
+      "top": 0,
+      "width": 2040,
+      "height": 3060
+    }
   },
   {
     "id": "emmanuel-wonderwall-hero",
     "category": "character",
     "profile": "hero",
-    "approvedSha256": "5cd3112f28c3550729ef9ab4383ab8e3997938e42abd97fd9f23ae1459b53e95"
+    "approvedSha256": "e40f682163c28b46ded63e53eb59c1ab853f895b9ff3e73eac75f534ee8db1ee"
   },
   {
     "id": "halken-orveth-portrait",
     "category": "character",
     "profile": "portrait",
-    "approvedSha256": "c6963e4fe26176c2069921d9b5c51bbbc8b6cec1e355ecc73d873fc1d6002d67"
+    "approvedSha256": "b458bde97c4d659434653dec5ec13628585fd6d2e730c989fc7becffeeb10fc1",
+    "crop": {
+      "left": 1660,
+      "top": 0,
+      "width": 2040,
+      "height": 3060
+    }
   },
   {
     "id": "halken-orveth-hero",
     "category": "character",
     "profile": "hero",
-    "approvedSha256": "dc4b05c9d7b26346ce08c63fba75d45eef3121616f9080c25ec9345b3910a3cb"
+    "approvedSha256": "b458bde97c4d659434653dec5ec13628585fd6d2e730c989fc7becffeeb10fc1"
   },
   {
     "id": "katherine-flarian-portrait",
@@ -436,18 +460,18 @@
     "id": "velvet-hero",
     "category": "character",
     "profile": "hero",
-    "approvedSha256": "9da927e9c1c42c6da0b8f361d11b0a59c5cb6982a60dd53381745c8e851d2458"
+    "approvedSha256": "e4b6c6241455c492c3bea55ab4285fb339fb7101131a449f1daaf6ba2a48020f"
   },
   {
     "id": "velvet-portrait",
     "category": "character",
     "profile": "portrait",
-    "approvedSha256": "9da927e9c1c42c6da0b8f361d11b0a59c5cb6982a60dd53381745c8e851d2458",
+    "approvedSha256": "e4b6c6241455c492c3bea55ab4285fb339fb7101131a449f1daaf6ba2a48020f",
     "crop": {
-      "left": 1384,
-      "top": 308,
-      "width": 1184,
-      "height": 1776
+      "left": 1784,
+      "top": 0,
+      "width": 2040,
+      "height": 3060
     }
   },
   {
@@ -671,5 +695,41 @@
     "profile": "symbol",
     "approvedSha256": "3eee01899140b01e5ab49fecac9a3f45d28744989d342d06958b430989bbf824",
     "publishOriginalSvg": true
+  },
+  {
+    "id": "the-haberdasher-hero",
+    "category": "character",
+    "profile": "hero",
+    "approvedSha256": "2e4b3cc86a02fc358ddf015382d2327a872c29ba54e7ab08cd23a7a295fbd293"
+  },
+  {
+    "id": "the-haberdasher-portrait",
+    "category": "character",
+    "profile": "portrait",
+    "approvedSha256": "2e4b3cc86a02fc358ddf015382d2327a872c29ba54e7ab08cd23a7a295fbd293",
+    "crop": {
+      "left": 1730,
+      "top": 0,
+      "width": 2040,
+      "height": 3060
+    }
+  },
+  {
+    "id": "vrgil-drauker-hero",
+    "category": "character",
+    "profile": "hero",
+    "approvedSha256": "b7fc21606fb990db0cffb024ddd90c77eaacdc356fb8ded070aec30e8cead72a"
+  },
+  {
+    "id": "vrgil-drauker-portrait",
+    "category": "character",
+    "profile": "portrait",
+    "approvedSha256": "b7fc21606fb990db0cffb024ddd90c77eaacdc356fb8ded070aec30e8cead72a",
+    "crop": {
+      "left": 1880,
+      "top": 0,
+      "width": 2040,
+      "height": 3060
+    }
   }
 ]

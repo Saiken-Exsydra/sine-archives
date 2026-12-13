@@ -302,7 +302,7 @@ test('the published grid maintains its density, legibility and contained scroll 
     { width:1920, height:1080, columns:6, subject:'lenore-engelmeyer', locale:'en' },
     { width:1440, height:900, columns:6, subject:'hisui-kirasagi', locale:'en' },
     { width:1280, height:800, columns:6, subject:'alithia-wonderwall', locale:'en' },
-    { width:1024, height:600, columns:5, subject:'ayanna-aedh-aibhilyn', locale:'en' },
+    { width:1024, height:600, columns:5, subject:'ayanna-verrier', locale:'en' },
     { width:820, height:900, columns:4, subject:'eclesia-wonderwall', locale:'pt-br' },
     { width:390, height:844, columns:2, subject:'lenore-engelmeyer', locale:'pt-br' },
     { width:740, height:360, columns:4, subject:'vaey-viktor', locale:'en' },

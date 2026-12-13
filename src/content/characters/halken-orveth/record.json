@@ -1,14 +1,8 @@
 {
   "name": "Halk’en Orveth",
   "shortName": "Halk’en",
-  "designation": {
-    "en": "Seven Red Hands",
-    "pt-BR": "Sete Mãos Rubras"
-  },
-  "summary": {
-    "en": "A priest of Obsidian, Halk'en knows what his voice can do to someone who hears an order. He keeps people close who have earned the right to question him.",
-    "pt-BR": "Sacerdote da Obsidian, Halk'en sabe o efeito de sua voz sobre quem recebe uma ordem. Mantém por perto pessoas que conquistaram o direito de questioná-lo."
-  },
+  "designation": "Cold Live Order",
+  "summary": "Thirty Lunar Years after a Covenant cost Father Orveth his mortal selfhood, a frail young man in a pale cardigan still walks Obsidian’s halls under his name. He keeps his hands in his pockets and his voice low so the people around him remain free.",
   "hero": "halken-orveth-hero",
   "portrait": "halken-orveth-portrait",
   "order": 100,
@@ -23,8 +17,8 @@
     },
     "birthplace": "Black Mere",
     "residence": {
-      "en": "Kalt’sen (variable)",
-      "pt-BR": "Kalt’sen (variável)"
+      "en": "Kaltsen (variable)",
+      "pt-BR": "Kaltsen (variável)"
     },
     "nationality": [
       {
@@ -37,18 +31,14 @@
       "pt-BR": "Reitor-Ascendente da Obsidian"
     },
     "height": {
-      "cm": 190,
-      "approximate": true
+      "cm": 165
     }
   },
   "classifications": {
     "profiles": [
       {
         "kind": "divination",
-        "classification": {
-          "en": "Crowned",
-          "pt-BR": "Coroado"
-        },
+        "classification": "Successor Composite",
         "alignment": "Auctoriel",
         "domain": {
           "en": "Dominion",

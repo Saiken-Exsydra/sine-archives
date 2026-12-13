@@ -35,7 +35,7 @@
 | **Birthplace** | Northern coastal region, pre-Empire; the settlement no longer exists under that name |
 | **Height** | 190 cm |
 | **Nationality** | Synesian |
-| **Current Residence** | Kalt'sen, imperial capital |
+| **Current Residence** | Kaltsen, imperial capital |
 | **Redactory Status** | Archtype. Spatial Coherence-domain, institutionally classified. True domain: Interval. This designation appears in no institutional record. |
 | **Mark** | No numbered Mark |
 | **Biological Status** | Indefinite biological continuation, maintained through Archtype-class recursive self-modification. Not immortal in any cosmological sense. Not mortal in any practical one. |
@@ -121,19 +121,19 @@ He crossed it once, cleanly. He did not write about the experience. The Cloister
 
 ### II.5 The Exsydra Line — Five Hundred Lunar Years Later
 
-Around Imperial Year 1333, a Wonderwall predecessor survey of anomalous Northern thinness phenomena returned a recursive architecture profile from a family in Ael'keth that Em'manuel did not immediately understand. He read it twice. He set it aside. He did not pick it up again for three days. The record later entered Project Seam; it predates Clockwork's Year 1381 foundation.
+Around Imperial Year 1333, a Wonderwall predecessor survey of anomalous Northern thinness phenomena returned a recursive architecture profile from a family in Aelketh that Em'manuel did not immediately understand. He read it twice. He set it aside. He did not pick it up again for three days. The record later entered Project Seam; it predates Clockwork's Year 1381 foundation.
 
 What the profile documented: a recursive architecture carrying, at its foundational level, the structural character of an Interval-sensitive lineage. Not the same as his own — filtered through generations of ordinary human inheritance and geographical imprinting near a specific Darkmargin location he had been privately researching for two hundred years. But present. Unmistakable. The structural echo of what the Exsydra house had developed across three generations of Anchor work, diminished by time and diluted by distance, but there.
 
 The child condemned after the Sundering had produced a family. The family had survived. The name had survived with it, passed down through generations who had no idea what they were carrying or what the name had once meant.
 
-He did not reveal the connection. He did not approach the family. He did not do anything that a person acting on grief or sentiment would do. What he did instead was what he always does: he made sure the conditions were maintained. Quiet resources channeled through untraceable intermediaries. Infrastructure support for the Northern settlements where that lineage lived. A discreet arrangement with the regional governor ensuring certain families in Ael'keth's vicinity were not caught in the periodic reorganizations that swept through northern borderlands. He told himself it was research. The preservation of a structurally interesting lineage for later study.
+He did not reveal the connection. He did not approach the family. He did not do anything that a person acting on grief or sentiment would do. What he did instead was what he always does: he made sure the conditions were maintained. Quiet resources channeled through untraceable intermediaries. Infrastructure support for the Northern settlements where that lineage lived. A discreet arrangement with the regional governor ensuring certain families in Aelketh's vicinity were not caught in the periodic reorganizations that swept through northern borderlands. He told himself it was research. The preservation of a structurally interesting lineage for later study.
 
 He was lying to himself. He knew he was lying to himself. He filed both states in a private notation and did not revisit them.
 
 He keeps the name alive. Not for the family — they don't know the name means anything. For the name itself. Because allowing it to disappear entirely would mean the Founding Houses won completely, and there is a part of Em'manuel — the part that survived the Sundering as an Exsydra and then agreed to become something else — that will not let them win completely.
 
-A Project Seam profile of the Ael'keth lineage returned data in Year 1550 that he held for a full day before annotating. Its structural pattern warranted a protected family file. The predecessor survey of c.1333 and the Apocachynthion survey of 1459 remained distinct holdings. The individual flag in 1560 escalated the provisional file under the KT-Exs designation. He did not explain the designation to anyone.
+A Project Seam profile of the Aelketh lineage returned data in Year 1550 that he held for a full day before annotating. Its structural pattern warranted a protected family file. The predecessor survey of c.1333 and the Apocachynthion survey of 1459 remained distinct holdings. The individual flag in 1560 escalated the provisional file under the KT-Exs designation. He did not explain the designation to anyone.
 
 That file is maintained separately.
 
@@ -438,7 +438,7 @@ The result is not immunity. It is an active relation through failed recognition.
 
 He was wrong. He permitted centuries of created lives to bear the cost of the wrong question.
 
-The thing he needed was growing in an ordinary household in Kalt'sen without his involvement or awareness until it was already most of the way developed.
+The thing he needed was growing in an ordinary household in Kaltsen without his involvement or awareness until it was already most of the way developed.
 
 He has had centuries to learn to accept outcomes that differ from his plans. This particular lesson has not been comfortable.
 
@@ -448,9 +448,9 @@ He has had centuries to learn to accept outcomes that differ from his plans. Thi
 
 The Thirteenth Ledger Failure made Selia legible to me in political form.
 
-The recovered Twelvefold Cadence Assembly was a secondary Exsydra correction array from Ael'keth. Nine active timing relations surrounded three empty cradles. It did physically what the senior apparatus at Selia had done doctrinally: it gave missing participants operational places so the sequence could continue without them.
+The recovered Twelvefold Cadence Assembly was a secondary Exsydra correction array from Aelketh. Nine active timing relations surrounded three empty cradles. It did physically what the senior apparatus at Selia had done doctrinally: it gave missing participants operational places so the sequence could continue without them.
 
-In Year 1380, the apparatus passed from local discovery to Wonderwall isolation, Apocachynthion classification, SiNE carriage, Kel'rath transit, and Crown containment. Every institution narrowed its responsibility because ownership would have exposed a different founding contradiction. House authority ended before Crown receipt. SiNE carried without owning. Local law recorded without accepting. For eleven hours, the apparatus was present and no office held the whole obligation.
+In Year 1380, the apparatus passed from local discovery to Wonderwall isolation, Apocachynthion classification, SiNE carriage, Kelrath transit, and Crown containment. Every institution narrowed its responsibility because ownership would have exposed a different founding contradiction. House authority ended before Crown receipt. SiNE carried without owning. Local law recorded without accepting. For eleven hours, the apparatus was present and no office held the whole obligation.
 
 I could have halted the transfer.
 
@@ -476,7 +476,7 @@ I can see it because no one else holds all of the necessary positions:
 
 The resulting model is not that the Remainder causes every gap.
 
-Most institutional failures are human and ordinary. Some repeat Selia closely enough to become conceptually resonant against the Wound. Rare seams become Remainder-active: directed pressure, persistent interval residue, traversal redirection, or an attempt at recognition. Kel'rath was a human custody failure that left a readable scar. Ec'lesia is an active seam.
+Most institutional failures are human and ordinary. Some repeat Selia closely enough to become conceptually resonant against the Wound. Rare seams become Remainder-active: directed pressure, persistent interval residue, traversal redirection, or an attempt at recognition. Kelrath was a human custody failure that left a readable scar. Ec'lesia is an active seam.
 
 The Remainder can use persistent unresolved transitions as a distributed conceptual body. Clockwork adds missing careers, denied causes, and Zenith closures to that body. It does not own the Empire. The Empire keeps giving it nerves, and I built one of the cleanest nervous systems it may eventually learn to read.
 
@@ -486,7 +486,7 @@ The proof remains incomplete. Public confirmation would reopen the Green Warrant
 
 Naming may also increase addressability. A public doctrine of the Remainder could provide it with more observers, more repeated forms, and more stable routes through the Empire's own attempts to detect it. A state that learned unresolved custody can become metaphysically legible might close seams. It might also manufacture them as instruments.
 
-I am protecting Ec'lesia, E'lla, Al'ithia, Sai'ken, the Kel'rath survivors, and people whose lives would be broken by uncontrolled disclosure.
+I am protecting Ec'lesia, E'lla, Al'ithia, Sai'ken, the Kelrath survivors, and people whose lives would be broken by uncontrolled disclosure.
 
 I am also protecting the Crown, the Company, the House, and myself from judgment.
 
@@ -623,9 +623,9 @@ He has had centuries to prepare for this conversation. He does not feel prepared
 
 ### IX.3 The Exsydra File
 
-Em'manuel identified Sai'ken through Project Seam anomaly review, followed Sai'ken for twelve Lunar Years from the individual Seam flag, recruited him into KT-Exs c. Imperial Year 1565, and returned the name Exsydra to him without providing an explanation proportionate to what the restoration meant. The most recent entry in the operational record is dated Imperial Year 1565. The subject has been posted to the Yalara household in Kalt'sen's eastern residential quarter under the language of close protection and proximate observation. The posting serves multiple purposes. The ones recorded in the KT-Exs file are the operational ones. The ones recorded here are the others.
+Em'manuel identified Sai'ken through Project Seam anomaly review, followed Sai'ken for twelve Lunar Years from the individual Seam flag, recruited him into KT-Exs c. Imperial Year 1565, and returned the name Exsydra to him without providing an explanation proportionate to what the restoration meant. The most recent entry in the operational record is dated Imperial Year 1565. The subject has been posted to the Yalara household in Kaltsen's eastern residential quarter under the language of close protection and proximate observation. The posting serves multiple purposes. The ones recorded in the KT-Exs file are the operational ones. The ones recorded here are the others.
 
-Sai'ken Exsydra represents one of Em'manuel's most carefully controlled living risks. The Seat did not merely recruit a talented operative from the Ael'keth borderlands. He recovered the last active expression of an erased recursive architecture that the old Exsydra house catastrophically misidentified as temporal foresight and that he now understands as cadence perception under Time's tolerance. Sai'ken is not a conventional Redactor. He is a threshold-bearing recursion that can perceive local sequence-pressure before the event it implies becomes fully readable.
+Sai'ken Exsydra represents one of Em'manuel's most carefully controlled living risks. The Seat did not merely recruit a talented operative from the Aelketh borderlands. He recovered the last active expression of an erased recursive architecture that the old Exsydra house catastrophically misidentified as temporal foresight and that he now understands as cadence perception under Time's tolerance. Sai'ken is not a conventional Redactor. He is a threshold-bearing recursion that can perceive local sequence-pressure before the event it implies becomes fully readable.
 
 This is why Sai'ken was placed beside Ec'lesia. Ordinary guards can respond to visible failure. Sai'ken may perceive the wrongness before it becomes visible. In Ec'lesia's case that distinction may be the only interval in which any decision remains possible. He can sense when a room, person, event, or sequence is about to go wrong; he can physically intervene during a beat too narrow for ordinary protection staff; and if warning and restraint fail, he is close enough and fast enough to perform the terminal contingency before catastrophe spreads.
 

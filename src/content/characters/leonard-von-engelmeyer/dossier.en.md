@@ -22,7 +22,7 @@ Filed by: Apocachynthion, Central Registry — intake completed c. 1111 · Stylu
 | **Rank** | Stylus (Thermodynamic Anchor) |
 | **Designation** | STASE-SURVIVOR (Restricted Classification) |
 | **House** | Ardeatan von-Engelmeyer aristocratic lineage; common ancestry with Imperial House Engelmeyer, independent of its recognized branches and succession |
-| **Residence** | Kalt'sen, Central Region (Apocachynthion Academy Quarters) |
+| **Residence** | Kaltsen, Central Region (Apocachynthion Academy Quarters) |
 | **Occupation** | Senior Instructor of Kinetic and Thermodynamic Redactory |
 | **Anomalous Companion** | One (1) SOE (Traversal-Independent Entity), housed in an Ardeatan mechanical avian construct. Designation: *Kerz*. |
 
@@ -100,7 +100,7 @@ He presented himself for intake at the Apocachynthion c. Imperial Year 1111. As 
 
 ## V. CURRENT STATUS AND CAPABILITIES
 
-Today, Master von-Engelmeyer is one of the most respected and heavily attended instructors within the Apocachynthion’s Kalt'sen Academy. 
+Today, Master von-Engelmeyer is one of the most respected and heavily attended instructors within the Apocachynthion’s Kaltsen Academy. 
 
 * **Resonance Sensitivity:** Because he survived a deep-Stase suspension, Leonard possesses profound Resonance-sensitivity. He can passively "read" the structural and emotional coherence of those around him. This makes him a quiet, introverted, but exceptionally empathetic teacher; he frequently senses his students' Depth-strain or emotional distress long before it physically manifests.
 * **The Companion (Kerz):** The mechanical crow, Kerz, remains permanently at his side. Due to their shared origin in the Stase, Leonard and Kerz share a closed-loop Resonance link (telepathy). Because Leonard is naturally quiet and often finds vocalization taxing after prolonged Dives, Kerz acts as his voice, communicating his intent through structural resonance that others perceive as spoken word. 

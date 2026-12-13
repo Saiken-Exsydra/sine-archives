@@ -71,69 +71,69 @@
   "hisui-kirasagi-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "f106ae37e72691887249130951001774f04cb913c63aa99d8df590e0779a7d81",
-    "sourceBytes": 4660225,
-    "sourceWidth": 2730,
+    "approval": "74153aa59e7e1dcab80c4df43b52b76e96c623fddae554eaff5977f2865a37b6",
+    "sourceBytes": 14633103,
+    "sourceWidth": 5440,
     "format": "webp",
     "variants": [
       {
-        "file": "hisui-kirasagi-hero-1280-468cfd4f54ffee85.webp",
+        "file": "hisui-kirasagi-hero-1280-2e5d06686206d3b8.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 164740,
-        "sha256": "468cfd4f54ffee8589f3eb535de9aba6e9aa384e82454ff1780fc31500d8b355"
+        "bytes": 101602,
+        "sha256": "2e5d06686206d3b8af916748ea8524c14544b6faecb5f47a4907d20ccd92a05e"
       },
       {
-        "file": "hisui-kirasagi-hero-1920-307e71d0ac95ca35.webp",
+        "file": "hisui-kirasagi-hero-1920-ae9defe7922aff36.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 290794,
-        "sha256": "307e71d0ac95ca358a2238ee1b2000f76ce7fdd5cfd2d9d2baf0fb38e3f48885"
+        "bytes": 182102,
+        "sha256": "ae9defe7922aff369c6d9795af8ff02d78b1ab777989ae337c416f857b4886e3"
       },
       {
-        "file": "hisui-kirasagi-hero-2560-7f59aa47c8a67eb9.webp",
+        "file": "hisui-kirasagi-hero-2560-ceff3feddfeafd31.webp",
         "width": 2560,
         "height": 1440,
-        "bytes": 414318,
-        "sha256": "7f59aa47c8a67eb9a7eb4fc2476928f1eefaf7a3a86738e952ee60ab5c559526"
+        "bytes": 268654,
+        "sha256": "ceff3feddfeafd31deb3ac5218fe501b514f2b3204331899c24d799e95e6e355"
       }
     ]
   },
   "hisui-kirasagi-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "ea2457b67a49f542da25f4cce426387604e9990afe5f7aae46cccea0d610bf4b",
-    "sourceBytes": 2147001,
-    "sourceWidth": 1152,
+    "approval": "344d150eecb154ca6ee28a09c1bababeef150ce10c1d71bc1e1cbd7b44f1062d",
+    "sourceBytes": 14633103,
+    "sourceWidth": 2040,
     "format": "webp",
     "variants": [
       {
-        "file": "hisui-kirasagi-portrait-96-73c68a63e19d7fe6.webp",
+        "file": "hisui-kirasagi-portrait-96-6fb8191c82aa3e43.webp",
         "width": 96,
-        "height": 128,
-        "bytes": 6024,
-        "sha256": "73c68a63e19d7fe6c5520d7ca9f8a3697eb5b4b9f2b0592de77b7437b957021b"
+        "height": 144,
+        "bytes": 6050,
+        "sha256": "6fb8191c82aa3e431349da74d83facf760ba565427f160e0520e979f24698848"
       },
       {
-        "file": "hisui-kirasagi-portrait-320-a821acfe0c16ab69.webp",
+        "file": "hisui-kirasagi-portrait-320-28d889318353e7f9.webp",
         "width": 320,
-        "height": 427,
-        "bytes": 40528,
-        "sha256": "a821acfe0c16ab69f30328c4555b373adc7e8888d59676f16ddeca1742ce777f"
+        "height": 480,
+        "bytes": 40920,
+        "sha256": "28d889318353e7f9ccece090f02a6b9ba8a697d9212344416b2d40e8ec09f94d"
       },
       {
-        "file": "hisui-kirasagi-portrait-640-6c6629b9b5d6d524.webp",
+        "file": "hisui-kirasagi-portrait-640-4db824a7d868011a.webp",
         "width": 640,
-        "height": 853,
-        "bytes": 121816,
-        "sha256": "6c6629b9b5d6d524dbe510931c15251a5c66293bf0eef4f1428801f41149c3ff"
+        "height": 960,
+        "bytes": 110614,
+        "sha256": "4db824a7d868011a33770e23296dafb8cc3b4c36dbc02e0a46a99c938e9c99d2"
       },
       {
-        "file": "hisui-kirasagi-portrait-960-fb90724324bcbd2d.webp",
+        "file": "hisui-kirasagi-portrait-960-3549daa14fe9df77.webp",
         "width": 960,
-        "height": 1280,
-        "bytes": 216278,
-        "sha256": "fb90724324bcbd2d05a1925ac438e082648c0e595a660fbb13a282025809bf12"
+        "height": 1440,
+        "bytes": 188272,
+        "sha256": "3549daa14fe9df77ca878fbe28e1e8e63a2218ee637800f01bd0cc31952d10c8"
       }
     ]
   },
@@ -312,69 +312,69 @@
   "ayanna-aedh-aibhilyn-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "1f12d33f75a97f568b1b9ae19edf429be81183b2e752d0b7f3e4e8fafb106be2",
-    "sourceBytes": 3330592,
-    "sourceWidth": 768,
+    "approval": "3a37a56cec6beea9dc5333fc1613e8c2599ecd158e1581afdf0f674335aa60cb",
+    "sourceBytes": 20167661,
+    "sourceWidth": 2040,
     "format": "webp",
     "variants": [
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-96-a21d7e6f5beef1d4.webp",
+        "file": "ayanna-aedh-aibhilyn-portrait-96-8387c0c9c371ddd7.webp",
         "width": 96,
         "height": 144,
-        "bytes": 6436,
-        "sha256": "a21d7e6f5beef1d4f8b9e5b826a09439defe07400a9c495e0bbf3db8a8b322a9"
+        "bytes": 6494,
+        "sha256": "8387c0c9c371ddd7a63c2ac36f897ec0a117622edaa513d58d1be2edd7aedd02"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-320-6f6ec1098cd6a8f6.webp",
+        "file": "ayanna-aedh-aibhilyn-portrait-320-7994d7ad12f3ffed.webp",
         "width": 320,
         "height": 480,
-        "bytes": 47094,
-        "sha256": "6f6ec1098cd6a8f64d0549eac04a77c185166b013c7c6da12bc846105d30e614"
+        "bytes": 47702,
+        "sha256": "7994d7ad12f3ffed9f3b3c21dea3c1ee6843f4a97f721b45a7990e3c62ac9584"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-640-362d7595a843dfa3.webp",
+        "file": "ayanna-aedh-aibhilyn-portrait-640-ec7df8b38292ae04.webp",
         "width": 640,
         "height": 960,
-        "bytes": 125272,
-        "sha256": "362d7595a843dfa34d8d5342d9470ce8bbb7f1c6f90daddd6312f575f1cf1728"
+        "bytes": 145820,
+        "sha256": "ec7df8b38292ae04a3f5ab242a4eb8641ea37d01a17275a90116fb3f7f3e29e2"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-portrait-768-6ab38ba077738648.webp",
-        "width": 768,
-        "height": 1152,
-        "bytes": 153420,
-        "sha256": "6ab38ba0777386482cdcb0054244ce79e315b5dde3a783d31b660cad2b1601f5"
+        "file": "ayanna-aedh-aibhilyn-portrait-960-3bbbe905d1bcea60.webp",
+        "width": 960,
+        "height": 1440,
+        "bytes": 263020,
+        "sha256": "3bbbe905d1bcea60bf1f6d9b008cb065be17752eeecafd53c25db89509ba1de2"
       }
     ]
   },
   "ayanna-aedh-aibhilyn-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "2f419333e17631139ec50c56db1b023319dc9dcd41ee844d3c560794a4bb503a",
-    "sourceBytes": 3330592,
-    "sourceWidth": 2048,
+    "approval": "4a064266f38810674fe1a20611ce7a6fe397ef58884f88228fef4f61b05e66a2",
+    "sourceBytes": 20167661,
+    "sourceWidth": 5440,
     "format": "webp",
     "variants": [
       {
-        "file": "ayanna-aedh-aibhilyn-hero-1280-8a7094d6a3e2ab0f.webp",
+        "file": "ayanna-aedh-aibhilyn-hero-1280-c3615df8809797a9.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 195328,
-        "sha256": "8a7094d6a3e2ab0f9c40b5158a01f137156f92db9a24c73851a91ad926b17677"
+        "bytes": 208150,
+        "sha256": "c3615df8809797a99504b05ad0f6cc67a8c947332129d97e046ca4742aa00edb"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-hero-1920-8c0860e2900d060e.webp",
+        "file": "ayanna-aedh-aibhilyn-hero-1920-203292e4b9417612.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 332128,
-        "sha256": "8c0860e2900d060e4e235f570f236186ea7c236d405fd767effba9677af037d4"
+        "bytes": 396328,
+        "sha256": "203292e4b941761228058e430dc096a343a0430f53a2c71038c139e46c4027e2"
       },
       {
-        "file": "ayanna-aedh-aibhilyn-hero-2048-09b5365c24c2ed62.webp",
-        "width": 2048,
-        "height": 1152,
-        "bytes": 354152,
-        "sha256": "09b5365c24c2ed628152dd38211c94bb93ab3f1f732bdc61895be496ce339c56"
+        "file": "ayanna-aedh-aibhilyn-hero-2560-24a9d9160ee1e325.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 599876,
+        "sha256": "24a9d9160ee1e32522a0d2fd19d3fa988dcd50e5eff1eb29e815c4fe6109e142"
       }
     ]
   },
@@ -588,207 +588,207 @@
   "eloi-du-corvane-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "87a6864ccfa90c81bc7141f60f5fcaba7e39a3433dba1d34ff879201dd1b37b5",
-    "sourceBytes": 1567252,
-    "sourceWidth": 1152,
+    "approval": "bd2ce534953b5dfa708a162cf66b84070d5d74a561242f8c34c44742a508308f",
+    "sourceBytes": 25002018,
+    "sourceWidth": 1680,
     "format": "webp",
     "variants": [
       {
-        "file": "eloi-du-corvane-portrait-96-8b825e4bf205fe39.webp",
+        "file": "eloi-du-corvane-portrait-96-92a3ff2a88714aec.webp",
         "width": 96,
-        "height": 128,
-        "bytes": 5366,
-        "sha256": "8b825e4bf205fe39727a89e97aa1f9258ff8dda3970b3debefe6ddf41a0c7500"
+        "height": 144,
+        "bytes": 5774,
+        "sha256": "92a3ff2a88714aec5b606f4e75f3ab1f8114ba4fb10c914f3bd80202a32eaa3f"
       },
       {
-        "file": "eloi-du-corvane-portrait-320-121e15d1d93c80b5.webp",
+        "file": "eloi-du-corvane-portrait-320-d965f6dadf98c9cf.webp",
         "width": 320,
-        "height": 427,
-        "bytes": 35952,
-        "sha256": "121e15d1d93c80b5e6e2b13c59fd5e383814f589bf30a50e4ae42580809fee5d"
+        "height": 480,
+        "bytes": 53364,
+        "sha256": "d965f6dadf98c9cfff8e1c5f57f97d6893b1c765fcbf7095dd7531df13aab772"
       },
       {
-        "file": "eloi-du-corvane-portrait-640-18d2b894a0f6026c.webp",
+        "file": "eloi-du-corvane-portrait-640-17f6eb18a27b6361.webp",
         "width": 640,
-        "height": 853,
-        "bytes": 102986,
-        "sha256": "18d2b894a0f6026ca07a2f4421dff0220f9e579f93ed8847662b4242127fbbfa"
+        "height": 960,
+        "bytes": 185186,
+        "sha256": "17f6eb18a27b636119fab336eacf4dfe9892a7e01f8f59b5e545700c695463ef"
       },
       {
-        "file": "eloi-du-corvane-portrait-960-592d559532ce91d3.webp",
+        "file": "eloi-du-corvane-portrait-960-d70c246051e2e529.webp",
         "width": 960,
-        "height": 1280,
-        "bytes": 185598,
-        "sha256": "592d559532ce91d3e4321a209a5e6c79da64d4350940f0d5981fa1f7e6b01983"
+        "height": 1440,
+        "bytes": 335494,
+        "sha256": "d70c246051e2e529883be827e5803c28a67863e93caeebc9274a14bf9aa78727"
       }
     ]
   },
   "eloi-du-corvane-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "d964d98665e74e4358490458284c7527dcc6eaa05e20ed492cef2a0f77bce0e4",
-    "sourceBytes": 4263253,
-    "sourceWidth": 2048,
+    "approval": "5dd6a0fdb9217d1c4ef98bc7ccb13b09eb4f1ae12e39fecd45a48cb5bdd55956",
+    "sourceBytes": 25002018,
+    "sourceWidth": 5440,
     "format": "webp",
     "variants": [
       {
-        "file": "eloi-du-corvane-hero-1280-50083bcbe0feca17.webp",
+        "file": "eloi-du-corvane-hero-1280-5adc093a56c8bf22.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 163970,
-        "sha256": "50083bcbe0feca17880e9c9c30b84797df641918c14a18c3e27c0737402ec526"
+        "bytes": 350664,
+        "sha256": "5adc093a56c8bf22b3de5280088251ef30bc5523cf91d3583117d50eb7b6b109"
       },
       {
-        "file": "eloi-du-corvane-hero-1920-63e2207289fc449d.webp",
+        "file": "eloi-du-corvane-hero-1920-f8fefa2a29fd8113.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 295710,
-        "sha256": "63e2207289fc449d80a534b078b4fa2b9c840fb6cefada05700fc151aabd51b2"
+        "bytes": 752202,
+        "sha256": "f8fefa2a29fd81134ba63205b5bd7c57899c25808faed64b23c35454bf4b9b98"
       },
       {
-        "file": "eloi-du-corvane-hero-2048-8d533c5a1831cf74.webp",
-        "width": 2048,
-        "height": 1152,
-        "bytes": 322124,
-        "sha256": "8d533c5a1831cf740b0844e6be1a66cba13d2727448bd81f6b990cdd13ec818e"
+        "file": "eloi-du-corvane-hero-2560-db6911664313c666.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 1196366,
+        "sha256": "db6911664313c66691e00f72e4ad07afdddb00804626f2b7f2c1266b6a9204a9"
       }
     ]
   },
   "emmanuel-wonderwall-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "7b5f45a03f3ec253bb85b170ce55057b4fd6994b7ed08a77b559e548cb7fbb62",
-    "sourceBytes": 1778859,
-    "sourceWidth": 912,
+    "approval": "31a740bece5b45528bc1cf8cdcbcabcc45befe74dbc02e23c4da4333e2eb3d48",
+    "sourceBytes": 15882182,
+    "sourceWidth": 2040,
     "format": "webp",
     "variants": [
       {
-        "file": "emmanuel-wonderwall-portrait-96-066613616ee682f5.webp",
+        "file": "emmanuel-wonderwall-portrait-96-d15c389287f14e81.webp",
         "width": 96,
-        "height": 162,
-        "bytes": 6300,
-        "sha256": "066613616ee682f51cfd061ad005ee859073ea6ebf3d104c890f9a2f1e970570"
+        "height": 144,
+        "bytes": 5962,
+        "sha256": "d15c389287f14e81b10bc59d997c48e2e9541432bad71af212caacd40ca1b97f"
       },
       {
-        "file": "emmanuel-wonderwall-portrait-320-da593f8f9aa57f1b.webp",
+        "file": "emmanuel-wonderwall-portrait-320-f3c719d214d7f531.webp",
         "width": 320,
-        "height": 539,
-        "bytes": 46400,
-        "sha256": "da593f8f9aa57f1be084894c23f563d22a4f657b1cbd37196f95679fef1b2e52"
+        "height": 480,
+        "bytes": 40894,
+        "sha256": "f3c719d214d7f53107352286a7ec9dcbf1c41f7725c7598be51c8d2b57219197"
       },
       {
-        "file": "emmanuel-wonderwall-portrait-640-1894ff08dd97c974.webp",
+        "file": "emmanuel-wonderwall-portrait-640-c9046f2e4f5f55d5.webp",
         "width": 640,
-        "height": 1078,
-        "bytes": 135092,
-        "sha256": "1894ff08dd97c9740bf952055e79aef0664541ddfb2a37a8872241a322f7408d"
+        "height": 960,
+        "bytes": 113120,
+        "sha256": "c9046f2e4f5f55d5e9188745b5cad0945d8861abcc24bdeedd9bc611d0716e61"
       },
       {
-        "file": "emmanuel-wonderwall-portrait-912-58eec81ddd7deda6.webp",
-        "width": 912,
-        "height": 1536,
-        "bytes": 229290,
-        "sha256": "58eec81ddd7deda64e9a5944f1533a26e88e212d700b8c07020ffbef7bfcd30d"
+        "file": "emmanuel-wonderwall-portrait-960-addf35dc0b22244a.webp",
+        "width": 960,
+        "height": 1440,
+        "bytes": 197076,
+        "sha256": "addf35dc0b22244a3c9f67698a5cc612cebfbb1208a3eb7257ac17cf8f56b73f"
       }
     ]
   },
   "emmanuel-wonderwall-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "ba78fc07cd7c39c5904149f2998fa4ad69f196c175fe40e1fa19935a9d2f46e7",
-    "sourceBytes": 3710716,
-    "sourceWidth": 2048,
+    "approval": "b7369577f1dcfe33dc994361347179c26c3477e2c293e34e0e957e1d6f9fad4c",
+    "sourceBytes": 15882182,
+    "sourceWidth": 5440,
     "format": "webp",
     "variants": [
       {
-        "file": "emmanuel-wonderwall-hero-1280-4eade840264e28df.webp",
+        "file": "emmanuel-wonderwall-hero-1280-606754e1a7d72a96.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 105546,
-        "sha256": "4eade840264e28df374ce3a392d45e91cd92b174b33e31352ecf1858f184a186"
+        "bytes": 153888,
+        "sha256": "606754e1a7d72a96b813c255b231dac8866c01a4d10a9aefb866057e2013c5a8"
       },
       {
-        "file": "emmanuel-wonderwall-hero-1920-af77331ae313d51d.webp",
+        "file": "emmanuel-wonderwall-hero-1920-7c3807911a0100c3.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 192838,
-        "sha256": "af77331ae313d51dd1e5907a24c9dd1652db84a08b547e034362c3de5cfd3279"
+        "bytes": 284948,
+        "sha256": "7c3807911a0100c340c7c27a58e17d8a910a5d83fba61b956f8e1f8f92f59009"
       },
       {
-        "file": "emmanuel-wonderwall-hero-2048-1d1ac246493ee64e.webp",
-        "width": 2048,
-        "height": 1152,
-        "bytes": 213394,
-        "sha256": "1d1ac246493ee64e0035337399706c7e456295988c299bccf545e90caf5be171"
+        "file": "emmanuel-wonderwall-hero-2560-a6cbe4e6fe1a31d9.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 422430,
+        "sha256": "a6cbe4e6fe1a31d9a347b82bf0f735ab8c020c4467ff06844b6dee96df5db8fd"
       }
     ]
   },
   "halken-orveth-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "0c987d63a7d9ec237a56aed61035ca441a4f23f1ce474f31b85f5fc7446ace72",
-    "sourceBytes": 2277532,
-    "sourceWidth": 941,
+    "approval": "bf53f0b471ffa4975642978cae70477641e537f950baef655619a5b5729902c3",
+    "sourceBytes": 20439265,
+    "sourceWidth": 2040,
     "format": "webp",
     "variants": [
       {
-        "file": "halken-orveth-portrait-96-35635d5bfc32953e.webp",
+        "file": "halken-orveth-portrait-96-3cfb75891c02d44e.webp",
         "width": 96,
-        "height": 171,
-        "bytes": 4864,
-        "sha256": "35635d5bfc32953e309db64db41de89c2764cf2b9bd011a307f9d8236db909de"
+        "height": 144,
+        "bytes": 6530,
+        "sha256": "3cfb75891c02d44ef56767b82ba25b9e89d014972cfeeecc7fe0f15ef8c719e1"
       },
       {
-        "file": "halken-orveth-portrait-320-e6e9731cf9cbb60b.webp",
+        "file": "halken-orveth-portrait-320-056bcc7120780394.webp",
         "width": 320,
-        "height": 569,
-        "bytes": 46000,
-        "sha256": "e6e9731cf9cbb60b289375d6f621e1545497412a6390871f759b61dd55da16ae"
+        "height": 480,
+        "bytes": 49526,
+        "sha256": "056bcc7120780394db42946ddda4780c14f574a9dc702675c8a51b76642ed71f"
       },
       {
-        "file": "halken-orveth-portrait-640-cfdd31d92eb4cab4.webp",
+        "file": "halken-orveth-portrait-640-7b9cec144a0ae7d2.webp",
         "width": 640,
-        "height": 1137,
-        "bytes": 150154,
-        "sha256": "cfdd31d92eb4cab4ecd4015b801fb2849aa62d6ce79589442e9727fa46f5187e"
+        "height": 960,
+        "bytes": 152144,
+        "sha256": "7b9cec144a0ae7d210bc7c50564e2798a4740ca71c5a56d83c20d49b6a24e7b5"
       },
       {
-        "file": "halken-orveth-portrait-941-729f66a5da597a35.webp",
-        "width": 941,
-        "height": 1672,
-        "bytes": 265574,
-        "sha256": "729f66a5da597a35de9a3f26cdcce249a8875b1febf8dd10749e4434383ce3c2"
+        "file": "halken-orveth-portrait-960-11c3934b8d47fadb.webp",
+        "width": 960,
+        "height": 1440,
+        "bytes": 267016,
+        "sha256": "11c3934b8d47fadb489502c0de0d0a802681ce733b821a8f142adfa57df1b550"
       }
     ]
   },
   "halken-orveth-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "a54f64457952c7a4d1ae7ff20f1edbbed70fd3b7b61782a6c2cc7e439d91e7b6",
-    "sourceBytes": 3767798,
-    "sourceWidth": 2048,
+    "approval": "2b53573db99865f31266e28694bf6dde316c6628bf5d741c857d7f1583404fbd",
+    "sourceBytes": 20439265,
+    "sourceWidth": 5440,
     "format": "webp",
     "variants": [
       {
-        "file": "halken-orveth-hero-1280-2b6acf0a6ddb2b40.webp",
+        "file": "halken-orveth-hero-1280-7d489c6795338646.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 121842,
-        "sha256": "2b6acf0a6ddb2b40fd9d4b55801580552c88096affd88a1dff5d2b9228092cfb"
+        "bytes": 241294,
+        "sha256": "7d489c679533864692f8fe13cec98aa4e11a9a14dd8934de89ffaa69142cff1d"
       },
       {
-        "file": "halken-orveth-hero-1920-aeed4b7a6159170e.webp",
+        "file": "halken-orveth-hero-1920-762af013c2808355.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 239250,
-        "sha256": "aeed4b7a6159170ea2725ed2e1233692ed9037db3c34e6c0ed2c03b91316ab32"
+        "bytes": 448702,
+        "sha256": "762af013c2808355087f8855d5f299b041eb54b11ea922cd0f5ceb8278aafb4f"
       },
       {
-        "file": "halken-orveth-hero-2048-a5d300f104df8693.webp",
-        "width": 2048,
-        "height": 1152,
-        "bytes": 261124,
-        "sha256": "a5d300f104df8693f73aa49491bd9d1446af0e4f3a7cd20609daac29c5a10bf9"
+        "file": "halken-orveth-hero-2560-f51a7ab994abf1ff.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 694460,
+        "sha256": "f51a7ab994abf1ff9320a58a4456255ade06e797b6f736e70add7c05a3691dba"
       }
     ]
   },
@@ -1992,69 +1992,69 @@
   "velvet-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "05961d0f6efc8ddcc053ad1d84c53277a08c0fc209ad65fbcdf861cef955164a",
-    "sourceBytes": 11542698,
-    "sourceWidth": 4096,
+    "approval": "ecee9add2416e3c35c6ec2f7cbded2448cb9e2b00f79b85ba2387ae8ae4b865b",
+    "sourceBytes": 21244643,
+    "sourceWidth": 5440,
     "format": "webp",
     "variants": [
       {
-        "file": "velvet-hero-1280-fa3d3f994921d6ac.webp",
+        "file": "velvet-hero-1280-e2a09630e831fcbd.webp",
         "width": 1280,
         "height": 720,
-        "bytes": 292912,
-        "sha256": "fa3d3f994921d6ac5fce15d133c17d497fd23ea67df30a544d89eb7eb205825d"
+        "bytes": 275546,
+        "sha256": "e2a09630e831fcbd6ae5be9e23150ead347665c6b5dab74273175af6e7db8549"
       },
       {
-        "file": "velvet-hero-1920-c07b49b82fe05399.webp",
+        "file": "velvet-hero-1920-e06cc86ca62eaca1.webp",
         "width": 1920,
         "height": 1080,
-        "bytes": 505268,
-        "sha256": "c07b49b82fe0539951c31f2817b15cbc7d8bd9249c7907ba5757d58fe204d936"
+        "bytes": 510594,
+        "sha256": "e06cc86ca62eaca10415fa419f7c7d25a067e7f1f7957761c5573b9646957f9f"
       },
       {
-        "file": "velvet-hero-2560-0e898067629e5965.webp",
+        "file": "velvet-hero-2560-fe34fa364ec34ecf.webp",
         "width": 2560,
         "height": 1440,
-        "bytes": 682624,
-        "sha256": "0e898067629e5965011e4af488b148b78b0f25fdaba740c7dd691fc8860b328e"
+        "bytes": 728808,
+        "sha256": "fe34fa364ec34ecfed92d077ab8cb37a6199af237ca808953b9b2220a9f4ecc9"
       }
     ]
   },
   "velvet-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "d05b91f442689d74036795c7c5a7e726072e36bd310240c8b1fe884db9866609",
-    "sourceBytes": 11542698,
-    "sourceWidth": 1184,
+    "approval": "75bc5c7816434f3471840ea6b61ec43aa64ea11f9872e74220e21493b30de3fb",
+    "sourceBytes": 21244643,
+    "sourceWidth": 2040,
     "format": "webp",
     "variants": [
       {
-        "file": "velvet-portrait-96-0e4666c558d51ea6.webp",
+        "file": "velvet-portrait-96-7f2c74be2dc595f3.webp",
         "width": 96,
         "height": 144,
-        "bytes": 7422,
-        "sha256": "0e4666c558d51ea6cabaf70b20ad7bf42f0b0422eb525e30b4c2808a170b4698"
+        "bytes": 7850,
+        "sha256": "7f2c74be2dc595f3451f06e03696af01a40c945ae92aff5074a2628f86db3879"
       },
       {
-        "file": "velvet-portrait-320-4c07d589e3444bca.webp",
+        "file": "velvet-portrait-320-1018cc676db49d9b.webp",
         "width": 320,
         "height": 480,
-        "bytes": 59238,
-        "sha256": "4c07d589e3444bca474f7018f5e198d335ab999853697c40c1707467c4c46bda"
+        "bytes": 63802,
+        "sha256": "1018cc676db49d9b8bbe2651bc2e07d93b5a1a40c3027705f644b00d8bb44deb"
       },
       {
-        "file": "velvet-portrait-640-6e9fdbea4594b58b.webp",
+        "file": "velvet-portrait-640-3d7a5c7495a05c0d.webp",
         "width": 640,
         "height": 960,
-        "bytes": 146794,
-        "sha256": "6e9fdbea4594b58b5799288821f3bd5d15e789307ee40e973dbf20931abd2ea1"
+        "bytes": 187530,
+        "sha256": "3d7a5c7495a05c0dd4373d9dc5bb8f8c9ce38444051035c0712af272d3896047"
       },
       {
-        "file": "velvet-portrait-960-432cec458174e70e.webp",
+        "file": "velvet-portrait-960-73e133517e7622e9.webp",
         "width": 960,
         "height": 1440,
-        "bytes": 233574,
-        "sha256": "432cec458174e70e6f21c8b15451c319721993e1a7ac7601d2da54ca54e3e09d"
+        "bytes": 331576,
+        "sha256": "73e133517e7622e98cb49b724ae70f03ece9db2c83263b8ac80ceaca980c374e"
       }
     ]
   },
@@ -2634,6 +2634,144 @@
         "height": 1024,
         "bytes": 2143,
         "sha256": "3eee01899140b01e5ab49fecac9a3f45d28744989d342d06958b430989bbf824"
+      }
+    ]
+  },
+  "the-haberdasher-hero": {
+    "category": "character",
+    "profile": "hero",
+    "approval": "21de6fa41f6b8a5aa0f2a99fdfd97b92edcb97ab17bd5fc5f80a2f75c5be4724",
+    "sourceBytes": 16346085,
+    "sourceWidth": 5440,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "the-haberdasher-hero-1280-07373663d01fb2b4.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 183054,
+        "sha256": "07373663d01fb2b497d125c79395f89ae1eeb22ce99079009797245d4664c659"
+      },
+      {
+        "file": "the-haberdasher-hero-1920-8ae14f82c544062b.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 325244,
+        "sha256": "8ae14f82c544062b6a50f5973426cf0915a7d33b091eda8a001471c44786116a"
+      },
+      {
+        "file": "the-haberdasher-hero-2560-ead782685ad96d03.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 464050,
+        "sha256": "ead782685ad96d0319dda0de23835487f5ca961c93b0ff52498de148612596b0"
+      }
+    ]
+  },
+  "the-haberdasher-portrait": {
+    "category": "character",
+    "profile": "portrait",
+    "approval": "ab67c4de7b582fa3c6ab4a4b209afd0a17a21f0bf93c7e7ed68ad4a86f9aa1bf",
+    "sourceBytes": 16346085,
+    "sourceWidth": 2040,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "the-haberdasher-portrait-96-be83e9770971400e.webp",
+        "width": 96,
+        "height": 144,
+        "bytes": 4496,
+        "sha256": "be83e9770971400e84fc56f66151cc15cd6eba55bf799d19a5390790e639e90f"
+      },
+      {
+        "file": "the-haberdasher-portrait-320-2218963d78c2b110.webp",
+        "width": 320,
+        "height": 480,
+        "bytes": 34498,
+        "sha256": "2218963d78c2b110e7ef350790408239e0f79dfceddf97b7be42d3841c7bd193"
+      },
+      {
+        "file": "the-haberdasher-portrait-640-5e75001cce7ed472.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 99642,
+        "sha256": "5e75001cce7ed472ab4fb4dd711a8b58a9a5d6c5141452e2b4c176d94dcccec1"
+      },
+      {
+        "file": "the-haberdasher-portrait-960-3f437c3f62e021ab.webp",
+        "width": 960,
+        "height": 1440,
+        "bytes": 172222,
+        "sha256": "3f437c3f62e021ab29c88509fa62c54507c2500dad97937dd7893c92452694ca"
+      }
+    ]
+  },
+  "vrgil-drauker-hero": {
+    "category": "character",
+    "profile": "hero",
+    "approval": "ed2b662bbce473ffc35b396d93973305b8a1e79ce673268425cf5843e28389a2",
+    "sourceBytes": 19319169,
+    "sourceWidth": 5440,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "vrgil-drauker-hero-1280-83c7115348cdfaff.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 219700,
+        "sha256": "83c7115348cdfaff477d5b7837e83e172f64d1127dd429f22f69a9456bd37a9f"
+      },
+      {
+        "file": "vrgil-drauker-hero-1920-58b30266eb5af257.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 428232,
+        "sha256": "58b30266eb5af2572ca20e659ad743372ea38e6e8f8ce6eecdbb5f748cba091d"
+      },
+      {
+        "file": "vrgil-drauker-hero-2560-c28cdd4bdbc96b42.webp",
+        "width": 2560,
+        "height": 1440,
+        "bytes": 654268,
+        "sha256": "c28cdd4bdbc96b4221ebe1ce9f93da1e4e7ceb32822246eba0aaad5b4de9ba10"
+      }
+    ]
+  },
+  "vrgil-drauker-portrait": {
+    "category": "character",
+    "profile": "portrait",
+    "approval": "6f1e0c02114f19fc738ac54b8cd9fb704ee646ccfcb1ce74c357da7db33378e7",
+    "sourceBytes": 19319169,
+    "sourceWidth": 2040,
+    "format": "webp",
+    "variants": [
+      {
+        "file": "vrgil-drauker-portrait-96-3c4a49ec11137d7f.webp",
+        "width": 96,
+        "height": 144,
+        "bytes": 5848,
+        "sha256": "3c4a49ec11137d7febe9d18cebb36b634a7629a5253c47d4e9db06f3b0409447"
+      },
+      {
+        "file": "vrgil-drauker-portrait-320-f29dae69c18026f9.webp",
+        "width": 320,
+        "height": 480,
+        "bytes": 47680,
+        "sha256": "f29dae69c18026f93eb58805fe856a43b8b93ea793d056baa094cc7f10597a75"
+      },
+      {
+        "file": "vrgil-drauker-portrait-640-aeadf87ae4d926a5.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 149322,
+        "sha256": "aeadf87ae4d926a584638ba731d3ea59bfa6c25aa9f2198d9020faec2984ead1"
+      },
+      {
+        "file": "vrgil-drauker-portrait-960-ec8693c342d268da.webp",
+        "width": 960,
+        "height": 1440,
+        "bytes": 266208,
+        "sha256": "ec8693c342d268dafb9eee42b0f43da62bc644d994fade14d3b2f9c2a890b095"
       }
     ]
   }

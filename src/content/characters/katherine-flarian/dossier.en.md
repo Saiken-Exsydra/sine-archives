@@ -16,8 +16,8 @@
 |---|---|
 | **Full Name** | Katherine Flarian |
 | **Year of Birth** | c. Imperial Year 1553 (age 35 Lunar Years at time of filing, Imperial Year 1568) |
-| **Birth Status** | Vel'hara-born, no known House affiliation, no anomalous indicators recorded in childhood |
-| **Birthplace** | Vel'hara |
+| **Birth Status** | Velhara-born, no known House affiliation, no anomalous indicators recorded in childhood |
+| **Birthplace** | Velhara |
 | **Height** | 163 cm |
 | **Nationality** | Ardeatan |
 | **House Status** | None |
@@ -28,7 +28,7 @@
 | **Principle** | Stability |
 | **Core Ability** | Continuity Mapping; Local Continuity Lock; singular Continuity Severance |
 | **Institutional Position** | Former Entropy systems-security analyst; currently Continuity Architect of the Stasis Continuity Office |
-| **Current Residence** | Kalt'sen secure quarters, Pluribus Hill lower administrative ring; frequent rotation through Stasis field sites |
+| **Current Residence** | Kaltsen secure quarters, Pluribus Hill lower administrative ring; frequent rotation through Stasis field sites |
 | **Public Standing** | SiNE systems-security specialist credited with major relay-hardening and archive-resilience reforms; limited public association with Stasis |
 | **Private Standing (Stasis Assessment)** | Foundational Continuity-Sensitive case; architect of modern lock doctrine; only confirmed severance operator; physically deteriorated by sustained exposure and continued field use |
 
@@ -62,19 +62,19 @@ Her intelligence does not read first as brilliance. It reads first as pressure. 
 
 ---
 
-## IV. ORIGIN - VEL'HARA, PATTERN, AND THE HABIT OF NOTICING
+## IV. ORIGIN - VELHARA, PATTERN, AND THE HABIT OF NOTICING
 
-Katherine was born in Vel'hara c. Imperial Year 1553, the elder child of a contract ledger-auditor and a bonded communications clerk whose professional lives were organized around one shared discipline: nothing in a working system is ever truly minor if it repeats.
+Katherine was born in Velhara c. Imperial Year 1553, the elder child of a contract ledger-auditor and a bonded communications clerk whose professional lives were organized around one shared discipline: nothing in a working system is ever truly minor if it repeats.
 
-Vel'hara suited the kind of mind she was from the beginning. It is a city-state that rewards the reading of gaps: contract language, shipping patterns, customs declarations, private routes hidden beneath public ones. The city runs on what people can get away with, what they can prove, and what they can notice before anyone else notices that they have noticed it.
+Velhara suited the kind of mind she was from the beginning. It is a city-state that rewards the reading of gaps: contract language, shipping patterns, customs declarations, private routes hidden beneath public ones. The city runs on what people can get away with, what they can prove, and what they can notice before anyone else notices that they have noticed it.
 
-She had no House name, no Redactory inheritance, no sign of divine alignment, no reason for any major institution to pre-classify her as significant. What she did have was a precision of attention that developed into vocation. By adolescence she was reading municipal routing logs for pleasure. By early adulthood she had built a quiet reputation in Vel'hara's commercial underlayer as a systems intruder who was less interested in theft than in architecture: how a hidden structure concealed itself, what habits of maintenance betrayed it, and what kind of mind had designed the concealment in the first place.
+She had no House name, no Redactory inheritance, no sign of divine alignment, no reason for any major institution to pre-classify her as significant. What she did have was a precision of attention that developed into vocation. By adolescence she was reading municipal routing logs for pleasure. By early adulthood she had built a quiet reputation in Velhara's commercial underlayer as a systems intruder who was less interested in theft than in architecture: how a hidden structure concealed itself, what habits of maintenance betrayed it, and what kind of mind had designed the concealment in the first place.
 
 She was not socially easy. She made acquaintances faster than friends and let most of them remain acquaintances. People who knew her in those years describe a woman who could sit in companionable silence for hours, then break that silence only to point out the exact inconsistency in a document no one else in the room had seen. She preferred systems to gatherings, encrypted back-channels to open discussion, and the company of one or two precise people to the management of a wider circle.
 
 The quality that later made her foundational to S-AE was visible then in civilian form: she did not stop at noticing that something was wrong. She wanted to know what shape the wrongness had.
 
-Entropy hired her c. Imperial Year 1562 out of that Vel'haran reputation. The official recruitment logic was straightforward: SiNE wanted a systems-security analyst with proven intrusion skill, infrastructure literacy, and no sentimental attachment to old architecture that ought to have been retired years earlier. She joined Entropy on a research-security track and became, within three Lunar Years, one of the more useful people in its internal hardening programme.
+Entropy hired her c. Imperial Year 1562 out of that Velharan reputation. The official recruitment logic was straightforward: SiNE wanted a systems-security analyst with proven intrusion skill, infrastructure literacy, and no sentimental attachment to old architecture that ought to have been retired years earlier. She joined Entropy on a research-security track and became, within three Lunar Years, one of the more useful people in its internal hardening programme.
 
 Her work inside Entropy was not glamorous. It was exactly the kind of work she was built for: penetration testing on buried relay systems, archive segmentation, credential-path analysis, and the ugly practical question of what a hostile intelligence would learn first if it ever got into a SiNE research lattice. She was good enough at it that senior staff tolerated her abrasiveness, and careful enough that they gave her more access each year.
 
@@ -390,7 +390,7 @@ That principle is the nearest thing she has to faith.
 
 *END OF FILE*
 
-*Katherine Flarian - b. c. Imperial Year 1553, Vel'hara - SiNE S-AE Continuity Architect - Type None - unauthorized Himmelreich contact 1563 - permanent S-AE placement 1564 - active file, Year 1568*
+*Katherine Flarian - b. c. Imperial Year 1553, Velhara - SiNE S-AE Continuity Architect - Type None - unauthorized Himmelreich contact 1563 - permanent S-AE placement 1564 - active file, Year 1568*
 
 ---
 

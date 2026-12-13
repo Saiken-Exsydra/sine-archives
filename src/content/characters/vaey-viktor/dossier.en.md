@@ -32,7 +32,7 @@
 | **Ecclesiastical Style** | Father Viktor; retired Assessor-Priest of Obsidian |
 | **Year of Birth** | c. Imperial Year 1539 (age 66 Lunar Years at time of filing, Imperial Year 1568) |
 | **Birth Status** | Natural birth; provincial ecclesiastical registry; parentage unremarkable in surviving record |
-| **Birthplace** | Ube'lius, Central Region, Empire of Synus |
+| **Birthplace** | Ubelius, Central Region, Empire of Synus |
 | **Height** | Approximately 185 cm |
 | **Nationality** | Synesian |
 | **Civil Standing** | Retired priest in good public standing; not formally censured |
@@ -42,7 +42,7 @@
 | **Fragment Alignment** | **Meruel**, angelic Measurement of Potential / Completion |
 | **Parent Seraphic Line** | **Aequoriel**, Seraphim of Just Measure; Seraphic Constellation of Just Measure; restricted but formally stabilized theology |
 | **Operational Classification** | Saint-adjacent, uncanonized; internally marked as severe-domain Crowned; publicly treated with deference appropriate to retired Obsidian clergy |
-| **Current Residence** | Private ecclesiastical lodging in Kalt'sen, with unregistered travel throughout the Central Region and select Northern districts |
+| **Current Residence** | Private ecclesiastical lodging in Kaltsen, with unregistered travel throughout the Central Region and select Northern districts |
 | **Public Standing** | Honored former assessor, discoverer of several living saints, valued consultant in difficult alignment cases |
 | **Private Standing (Interior Council Assessment)** | Confirmed angelic vessel undergoing advanced domain reweighting; suspected or confirmed perpetrator in multiple deaths of gifted, failed, or withdrawn candidates; institutionally shielded by the political and theological consequences of naming him criminal |
 
@@ -143,13 +143,13 @@ When he decides it is not, someone dies.
 
 ## V. EARLY LIFE AND ORDINATION
 
-The surviving birth record places Vaey Viktor in Ube'lius, in the Central Region. His parents, Revan Viktor and Maela Viktor, appear in the parish ledgers as ordinary people: literate, devout, economically stable enough to send a child into Church education, not prominent enough to draw House attention.
+The surviving birth record places Vaey Viktor in Ubelius, in the Central Region. His parents, Revan Viktor and Maela Viktor, appear in the parish ledgers as ordinary people: literate, devout, economically stable enough to send a child into Church education, not prominent enough to draw House attention.
 
 The absence of an apostrophe in his recorded name has produced occasional administrative comment. The original parish documents preserve it as **Vaey Viktor**, with no Synus-style alteration. Later ecclesiastical copies retain the form. No correction was ever made. The best explanation is clerical inheritance from a non-imperial family line absorbed into the Central Region two generations prior. Father Viktor himself has never treated the matter as interesting.
 
 He entered minor seminary at fourteen. The earliest surviving formation notes do not describe him as warm, inspired, or visionary. They describe him as attentive, severe with himself, and unusually capable of remembering not only what a person said in confession-adjacent instruction, but what they seemed to have avoided saying.
 
-At nineteen he was transferred to a Church analytical house in Kalt'sen after an incident involving another novice, Dalen Orr, who had begun producing small involuntary miracles during fever. Three supervising priests recorded inconsistent accounts of the event. Viktor's account was the only one that separated the miracle from the boy's fear, the fear from the surrounding liturgical expectation, and the expectation from the pressure that had begun to organize around him.
+At nineteen he was transferred to a Church analytical house in Kaltsen after an incident involving another novice, Dalen Orr, who had begun producing small involuntary miracles during fever. Three supervising priests recorded inconsistent accounts of the event. Viktor's account was the only one that separated the miracle from the boy's fear, the fear from the surrounding liturgical expectation, and the expectation from the pressure that had begun to organize around him.
 
 The report was not kind.
 

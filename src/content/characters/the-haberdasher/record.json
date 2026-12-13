@@ -1,0 +1,26 @@
+{
+  "name": "The Haberdasher",
+  "shortName": "The Haberdasher",
+  "designation": "The Measure of a Stranger",
+  "summary": "Over a cup of tea, Horaveil’s headless milliner learns your hat size, what you did with the money and why you still take the long way home.",
+  "hero": "the-haberdasher-hero",
+  "portrait": "the-haberdasher-portrait",
+  "focal": "49% 14%",
+  "mobileFocal": "49% 12%",
+  "portraitFocal": "46% 18%",
+  "overview": {
+    "origin": "First recorded in Horaveil",
+    "height": { "cm": 180, "approximate": true, "context": "With hat" },
+    "occupation": "Master haberdasher and bespoke milliner",
+    "state": "Independent"
+  },
+  "classifications": {
+    "profiles": [{
+      "kind": "exceptional",
+      "classification": "Stasis Observed Entity · SOE-019",
+      "expression": "Bespoke BrightCrystal millinery",
+      "state": "Open Civic Containment"
+    }]
+  },
+  "dossier": ["en"]
+}

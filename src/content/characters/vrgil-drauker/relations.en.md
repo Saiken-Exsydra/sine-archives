@@ -1,0 +1,5 @@
+House Drauker’s public face in Kaltsen belongs to No’lan Rook Drauker of the steward Rook line. Most envoys deal with No’lan, with northern vassals, or with Bloodbound bound tightly to their patron’s discipline; outsiders rarely learn which few among the Bloodbound enjoy V’rgil’s genuine trust.
+
+Between House Drauker and the Church there is no peace, only a stalemate neither side can afford to break. Obsidian and figures such as Halk’en Orveth have the strength to meet him, yet eliminating the Founder would unbind centuries of northern Bloodbound at once and leave the Dark Side approaches exposed. Whatever sealed pre-Fracture records V’rgil is probing the Church for, both sides conduct the contest as a long political game rather than open war.
+
+In Imperial memory he stands alongside figures as old as Em’manuel Kael Wonderwall—another load-bearing remnant of the world before Selia. Unlike most who share his nature, he shows no taste for burning the estate down; he expects the Empire to remain orderly, and humans, for all his condescension toward them, still occasionally manage to surprise him.

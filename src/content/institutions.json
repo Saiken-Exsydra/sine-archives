@@ -28,6 +28,7 @@
       "pt-BR": "Casa Wonderwall"
     },
     "category": "household",
+    "emblem": "house-wonderwall-quill",
     "parent": "house-wonderwall"
   },
   "apocachynthion": {
@@ -37,8 +38,8 @@
   },
   "academy-londrina": {
     "name": {
-      "en": "Academy of Lon’drina",
-      "pt-BR": "Academia de Lon’drina"
+      "en": "Academy of Londrina",
+      "pt-BR": "Academia de Londrina"
     },
     "category": "other",
     "parent": "apocachynthion"
@@ -98,5 +99,12 @@
   "the-eleven": {
     "name": "The Eleven",
     "category": "other"
+  },
+  "house-drauker": {
+    "name": {
+      "en": "House Drauker",
+      "pt-BR": "Casa Drauker"
+    },
+    "category": "house"
   }
 }

@@ -1,4 +1,4 @@
-**By Professor Cor'ven Hale — Public Natural Philosophy, University of Kalt’sen**  
+**By Professor Cor'ven Hale — Public Natural Philosophy, University of Kaltsen**  
 **Published in:** *The Civic Almanac* · Science & Society · Special Feature  
 **Date:** 17 Marten 1568 IC
 

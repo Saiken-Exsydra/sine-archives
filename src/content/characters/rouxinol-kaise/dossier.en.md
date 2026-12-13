@@ -6,7 +6,7 @@
 ---
 
 > *"She does not carry ghosts. She carries what ghosts are made of — the shape of a person after the person is gone."*
-> — Annotation in a Pager field report, Hora'veil District, source designation redacted, filed under Anomalous Redactory Incidents
+> — Annotation in a Pager field report, Horaveil District, source designation redacted, filed under Anomalous Redactory Incidents
 
 ---
 
@@ -16,7 +16,7 @@
 |---|---|
 | **Full Name** | Rouxinol Kaise |
 | **Year of Birth** | c. Imperial Year 1556 (age 27 Lunar Years at time of filing, Imperial Year 1568) |
-| **Birthplace** | Vel'hara (city-state, western band — see Section II) |
+| **Birthplace** | Velhara (city-state, western band — see Section II) |
 | **Height** | 189 cm |
 | **Nationality** | Auroran |
 | **Registry Status** | Registered — compelled intake c. 1565; dual certification issued c. 1567; Mark 4 active under sealed Margins |
@@ -24,7 +24,7 @@
 | **Designation** | None — Inkless designation considered and rejected; both Anchors identified, but the architecture producing them has no existing classification framework |
 | **Anchor Stratal Position** | Mirror Anchor: deep but derived, still suspended above the strata. Threshold Anchor: far deeper, likely suspended extremely close to the strata; whether it qualifies as Abyssal remains an open theoretical question. The two Anchors do not rest at the same depth. This distinction is structurally significant and underlies most of the anomalous features documented in this file. |
 | **House** | None |
-| **Residence** | Hora'veil, Southern Region — no fixed address on file; contact maintained through licensed contractor registry |
+| **Residence** | Horaveil, Southern Region — no fixed address on file; contact maintained through licensed contractor registry |
 | **Occupation** | Independent contractor — Marked for operational engagement under conditional terms |
 | **Build** | Compact; tensile; built for precision rather than force |
 | **Complexion** | Pale olive; under sustained dual-Anchor Dive, faint doubled shimmer visible across vein-lines — secondary-loop routing expressing through surface tissue |
@@ -58,19 +58,19 @@
 **Practice Record:** Contractor field work under specialist review  
 **Blots:** Compelled intake initiated after pre-registration dual-routing incident; one civilian death on original field report  
 **Pager Note:** Review  
-**Current Seal:** Council of Volumes dual-certification notation; Hora'veil specialist panel countersignature
+**Current Seal:** Council of Volumes dual-certification notation; Horaveil specialist panel countersignature
 
 ---
 
-## II. ORIGIN NOTE — VEL'HARA
+## II. ORIGIN NOTE — VELHARA
 
-Vel'hara is a city-state in the western longitudinal extent of the Twilight Band, southwest of the northern highland border shared by the Empire of Synus and Aurora. It occupies mid-band free-port ground that neither state has historically sought to absorb. The city tolerates institutions the Empire would regulate and activities Aurora would prohibit, drawing economic and intellectual traffic from both powers without interrupting their actual land border farther north.
+Velhara is a city-state in the western longitudinal extent of the Twilight Band, southwest of the northern highland border shared by the Empire of Synus and Aurora. It occupies mid-band free-port ground that neither state has historically sought to absorb. The city tolerates institutions the Empire would regulate and activities Aurora would prohibit, drawing economic and intellectual traffic from both powers without interrupting their actual land border farther north.
 
 Its governance is a council of commercial houses. No Redactory qualification is required for membership. The Apocachynthion holds no formal jurisdiction there. The Church maintains a pastoral presence with no operational authority.
 
 Its naming conventions differ from the Empire's — a practical marker of its independence that any reader of this file should treat as geographically relevant. It is close to Aurora's southwestern frontier and is administratively separate from both neighboring states by deliberate mutual convenience.
 
-Within Vel'hara, and operating under Vel'haran commercial charter, is an organization known as the **Corvel Institute** — nominally a research body studying anomalous Redactory phenomena in structurally thin regions of the outer band. Its actual scope is considerably broader. The Institute does not publish findings through any recognized academic body. It does not submit documentation to the Apocachynthion. It recruits quietly, retains subjects of interest without formal legal process, and maintains facilities in the outer plateau zones surrounding Vel'hara that do not appear on any publicly acknowledged map.
+Within Velhara, and operating under Velharan commercial charter, is an organization known as the **Corvel Institute** — nominally a research body studying anomalous Redactory phenomena in structurally thin regions of the outer band. Its actual scope is considerably broader. The Institute does not publish findings through any recognized academic body. It does not submit documentation to the Apocachynthion. It recruits quietly, retains subjects of interest without formal legal process, and maintains facilities in the outer plateau zones surrounding Velhara that do not appear on any publicly acknowledged map.
 
 Rouxinol Kaise was born within Corvel Institute custody. Her mother — recorded in Institute files as Sael Kaise, origin unverified — was identified during a structural-sensitivity screening near a thinness event on the outer plateau and retained by the Institute as a subject of interest. She was pregnant at the time of retention. The Institute held her.
 
@@ -110,7 +110,7 @@ Quill certification was issued because leaving a confirmed functional Anchor dom
 
 *The following section is written in accordance with Index Theorem classification standards as applied during the c. 1565 intake assessment and the c. 1567 Stylus review. The Index Theorem represents the Apocachynthion's current best theoretical account of Redactory phenomena. It does not claim completeness, and the subject's case contains elements it does not fully account for.*
 
-The Mirror Anchor was identified during the subject's first supervised session c. Imperial Year 1565, by the intake assessment panel at the Hora'veil regional Academy. Panel composition: three Stylus-rank members, one holding specialist background in rare Anchor classification. The identification required a second session to confirm — initial output was complicated by simultaneous activity from the then-unidentified Threshold Anchor. When the second session isolated the Mirror domain through a protocol adjustment proposed by the specialist panelist, classification was confirmed within the hour.
+The Mirror Anchor was identified during the subject's first supervised session c. Imperial Year 1565, by the intake assessment panel at the Horaveil regional Academy. Panel composition: three Stylus-rank members, one holding specialist background in rare Anchor classification. The identification required a second session to confirm — initial output was complicated by simultaneous activity from the then-unidentified Threshold Anchor. When the second session isolated the Mirror domain through a protocol adjustment proposed by the specialist panelist, classification was confirmed within the hour.
 
 Under the Index Theorem, Mirror-class Redactory is understood as a Redactor whose Anchor stabilizes through conceptual alignment with correspondence — the relational property between a structure and an accurate replication of that structure. In the strata framework now formalized in the Redactory Codex, this is a deep derived expression: *correspondence* is not a surface-adjacent concept, but it is downstream of something more foundational — the grammar of structural equivalence itself, the Page's deeper account of how two configurations can be parallel. The Mirror Anchor hangs above the strata, though closer to it than most derived Anchors. It accesses correspondence cleanly and at useful operational depth. It does not reach the bedrock grammar itself.
 
@@ -168,12 +168,12 @@ The practical consequence remains unchanged: an observer without briefing will r
 
 ### IV.3 — On the Bifurcated Architecture
 
-*The following is a supplementary theoretical note submitted by Senior Assessor Vel'omis, Hora'veil Academy specialist panel, Imperial Year 1567, preserved in the registry file per Council directive. It represents the Apocachynthion's best current account of the subject's architecture under the Index Theorem. It is presented as a working theoretical position, not a resolved understanding.*
+*The following is a supplementary theoretical note submitted by Senior Assessor Vel'omis, Horaveil Academy specialist panel, Imperial Year 1567, preserved in the registry file per Council directive. It represents the Apocachynthion's best current account of the subject's architecture under the Index Theorem. It is presented as a working theoretical position, not a resolved understanding.*
 
 ---
 
 **SUPPLEMENTARY THEORETICAL NOTE — BIFURCATED RECURSIVE ARCHITECTURE**
-*Senior Assessor Vel'omis, Hora'veil Academy, Imperial Year 1567*
+*Senior Assessor Vel'omis, Horaveil Academy, Imperial Year 1567*
 
 The Index Theorem's standard model of a Redactor describes a single recursive structure — a self-sustaining coherence loop that achieves sufficient density to interact with the configuration space accessible through the Dive. The Anchor is the conceptual stabilizing pathway through which this loop accesses specific domains of configuration selection. A Redactor has one loop. The loop has one Anchor. Variation in Anchor character, Depth tolerance, and output behaviour occurs within this model without threatening the model itself.
 
@@ -196,7 +196,7 @@ The working term proposed in this panel's c. Imperial Year 1566 notation — *na
 ---
 
 **SUPPLEMENTARY THEORETICAL NOTE — STRATAL DEPTH DIFFERENTIAL IN THE BIFURCATED ARCHITECTURE**
-*Registry annotation, Hora'veil Academy specialist panel*
+*Registry annotation, Horaveil Academy specialist panel*
 
 The Imperial Year 1567 supplementary note correctly identified the subject's architecture as a natural bifurcation — two independent recursive loops, each with its own Anchor, neither derived from the other. What it could not account for, because the framework was not yet available, is the stratal depth relationship between the two Anchors.
 
@@ -236,13 +236,13 @@ The subject carries a long-bladed artifact instrument logged at compelled intake
 
 ## VII. COMPELLED INTAKE — PAGER INVOLVEMENT
 
-Rouxinol Kaise was brought to the Apocachynthion's attention through a Pager field investigation in Hora'veil c. Imperial Year 1564.
+Rouxinol Kaise was brought to the Apocachynthion's attention through a Pager field investigation in Horaveil c. Imperial Year 1564.
 
 A field Pager operating in the lower industrial district filed an incident report following an operation in which a grey-space contractor had produced Redactory outputs consistent with simultaneous dual-Anchor Dive activity — at a Depth that exceeded anything a Quill-level practitioner should have demonstrated — without registration in the imperial system. The incident produced one civilian death, localized thinness disturbance, and a structural anomaly that the Pager's instruments registered as two concurrent routing signatures from a single source. The dual-signature observation was the flag that elevated the report to internal review.
 
-The Pager division located her through the grey-space contractor network in Hora'veil within six weeks. The apprehension was not without incident. Two Pagers sustained minor structural injuries during contact. One injury was produced by the secondary-loop external expression rather than direct Redactory output. The Pager's incident report notes, in plain language, that they were struck by something they could see but that was not physically present in the way a person is physically present, and that this experience was filed under *other* in the incident categorization system because no available category covered it.
+The Pager division located her through the grey-space contractor network in Horaveil within six weeks. The apprehension was not without incident. Two Pagers sustained minor structural injuries during contact. One injury was produced by the secondary-loop external expression rather than direct Redactory output. The Pager's incident report notes, in plain language, that they were struck by something they could see but that was not physically present in the way a person is physically present, and that this experience was filed under *other* in the incident categorization system because no available category covered it.
 
-Rouxinol was held in the Hora'veil holding facility for forty-one days pending classification. She did not resist registration after the initial contact event. She cooperated with assessment procedures, provided accurate self-reporting on both Anchor domains once formal identification was confirmed, and disclosed the blade and its retention function voluntarily in the first week — before the assessors had independently identified the impression-retention mechanism.
+Rouxinol was held in the Horaveil holding facility for forty-one days pending classification. She did not resist registration after the initial contact event. She cooperated with assessment procedures, provided accurate self-reporting on both Anchor domains once formal identification was confirmed, and disclosed the blade and its retention function voluntarily in the first week — before the assessors had independently identified the impression-retention mechanism.
 
 Her cooperation is noted in the file. It did not remove the compelled intake designation, which is a procedural requirement for all cases in which registration occurred through Pager enforcement action. This notation remains in her permanent registry record and affects the Margins attached to her current Mark.
 
@@ -260,7 +260,7 @@ After the Third Name hearings became public in Imperial Years 1559–1560, Corve
 
 This analogy was false. Rouxinol is one living person with bifurcated routing, not two predecessor continuities and not a third-self. The false analogy nevertheless increased the intensity of her observation and the Institute's refusal to release her.
 
-At age fourteen Lunar Years, during an incident involving another subject in an adjacent facility, she left. Institute records describing the incident are not available to this office. Rouxinol does not discuss it in specific terms. The Institute's primary outer-plateau research building sustained significant structural damage during the event. She was in Vel'hara's outer district within a month.
+At age fourteen Lunar Years, during an incident involving another subject in an adjacent facility, she left. Institute records describing the incident are not available to this office. Rouxinol does not discuss it in specific terms. The Institute's primary outer-plateau research building sustained significant structural damage during the event. She was in Velhara's outer district within a month.
 
 ---
 
@@ -268,9 +268,9 @@ At age fourteen Lunar Years, during an incident involving another subject in an 
 
 Before the Apocachynthion, Rouxinol's operational formation was the work of a single individual.
 
-Aldric Vonn was, by the subject's account during intake documentation, a former officer in one of the Empire's licensed Founding House retainer formations — house identity not disclosed to this office, and not pressed — who had separated from that service under disputed circumstances and rebuilt himself over a decade as the most effective close-operations coordinator in Hora'veil's grey-space mercenary circuit. He was not a Redactor. The officer title belonged to lawful House security, not an independent House army. He had, by her account, a more complete intuitive understanding of how Redactors operate than most Redactors develop of themselves.
+Aldric Vonn was, by the subject's account during intake documentation, a former officer in one of the Empire's licensed Founding House retainer formations — house identity not disclosed to this office, and not pressed — who had separated from that service under disputed circumstances and rebuilt himself over a decade as the most effective close-operations coordinator in Horaveil's grey-space mercenary circuit. He was not a Redactor. The officer title belonged to lawful House security, not an independent House army. He had, by her account, a more complete intuitive understanding of how Redactors operate than most Redactors develop of themselves.
 
-He found her within weeks of her arrival in Hora'veil's outer district. She was fifteen. He made an offer framed as employment and structured, as she later understood it, as long-term investment. She accepted.
+He found her within weeks of her arrival in Horaveil's outer district. She was fifteen. He made an offer framed as employment and structured, as she later understood it, as long-term investment. She accepted.
 
 Over four Lunar Years, he provided operational discipline, threat assessment and contract judgment, a practical understanding of what her architecture was actually producing rather than what it appeared to produce — developed through careful observation and inference rather than any theoretical framework — and, in the third year of their association, the blade. He presented it with a single statement she has memorized verbatim: *"This was made to hold what it takes. I don't know what it takes. You're going to find out."*
 
@@ -290,17 +290,17 @@ Sael died c. Imperial Year 1558. Institute record: respiratory failure. The subj
 
 Ten Lunar Years of structured observation and controlled assessment sessions followed. She was not mistreated in any crude physical sense. She was studied. The distinction, in those conditions and at that age, was not a practical comfort.
 
-### Vel'hara and the Grey Circuit — c. Imperial Years 1562 to 1565
+### Velhara and the Grey Circuit — c. Imperial Years 1562 to 1565
 
-The escape from the Institute's outer-plateau facility c. Imperial Year 1562 is documented here only by its outcome. She was in Vel'hara's outer district within a month. The Institute's post-incident analysis describes the event as a containment failure triggered by an uncontrolled resonance interaction between two subjects in adjacent facilities; the structural damage to the primary research building is described as extensive.
+The escape from the Institute's outer-plateau facility c. Imperial Year 1562 is documented here only by its outcome. She was in Velhara's outer district within a month. The Institute's post-incident analysis describes the event as a containment failure triggered by an uncontrolled resonance interaction between two subjects in adjacent facilities; the structural damage to the primary research building is described as extensive.
 
-She arrived in Vel'hara with the clothes she was wearing and a practical understanding of her own architecture the Institute had inadvertently given her by spending a decade attempting to map it.
+She arrived in Velhara with the clothes she was wearing and a practical understanding of her own architecture the Institute had inadvertently given her by spending a decade attempting to map it.
 
 Aldric Vonn found her within a month. Their intensive association lasted four Lunar Years, through the period of the first Pager report. Over that period she became what the Pagers found c. Imperial Year 1564: a Redactor of significant Depth and operational precision, working without registration in the middle of imperial territory.
 
 ### Compelled Intake and Training — c. Imperial Years 1565 to 1567
 
-Forty-one days in the Hora'veil holding facility. She cooperated. Intake was completed. Five years of structured training followed under a programme developed specifically for this case — no existing protocol was directly applicable. During this period her operational movements were restricted to Academy-supervised contexts. The artifact was held under review for the first two years before the custody agreement was reached.
+Forty-one days in the Horaveil holding facility. She cooperated. Intake was completed. Five years of structured training followed under a programme developed specifically for this case — no existing protocol was directly applicable. During this period her operational movements were restricted to Academy-supervised contexts. The artifact was held under review for the first two years before the custody agreement was reached.
 
 She produced what the training assessors required, met the certification criteria for both Anchor domains, and occupied a category the institution had no precedent for with the patience and precision that her Pager intake file had described as her most consistent operational characteristic.
 
@@ -310,7 +310,7 @@ Her close-operations competence did not come from the Academy's common defensive
 
 ### Present Condition — 1566 to 1568
 
-Rouxinol operates out of Hora'veil under her conditional Mark. Her contractor registry is current. She takes assignments. She completes them. She does not take assignments she has assessed as requiring her to function as an instrument for an institution she does not trust. She has declined two formal recruitment overtures since her Mark was sealed — one from a Founding House security office, one from a private contractor operating under SiNE's indirect corporate structure. The refusals were not hostile. They were precise.
+Rouxinol operates out of Horaveil under her conditional Mark. Her contractor registry is current. She takes assignments. She completes them. She does not take assignments she has assessed as requiring her to function as an instrument for an institution she does not trust. She has declined two formal recruitment overtures since her Mark was sealed — one from a Founding House security office, one from a private contractor operating under SiNE's indirect corporate structure. The refusals were not hostile. They were precise.
 
 The secondary loop's impression count has not changed since Imperial Year 1567.
 
@@ -344,7 +344,7 @@ She has not been observed looking for anything. She is operating. Whether this i
 She owes him the blade, the understanding of what the blade means, and the operational discipline that produced the Redactor this file describes rather than the uncontrolled anomaly the Pagers apprehended c. Imperial Year 1564. She does not owe him her choices. He understood this while training her. Current status unverified. She has continued operating in the interim.
 
 **The Corvel Institute — Institutional Origin**
-She has not returned to Vel'hara since leaving c. Imperial Year 1562. Whether the Institute is still operational, whether the research she represented continues through other subjects, whether they are looking for her — these are questions she considers routinely. She does not find any of the possible answers relaxing.
+She has not returned to Velhara since leaving c. Imperial Year 1562. Whether the Institute is still operational, whether the research she represented continues through other subjects, whether they are looking for her — these are questions she considers routinely. She does not find any of the possible answers relaxing.
 
 **The Secondary Loop — Internal**
 Not a relationship in the conventional sense. An internal condition with the phenomenological texture of one — present her entire life, responsive to experience, with consistent properties she can distinguish from her own primary-loop processing. She does not name it in any documentation this office has access to. She refers to it, in two incidental comments recorded during intake assessment, as *the other side of the line.*
@@ -352,11 +352,11 @@ Not a relationship in the conventional sense. An internal condition with the phe
 **The Apocachynthion — Institutional**
 She registers her contracts. She maintains her Mark. She attends scheduled Depth assessments. She does not volunteer information beyond what the institution requires. The relationship is functional and carries the specific quality that attaches to any arrangement that began with someone being taken somewhere they did not choose to go.
 
-**The Church — Hora'veil Diocese**
-A pastoral intelligence report flagged Rouxinol to the Hora'veil bishop c. Imperial Year 1564, prior to Apocachynthion intake. The Church's classification at that time was vessel-abomination — two presences in one body, interpreted as advanced multi-fragment demonic cohabitation at an integrated stage. The Church was formally notified of the Apocachynthion's intake and preliminary classification results c. Imperial Year 1565. No revision of the Church's internal classification has been communicated to this office. The two institutional frameworks for what she is do not resolve to the same conclusion, and the Church has not been presented with any account of bifurcated recursive architecture it has the doctrinal vocabulary to evaluate. Whether the Condemned designation remains active in the Hora'veil Diocese's restricted pastoral record is not confirmed in any document available here. She is aware that it may be.
+**The Church — Horaveil Diocese**
+A pastoral intelligence report flagged Rouxinol to the Horaveil bishop c. Imperial Year 1564, prior to Apocachynthion intake. The Church's classification at that time was vessel-abomination — two presences in one body, interpreted as advanced multi-fragment demonic cohabitation at an integrated stage. The Church was formally notified of the Apocachynthion's intake and preliminary classification results c. Imperial Year 1565. No revision of the Church's internal classification has been communicated to this office. The two institutional frameworks for what she is do not resolve to the same conclusion, and the Church has not been presented with any account of bifurcated recursive architecture it has the doctrinal vocabulary to evaluate. Whether the Condemned designation remains active in the Horaveil Diocese's restricted pastoral record is not confirmed in any document available here. She is aware that it may be.
 
 **Ec'lesia Wonderwall — Incidental Contact**
-One documented contact, in the Kalt'sen outer transit district approximately four months before the date of this filing. Details are not included in this version of the file. Both parties survived. The Pager assessor reviewing the structural disturbance record noted that the coherence signatures produced during the encounter do not match the expected output of either subject operating independently, and that the interaction produced a combined routing pattern the assessor did not have a prior account of. The notation ends there.
+One documented contact, in the Kaltsen outer transit district approximately four months before the date of this filing. Details are not included in this version of the file. Both parties survived. The Pager assessor reviewing the structural disturbance record noted that the coherence signatures produced during the encounter do not match the expected output of either subject operating independently, and that the interaction produced a combined routing pattern the assessor did not have a prior account of. The notation ends there.
 
 ---
 
@@ -364,7 +364,7 @@ One documented contact, in the Kalt'sen outer transit district approximately fou
 
 Registry status: active. Both certifications current. Mark 4 sealed c. Imperial Year 1567, maintained under the following Margins:
 
-Operational assignments must be disclosed to the regional contractor registry within forty-eight hours of contract acceptance. Assignments involving lethal outcomes must be disclosed within ten days, including any impression acquisition through the artifact blade. The blade's impression count must remain stable or any change communicated immediately. Scheduled Depth assessments every six months at the Hora'veil regional Academy, conducted by the specialist assessors holding the active file.
+Operational assignments must be disclosed to the regional contractor registry within forty-eight hours of contract acceptance. Assignments involving lethal outcomes must be disclosed within ten days, including any impression acquisition through the artifact blade. The blade's impression count must remain stable or any change communicated immediately. Scheduled Depth assessments every six months at the Horaveil regional Academy, conducted by the specialist assessors holding the active file.
 
 These Margins were reached through negotiated agreement rather than standard protocol application. Standard Quill and Stylus Mark practice does not include mandatory assignment disclosure in this form. She accepted the additional terms without formal objection. The panel lead noted that her acceptance was prompt enough to suggest she had already determined, before the terms were offered, what she was and was not willing to agree to, and that these fell within that limit.
 
@@ -376,13 +376,13 @@ The impression accumulation in the secondary Threshold loop is the element of th
 
 The dual-certification framework has no established precedent. The Council of Volumes has flagged this file for ongoing theoretical review. No review panel has been formally constituted. This file remains the only active registry entry of its type.
 
-**Recommendation:** Maintain current file status. Ensure continuity of specialist assessor assignment at Hora'veil. Flag any change in impression-load for immediate Council notification. Do not close the file.
+**Recommendation:** Maintain current file status. Ensure continuity of specialist assessor assignment at Horaveil. Flag any change in impression-load for immediate Council notification. Do not close the file.
 
 ---
 
 *END OF FILE*
 
-*Rouxinol Kaise · b. c. Imperial Year 1556, Vel'hara · Stylus (Mirror Anchor) / Quill (Threshold Anchor) · compelled intake c. 1565 · dual certification issued c. 1567 · Mark 4 active under sealed Margin · file open*
+*Rouxinol Kaise · b. c. Imperial Year 1556, Velhara · Stylus (Mirror Anchor) / Quill (Threshold Anchor) · compelled intake c. 1565 · dual certification issued c. 1567 · Mark 4 active under sealed Margin · file open*
 
 ---
 

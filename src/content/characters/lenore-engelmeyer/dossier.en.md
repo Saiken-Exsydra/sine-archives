@@ -1,13 +1,13 @@
 # PERSONAL DOSSIER — RESTRICTED
 ## LE'NORE VOREN ENGELMEYER
 **Registered Practitioner · Quill · Mark 2 · Deception-Anchor (Confirmed Classification) · House Seat of Engelmeyer (Voren Restitution, 1567) · Sealed Practice File**
-*Filed by: Apocachynthion, Hora'veil Regional Academy — initial intake completed c. 1565 · Quill certification issued c. 1566 · file active and open*
+*Filed by: Apocachynthion, Horaveil Regional Academy — initial intake completed c. 1565 · Quill certification issued c. 1566 · file active and open*
 *Secondary cross-reference filed: SiNE S-AE Branch, Central Region analytical registry — western-band liaison incidents, no formal classification, monitoring status*
 
 ---
 
 > *"She sat across from me for forty minutes. She was polite, cooperative, answered every question with what I can only describe as genuine warmth. She has a laugh that makes you want to have said something funnier. Halfway through the third assessment battery, I looked up from my notes and she was looking at me. Not at the room, not at the ceiling, not in the middle distance the way people look when they're thinking. At me. And I had the very clear, very specific, very irrational sense that she was deciding something. I wrote that in my notes and then I crossed it out. I have thought about that crossing-out ever since."*
-> — Senior Assessor Vel'omis, Hora'veil Academy, private notation appended to the Year 1566 review file. Not included in the formal assessment summary.
+> — Senior Assessor Vel'omis, Horaveil Academy, private notation appended to the Year 1566 review file. Not included in the formal assessment summary.
 
 ---
 
@@ -18,14 +18,14 @@
 | **Full Name** | Le'nore Voren Engelmeyer — formal House name since restitution and accession in 1567; civil birth registration: Le'nore Voren |
 | **Secondary Name Note** | *Maris* belonged to an eleven-Lunar-Year-old Voren child killed in the Imperial Year 1043 Works catastrophe. The damaged ancestral label recurs in compromised lineage, poetic, and astronomical records whose anomaly source remains unresolved. It is not Le'nore's name and has no current legal or House standing. |
 | **Year of Birth** | c. Imperial Year 1558 (age 23 Lunar Years at time of filing, Imperial Year 1568) |
-| **Birthplace** | Drevholt, a small township in the western band interior, approximately forty kilometers east of the Vel'hara city-state |
+| **Birthplace** | Drevholt, a small township in the western band interior, approximately forty kilometers east of the Velhara city-state |
 | **Nationality** | Synesian |
 | **Registry Status** | Registered — intake c. 1565; Quill certification issued c. 1566; Mark 2 active and unmodified through five annual reviews |
 | **Rank** | Quill |
 | **Anchor Classification** | Deception — confirmed through specialist panel assessment, c. Imperial Year 1566. No Inkless designation. No outstanding classification review. Classification is not under contest. |
 | **Bloom Inheritance** | Bearer of Vodden's prototype Flower, inherited through the Voren lineage. Its Rootline reaches directly into the Shores, outside the Garden. |
 | **House** | Engelmeyer — current lawful House Seat since 1567; one of seven recognized branches, Voren. The restored branch designation was her maternal civil surname before restoration. Her House Minister administers regional affairs under her authority. |
-| **Current Residence** | Vel'hara, independent western-band city-state — relocated Year 1567 under House arrangement. Registered through the Vel'hara–Apocachynthion inter-registry compact, with Hora'veil Academy holding the imperial side of her file. |
+| **Current Residence** | Velhara, independent western-band city-state — relocated Year 1567 under House arrangement. Registered through the Velhara–Apocachynthion inter-registry compact, with Horaveil Academy holding the imperial side of her file. |
 | **Occupation** | Independent practitioner — civic practice under conditional terms; no martial placement |
 | **Height** | 169 cm |
 | **Build** | Slight; compact without frailty; moves as though she has decided in advance how much space she intends to occupy and is not revising the estimate |
@@ -44,7 +44,7 @@
 **Rank:** Quill  
 **Mark:** Mark 2  
 **Open Mark:** None  
-**Margins:** Disclosure required for non-consenting perceptual influence; Depth assessments every eight months at Hora'veil; no operational engagement near Apocachynthion-monitored diplomatic or Senate events without prior registry notice  
+**Margins:** Disclosure required for non-consenting perceptual influence; Depth assessments every eight months at Horaveil; no operational engagement near Apocachynthion-monitored diplomatic or Senate events without prior registry notice  
 **Restrictions:** Disclosure required for non-consenting perceptual influence; no undisclosed operational engagement near monitored diplomatic or Senate events  
 **Point:** Academy-issued; carried  
 **CAS Access:** Basic CAS; perceptual protocols restricted by disclosure Margin  
@@ -57,11 +57,11 @@
 **Overreach History:** Managed biological Overreach; no formal Blot  
 **Apparatus Permissions:** Ordinary Apparati; no martial apparati  
 **Registration Tenure:** 7 Lunar Years
-**Academy Record:** Hora'veil intake c. 1565; specialist panel confirmation c. 1566; Quill certification c. 1566
+**Academy Record:** Horaveil intake c. 1565; specialist panel confirmation c. 1566; Quill certification c. 1566
 **Practice Record:** Independent civic and contractor work under western-band inter-registry compact  
 **Blots:** None formally recorded  
 **Pager Note:** None  
-**Current Seal:** Hora'veil regional authority; senior assessor review
+**Current Seal:** Horaveil regional authority; senior assessor review
 
 ---
 
@@ -99,7 +99,7 @@ Drevholt accommodated the family with the durable caution of a small town that h
 
 ### II.3 The Corvel Institute — Why Al'tair Came
 
-The Corvel Institute is a research body operating under Vel'haran commercial charter. Nominally: a research institution studying anomalous Redactory phenomena in structurally thin regions of the outer band. Actually: an organization with a scope that the Apocachynthion does not know in full and would not sanction if it did. It does not publish through recognized academic bodies. It does not submit documentation to the Apocachynthion. It recruits quietly, maintains research relationships with unusual lineages through means that do not require legal process, and pursues research programs that the Empire's institutional frameworks would variously classify as illegal, inadvisable, or theoretically impossible.
+The Corvel Institute is a research body operating under Velharan commercial charter. Nominally: a research institution studying anomalous Redactory phenomena in structurally thin regions of the outer band. Actually: an organization with a scope that the Apocachynthion does not know in full and would not sanction if it did. It does not publish through recognized academic bodies. It does not submit documentation to the Apocachynthion. It recruits quietly, maintains research relationships with unusual lineages through means that do not require legal process, and pursues research programs that the Empire's institutional frameworks would variously classify as illegal, inadvisable, or theoretically impossible.
 
 The Institute's defining specialization is genetic research — specifically, the study of heritable biological and coherence anomalies: the mechanisms by which certain structural properties propagate through bloodlines, the relationship between genetic inheritance and Redactory manifestation, and the question of whether certain anomalous conditions in lineages can be traced to a transmissible biological origin rather than accident or environmental cause.
 
@@ -123,7 +123,7 @@ Re'lha learned the truth c. Imperial Year 1555 when she found a duplicated sympt
 
 ### II.4 Parents
 
-**Al'tair Aldhor** — Le'nore's father. Born c. Imperial Year 1544. Living. Currently resident at the Corvel Institute's primary facility in Vel'hara, where he has been a senior research physician since c. Imperial Year 1564.
+**Al'tair Aldhor** — Le'nore's father. Born c. Imperial Year 1544. Living. Currently resident at the Corvel Institute's primary facility in Velhara, where he has been a senior research physician since c. Imperial Year 1564.
 
 He arrived in Drevholt as Al'tair Aldhor, physician and researcher, with no House affiliation. He married Re'lha Voren c. Imperial Year 1557, in the provincial fashion, without a formal House ceremony. By marriage, he adopted her civil family name, becoming Al'tair Voren. Following the family's restoration in 1567, current records recognize him in the Voren Engelmeyer House form.
 
@@ -131,7 +131,7 @@ He spent roughly twenty-three Lunar Years in Drevholt. He loved Re'lha. He conti
 
 What is in the record: he was present for Le'nore's birth. He was present for her early childhood. He was present when Re'lha disappeared c. Imperial Year 1562 — when Le'nore was nine Lunar Years old — and he remained in Drevholt for roughly five more Lunar Years. During those years he stabilized Le'nore's routines, restricted Corvel access, and studied whether the event would recur. He returned c. Imperial Year 1564 after negotiating that Corvel would not approach Le'nore directly while she remained stable and outside institutional custody.
 
-He writes to Le'nore. She writes back. The correspondence is not in any institutional file. He is fifty-four Lunar Years old. He is in Vel'hara, where his daughter has been living since Year 1567. They have not met because Corvel can observe a visit more easily than a private letter, because he fears what she may read in him at close range, and because she will not enter the Institute on terms she did not set. She is being very still. So is he.
+He writes to Le'nore. She writes back. The correspondence is not in any institutional file. He is fifty-four Lunar Years old. He is in Velhara, where his daughter has been living since Year 1567. They have not met because Corvel can observe a visit more easily than a private letter, because he fears what she may read in him at close range, and because she will not enter the Institute on terms she did not set. She is being very still. So is he.
 
 ---
 
@@ -177,7 +177,7 @@ He has never asked Le'nore what happened. The absence is deliberate on both side
 
 Le'nore was named by a weaver from the demoted Voren family and a research physician with no House affiliation. Her civil registration was Le'nore Voren. Her given name was a declaration that her ancestry and her family's loss of standing need not define her possibilities. The apostrophe in the given name carried no legal claim to aristocracy.
 
-The Apocachynthion intake c. Imperial Year 1565 and a subsequent meeting with a House-connected representative in Hora'veil c. 1566 made her abilities and identity legible to senior relatives. By then an influential Engelmeyer branch had investigated the history of the Voren family and its living descendants as part of a plan to gain practical control of the House.
+The Apocachynthion intake c. Imperial Year 1565 and a subsequent meeting with a House-connected representative in Horaveil c. 1566 made her abilities and identity legible to senior relatives. By then an influential Engelmeyer branch had investigated the history of the Voren family and its living descendants as part of a plan to gain practical control of the House.
 
 **Restricted dynastic truth:** Vael'ric Soren Engelmeyer was assassinated in Year 1565 through a conspiracy originating within his House. The absence of an uncontested eligible successor was exploited to advance a genuine restitution claim. In 1566 House counsel petitioned the Imperial Courts on evidence of the loyal Voren family's disproportionate exclusion following the Works catastrophe. The Court restored their aristocratic eligibility. Political negotiation, a succession vote, and formal recognition followed. In Year 1567 Le'nore became the lawful Seat and acquired the legal name Le'nore Voren Engelmeyer. Voren is one of seven recognized branches; the Ardeatan family is legally independent.
 
@@ -229,13 +229,13 @@ She was fifteen. The framework has held for eight Lunar Years. This is not a sma
 
 The incident occurred in Drevholt's market district c. Imperial Year 1564. Le'nore was fourteen Lunar Years old.
 
-A witness report filed with the local constabulary and eventually forwarded to the Hora'veil regional registry describes three older adolescents confronting Le'nore in a public space — though if ***you*** had been there, you would not have been able to say precisely when the confrontation ended and the silence began. The confrontation was aggressive; Le'nore was its target. The report documents the aftermath: all three became simultaneously disoriented, losing both the thread of what they were doing and their awareness of Le'nore's presence for an estimated three to four minutes. They remained standing, physically unharmed, and resumed normal function after Le'nore had left the area.
+A witness report filed with the local constabulary and eventually forwarded to the Horaveil regional registry describes three older adolescents confronting Le'nore in a public space — though if ***you*** had been there, you would not have been able to say precisely when the confrontation ended and the silence began. The confrontation was aggressive; Le'nore was its target. The report documents the aftermath: all three became simultaneously disoriented, losing both the thread of what they were doing and their awareness of Le'nore's presence for an estimated three to four minutes. They remained standing, physically unharmed, and resumed normal function after Le'nore had left the area.
 
 Le'nore left at a normal walking pace.
 
 What she did not ***know*** — what she would not understand until she had developed the vocabulary to examine it — was that she had not suggested anything to the three of them. She had not produced an impression or a fog or a false image. She had read the precise shape of their sensory fields, identified the exact configuration of what each of them was registering, and quietly closed the aperture. She had not edited what they saw. She had identified that they were seeing her, and she had removed that fact from what their nervous systems delivered forward. What they lost was not three minutes of time. It was the specific piece of data that contained her.
 
-A second incident c. Imperial Year 1565 — similar context, similar effect — accelerated the Apocachynthion's assessment timeline. The Hora'veil Academy dispatched a field assessor.
+A second incident c. Imperial Year 1565 — similar context, similar effect — accelerated the Apocachynthion's assessment timeline. The Horaveil Academy dispatched a field assessor.
 
 ---
 
@@ -263,7 +263,7 @@ Quill certification followed panel assessment and completion of foundational tra
 
 Le'nore passed the certification examination c. Imperial Year 1566. Performance noted as consistent with assessed capability — institutional language for passing at a level that confirms the classification without producing unexpected results. She gave them what they expected to see.
 
-Recorded Margins: all operational engagements involving application of perceptual influence on non-consenting parties disclosed to the regional registry within forty-eight hours; Depth assessments every eight months at Hora'veil; no operational engagement in proximity to Apocachynthion-monitored diplomatic or Senate events without prior registry notification.
+Recorded Margins: all operational engagements involving application of perceptual influence on non-consenting parties disclosed to the regional registry within forty-eight hours; Depth assessments every eight months at Horaveil; no operational engagement in proximity to Apocachynthion-monitored diplomatic or Senate events without prior registry notification.
 
 She accepted the terms without objection, and faster than acceptance without prior consideration would have required.
 
@@ -519,25 +519,25 @@ This dream-knowing is separate from the Re'lha material she carries and chooses 
 
 ---
 
-## IX. VEL'HARA — CURRENT CONTEXT
+## IX. VELHARA — CURRENT CONTEXT
 
-Le'nore relocated to Vel'hara in Year 1567 at the main house's arrangement. Vel'hara is the free-port city-state of the western band — administratively independent, southwest of the actual Imperial-Auroran highland border, tolerating institutions the Empire would regulate, and drawing research and commercial traffic from both states. The Apocachynthion holds no unilateral jurisdiction there. The inter-registry compact allows Hora'veil Academy to maintain her certification and review file with Vel'haran consent. The Church maintains a pastoral presence with no operational authority.
+Le'nore relocated to Velhara in Year 1567 at the main house's arrangement. Velhara is the free-port city-state of the western band — administratively independent, southwest of the actual Imperial-Auroran highland border, tolerating institutions the Empire would regulate, and drawing research and commercial traffic from both states. The Apocachynthion holds no unilateral jurisdiction there. The inter-registry compact allows Horaveil Academy to maintain her certification and review file with Velharan consent. The Church maintains a pastoral presence with no operational authority.
 
-The main house's choice of Vel'hara reflects several interests at once: distance from dense imperial monitoring, proximity to Drevholt, access to western trade, and the ability to observe Corvel without placing Le'nore inside the Institute. The protective faction calls this autonomy. The containment faction calls it a manageable perimeter. Le'nore calls it close enough to the records she wants.
+The main house's choice of Velhara reflects several interests at once: distance from dense imperial monitoring, proximity to Drevholt, access to western trade, and the ability to observe Corvel without placing Le'nore inside the Institute. The protective faction calls this autonomy. The containment faction calls it a manageable perimeter. Le'nore calls it close enough to the records she wants.
 
-The Corvel Institute's primary facility ***is*** in Vel'hara.
+The Corvel Institute's primary facility ***is*** in Velhara.
 
-Al'tair Voren Engelmeyer is in Vel'hara.
+Al'tair Voren Engelmeyer is in Velhara.
 
-Le'nore has not visited the Institute since her arrival. She has not made contact with her father beyond the correspondence that predates the relocation. She has not done anything that would draw the Institute's attention, or his. She is twenty-three Lunar Years old, and she is in the same city as the man who came to study her family and stayed long enough to father her, and she is being very still about both facts. No one in Vel'hara knows her well enough yet to recognize when she is being very still. When they do, they will find it meaningful.
+Le'nore has not visited the Institute since her arrival. She has not made contact with her father beyond the correspondence that predates the relocation. She has not done anything that would draw the Institute's attention, or his. She is twenty-three Lunar Years old, and she is in the same city as the man who came to study her family and stayed long enough to father her, and she is being very still about both facts. No one in Velhara knows her well enough yet to recognize when she is being very still. When they do, they will find it meaningful.
 
 ---
 
 ## X. SiNE — CROSS-REFERENCE NOTE
 
-A cross-reference file exists in SiNE's S-AE Central Region analytical registry under the designation CENTRAL-ANOMALOUS-1568-CR-07. *Central Region* identifies the SiNE registry that holds the file, not the location of the incidents. SiNE routes western-band liaison anomalies through its central analytical office because it maintains no acknowledged operational branch in Vel'hara. Em'manuel Kael Wonderwall opened the file through his direct access to the S-AE feed and keeps it in his private investigative archive. It has not been shared with the Council of Volumes, the Page Warden, or any SiNE operational division.
+A cross-reference file exists in SiNE's S-AE Central Region analytical registry under the designation CENTRAL-ANOMALOUS-1568-CR-07. *Central Region* identifies the SiNE registry that holds the file, not the location of the incidents. SiNE routes western-band liaison anomalies through its central analytical office because it maintains no acknowledged operational branch in Velhara. Em'manuel Kael Wonderwall opened the file through his direct access to the S-AE feed and keeps it in his private investigative archive. It has not been shared with the Council of Volumes, the Page Warden, or any SiNE operational division.
 
-The cross-reference exists because a pattern of disappearances across the Vel'hara port corridor, Drevholt road, and connected western transit network — thirty-one confirmed incidents across fourteen months — does not fit any known entity taxonomy in the S-AE operational framework. The victims share a consistent profile: socially marginal, without close family networks, their absence registering as absence rather than event. The forensic record is total in its emptiness: no remains, no detectable Redactory engagement signature, no demonic indexing trace, no physical evidence of any kind.
+The cross-reference exists because a pattern of disappearances across the Velhara port corridor, Drevholt road, and connected western transit network — thirty-one confirmed incidents across fourteen months — does not fit any known entity taxonomy in the S-AE operational framework. The victims share a consistent profile: socially marginal, without close family networks, their absence registering as absence rather than event. The forensic record is total in its emptiness: no remains, no detectable Redactory engagement signature, no demonic indexing trace, no physical evidence of any kind.
 
 What is present: a weak, brief resonance signal appearing at each incident site within hours of the disappearance, dissipating within days. Field analysts attributed it to geological or cosmological background activity. It appears in the formal incident summaries as a parenthetical. Em'manuel has read those summaries with twelve centuries of learned attention to the difference between things that are the same and things that merely resemble each other. The signal's frequency characteristics are not consistent with any catalogued natural substrate resonance. Its timing is not consistent with ambient geological or cosmological activity. It is consistent, across all thirty-one confirmed incidents, in a way that consistency is only consistent when it has a single source.
 
@@ -545,7 +545,7 @@ He has traced the incident distribution to a geographic and social network that 
 
 He is about thirteen Lunar centuries old. He is the most perceptive living practitioner on Terra. He has not escalated this analysis because he is not yet ready to act on a half-formed hypothesis with an institution that would act on it prematurely. He is waiting to understand what he is looking at before he decides what to do with it.
 
-He arranged one brief, indirect encounter with Le'nore before her relocation to Vel'hara — a meeting she did not know was arranged, in which she did not know who she was speaking to. He walked away from it with grey eyes registered in a way that twelve centuries of encounters had not prepared him for, and a certainty that the deception-anchor classification is a box built around something that does not fit in any box, and a file that he is not done with.
+He arranged one brief, indirect encounter with Le'nore before her relocation to Velhara — a meeting she did not know was arranged, in which she did not know who she was speaking to. He walked away from it with grey eyes registered in a way that twelve centuries of encounters had not prepared him for, and a certainty that the deception-anchor classification is a box built around something that does not fit in any box, and a file that he is not done with.
 
 He is the closest any living person has come to seeing her. He has not yet seen her.
 
@@ -588,7 +588,7 @@ The file does not know. She may not know. She is existing in the present tense, 
 ## XII. RELATIONSHIPS
 
 **Al'tair Voren Engelmeyer — Father**
-Present by correspondence. He is in Vel'hara. She is in Vel'hara. They have not met since c. Imperial Year 1564. The correspondence is not in any institutional file. On his side: precise, warm, the attention of a man who has spent thirty Lunar Years in proximity to things he cannot fully explain. On hers: careful, affectionate, and containing in every letter something she is not quite saying. She does not want him to be afraid of her. This is the only relationship in the documented record where this specific motivation is legible. It tells you something about the relationship and something about her.
+Present by correspondence. He is in Velhara. She is in Velhara. They have not met since c. Imperial Year 1564. The correspondence is not in any institutional file. On his side: precise, warm, the attention of a man who has spent thirty Lunar Years in proximity to things he cannot fully explain. On hers: careful, affectionate, and containing in every letter something she is not quite saying. She does not want him to be afraid of her. This is the only relationship in the documented record where this specific motivation is legible. It tells you something about the relationship and something about her.
 
 The question of whether he loved her mother or studied her — whether those were separate things or the same thing — is a question Le'nore has. She has not asked it. He has not answered it. This is the only thread in her life she has not pulled.
 
@@ -607,7 +607,7 @@ She knows Al'tair came to Drevholt through Corvel and suspects the Institute hol
 **The Apocachynthion — Institutional**
 She registers. She attends. She cooperates within the terms she agreed to. The relationship functions and carries the specific quality that attaches to any arrangement that began with an institution classifying someone without adequate framework. She is not hostile to it. She treats it as a structural fact of the world she operates in, the way one treats weather: worth understanding, not worth arguing with.
 
-**The Church — Vel'hara Pastoral District**
+**The Church — Velhara Pastoral District**
 She attends the observances appropriate to her House status. She is unremarkable in formal religious contexts. She has been in the same room as a Votary of Obsidian on one occasion since her relocation. The Votary filed a routine attendance log. The Votary has been experiencing intermittent sourceless unease for three weeks and has not filed a non-routine report. The threshold for filing requires something more specific than *a feeling.* The feeling has not become more specific. It has persisted.
 
 **Em'manuel Kael Wonderwall — Unknown to her**
@@ -619,7 +619,7 @@ One brief, indirect encounter arranged without her awareness of who she was spea
 
 Registry status: active. Quill certification current. Mark 2 active and unmodified through five annual reviews. Anchor classification: Deception, confirmed. No outstanding reviews. No formal reclassification proceedings.
 
-Scheduled Depth assessments every eight months at Hora'veil, maintained through the western-band inter-registry compact. All mandatory disclosures compliant for the duration of the current Mark period.
+Scheduled Depth assessments every eight months at Horaveil, maintained through the western-band inter-registry compact. All mandatory disclosures compliant for the duration of the current Mark period.
 
 Reintegration as the Engelmeyer House Seat created an immediate House expectation of further protective and martial formation. The current file records no completed House combat course, no martial apparatus permission, and no widening beyond Mark 2. The House may provide conventional instruction, lawful defensive drills, and a protective detail; it cannot treat succession as an Open Mark or convert her untested capability into military authority. Her late arrival to the House and her lack of formal high-tier battle doctrine remain material facts.
 
@@ -695,7 +695,7 @@ Le'nore's *Do you see?* remains intimate, final, and personal: her face, her nat
 
 *END OF FILE*
 
-*Le'nore Voren Engelmeyer · b. c. Imperial Year 1558, Drevholt, western band interior · Quill, Deception-Anchor (confirmed) · Mark 2 active · intake c. 1565, certification c. 1566 · restored to House Engelmeyer and recognized as Seat 1567 · currently resident Vel'hara, western band · file open*
+*Le'nore Voren Engelmeyer · b. c. Imperial Year 1558, Drevholt, western band interior · Quill, Deception-Anchor (confirmed) · Mark 2 active · intake c. 1565, certification c. 1566 · restored to House Engelmeyer and recognized as Seat 1567 · currently resident Velhara, western band · file open*
 
 ---
 

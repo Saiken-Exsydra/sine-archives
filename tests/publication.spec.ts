@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 const hero = '.character-exhibit .scene-art';
 const hisui = '**/media/hisui-kirasagi-hero-*.webp';
 const priorityHeroes = [
-  'lenore-engelmeyer', 'hisui-kirasagi', 'alithia-wonderwall', 'solytra', 'vaeltheryn', 'velvet',
+  'lenore-engelmeyer', 'hisui-kirasagi', 'alithia-wonderwall', 'the-haberdasher', 'velvet', 'vrgil-drauker',
 ];
 
 async function sectionGeometry(page: Page) {
@@ -74,7 +74,7 @@ test('middle records preload on hover or keyboard focus and reuse the warmed her
   await expect(page.locator('.registry-panel')).toHaveCSS('transform', 'none');
   expect(requests.every(url => priorityHeroes.some(id => url.includes(id + '-hero-')))).toBe(true);
 
-  const ayanna = page.getByRole('link', { name: /Ayanna Aedh/ });
+  const ayanna = page.getByRole('link', { name: /Ayanna Verrier/ });
   const hover = page.waitForResponse('**/media/ayanna-aedh-aibhilyn-hero-*.webp');
   await ayanna.hover();
   await (await hover).finished();
@@ -158,7 +158,7 @@ test('back and leaving the exhibition supersede a pending selection', async ({ p
 });
 
 test('a resize during decode waits for the newly selected hero variant', async ({ page }) => {
-  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.setViewportSize({ width: 1000, height: 650 });
   await page.addInitScript(() => {
     const decode = HTMLImageElement.prototype.decode;
     const gates = new Map<string, () => void>();

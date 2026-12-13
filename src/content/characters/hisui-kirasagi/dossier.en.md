@@ -49,7 +49,7 @@
 | **Current Age** | 24 Lunar Years (as of Imperial Year 1568) |
 | **Birthplace** | Tsukimiya, a harbor city on the Darkmargin coast of Hikari |
 | **Height** | 175 cm |
-| **Current Residence** | Kalt'sen |
+| **Current Residence** | Kaltsen |
 | **Nationality** | Hikari (foreign national; imperial residential permit, domestic-services classification) |
 | **Redactory Status** | Non-practitioner. No Anchor. No Dive capacity. No coherence loop consistent with Redactory output. |
 | **Anomalous Classification** | Unregistered Bloom-bearer, Kirasagi succession of the Abyssal Flower |
@@ -57,9 +57,9 @@
 | **Apocachynthion Status** | None. Not registered. Not known to the Apocachynthion in any capacity. |
 | **Church Status** | Unknown to the Church. An ecclesiastical review could apply the Bloom Heretic designation under its doctrine of the Crowning. |
 | **Combat Training** | Classified as domestic only. Actual: advanced close-quarters, concealed-blade work, environmental defense. Trained in the Kirasagi household tradition. |
-| **Institutional Affiliation (public)** | None. Domestic staff, Wonderwall cadet-branch estate, Kalt'sen. |
+| **Institutional Affiliation (public)** | None. Domestic staff, Wonderwall cadet-branch estate, Kaltsen. |
 | **Institutional Affiliation (actual)** | Wonderwall Seat — indirect placement. Not a direct report. Not briefed. Not aware of any connection to the Seat. |
-| **Current Posting** | Wonderwall cadet-branch estate, eastern residential quarter, Kalt'sen (employed 1566) |
+| **Current Posting** | Wonderwall cadet-branch estate, eastern residential quarter, Kaltsen (employed 1566) |
 
 ---
 
@@ -95,7 +95,7 @@ The Kirasagi remember a benefactor they call *the Gardener*, said to have establ
 
 ### III.4 Observations
 
-The household files document Hisui's unusual resilience and her physiological response during the 1564 Calling. My observations in Kalt'sen establish changes in her resonance profile with variations in the local field. I have no measured account of the full extent of her abilities.
+The household files document Hisui's unusual resilience and her physiological response during the 1564 Calling. My observations in Kaltsen establish changes in her resonance profile with variations in the local field. I have no measured account of the full extent of her abilities.
 
 ---
 
@@ -123,7 +123,7 @@ In year 1565, the Kirasagi family designated Hisui as their *far bloom*, the fam
 
 She was not consulted in any meaningful sense. She was designated. The *far bloom* is not a punishment. It is a structural function of the lineage. She was the one who could go. So she went.
 
-She entered the empire through Kalt'sen's northern immigration processing center in the autumn of 1565, registered with the placement agency the following month, and was recommended to the Wonderwall cadet-branch household administrator in early 1566 through channels that were, at every visible step, entirely legitimate.
+She entered the empire through Kaltsen's northern immigration processing center in the autumn of 1565, registered with the placement agency the following month, and was recommended to the Wonderwall cadet-branch household administrator in early 1566 through channels that were, at every visible step, entirely legitimate.
 
 ---
 
@@ -135,13 +135,13 @@ Height: 175 cm; tall for a Hikari woman. Build: lean and precise — the kind of
 
 **Hair:** Black. Cut in the short, precise style the Hikari service tradition calls *the working line* — hair that does not interfere with labor, require maintenance during a working day, or present a grip point in close-quarters situations. She maintains it herself, cutting it every three weeks with the same shears she uses for the household mending.
 
-**Eyes:** Deep, near-black under passive conditions — the trained stillness of someone who learned that household staff does not show its thoughts on its face. Under Flower activation or acute stress: violet-crimson, with fractal flares at the iris margin that bloom outward. She has not activated the Flower's external manifestation in Kalt'sen. The eye-change has occurred twice in the observation period — both times during sleep, both times transient. She does not know I observed it.
+**Eyes:** Deep, near-black under passive conditions — the trained stillness of someone who learned that household staff does not show its thoughts on its face. Under Flower activation or acute stress: violet-crimson, with fractal flares at the iris margin that bloom outward. She has not activated the Flower's external manifestation in Kaltsen. The eye-change has occurred twice in the observation period — both times during sleep, both times transient. She does not know I observed it.
 
 **Scars:** Both forearms carry the healed lacerations from the Imperial Year 1564 event — thin, pale, numerous, concentrated along the forearms. She wears long sleeves consistently. In Hikari's service tradition, this is standard dress. In the Empire, it reads as personal preference. She has not been asked about the scars.
 
 **Notable Object:** A lacquered black hairpin of Hikari manufacture — a narrow spike of compressed lacquerwork over a steel core, decorated with a single inlaid crimson bead.
 
-She has not drawn it in Kalt'sen.
+She has not drawn it in Kaltsen.
 
 ---
 
@@ -223,7 +223,7 @@ I have had this conversation with myself before. I have not resolved it. I do no
 
 *Three people in a household I have constructed. None of them know the full shape of what I have built. Each of them is building something within it that I did not design and cannot predict. The house is standing. The people in it are, for the time being, safe.*
 
-*I walked back through the eastern quarter in the lunar twilight. The pink-silver light was fading. The street lamps were already lit — warm amber glass against the grey stone, the kind of light that makes Kalt'sen look, for a few minutes at transition, like a city that was built for beauty rather than administration.*
+*I walked back through the eastern quarter in the lunar twilight. The pink-silver light was fading. The street lamps were already lit — warm amber glass against the grey stone, the kind of light that makes Kaltsen look, for a few minutes at transition, like a city that was built for beauty rather than administration.*
 
 *I have made decisions about these people. I am continuing to make them. The decisions are defensible. They are not comfortable. I am recording them honestly because the version of this file that exists in ten years will be judged by someone — myself, or whoever reads this after me — and that person deserves an honest account of what was done and why.*
 

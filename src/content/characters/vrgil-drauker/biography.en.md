@@ -1,0 +1,5 @@
+Long before the Settlement of Fifteen Seals, the northern marches already knew a single name: Drauker. Where its first lord was born is no longer kept in any public ledger, only that he was already ruling a territorial vampire kingdom when the Twelve Houses were still taking shape.
+
+After the Rite of Selia, he signed the new Imperial order under the modern three-name civil format and let his House take its place among the Fifteen. Since then, he has shown little patience for parliamentary ceremony. Routine diplomacy, administration and Senate attendance in Kaltsen are left to No’lan Rook Drauker and a tightly kept retinue of vassals and Bloodbound.
+
+Across thirteen centuries, V’rgil has remained in the north as a fixture rather than an insurgent—relaxed and unhurried until someone tries to stall him or give him orders. From time to time he still travels south on errands no one in the capital fully explains, occasionally stepping into a consecrated Church cathedral in broad daylight as though the building were an ordinary drawing room.

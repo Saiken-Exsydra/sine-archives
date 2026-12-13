@@ -14,11 +14,11 @@
 
 *This is not the ordinary service record of Rector-Ascendant Halk'en Orveth. That document exists, is formally complete, and is almost useless for the questions that matter.*
 
-*It records postings, investitures, field actions, commendations, disciplinary exemptions, and sealed deployments. It does not adequately record the central fact: Father Orveth is one of the Answered. He is not merely a powerful Rector-Ascendant. He is a living point of contact between the Church and one of the seven answering Seraphim recognized in the restricted theology of the Interior Council.*
+*It records postings, investitures, field actions, commendations, disciplinary exemptions, and sealed deployments. It does not adequately record the central fact: for nearly four Lunar centuries, Father Orveth was one of the Answered—a living point of contact between the Church and Auctoriel, Seraphim of Dominion, one of the seven answering Seraphim recognized in the restricted theology of the Interior Council. Approximately thirty Lunar Years ago (c. Imperial Year 1555), during a sealed engagement against an unnamed Abyssarch, he entered a Covenant to widen the Aperture enough to survive and win, surrendering his human recursive singularity as Oblation.*
 
-*This file exists because the categories that contain ordinary members of Obsidian do not contain him cleanly. Divine Vessels carry angelic Presence. Some bear it more deeply than ordinary Votaries. Halk'en Orveth is a rarer Cynosure-contact case: a Seraphic fusion so deep and so cleanly stabilized that the Weight in him is treated institutionally as immediate Auctoriel. Every report that treats the Sevenfold Hand as a spectacular variation of authority-domain expression has already misunderstood the problem.*
+*This file exists because the categories that contain ordinary members of Obsidian—and even ordinary Answered—no longer contain him cleanly. The Covenant resulted in an irreversible Stable Reconfiguration and Angelic Saturation. The original Father Halk'en Orveth is permanently gone and cannot return. The entity walking under his name is a **Successor Composite**: predominantly the sentient Presence of **Auctoriel**, seated in a frail, unscarred adolescent vessel, carrying four centuries of Halk'en's memories, liturgy, guilt, and habits like an estate held in trust.*
 
-*The Church requires him. Obsidian trusts him. The Ecclesiastic Surgeons monitor him. The Keepers of Before have requested his removal from three separate cases and his deployment to two others. None of these positions contradict each other. They describe the only honest institutional posture toward a man through whom Dominion can touch the world directly.*
+*The wider world knows he made a devastating Covenant roughly thirty Lunar Years ago and paid a steep price, but assumes he remains a diminished or altered Father Orveth. Close acquaintances recognize that he has changed profoundly, leaving him in an unspoken gray area. Inside the Church, only the **Primus** and the **Keepers of Before** know the truth—and both deliberately continue treating him as Father Orveth to maintain institutional stability and avoid a Third Name Accord crisis. The Church requires him. Obsidian still deploys him. None of these positions contradict each other. They describe the only survivable institutional posture toward a Seraphim wearing a dead priest's name.*
 
 *- D.I. restricted compilation note, year 1568*
 
@@ -34,79 +34,98 @@
 | **Year of Birth** | c. Imperial Year 1393 (age 399 Lunar Years at time of filing, Imperial Year 1568) |
 | **Birth Status** | Natural birth; Northern Region parish registry; parentage unremarkable in surviving record |
 | **Birthplace** | Black Mere, Northern Region, Empire of Synus |
-| **Height** | Approximately 190 cm |
-| **Nationality** | Synesian |
-| **Civil Standing** | Consecrated priest of the Church; permanent member of Obsidian |
-| **Obsidian Position** | Rector-Ascendant of Obsidian; one of the Answered |
-| **Years of Active Service** | Approximately 376 Lunar Years of documented service, c. Imperial Year 1404-present |
-| **Divine Status** | Confirmed Crowned vessel; central-star Seraphic fusion |
-| **Seraphic Alignment** | **Auctoriel**, Seraphim of Dominion; Cynosure of the Dominion Constellation |
-| **Operational Classification** | Authority-domain Seraphic vessel; severe-domain Crowned; maximum restricted deployment |
-| **Primary Manifestation** | **The Sevenfold Hand** |
+| **Height / Build** | Approximately 165 cm; frail, slight, unscarred young man of approximately 18–19 years old *(post-Covenant reconfiguration; pre-Covenant historical height approximately 190 cm)* |
+| **Nationality** | Synesian *(civil identity maintained continuously under Father Orveth's name)* |
+| **Civil Standing** | Consecrated priest of the Church; permanent member of Obsidian *(institutional continuity preserved by sealed Primus–Keeper consensus to avoid Third Name Accord review)* |
+| **Obsidian Position** | Senior Rector-Ascendant of Obsidian; formally carried on the rolls as one of the Answered |
+| **Years of Active Service** | Approximately 376 Lunar Years of documented service under this name, c. Imperial Year 1404–present *(~30 Lunar Years post-Covenant)* |
+| **Divine Status** | **Successor Composite** *(irreversible Complete Fusion / Angelic Saturation and Stable Reconfiguration; permanently open Aperture following the c. IY 1555 Abyssarch Covenant)* |
+| **Seraphic Alignment** | **Auctoriel**, Seraphim of Dominion; Cynosure of the Dominion Constellation *(predominant active Presence)* |
+| **Operational Classification** | Authority-domain Seraphic Successor Composite; permanently open Aperture; maximum restricted deployment |
+| **Primary Manifestation** | **The Sevenfold Hand** *(plus continuous passive ambient Dominion)* |
 | **Artifact Bearing** | **Sundersaint, the Parting Mercy** |
-| **Current Residence** | Variable; principal quarters within Obsidian fortress-priory of Saint Veyran in Kalt'sen, with long-term absences by sealed order |
-| **Public Standing** | Revered senior Rector-Ascendant, living pillar of Obsidian, rarely seen outside major ecclesiastical action |
-| **Private Standing (Interior Council Assessment)** | Strategically irreplaceable, pastorally stable by current measures, structurally dangerous beyond ordinary vessel categories |
+| **Current Residence** | Variable; principal quarters within Obsidian fortress-priory of Saint Veyran in Kaltsen, with active field rotations across demonic saturation sites, Abyssarch tracking, and the War of the Threshold |
+| **Public Standing** | Revered senior Rector-Ascendant, living pillar of Obsidian; widely known to have paid a heavy price in a devastating Covenant ~30 Lunar Years ago, assumed to remain Father Orveth |
+| **Private Standing (Primus & Keepers of Before Assessment)** | Known to be a Successor Composite in whom the original mortal priest is permanently lost; retained in active service under Father Orveth's name for institutional stability |
 
 ---
 
 ## II. WHAT HE IS
 
-Halk'en Orveth is one of the seven living Rector-Ascendants recognized within restricted ecclesiastical doctrine as an Answered-class Crowned vessel.
+For nearly four Lunar centuries, Halk'en Orveth was one of the seven living Rector-Ascendants recognized within restricted ecclesiastical doctrine as an Answered-class Crowned vessel.
 
-This must be distinguished from ordinary Beatification and from lesser Magnitudes of Crowned status.
+He is no longer a standard Answered or mortal vessel.
 
-Most Divine Vessels processed into Obsidian carry angelic Presence at lesser Magnitudes. A Votary may bear light-domain Presence, protection-domain Presence, healing-domain Presence, or some rarer expression through which the Sovereign's authority becomes operationally useful in the field. In Obsidian's own formal language, the stable and non-erosive version of this condition is sanctified Bearing: transformation rather than possession, integration rather than displacement. This is already dangerous. It is already transformative. It already requires formation, confession, surgical monitoring, and the permanent acceptance that the vessel will not remain entirely what they were before investiture.
+Approximately thirty Lunar Years ago (c. Imperial Year 1555), during a battle against an Abyssarch whose identity remains intentionally unrecorded in open and secondary rolls, Father Orveth entered a **Covenant** with **Auctoriel, Seraphim of Dominion**. To widen the Aperture enough to survive and win, he surrendered his **human recursive singularity** as Oblation—four centuries of accumulated mortal stature, scars, seniority, and selfhood. The Covenant produced an irreversible **Stable Reconfiguration** and **Angelic Saturation**.
 
-The Answered are not that.
+His current cosmological state is that of a **Successor Composite**: a permanent **Complete Fusion / Angelic Saturation** state in which human dominance has been permanently surrendered.
 
-The Answered carry contact with the Seraphic **Cynosure** from which the rest of a constellation proceeds. They do not contain the Seraphim in full. No mortal recursive singularity could. What they carry is central-star Weight expressed through Presence at unusual depth: a continuous and stabilized Divinatory alignment deep enough that subordinate angelic offices within that constellation may express through them without requiring separate vessel contact.
+This condition must be distinguished sharply from two adjacent categories:
 
-In Halk'en Orveth's case, the central star expressed through that fusion is **Auctoriel, Seraphim of Dominion**.
+- **Not ordinary Possession:** He is not a hollow puppet or corpse piloted by an occupying entity that erased or discarded its host.
+- **Not a balanced third-self:** He is not a mutual integration like **Al'ithia Rae Wonderwall**, in whom a mortal person and a Tidebound predecessor continuity merged into a single balanced third-self without annihilating mortal dominance.
+
+The original Father Halk'en Orveth is permanently gone and cannot return. The entity walking in his name is predominantly the sentient Presence of **Auctoriel**, seated in a reconfigured vessel and carrying four hundred Lunar Years of Halk'en's intact memories, liturgy, guilt, and habits like an estate held in trust.
+
+### II.1 Seraphic Motivation and the Trap of Limitation
+
+Restricted theological analysis cannot account for this Covenant solely through battlefield necessity. Like the other **Seven Answers** following the Fracture and the disappearance of three of their siblings (the Missing Firmament), Auctoriel sought **limitation**—a bounded mortal perspective from which to perceive Terra directly and uncover what the Precursors knew.
+
+Having finally achieved that limitation through Halk'en's Oblation, Auctoriel now inhabits finitude and ignorance from the inside. The Seraphim feels the weight of bounded time, incomplete knowledge, and mortal sorrow without fully realizing that this aching confusion *is* the human condition.
+
+### II.2 Dominion and the Seven Hands
 
 The Church teaches Dominion as the holy principle by which rightful authority becomes operative in the world. Dominion is not domination, though every generation of clergy must be taught the difference again. It is not mere command. It is the act by which command becomes binding, by which office becomes burden, by which sentence becomes consequence, by which the hand laid upon a head, shoulder, weapon, wound, oath, or throat makes visible that authority has ceased to be abstract.
 
-This is why Father Orveth's manifestation is not a crown, a voice, a flame, or a winged apparition.
+This is why Father Orveth's manifestation was never a crown, a voice, a flame, or a winged apparition.
 
 It is hands.
 
 Seven of them.
 
-The hands do not symbolize Dominion. They are Dominion's contact-state, expressed through a mortal vessel whose priesthood, knighthood, and almost four Lunar centuries of service have made him an acceptable surface for Auctoriel's pressure.
+The hands do not symbolize Dominion. They are Dominion's contact-state—once expressed through a mortal vessel whose priesthood, knighthood, and nearly four Lunar centuries of service made him an acceptable surface for Auctoriel's pressure, and now radiating directly from a permanently widened Aperture.
 
-He remains human.
+He is no longer human.
 
-This is still true.
+He remembers being human with total fidelity.
 
-It is not always reassuring.
+Neither fact makes him easier to bear.
 
 ---
 
 ## III. APPEARANCE, TEMPERAMENT, AND SOCIAL PRESENCE
 
-Halk'en Orveth appears to be a man in late middle age, though this appearance has remained broadly stable for more than two centuries. The preservation is not Redactory self-modification in the Archtype sense and not biological youthfulness in the saintly sense. His body has aged into a shape his fusion maintains because that shape has become part of his office: old enough to be obeyed, strong enough to act, worn enough not to mistake strength for innocence.
+### III.1 Current Appearance (Post-Covenant)
 
-He is approximately 190 centimeters tall, broad through the shoulders, and heavily built even outside armor. His frame has the density of a man who wore plate before his body finished deciding what it was. His face is severe without being sharp. The nose has been broken at least twice. The left cheek carries a long pale scar from a pre-investiture field injury sustained during the Mornhallow possession riots. His beard is close-trimmed, black gone mostly iron-grey. His eyes are dark brown under ordinary conditions and turn a deep red-gold when Auctoriel expresses through him at fourth-hand intensity or higher.
+Following the Stable Reconfiguration of c. Imperial Year 1555, Halk'en Orveth stands approximately 165 centimeters tall and appears as a frail, pale, unscarred young man of approximately eighteen to nineteen years old.
 
-In clerical dress, he favors plain black cassock, iron rosary, and no visible ornament except the red cord of Rector-Ascendant authority knotted at the left wrist. He dislikes ceremonial excess. This dislike is not humility. It is functional theology. To Father Orveth, office is already heavy. Adornment that does not increase the bearer's capacity to carry office is, at best, irrelevant.
+He deliberately avoids blackened steel, clerical vestments, and ornate regalia in ordinary public spaces, dressing instead in soft, ordinary, pale clothing—most characteristically an oversized white cardigan worn over a cream sweater vest and simple, unremarkable garments. This dress is not eccentricity or modesty. It is a calculated effort to lower his ontological "volume" among mortals.
 
-In armor, he becomes difficult to look away from.
+His hair is pale, almost bleached, kept in a neat braid tied with a small blue ribbon. Long bangs hang down over his eyes, partially shielding his gaze. His hands are habitually buried deep inside his cardigan pockets.
 
-His field plate is blackened steel of pre-modern form, maintained through Obsidian artificers and adjusted across centuries rather than replaced. It is not modern military equipment and does not attempt to be. The silhouette is medieval: high gorget, layered pauldrons, reinforced breast, articulated gauntlets, sabatons, and a narrow visor helm whose faceplate gives only a vertical slit of visibility. Red enamel fills the incised lines across the backplate, where seven palm-marks radiate from the spine like an inverted halo. When the Sevenfold Hand manifests, the hands emerge through those marks as if the armor has been built less to contain him than to provide the correct doors.
+Most unsettling to those who knew him before the Covenant is the total absence of history on his skin. Every battle scar, the twice-broken nose, the Mornhallow cheek scar, and even the lifelong frostbite stiffness in his right foot are completely gone. That unblemished frame is a quiet, persistent source of alien grief: a body that no longer matches the four centuries of memories it carries.
 
-His ordinary physical manner is restrained. He does not touch casually. This is not coldness. It is discipline. He asks permission before laying a hand on a penitent outside sacramental requirement. He removes his gauntlets before blessing children. He does not shake hands with civilians unless they offer first, and even then he does so with a care that younger clergy sometimes mistake for awkwardness.
+### III.2 Pre-Covenant Appearance (Historical)
 
-He is not awkward.
+For more than two centuries prior to the c. Imperial Year 1555 Covenant, Father Orveth maintained the stable form of a broad-shouldered, heavily built man in late middle age, standing approximately 190 centimeters tall. His face was severe, marked by a nose broken at least twice, a long pale scar down his left cheek from the Mornhallow possession riots, a close-trimmed black beard gone mostly iron-grey, and dark brown eyes that turned deep red-gold at fourth-hand intensity or higher. Three toes on his right foot retained a slight lifelong stiffness from adolescent frostbite, which he had refused corrective intervention for three times.
 
-He knows what touch means.
+In clerical dress during those centuries, he wore a plain black cassock, an iron rosary, and the red cord of Rector-Ascendant authority knotted at the left wrist. In the field, he wore pre-modern blackened steel plate maintained across centuries by Obsidian artificers—high gorget, layered pauldrons, articulated gauntlets, narrow vertical-slit visor helm, and seven red-enameled palm-marks incised down the backplate from which the Sevenfold Hand emerged. All of that physical stature, scarring, and armored silhouette was surrendered in the Oblation and survives only in historical record and memory.
 
-In conversation, he is direct, formal, and patient to a degree that unsettles people who expected a battlefield saint to be more forceful. He speaks slowly, not because he lacks speed of thought, but because he dislikes wasting command on sentences that do not need it. He almost never raises his voice. Witnesses of his field actions repeatedly note that the moment before violence is often marked by his voice becoming softer.
+### III.3 Personality, Demeanor, and Retained Habits
 
-He is kind in a way that does not comfort everyone.
+His current temperament is shaped by the fracture of carrying a dead priest's life inside a Seraphic Presence:
 
-He is gentle without being permissive.
+- **Melancholic and Burdened:** He carries a quiet, heavy sorrow and grief for the man who was lost—complicated by the insoluble identity fracture of being both Halk'en and not-Halk'en simultaneously.
+- **Gently Paternal:** He looks upon mortals from a vast ontological height, never with contempt or humiliation, but as an ancient father looking down on a fragile, contradictory son.
+- **Devastatingly Wise, Socially Alien:** He rarely speaks. When he does offer counsel, it is extraordinarily sharp, cutting straight to the deeper metaphysical and structural mechanics of a problem. Yet despite possessing four hundred years of mortal memories, he still fails to truly understand humanity and is continuously trying to learn it.
+- **Containment Etiquette:** His soft voice, indirect phrasing, hands buried deep in his cardigan pockets, and long bangs kept down over his eyes are not shyness or awkwardness. They are active, constant suppression so that the people around him retain their free will beneath his permanently open Aperture.
+- **Retained Mortal Habits:** He still drinks and smokes—retaining Father Orveth's old mortal vices out of muscle memory, ritual, and fidelity to the man's estate, even though his saturated physiology barely registers alcohol or smoke. Between deployments, he favors quiet corners where he can people-watch, studying ordinary mortals from a safe distance.
 
-He forgives slowly, but when he does, the forgiveness has weight.
+He is gentle in a way that still makes rooms go quiet.
+
+He is kind without ever feeling entirely mortal.
+
+He rarely commands, because he knows what happens when he does.
 
 ---
 
@@ -156,6 +175,15 @@ The Ecclesiastic Surgeons use the term **hand-count** as shorthand for active ex
 One hand is not merely weaker than three.
 
 One hand is a different kind of authority.
+
+### IV.3 The Open Aperture and Ambient Dominion
+
+Because the c. Imperial Year 1555 Covenant locked his Aperture permanently wide open, he no longer needs to invoke a hand to radiate **ontological Dominion**. Pressure leaks continuously from his mere presence.
+
+- **Effect on Mortals:** Rooms fall silent when he enters. Bystanders involuntarily defer, stand straighter, and adhere more rigidly to hierarchies, ranks, and social structures around him. Direct imperatives spoken without suppression land on mortal nervous systems like binding edicts.
+- **Containment Etiquette:** His quiet voice, indirect phrasing, soft pale clothing, hidden hands, and covered eyes are not social diffidence—they are continuous, deliberate damping maintained so that ordinary mortals around him retain their free will.
+- **Effect on Demons:** To any demonic manifestation, mimic, or Abyssal saturation, he is a walking existential nightmare. False claims of ownership, parasitic bindings, and covert possession structures buckle simply by sharing proximity with his open Aperture.
+- **Threshold Limitation:** On rotations to the **War of the Threshold**, this ambient Dominion meets a stark boundary: **Stasis Residuals / Dark Ends** remain notably deaf to Dominion, neither recognizing nor answering Seraphic authority.
 
 ---
 
@@ -318,17 +346,17 @@ Effects associated with the Sovereign Palm include:
 - making hostile divine, demonic, or anomalous manifestations present themselves as something that can be addressed;
 - transforming a room-level disaster into a court.
 
-This hand carries unacceptable risk.
+This hand historically carried unacceptable risk.
 
-Every confirmed manifestation has been followed by no fewer than thirty days of Ecclesiastic Surgical assessment, seven consecutive confessions, and Interior Council review. The concern is not that Father Orveth will become demonic. That category is not useful here. The concern is that a mortal vessel who expresses Dominion at seventh-hand depth may eventually stop experiencing his own restraint as separate from Auctoriel's will.
+Prior to the c. Imperial Year 1555 Covenant, every confirmed manifestation was followed by no fewer than thirty days of Ecclesiastic Surgical assessment, seven consecutive confessions, and Interior Council review. The old concern was that a mortal vessel expressing Dominion at seventh-hand depth might eventually stop experiencing his own restraint as separate from Auctoriel's will.
 
-Father Orveth himself has written only one sentence on the matter:
+After the Covenant, that concern became moot: the mortal priest was no longer there to drift, and Auctoriel itself inherited the restraint as part of Halk'en's estate.
+
+The original Father Orveth wrote only one sentence on the matter:
 
 > *"The seventh hand is not mine, and therefore I must answer for it more carefully than if it were."*
 
-The Interior Council considers this a healthy statement.
-
-It is also the kind of statement a man makes when he knows the edge is real.
+The Successor Composite still observes that sentence as law.
 
 ---
 
@@ -351,6 +379,8 @@ Sundersaint is not an extension of Auctoriel. It does not express Dominion. It e
 The sword's current cooperation with Father Orveth is therefore not automatic. It is a relationship between two divine principles: Dominion and Severance. Father Orveth commands. Sundersaint parts.
 
 When the relationship functions correctly, the result is among the most dangerous exorcistic instruments in the Church's possession.
+
+**Post-Covenant Verification:** Following the c. Imperial Year 1555 Covenant, Sundersaint did not reject the reconfigured vessel, nor has its Severance alignment ever attempted to cleave Auctoriel from the body. To the Keepers of Before, this silence is the sharpest metaphysical proof available: Sundersaint parts only what remains separable, and there is no separate mortal Halk'en left to cut free.
 
 ### VI.2 Physical Description
 
@@ -416,7 +446,7 @@ The priest survived.
 
 The toes did not fully recover.
 
-This left him with a slight stiffness in his right foot that persists even under Seraphic preservation. He has refused corrective intervention on three occasions.
+This left him with a slight stiffness in his right foot that persisted across nearly four centuries of Seraphic preservation, as he refused corrective intervention on three occasions. The stiffness vanished completely only after the c. Imperial Year 1555 Covenant reconfigured his body into an unscarred youth.
 
 At sixteen, he entered minor seminary.
 
@@ -628,7 +658,7 @@ Father Orveth visited him once, forty Lunar Years later, and blessed his retirem
 
 ### X.5 The Silent Procession
 
-In Imperial Year 1553, during a major ecclesiastical procession in Kalt'sen, all visible members of Obsidian within the route fell silent at the same moment. Civilians assumed this was ceremonial. It was not.
+In Imperial Year 1553, during a major ecclesiastical procession in Kaltsen, all visible members of Obsidian within the route fell silent at the same moment. Civilians assumed this was ceremonial. It was not.
 
 A demonic mimic had entered the procession by wearing the grief of a woman whose son had died in Threshold service. The mimic carried no body of its own and moved through sympathetic attention. Speaking its presence aloud would have spread it.
 
@@ -642,9 +672,19 @@ The mimic dispersed without public panic.
 
 The woman never learned the full nature of what occurred. Orveth arranged for her son's name to be restored to the Threshold memorial after discovering it had been misspelled.
 
-### X.6 Consultation Regarding Father Viktor
+### X.6 The Abyssarch Covenant (c. Imperial Year 1555)
 
-The Interior Council requested Father Orveth's private opinion on Vaey Viktor in Imperial Year 1567.
+Approximately thirty Lunar Years prior to this filing (c. Imperial Year 1555), Father Orveth was deployed to contest an Abyssarch incursion whose specific Abyssarch designation remains sealed and intentionally unnamed in this record.
+
+To survive the encounter and widen the Aperture far enough to force the Abyssarch back, Orveth entered a **Covenant** with Auctoriel. The Granted Act remained strictly within Dominion, but the **Oblation** was not a domain-bound sacrifice: he surrendered his **human recursive singularity**—nearly four centuries of accumulated mortal stature, scars, seniority, and selfhood.
+
+The Covenant succeeded. The Abyssarch was broken from the theater. The original Father Halk'en Orveth ceased to exist as a separate mortal subject.
+
+What walked out of the aftermath was a **Successor Composite** in irreversible **Stable Reconfiguration** and **Angelic Saturation**: Auctoriel seated inside an unscarred, frail 18–19-year-old vessel, bearing four hundred Lunar Years of Halk'en's memories, liturgy, guilt, and habits intact. The public and wider Empire were informed only that Father Orveth had executed a devastating Covenant at steep personal cost. Inside the Church, the **Primus** and the **Keepers of Before** recognized the truth immediately—and, especially following the enactment of the **Third Name Accord** in Imperial Year 1560, chose to maintain the polite fiction of uninterrupted continuity rather than trigger an institutional and legal crisis.
+
+### X.7 Consultation Regarding Father Viktor
+
+The Interior Council requested Father Orveth's private opinion on Vaey Viktor in Imperial Year 1567, nearly twelve Imperial Years after the Covenant.
 
 The meeting lasted sixteen minutes.
 
@@ -654,43 +694,33 @@ No transcript exists. Mother Calienne Voss's later marginal note records only Or
 
 No action followed.
 
-This is one of several reasons Father Orveth's current loyalty to the Church should not be mistaken for institutional comfort.
+Those present noted afterward that the voice had been softer than the old Rector-Ascendant's—and somehow far harder to argue against.
 
 ---
 
-## XI. PSYCHOLOGICAL AND PASTORAL PROFILE
+## XI. PSYCHOLOGICAL PROFILE AND INSTITUTIONAL ROLE
 
-Father Orveth has endured centuries of Seraphic Weight without entering the known failure states associated with severe-domain Crowned vessels. This is remarkable. It is not miraculous enough to remove concern.
+### XI.1 The Successor Composite Mind
 
-His stabilizing traits are consistent:
+Before c. Imperial Year 1555, Ecclesiastic Surgeons monitored Father Orveth for the classic drift of severe-domain Crowned vessels: the risk that Dominion would slowly replace mortal balance.
 
-- strong sacramental discipline;
-- low vanity;
-- stable confessor relationships;
-- refusal to treat power as self-expression;
-- unusually high tolerance for being corrected by subordinates in narrow technical matters;
-- persistent memory of ordinary parish life;
-- aversion to unnecessary touch;
-- explicit fear of loving command for its own sake.
+That framework no longer applies.
 
-His dangerous traits are equally consistent:
+The active subject is predominantly **Auctoriel**, operating through Halk'en's intact four-century memory archive like an executor honoring an estate held in trust. His psychological profile is defined by paradox:
 
-- deep contempt for authority refused out of comfort;
-- tendency to interpret crisis through burden and office;
-- limited patience for institutional hesitation;
-- capacity to impose unbearable responsibility on those he believes can bear it;
-- difficulty distinguishing rest from abandonment when the subject possesses unusual capacity;
-- willingness to stand in judgment when other authorities fail to act.
+- **Grief without clean ownership:** He mourns the man who was lost, while carrying every memory of having been that man—living inside the fracture of being both Halk'en and not-Halk'en at once.
+- **Paternal height without contempt:** He regards mortals from an immense ontological elevation, never with cruelty or humiliation, but as an ancient father watching a fragile, contradictory child.
+- **Metaphysical sharpness, human bewilderment:** He speaks rarely, and when he does his counsel is devastatingly precise because he perceives the structural and divine mechanics beneath events. Yet four centuries of archived human memory have not solved humanity for him; he studies mortals from quiet corners, still trying to learn what finitude feels like from the inside.
+- **Disciplined self-suppression:** Having achieved the limitation the Seven Answers sought after the Fracture, he now suppresses his own ambient Dominion constantly—through soft speech, indirect phrasing, pale ordinary clothes, lowered bangs, and pocketed hands—so that mortals remain free in his presence.
+- **Muscle-memory continuity:** He continues to drink, smoke, keep confessional hours, and honor Halk'en's liturgical habits out of fidelity to the vessel's former life, even where his saturated body barely registers the physical sensation.
 
-Unlike Father Viktor, Orveth does not appear to confuse one Seraphic domain for the whole of justice. He knows Dominion is not mercy, not potential, not truth, not healing, not light, and not the Sovereign entire. He states this often.
+### XI.2 The Thirty-Year Gray Area and Active Operations
 
-The concern is not doctrinal ignorance.
+For roughly thirty Lunar Years, Father Orveth has occupied an unspoken institutional gray area:
 
-The concern is that, in the field, Dominion solves problems.
-
-The more often a domain solves problems no other authority can solve, the more tempting it becomes to let the domain define the problem.
-
-This is the drift being monitored.
+- **Public and Imperial Standing:** The Empire and ordinary clergy know he executed a devastating Covenant ~30 Lunar Years ago and paid a steep price, but assume he remains a diminished or altered Father Orveth. Close acquaintances sense that he has changed profoundly—quieter, slighter, stranger, unbearably clear—without possessing the vocabulary or proof to name what happened.
+- **Sealed Consensus (Primus and Keepers of Before):** Both **Primus Caldrin II** and the **Keepers of Before** know that the original mortal knight is permanently gone. Both deliberately continue addressing and deploying him as Senior Rector-Ascendant Halk'en Orveth to preserve Obsidian's stability and avoid triggering a **Third Name Accord** succession crisis that would strip his office and expose the Church's reliance on a Seraphic Successor Composite.
+- **Current Field Operations:** He remains willingly active in the Church and Obsidian. Under sealed orders, he is deployed to investigate severe demonic saturation spikes, track Abyssarch movements across the Empire, and occasionally rotate to the **War of the Threshold**—where his open Aperture is devastating against Abyssal opportunists, yet meets a sobering operational limit in **Stasis Residuals / Dark Ends**, which remain notably deaf to Dominion.
 
 ---
 
@@ -702,17 +732,17 @@ Father Orveth has never publicly questioned the status of the Primus.
 
 Privately, he is careful.
 
-Three holders of the office of Primus have held office during Orveth's service. He has served all three. He obeyed **Primus Soren IV** with visible ease, argued frequently with **Primus Melchis Vey**, and appears to regard the current Primus, **Caldrin II**, with a form of wary respect that neither side has attempted to warm into affection.
+Three holders of the office of Primus have held office during Orveth's service. The original priest served **Primus Soren IV** with visible ease and argued frequently with **Primus Melchis Vey**. The current Primus, **Caldrin II**, knows what emerged from the c. Imperial Year 1555 Covenant and maintains a quiet, unsentimental equilibrium with the Successor Composite—treating him formally as Father Orveth while never mistaking him for a subordinate cleric.
 
-In Imperial Year 1562, during a closed council concerning the Answered, Caldrin II reportedly asked Orveth whether Auctoriel recognized the papal office.
+In Imperial Year 1562—after both the Covenant and the Third Name Accord—during a closed council concerning the Answered, Caldrin II reportedly asked Orveth whether Auctoriel recognized the papal office.
 
-Orveth answered:
+Orveth answered from beneath lowered bangs, hands resting in his cardigan pockets:
 
 > *"Dominion recognizes office when office bears its burden."*
 
 The council record notes a silence of twelve seconds.
 
-No one present requested clarification.
+No one present requested clarification. Caldrin II did not ask a second time.
 
 ---
 
@@ -764,15 +794,15 @@ It may not be enough.
 
 ## XV. CURRENT ASSESSMENT
 
-Rector-Ascendant Halk'en Orveth remains one of the most powerful living assets of the Church and one of the few individuals capable of resolving authority-resistant possession structures without catastrophic civilian loss. His control remains acceptable by current Ecclesiastic Surgical standards. His confessor reports continued humility, though the term should be handled carefully when applied to a man whose humility includes allowing himself to be used as a Seraphic instrument of command.
+The entity recorded on Obsidian's rolls as Senior Rector-Ascendant Halk'en Orveth remains one of the most formidable living assets of the Church—and its deepest unspoken secret. His permanently open Aperture makes him an existential deterrent against demonic manifestations, mimics, and Abyssal saturation, while his willingness to remain in service under Father Orveth's name preserves both Obsidian's operational strength and the delicate political stalemate with House Drauker.
 
-The Sevenfold Hand has not destabilized beyond documented limits. The seventh expression remains rare. Sundersaint remains cooperative under his bearing and has not shown signs of Severance-pressure overriding his judgment. The relationship between Dominion and Severance continues to require review after every major deployment.
+The Sevenfold Hand remains fully accessible beneath his continuous containment etiquette. **Sundersaint, the Parting Mercy** remains cooperative in his hands and has never attempted to cleave Auctoriel from the vessel—confirming that the original mortal Halk'en Orveth is irreversibly gone. On **War of the Threshold** rotations, planners must account for the fact that **Stasis Residuals / Dark Ends** remain deaf to Dominion.
 
 He is not to be deployed for political intimidation, public demonstration, relic theater, noble dispute settlement, or ordinary heresy inquiry.
 
-He is not to be asked to bless institutional cowardice by inaction.
+He is not to be subjected to public Third Name Accord review without the joint authorization of the Primus and the Keepers of Before.
 
-He is not to be left alone with a severe-domain Crowned under active moral dispute unless at least one Ecclesiastic Surgeon and one confessor priest are present.
+He is not to be asked to bless institutional cowardice by inaction.
 
 He is not to be allowed to decide, without review, that the Church has failed to bear its own office.
 
@@ -780,15 +810,15 @@ That final prohibition is unwritten in every version of this file except this on
 
 It is the most important.
 
-Father Orveth is faithful. He is disciplined. He is necessary.
+Father Halk'en Orveth was faithful, disciplined, and necessary.
 
-He is also what happens when the hand of Heaven remains in the world long enough to learn the weight of human institutions and still closes anyway.
+What walks in his cardigan now—braid tied with a small blue ribbon, hands tucked away so the room stays free—is what happens when a Seraphim asks for limitation, receives a dead priest's estate, and learns too late that grief and confusion are what finitude feels like.
 
 He should be honored.
 
 He should be watched.
 
-He should never be mistaken for safe.
+He should never be mistaken for the mortal man who died thirty Lunar Years ago—nor for an enemy of the man he remembers being.
 
 ---
 

@@ -1,0 +1,55 @@
+{
+  "name": "V’rgil Maine Drauker",
+  "shortName": "V’rgil",
+  "designation": "The Inverted Crown",
+  "summary": "House Drauker’s Senate seat belongs to a steward, while the northern March still answers to its founder. Few in Kaltsen know what V’rgil wants from the Church’s vaults, only that consecrated stone does not keep him out.",
+  "hero": "vrgil-drauker-hero",
+  "portrait": "vrgil-drauker-portrait",
+  "focal": "53% 20%",
+  "mobileFocal": "53% 16%",
+  "portraitFocal": "50% 18%",
+  "overview": {
+    "age": {
+      "lunarYears": 1314,
+      "asOfImperialYear": 1568,
+      "approximate": true
+    },
+    "birth": {
+      "imperialYear": 992,
+      "approximate": true
+    },
+    "height": {
+      "cm": 190
+    },
+    "residence": "Northern March",
+    "nationality": [
+      {
+        "en": "Synesian",
+        "pt-BR": "sinesiana"
+      }
+    ],
+    "formerName": "Drauker"
+  },
+  "affiliations": [
+    {
+      "institution": "house-drauker",
+      "kind": "membership",
+      "branch": "Maine line",
+      "role": "Founder & Shadow Patriarch",
+      "primary": true
+    }
+  ],
+  "classifications": {
+    "profiles": [
+      {
+        "kind": "divination",
+        "classification": "Unconsumed",
+        "alignment": "Usvael",
+        "domain": "Inverted Crown"
+      }
+    ]
+  },
+  "dossier": [
+    "en"
+  ]
+}

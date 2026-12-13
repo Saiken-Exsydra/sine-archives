@@ -60,16 +60,16 @@ And cadence is Time's tolerance of an Exsydra recursion perceiving the margin be
 | **Archival Lineage Name** | Exsydra. Earlier pre-Imperial orthography appears in sealed records as Ex'sydra; modern restored legal spelling follows current Synus family-name convention and removes the apostrophe from the family name. |
 | **Name Conferred** | Exsydra — assigned by Em'manuel Kael Wonderwall upon formal entry into the Seat's service, c. Imperial Year 1565. Presented to the subject as a procedural house-designation. This explanation was incomplete by design. |
 | **Approximate Year of Birth** | c. Imperial Year 1557; age twenty-five Lunar Years as of Imperial Year 1568. |
-| **Birthplace** | Ael'keth, eastern borderlands, Northern Region. |
+| **Birthplace** | Aelketh, eastern borderlands, Northern Region. |
 | **Height** | 180 cm |
 | **Nationality** | Synesian |
-| **Current Residence** | Kalt'sen |
+| **Current Residence** | Kaltsen |
 | **Parents** | Tae'ven Las'gall, structural engineer attached to municipal bridgework and tunnel inspection; Cor'ren Las'gall, regional schoolteacher and informal historical archivist. Both currently alive, both partially aware that the Wonderwall Seat's apparatus has influenced their family's institutional trajectory, neither aware of the Exsydra designation in full. |
 | **Redactory Status** | Registered under practicing classification, pending full assessment. Official profile remains Traverse-sensitive / Interval-adjacent. Private profile: Time-tolerated cadence-sensitive threshold bearer with gap-space traversal capacity. |
 | **Anchor Status** | No conventional Anchor has been confirmed. Subject is not an Interval Anchor in the manner of Em'manuel Kael Wonderwall. Subject's architecture is better described as cadence-authorized traversal architecture: a recursive singularity able to perceive and enter the unread margin produced by Time's ordered traversal. |
 | **Point Status** | Academy-recognized Point carried for regulated practice; register access restricted under Seat custody and Apocachynthion process. |
 | **Biological Status** | Ordinary human continuation. No Archtype modification. No controlled recursive self-modification. Unclear long-term metabolic modulation if trained at depth. |
-| **Institutional Affiliation** | KT-Exs protected-service officer under a sealed House and Compact warrant. Current posting: protective and terminal-contingency function, Yalara household, Kalt'sen eastern residential quarter. He is not a general intelligence asset. |
+| **Institutional Affiliation** | KT-Exs protected-service officer under a sealed House and Compact warrant. Current posting: protective and terminal-contingency function, Yalara household, Kaltsen eastern residential quarter. He is not a general intelligence asset. |
 | **Current Assignment** | Protect Ec'lesia Yalara Wonderwall, identify cadence escalation, support evacuation and rescue, and act as terminal contingency only after verified catastrophic loss of agency and failure or impossibility of less destructive intervention. He cannot stabilize her condition or privately adjudicate her life. |
 | **Lineage Designation** | Exsydra by blood — surviving expression of the erased theoretical lineage, seven generations from the executed architect, carrying the cadence-sensitive recursive architecture that survived under the Las'gall name. |
 | **Project Seam Relationship** | Subject of Project Seam structural review, c. Imperial Year 1560. Anomaly flag escalated to Seat access. Subsequent monitoring, c. Imperial Year 1560–present. Clockwork has no standing claim over him. |
@@ -81,7 +81,7 @@ And cadence is Time's tolerance of an Exsydra recursion perceiving the margin be
 
 # II. ESSENTIAL SUMMARY
 
-Sai'ken Exsydra is a twenty-five-Lunar-Year-old KT-Exs operative born in Ael'keth under the name Sai'ken Las'gall. He is the last confirmed living active expression of the Exsydra lineage: a pre-Imperial theoretical house erased after the Sundering of Selia for its role in developing the Sequence Doctrine and the timing-array framework that misidentified cadence perception as temporal foresight.
+Sai'ken Exsydra is a twenty-five-Lunar-Year-old KT-Exs operative born in Aelketh under the name Sai'ken Las'gall. He is the last confirmed living active expression of the Exsydra lineage: a pre-Imperial theoretical house erased after the Sundering of Selia for its role in developing the Sequence Doctrine and the timing-array framework that misidentified cadence perception as temporal foresight.
 
 His apparent abilities are threefold.
 
@@ -135,7 +135,7 @@ The family was dangerous because it was wrong about something real.
 
 The Sundering also left the Interval Wound: a persistent regional topology of incomplete transition through which the Remainder later cohered. This does not make the Remainder an Exsydra creation or make living Exsydra descendants responsible for the Wound.
 
-The Twelvefold Cadence Assembly recovered at Ael'keth in Year 1379 preserved the old correction structure as physical technology. Its Year 1380 transfer repeated Selia's error in custody law when institutions gave a missing owner an operational place instead of halting the movement. The resulting deaths belong to the people and institutions that designed, narrowed, exploited, and concealed that transfer. They do not become Sai'ken's inheritance.
+The Twelvefold Cadence Assembly recovered at Aelketh in Year 1379 preserved the old correction structure as physical technology. Its Year 1380 transfer repeated Selia's error in custody law when institutions gave a missing owner an operational place instead of halting the movement. The resulting deaths belong to the people and institutions that designed, narrowed, exploited, and concealed that transfer. They do not become Sai'ken's inheritance.
 
 ## III.2 The Actual Inheritance
 
@@ -352,7 +352,7 @@ This makes his movement dangerous in both directions. It allows him to strike wi
 Sai'ken's so-called instinct is an interval warning system produced by the convergence of three conditions:
 
 1. Exsydra recursive architecture, inherited through the Las'gall continuation line.
-2. Five generations of Ael'keth substrate exposure, which compressed and reinforced gap-adjacent sensitivity.
+2. Five generations of Aelketh substrate exposure, which compressed and reinforced gap-adjacent sensitivity.
 3. Time's tolerance of cadence perception in the Exsydra architecture, likely mediated through a local Time Fragment or Terra-local traversal condition.
 
 The result is a perception that reaches the body before cognition.
@@ -407,7 +407,7 @@ Sai'ken had to train action into explanation.
 
 His body was already responding correctly before he had the institutional language to defend those responses in a report. This made early training difficult. Instructors accused him of anticipating without evidence. Sparring partners accused him of reading tells that were not visible. Assessment officers recorded him as unusually calm under surprise conditions, which was inaccurate. He was not calm because he was unsurprised. He was calm because surprise arrived in his body before the room had evidence for it.
 
-Ael'keth regional instructors eventually stopped asking him how he knew and began asking whether he was certain.
+Aelketh regional instructors eventually stopped asking him how he knew and began asking whether he was certain.
 
 He was rarely certain.
 
@@ -636,7 +636,7 @@ His optimal engagement is a short violence: avoid the opening strike, reposition
 
 ## VIII.1 The Las'gall Household
 
-Sai'ken was born in Ael'keth to Tae'ven and Cor'ren Las'gall.
+Sai'ken was born in Aelketh to Tae'ven and Cor'ren Las'gall.
 
 The Las'gall family was not poor, but it was not influential. Tae'ven worked as a structural engineer attached to local bridgework, tunnel inspection, and reinforcement surveys across the eastern borderlands. Cor'ren taught history and civic record practice at a regional school, maintaining a small private collection of borderlands documents and oral accounts that no institution considered significant enough to preserve.
 
@@ -656,15 +656,15 @@ He avoided falling stones before they shifted. He stepped away from a stove befo
 
 His parents did not call him gifted.
 
-Ael'keth families are practical.
+Aelketh families are practical.
 
 They called him careful.
 
-## VIII.2 Childhood Near Ksyr'eth
+## VIII.2 Childhood Near Ksyreth
 
-The Ksyr'eth ruins shaped him before he knew ruins could shape anyone.
+The Ksyreth ruins shaped him before he knew ruins could shape anyone.
 
-Ael'keth's eastern borderlands contain substrate conditions in which gap-space traversal cost is measurably reduced. The old surveys recorded this, then neglected it. Five generations of Las'gall residence within that influence radius reinforced what the bloodline carried.
+Aelketh's eastern borderlands contain substrate conditions in which gap-space traversal cost is measurably reduced. The old surveys recorded this, then neglected it. Five generations of Las'gall residence within that influence radius reinforced what the bloodline carried.
 
 Sai'ken's childhood was therefore an education in thresholds.
 
@@ -718,7 +718,7 @@ Project Seam acquired the record within six months.
 
 Sai'ken's early Redactory training was competent but misaligned.
 
-The Ael'keth regional tradition identified him as Traverse-sensitive and recommended advanced assessment. He learned standard discipline, basic Dive stabilization, physical conditioning, firearms, close defense, and field observation. He did not learn what his architecture actually was. No one available to teach him knew enough to ask the correct question.
+The Aelketh regional tradition identified him as Traverse-sensitive and recommended advanced assessment. He learned standard discipline, basic Dive stabilization, physical conditioning, firearms, close defense, and field observation. He did not learn what his architecture actually was. No one available to teach him knew enough to ask the correct question.
 
 This produced a strange student.
 
@@ -759,9 +759,9 @@ He believes this was the result of standard talent identification.
 
 This is an acceptable public explanation.
 
-The predecessor and Apocachynthion surveys concerned the Ael'keth lineage. Seam opened a provisional family file in 1550 after identifying a household architecture carrying an interval-sensitive signature with lineage consistency too precise to be environmental alone. Twelve Lunar Years before recruitment, the individual review of 1560 escalated the record to KT-Exs. Sai'ken was seven Lunar Years old.
+The predecessor and Apocachynthion surveys concerned the Aelketh lineage. Seam opened a provisional family file in 1550 after identifying a household architecture carrying an interval-sensitive signature with lineage consistency too precise to be environmental alone. Twelve Lunar Years before recruitment, the individual review of 1560 escalated the record to KT-Exs. Sai'ken was seven Lunar Years old.
 
-The result reached my desk because the older Ael'keth survey record had been transferred into Project Seam's cross-jurisdictional archive. My Year 1453 Clockwork strike, the Glass Measure, mapped Clepsydra against hostile capture; it did not concern the Las'gall family. Using the later Seam apparatus to observe the line was a separate choice.
+The result reached my desk because the older Aelketh survey record had been transferred into Project Seam's cross-jurisdictional archive. My Year 1453 Clockwork strike, the Glass Measure, mapped Clepsydra against hostile capture; it did not concern the Las'gall family. Using the later Seam apparatus to observe the line was a separate choice.
 
 Across generations the predecessor records had yielded little usable evidence. The later family profile gave Seam a lead it could pursue.
 
@@ -827,7 +827,7 @@ Again, incomplete.
 
 ## X.1 Official Function
 
-Sai'ken's official posting is personal protective function attached to the Wonderwall cadet-branch household in Kalt'sen's eastern residential quarter.
+Sai'ken's official posting is personal protective function attached to the Wonderwall cadet-branch household in Kaltsen's eastern residential quarter.
 
 This includes:
 
@@ -1018,7 +1018,7 @@ It is also convenient for me.
 
 That convenience is not morally neutral.
 
-Sai'ken does not know that I was born Al'uxxios Exsydra. He does not know the family name I returned to him was also the name I abandoned. He does not know the Cadence I carry was the central conductor element of his ancestors' timing arrays. He does not know that the detached plate held by Aelvar came from the Twelvefold Cadence Assembly whose transfer killed 271 people at Kel'rath. He does not know that I answered the failure by turning the exploitable interval into a permanent covert architecture—and that Time's local Fragment agreed to translate its strikes without ever making that choice righteous.
+Sai'ken does not know that I was born Al'uxxios Exsydra. He does not know the family name I returned to him was also the name I abandoned. He does not know the Cadence I carry was the central conductor element of his ancestors' timing arrays. He does not know that the detached plate held by Aelvar came from the Twelvefold Cadence Assembly whose transfer killed 271 people at Kelrath. He does not know that I answered the failure by turning the exploitable interval into a permanent covert architecture—and that Time's local Fragment agreed to translate its strikes without ever making that choice righteous.
 
 None of those facts makes him guilty. Concealing them prevents inherited guilt only by also preventing informed self-understanding.
 
@@ -1030,13 +1030,13 @@ The delay has already become part of the harm.
 
 Sai'ken remains in contact with his parents.
 
-The contact is regular but not emotionally expansive. This should not be mistaken for distance. The Las'gall family expresses care through practical continuity. Tae'ven sends structural notices from Ael'keth when old roads fail or bridges shift, because he assumes his son will want to know how the region is changing. Cor'ren sends annotated historical fragments, weather notes, and occasional corrections to imperial news summaries because she dislikes sloppy public memory.
+The contact is regular but not emotionally expansive. This should not be mistaken for distance. The Las'gall family expresses care through practical continuity. Tae'ven sends structural notices from Aelketh when old roads fail or bridges shift, because he assumes his son will want to know how the region is changing. Cor'ren sends annotated historical fragments, weather notes, and occasional corrections to imperial news summaries because she dislikes sloppy public memory.
 
 Sai'ken reads all of it.
 
 He replies more often than his file suggests.
 
-He has not told them the full nature of his assignment. He could not. He has told them enough for them to know that Kalt'sen is not treating him badly. Cor'ren does not believe this is the same thing as saying Kalt'sen is treating him well.
+He has not told them the full nature of his assignment. He could not. He has told them enough for them to know that Kaltsen is not treating him badly. Cor'ren does not believe this is the same thing as saying Kaltsen is treating him well.
 
 She is correct.
 

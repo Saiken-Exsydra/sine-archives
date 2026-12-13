@@ -3,8 +3,8 @@
   "shortName": "Hisui",
   "designation": "Far Bloom",
   "summary": {
-    "en": "Hisui brings the habits of a Tsukimiya retainer to Ec'lesia's household in Kalt'sen. Here, for reasons she cannot explain, even the Abyssal Flower is quiet.",
-    "pt-BR": "Hisui trouxe de Tsukimiya os costumes com que hoje cuida da casa de Ec'lesia em Kalt'sen. Ali, por razões que ela desconhece, até a Abyssal Flower se aquieta."
+    "en": "Hisui brings the habits of a Tsukimiya retainer to Ec'lesia's household in Kaltsen. Here, for reasons she cannot explain, even the Abyssal Flower is quiet.",
+    "pt-BR": "Hisui trouxe de Tsukimiya os costumes com que hoje cuida da casa de Ec'lesia em Kaltsen. Ali, por razões que ela desconhece, até a Abyssal Flower se aquieta."
   },
   "hero": "hisui-kirasagi-hero",
   "portrait": "hisui-kirasagi-portrait",
@@ -24,7 +24,7 @@
     "height": {
       "cm": 175
     },
-    "residence": "Kalt’sen",
+    "residence": "Kaltsen",
     "nationality": [
       {
         "en": "Hikari",

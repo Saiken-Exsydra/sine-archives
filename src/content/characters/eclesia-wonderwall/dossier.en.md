@@ -127,16 +127,16 @@ This distinction is central to her understanding of herself.
 | **Full Name** | Ec'lesia Yalara Wonderwall |
 | **Year of Birth** | c. Imperial Year 1558 |
 | **Age in Imperial Year 1568** | 22 Lunar Years |
-| **Birthplace** | Kalt'sen, Central Region, Empire of Synus |
+| **Birthplace** | Kaltsen, Central Region, Empire of Synus |
 | **Height** | 162 cm |
 | **Nationality** | Synesian |
-| **Current Residence** | Hora'veil, Southern Region |
+| **Current Residence** | Horaveil, Southern Region |
 | **House** | House Wonderwall, Yalara cadet branch |
 | **Branch Status** | Full Wonderwall descent; no automatic primary-line office or executive authority |
 | **Mother** | Al'yana Yalara Wonderwall-Kjackter |
 | **Father** | Gal'ahad Kjackter |
 | **Younger Sister** | El'ytra Yalara Wonderwall |
-| **Institutional Affiliation** | Apocachynthion, Academy of Lon'drina |
+| **Institutional Affiliation** | Apocachynthion, Academy of Londrina |
 | **Redactory Standing** | Quill-level development under specialist restriction at the beginning of the principal 1568 period |
 | **Anchor** | Stilllight |
 | **Anchor Depth** | Abyssal Anchor |

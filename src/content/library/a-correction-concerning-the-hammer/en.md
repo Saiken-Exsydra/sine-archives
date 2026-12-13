@@ -1,4 +1,4 @@
-**By Professor Cor'ven Hale — Public Natural Philosophy, University of Kalt’sen**  
+**By Professor Cor'ven Hale — Public Natural Philosophy, University of Kaltsen**  
 **With Correspondence from:** Odile Fenn, joiner, Ashgate Lane  
 **Published in:** *The Civic Almanac* · Science & Society · Correspondence  
 **Date:** 1568 IC
