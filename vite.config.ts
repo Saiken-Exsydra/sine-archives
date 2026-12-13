@@ -1,12 +1,11 @@
 import { defineConfig } from 'vite';
-import { characterReviewPlugin } from './tools/content/review-preview.mjs';
-import { localServer, localStatusPlugin } from './tools/local-server.mjs';
+import { freshManifestPlugin, localServer, localStatusPlugin } from './tools/local-server.mjs';
 
 const privateArchivePaths = ['**/The Archive', '**/The Archive/**'];
 const watchIgnoredPaths = [...privateArchivePaths, '**/test-results/**', '**/backups/**', '**/dist/**', '**/.asset-pipeline/**'];
 
 export default defineConfig({
-  plugins: [localStatusPlugin(), characterReviewPlugin()],
+  plugins: [localStatusPlugin(), freshManifestPlugin()],
   esbuild: { jsx: 'automatic' },
   resolve: { preserveSymlinks: true },
   build: {

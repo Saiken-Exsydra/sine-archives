@@ -109,7 +109,7 @@ test('reports unavailable and pending dossiers together, without requiring artwo
   assert.equal((await checkDossierSources({ ...options, env: {} }))[0].status, 'unavailable');
 });
 
-test('stages the original English dossier bytes only in a private site', async t => {
+test('syncs exact English dossier bytes into the working checkout only on explicit selection', async t => {
   const { options, root, source, temp } = await fixture(t);
   const map = path.join(temp, '.character-sources.local.json');
   const original = Buffer.from('\uFEFF# Léa\r\n\r\n## Annex\r\nFull text.\r\n');
@@ -117,8 +117,7 @@ test('stages the original English dossier bytes only in a private site', async t
   const mapping = JSON.stringify(options.characterSources);
   await writeFile(map, mapping);
 
-  const site = path.join(temp, 'review');
-  const folder = path.join(site, 'src/content/characters/lea');
+  const folder = path.join(temp, 'src/content/characters/lea');
   const recordFile = path.join(folder, 'record.json');
   const record = { name: 'Léa' };
   await mkdir(folder, { recursive: true });
@@ -130,22 +129,22 @@ test('stages the original English dossier bytes only in a private site', async t
   const before = run('lea');
   assert.equal(before.status, 2, before.stderr);
   assert.match(before.stdout, /no published English dossier/);
-  assert.equal(run('--stage', root, 'en', 'lea').status, 1);
-  assert.equal(run('--stage', path.resolve('.'), 'en', 'lea').status, 1);
-  assert.equal(run('--stage', site, 'pt-BR', 'lea').status, 1);
-  assert.equal(run('--stage', site, 'en', 'lea', 'unmapped').status, 1);
+  assert.equal(run('--sync').status, 1);
+  assert.equal(run('--sync', '../lea').status, 1);
+  assert.equal(run('--sync', 'lea', 'unmapped').status, 1);
   const staged = path.join(folder, 'dossier.en.md');
   await assert.rejects(readFile(staged), { code: 'ENOENT' });
 
-  const prepared = run('--stage', site, 'en', 'lea');
+  const prepared = run('--sync', 'lea');
   assert.equal(prepared.status, 0, prepared.stderr);
-  assert.match(prepared.stdout, /lea: en copied for review \(SHA-256 [a-f0-9]{64}\)/);
+  assert.match(prepared.stdout, /lea: en synced \(SHA-256 [a-f0-9]{64}\)/);
   assert.deepEqual(await readFile(staged), original);
+  assert.equal(run('lea').status, 0);
   assert.deepEqual(JSON.parse(await readFile(recordFile, 'utf8')), { ...record, dossier: ['en'] });
   assert.equal(await readFile(map, 'utf8'), mapping);
 });
 
-test('only an explicitly promoted edition changes the ordinary build', async t => {
+test('the ordinary build reads working files independently of the private Archive', async t => {
   const { options, root, source, temp } = await fixture(t);
   const cacheRoot = path.resolve('node_modules/.cache');
   await mkdir(cacheRoot, { recursive: true });
@@ -177,14 +176,11 @@ test('only an explicitly promoted edition changes the ordinary build', async t =
   const changed = spawnSync(process.execPath, [check, id], checkOptions);
   assert.equal(changed.status, 2);
   assert.match(changed.stdout, /lenore-engelmeyer: changed/);
-  const draft = path.join(temp, 'biography.en.md');
-  await writeFile(draft, 'Prepared public fixture');
   assert.equal(await readFile(publication, 'utf8'), original);
   assert.equal(await readFile(map, 'utf8'), savedMap);
   assert.deepEqual(await bundle(), approvedBuild);
 
-  // Simulate the agent's explicit handoff after editorial approval of these bytes.
-  await cp(draft, publication);
+  await writeFile(publication, 'Prepared public fixture');
   const [revision] = await checkDossierSources({ ...options, characters: [id] });
   options.characterSources[id].reviewedSha256 = revision.sha256;
   options.characterSources[id].reviewOutcome = 'publication-updated';

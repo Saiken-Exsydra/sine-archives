@@ -17,7 +17,7 @@ Verify the exact source against its approved checksum. The private Archive and a
 
 ## Publish or replace an illustration
 
-1. Resolve the exact original in its established Archive folder. If raw or low-resolution artwork needs upscaling first, stage it through [SiNE Upscale](tools/upscale/README.md), inspect the upscaled PNG master, and obtain separate explicit authorization before writing or replacing files in `The Archive/Artworks/`. Obtain approval before registering an image in the publication checkout, and preserve the exact approved SHA-256 hash. For a private character preview, register proposed artwork in the isolated site and prepare its derivatives there. Treat the registration as a candidate until the author approves the exact image and its intended use. The author can approve it in the same reply as the examination. Promote only the approved registration and derivatives. Use the existing character slug for a portrait or hero. For other subjects, choose a stable descriptive ID and category. Follow the [editorial approval workflow](CHARACTER_PUBLICATION.md#editorial-preparation-and-approval).
+1. Resolve the exact original in its established Archive folder. If raw or low-resolution artwork needs upscaling first, start from the untouched original file (never an Antigravity `.user_uploaded/` chat preview, which is downscaled and recompressed), stage it through [SiNE Upscale](tools/upscale/README.md), inspect the upscaled PNG master, and obtain separate explicit authorization before writing or replacing files in `The Archive/Artworks/`. Obtain approval before registering an image in the publication checkout, and preserve the exact approved SHA-256 hash. Use the normal localhost character route to verify approved artwork and framing. Use the existing character slug for a portrait or hero. For other subjects, choose a stable descriptive ID and category. Follow the [editorial approval workflow](CHARACTER_PUBLICATION.md#editorial-preparation-and-approval).
 2. Add a private mapping entry. For example, an approved place illustration could use `"north-garden-view": "Places & Regions/North Garden/View.png"`. Changing the Archive location later only requires updating local configuration.
 3. In PowerShell, run `(Get-FileHash -Algorithm SHA256 -LiteralPath "D:/your-archive/Artworks/Places & Regions/North Garden/View.png").Hash.ToLowerInvariant()`. Add an object to the array in [approved.json](tools/assets/approved.json) using that value:
 
@@ -32,11 +32,11 @@ Verify the exact source against its approved checksum. The private Archive and a
 
    For a character, register the two images separately, e.g. `hisui-kirasagi-portrait` and `hisui-kirasagi-hero`. Replacing an illustration keeps its ID and requires approval of the new file’s hash. A changed file cannot silently inherit an earlier approval.
 4. Run `npm run assets:dry-run`, then `npm run assets:sync`. Review the inventory with `npm run assets:report`. If it lists obsolete files, inspect them and move confirmed obsolete copies outside `public/` before building. Generation never deletes publication files.
-5. Reference the ID in the appropriate component or character record. For a character draft, use the private preview in the [character publication guide](CHARACTER_PUBLICATION.md#validation-and-preview). Review the approved checkout with Playwright’s bundled headless Chromium. Run `npm run assets:test`, `npm run build` and `npm test`. When asked to commit, include the approvals, derivatives, manifest and consuming code together on `main`. Follow the [chat approval workflow](AGENTS.md#publishing) before pushing.
+5. Reference the ID in the appropriate component or character record. For a character draft, use the live route in the [character publication guide](CHARACTER_PUBLICATION.md#validation-and-preview). Review the approved checkout with Playwright’s bundled headless Chromium. Run `npm run assets:test`, `npm run build` and `npm test`. When asked to commit, include the approvals, derivatives, manifest and consuming code together on `main`. Follow the [chat approval workflow](AGENTS.md#publishing) before pushing.
 
 ### Deriving a 2:3 portrait from a wide (16:9) hero master
 
-`tools/assets/engine.mjs` deduplicates inputs by source path plus `profile`, so a single high-resolution widescreen master (such as a `2048 × 1152` Waifu2x 2× PNG) can back both `<slug>-hero` and `<slug>-portrait`.
+`tools/assets/engine.mjs` deduplicates inputs by source path plus `profile`, so a single high-resolution widescreen master (always upscaled from the untouched original file—never from an Antigravity `.user_uploaded/` chat preview—so full-resolution inputs like `2720 × 1530` upscale 2× to `5440 × 3060` and unlock the `2560w` hero and `960w` portrait tiers) can back both `<slug>-hero` and `<slug>-portrait`.
 
 1. **Map both IDs to the same Archive file** in `.asset-sources.local.json`:
    ```json
@@ -45,26 +45,26 @@ Verify the exact source against its approved checksum. The private Archive and a
    ```
 2. **Add an integer 2:3 `crop` on the `portrait` record** in [approved.json](tools/assets/approved.json). `crop` is supported **only** when `"profile": "portrait"` and requires four safe integer pixel coordinates (`left`, `top`, `width`, `height`) measured on the auto-oriented source (`left >= 0`, `top >= 0`, `width >= 1`, `height >= 1`, `left + width <= sourceWidth`, `top + height <= sourceHeight`). `approvalStamp` hashes the entire record including `crop`, so adjusting `crop` automatically regenerates portrait variants on the next sync:
    - Target an exact **2:3** ratio (`width : height = 2 : 3`) matching the Registry card frame.
-   - Maximize `height` for sharpness (for example, `768 × 1152` on a `2048 × 1152` master yields `96w/320w/640w/768w`; on a `2560+` master such as `velvet-portrait`, a larger 2:3 box like `1184 × 1776` hits the full `960w` ceiling).
+   - Maximize `height` for sharpness (for example, `2040 × 3060` on a `5440 × 3060` master hits the full `96w/320w/640w/960w` portrait tiers).
    - Center `left` visually on the subject’s face, head, and upper silhouette (accounting for braids, hair, shoulders, or wings) while keeping ~8–12% headroom above the crown.
    ```json
    {
      "id": "ayanna-aedh-aibhilyn-portrait",
      "category": "character",
      "profile": "portrait",
-     "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89",
+     "approvedSha256": "d1e1fe5bed61ae8c88a8b49c509fc7e895373fee5480000518585c68f11d3fa6",
      "crop": {
-       "left": 624,
+       "left": 1658,
        "top": 0,
-       "width": 768,
-       "height": 1152
+       "width": 2040,
+       "height": 3060
      }
    },
    {
      "id": "ayanna-aedh-aibhilyn-hero",
      "category": "character",
      "profile": "hero",
-     "approvedSha256": "fd7b75b8d20dbf0977a25e204f2764979d959f7f1a9d39882e6efa3d35427d89"
+     "approvedSha256": "d1e1fe5bed61ae8c88a8b49c509fc7e895373fee5480000518585c68f11d3fa6"
    }
    ```
 3. **Sync, inspect, and clean up obsolete files:**
@@ -119,7 +119,7 @@ For a natural-proportion editorial illustration, pass the localized description 
 
 Use empty alt for decorative environments and portraits in already-named links. Preserve meaningful localized descriptions for informative content, including a nearby text equivalent for a complex diagram. Native alt and intrinsic dimensions remain available on an ordinary failed request. Use the native `onError` prop for a domain-specific unavailable treatment. Never substitute another subject’s image.
 
-The Registry reserves a 2:3 frame in CSS and uses lazy-image auto-sizing with a fallback matching its responsive frame width. Search and relationship references can use an explicit small CSS slot or the thumbnail profile. A collection may load nearby portraits progressively. Hero preparation belongs to a specific intended selection. The active expanded hero uses eager loading and high fetch priority. The responsive image slot uses `100vw` in the standard layout and the artwork's height-scaled width on ultrawide screens. The Characters preview and examination share that frame so the artwork stays in place during entry and return. On ultrawide screens, a horizontal mask follows the fitted image's width and focal position, fading both edges into the scene's obsidian backing. The collapsed exhibition uses lazy loading and normal priority. Inline assignment of responsive sources on the display element already initiates its request.
+The Registry reserves a 2:3 frame in CSS and uses lazy-image auto-sizing with a fallback matching its responsive frame width. Search and relationship references can use an explicit small CSS slot or the thumbnail profile. A collection may load nearby portraits progressively. Hero preparation belongs to a specific intended selection. The active expanded hero uses eager loading and high fetch priority. The responsive image slot uses the artwork's height-scaled width on ultrawide and taller-than-16:9 desktop viewports (`min-width: 701px`, matching `object-fit: cover` so half-screen desktop windows do not stretch `1280w` candidates), and `100vw` otherwise. The Characters preview and examination share that frame so the artwork stays in place during entry and return. On ultrawide screens, a horizontal mask follows the fitted image's width and focal position, fading both edges into the scene's obsidian backing. The collapsed exhibition uses lazy loading and normal priority. Inline assignment of responsive sources on the display element already initiates its request.
 
 ### Persistent environments and readiness
 

@@ -25,7 +25,6 @@ All routes are parsed by [src/navigation.ts](../src/navigation.ts) and dispatche
 | `#/systems/redactory/anchor` | Lazy `Systems` (`src/Systems.tsx`) | `src/content.ts` (`redactorySystem.md` excerpt) | Live |
 | `#/systems/divination` / `#/systems/divination/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/divinationSystem.md` | Threshold WIP; record live |
 | `#/systems/bloom` / `#/systems/bloom/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/bloom.md` | Threshold WIP; record live |
-| `/__review/` (dev server only) | Loopback character preview plugin (`tools/content/review-preview.mjs`) | Staged private site outside repo | Dev-only |
 | `/studies/infinite-index/` (dev server only) | `studies/infinite-index/study.tsx` + `study-atlas.tsx` | Procedural comparison studies (`fold`, `leaves`, `tide`, `engraving`, `nacre`, `section`) | Dev-only |
 
 ## Institutional Marking

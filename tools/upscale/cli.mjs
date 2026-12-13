@@ -29,6 +29,9 @@ async function hash(file) {
 
 async function planFile(file, options) {
   const source = await fs.realpath(file);
+  if (/[\\/]\.user_uploaded[\\/]/i.test(source)) {
+    throw Error('Refusing chat-compressed preview in .user_uploaded/. Pass the original local file path or drop the original onto Upscale.bat.');
+  }
   if (!(await fs.stat(source)).isFile()) throw Error('Provide individual media files.');
   const ext = path.extname(source).toLowerCase();
   const video = ['.mp4', '.mkv', '.mov', '.webm', '.avi', '.m4v'].includes(ext);

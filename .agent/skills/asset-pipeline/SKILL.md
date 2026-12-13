@@ -31,7 +31,7 @@ Run with `npm.cmd` on Windows PowerShell if `npm.ps1` is blocked:
 
 ## Single-Master 16:9 → Hero + Portrait Crop
 
-1. Stage raw/low-res character art through `tools/upscale/README.md` (`node tools/upscale/cli.mjs --json ...`) and inspect the upscaled PNG master.
+1. Always start from the untouched original file path (or drop it onto `Upscale.bat`)—never upscale or import an Antigravity `.user_uploaded/` chat preview, which is downscaled and recompressed. Stage raw/low-res character art through `tools/upscale/README.md` (`node tools/upscale/cli.mjs --json ...`) and inspect the upscaled PNG master.
 2. Obtain explicit user authorization before writing/replacing masters in `The Archive/Artworks/`, then map both `<slug>-hero` and `<slug>-portrait` to that single master in `.asset-sources.local.json`.
 3. Register the approved SHA-256 for both entries in `tools/assets/approved.json`, adding an integer 2:3 `"crop": { "left", "top", "width", "height" }` on the `portrait` entry (coordinates within the auto-oriented source, centered on the subject with headroom).
 4. Run `npm.cmd run assets:dry-run` and `npm.cmd run assets:sync`, visually inspect the largest generated portrait WebP in `public/media/`, and refine `crop` if needed.

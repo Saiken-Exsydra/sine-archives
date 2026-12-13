@@ -28,6 +28,8 @@ async function atomicWrite(file, data) {
   try {
     await fs.writeFile(temp, data, { flag: 'wx' });
     await fs.rename(temp, file);
+    const now = new Date();
+    await fs.utimes(file, now, now);
   } finally { await fs.rm(temp, { force: true }); }
 }
 

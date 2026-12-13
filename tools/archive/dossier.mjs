@@ -1,11 +1,10 @@
 import { lstat, readFile, realpath, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { publicationId } from '../../src/content/character-publication.ts';
 import { readCharacterPublication } from '../content/characters.mjs';
 import { checkDossierSources, inside, loadLocalEnvironment, readSourceMap } from './sources.mjs';
 
-const checkout = await realpath(fileURLToPath(new URL('../../', import.meta.url)));
+const checkout = await realpath(process.cwd());
 const collection = path.join('src', 'content', 'characters');
 const dossierName = 'dossier.en.md';
 
@@ -39,24 +38,20 @@ async function audit(revisions) {
   return result;
 }
 
-async function stage(review, revisions) {
-  const site = await realpath(review);
+async function sync(revisions) {
   const archive = await realpath(process.env.SINE_ARCHIVE_ROOT);
-  const overlaps = root => site === root || inside(root, site) || inside(site, root);
-  if (overlaps(checkout) || overlaps(archive) || await optionalStat(path.join(site, '.git'))) {
-    throw new Error('Use a private exported review site outside the React checkout and the Archive.');
-  }
-
   const candidates = [];
   for (const { id, bytes, sha256, reason } of revisions) {
     if (!bytes) throw new Error(`${id}: Source unavailable (${reason})`);
     const source = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     if (!source.trim()) throw new Error(`${id}: Archive dossier is empty`);
-    const folder = await realpath(path.join(site, collection, id));
-    if (!inside(site, folder)) throw new Error(`${id}: Character directory resolves outside the review site`);
+    const folder = path.join(checkout, collection, id);
+    if (await realpath(folder) !== folder || inside(archive, folder) || archive === folder) {
+      throw new Error(`${id}: Expected a local character directory outside the Archive`);
+    }
     const recordFile = path.join(folder, 'record.json');
     const recordBytes = await readRegularFile(recordFile);
-    if (!recordBytes) throw new Error(`${id}: Missing review record`);
+    if (!recordBytes) throw new Error(`${id}: Missing character record`);
     const record = JSON.parse(recordBytes.toString('utf8'));
     const { dossier } = record;
     if (dossier !== undefined && (!Array.isArray(dossier) || dossier.length !== 1 || dossier[0] !== 'en')) {
@@ -72,25 +67,22 @@ async function stage(review, revisions) {
       record.dossier = ['en'];
       await writeFile(recordFile, JSON.stringify(record, null, 2) + '\n');
     }
-    console.log(`${id}: en copied for review (SHA-256 ${sha256})`);
+    console.log(`${id}: en synced (SHA-256 ${sha256})`);
   }
-  console.log('Build and preview this private site with npm run review.');
 }
 
 async function main(args) {
-  const [mode, review, language, ...selection] = args;
-  const staging = mode === '--stage';
-  const requested = [...new Set(staging ? selection : args)];
-  if (requested.some(id => !publicationId.test(id)) ||
-      (staging && (!review || language !== 'en' || !requested.length))) {
-    throw new Error('Usage: npm run archive:dossier -- [character-id …] or --stage "<private site>" en <character-id …>');
+  const syncing = args[0] === '--sync';
+  const requested = [...new Set(syncing ? args.slice(1) : args)];
+  if (requested.some(id => !publicationId.test(id)) || (syncing && !requested.length)) {
+    throw new Error('Usage: npm run archive:dossier -- [character-id …] or --sync <character-id …>');
   }
   loadLocalEnvironment();
   const characters = requested.length ? requested : (await readCharacterPublication()).characters.map(({ id }) => id);
   const revisions = await checkDossierSources({
     characters, characterSources: await readSourceMap('.character-sources.local.json'), includeBytes: true,
   });
-  if (staging) await stage(review, revisions);
+  if (syncing) await sync(revisions);
   else process.exitCode = await audit(revisions);
 }
 

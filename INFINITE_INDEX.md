@@ -34,7 +34,7 @@ A separate forty-round-trip desktop run kept 720 live DOM elements. Collected JS
 
 ## Working environment
 
-Develop and commit in the website checkout on `main`. Review Systems at `http://localhost:5174/?lang=en#/systems`. Use `lang=pt-br` for Portuguese and reserve `/__review/` for staged character editions.
+Develop and commit in the website checkout on `main`. Review Systems at `http://localhost:5174/?lang=en#/systems`. Use `lang=pt-br` for Portuguese.
 
 Run `npm run verify` for the build and unit checks, and `npm test` for headless Chromium regressions. Run `node tools/measure-systems.mjs <label>` against a live preview when benchmarking Systems changes. Follow the [publishing workflow](AGENTS.md#publishing) before pushing to `origin/main`.
 

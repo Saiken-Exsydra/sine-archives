@@ -36,6 +36,13 @@ test('predictable asset IDs, mixed batch failures and unchanged sources', async 
   assert.equal(plan('--name', 'A', art, wide).ok, false);
   assert.equal(plan('--role', 'motion', art).ok, false);
   assert.equal(plan('--noise', '4', art).ok, false);
+  const chatDir = path.join(dir, '.user_uploaded');
+  await fs.mkdir(chatDir);
+  const preview = path.join(chatDir, 'media_preview.jpg');
+  await fs.copyFile(art, preview);
+  const rejected = plan(preview);
+  assert.equal(rejected.ok, false);
+  assert.match(rejected.results[0].error, /\.user_uploaded\//);
   assert.deepEqual(await fs.readFile(art), before);
 });
 

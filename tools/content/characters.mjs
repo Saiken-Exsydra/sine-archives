@@ -40,7 +40,13 @@ export async function readCharacterPublication() {
     }
   }
   const manifest = JSON.parse(await readFile(new URL('../../src/images/manifest.json', import.meta.url), 'utf8'));
-  return loadCharacterPublication(files, dossiers, manifest);
+  const publication = loadCharacterPublication(files, dossiers, manifest);
+  for (const character of publication.characters) {
+    if (!character.dossier && character.anomaly !== 'singularity') {
+      throw new Error(character.id + ': An English Complete Dossier is required');
+    }
+  }
+  return publication;
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

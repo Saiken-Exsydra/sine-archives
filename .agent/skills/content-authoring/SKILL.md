@@ -13,7 +13,7 @@ Follow [docs/CONTENT_PIPELINES.md](../../../docs/CONTENT_PIPELINES.md) as the au
 
 ## Boundaries
 
-- **Characters** follow [.agent/skills/character-publication/SKILL.md](../character-publication/SKILL.md) and [CHARACTER_PUBLICATION.md](../../../CHARACTER_PUBLICATION.md) (private staging + `/__review/`).
+- **Characters** follow [.agent/skills/character-publication/SKILL.md](../character-publication/SKILL.md) and [CHARACTER_PUBLICATION.md](../../../CHARACTER_PUBLICATION.md) (normal localhost routes).
 - **Artwork / covers / portraits** follow [.agent/skills/asset-pipeline/SKILL.md](../asset-pipeline/SKILL.md) and [ASSET_PIPELINE.md](../../../ASSET_PIPELINE.md).
 - **History, Library, and Soundtracks** live directly under `src/content/` and require **zero TypeScript edits** for content updates.
 - **Language Policy:** Author new content in **English only** unless the author explicitly asks for Portuguese translation.
