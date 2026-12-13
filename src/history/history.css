@@ -72,7 +72,7 @@
 
 .history-chrome {
   position: relative;
-  z-index: 3;
+  z-index: 5; /* Keep the quick player above the timeline cards and scrubber. */
   padding: clamp(14px, 2vw, 24px) clamp(24px, 4vw, 64px) 8px;
   flex: 0 0 auto;
   background: transparent;

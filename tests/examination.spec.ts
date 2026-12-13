@@ -284,13 +284,11 @@ for (const { width, height, locale } of viewports.flatMap(([width, height]) =>
       const affiliationPanel = page.locator('.affiliation-insignia:visible');
       await expect(affiliationPanel).toContainText(affiliation[locale === 'en' ? 0 : 1]);
       const quill = affiliationPanel.locator('img');
-      if (hisui) {
-        await expect(quill).toHaveCount(0);
-      } else {
-        await expect(quill).toBeVisible();
-        await expect(quill).toHaveAttribute('src', /\/house-engelmeyer-quill-[^/]+\.svg$/);
-        await quill.evaluate((image: HTMLImageElement) => image.decode());
-      }
+      await expect(quill).toBeVisible();
+      await expect(quill).toHaveAttribute('src', hisui
+        ? /\/house-wonderwall-quill-[^/]+\.svg$/
+        : /\/house-engelmeyer-quill-[^/]+\.svg$/);
+      await quill.evaluate((image: HTMLImageElement) => image.decode());
       const tabs = page.getByRole('tab');
       await tabs.first().focus();
       for (const key of ['ArrowDown', 'ArrowDown', 'End', 'Home']) await page.keyboard.press(key);

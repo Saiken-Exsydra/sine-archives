@@ -3,6 +3,24 @@ import path from 'node:path';
 
 const review = 'test-results/react-review/';
 
+test('the gallery can jump backwards and forwards without repeating the current character', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install();
+  await page.goto('/?lang=en#archive-index');
+  const gallery = page.locator('.character-exhibit[data-rotating]');
+  const entry = gallery.locator('.character-domain a');
+  const initial = await entry.getAttribute('href');
+  const meter = gallery.locator('.featured-caption .featured-meter');
+  const [position, total] = (await meter.innerText()).split('·')[1].split('/').map(Number);
+  await page.evaluate(() => { Math.random = () => 0.999999; });
+  await page.clock.fastForward(8000);
+  await expect.poll(async () => Number((await meter.innerText()).split('·')[1].split('/')[0]))
+    .toBe(position === 1 ? total : position - 1);
+  await page.evaluate(() => { Math.random = () => 0; });
+  await page.clock.fastForward(8000);
+  await expect(entry).toHaveAttribute('href', initial!);
+});
+
 test('the gallery replaces the name in place and moves it when the record opens', async ({ page }) => {
   await page.goto('/?lang=en#archive-index');
   const entry = page.getByRole('link', { name: 'Characters', exact: true });

@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { motionTokens, useMotionPreference } from '../motion/system';
-import { imageProps, PublicationImage } from '../images/publication';
+import { imageProps } from '../images/publication';
 import { useLocale } from '../site';
+import { recordings } from './catalog';
+import { SoundCover } from './SoundCover';
 import { clock, usePlayer } from './Playback';
 import { openSoundtracks, useSoundtracksOpen } from './location';
 import './soundtracks.css';
@@ -17,7 +19,7 @@ export function SoundButton({ icon, label, action, primary }: { icon: Icon; labe
     <SoundIcon name={icon} />
   </button>;
 }
-export function Playhead({ animated = false }: { animated?: boolean }) {
+export function Playhead() {
   const { audio, track, cue } = usePlayer()!;
   const pt = useLocale() === 'pt-br';
   const reduced = useMotionPreference();
@@ -36,11 +38,11 @@ export function Playhead({ animated = false }: { animated?: boolean }) {
       setPosition(element.currentTime);
     }}/>;
   return <div className="sound-playhead">
-    {animated ? <div className="sound-progress">
+    <div className="sound-progress">
       <m.span aria-hidden="true" initial={false} animate={{ scaleX: Math.min(1, position / track.duration) }}
         transition={{ duration: reduced ? 0 : motionTokens.control, ease: motionTokens.ease }} />
       {slider}
-    </div> : slider}
+    </div>
     <div className="sound-playhead-time"><span>{clock(position)}</span><span>{clock(track.duration)}</span></div>
   </div>;
 }
@@ -82,6 +84,7 @@ export function SoundtrackControl() {
       const width = panel.current!.offsetWidth;
       const left = Math.max(8, Math.min(button.left + (button.width - width) / 2, document.documentElement.clientWidth - width - 8));
       panel.current!.style.left = left - button.left + 'px';
+      panel.current!.style.setProperty('--sound-origin', button.left + button.width / 2 - left + 'px');
     };
     place();
     window.addEventListener('resize', place);
@@ -99,6 +102,9 @@ export function SoundtrackControl() {
   }, [preview, open]);
   if (!p) return null;
   const label = pt ? 'Trilhas Sonoras' : 'Soundtracks';
+  const index = recordings.indexOf(p.track);
+  const status = p.failed ? (pt ? 'Falha ao carregar o áudio.' : 'Audio could not be loaded.')
+    : p.playing ? (pt ? 'Em reprodução' : 'Now playing') : (pt ? 'Em pausa' : 'Paused');
   function togglePreview() {
     setPreview(prev => !prev);
   }
@@ -108,21 +114,50 @@ export function SoundtrackControl() {
     openSoundtracks();
   }
   const above = Boolean(trigger.current?.closest('.registry-footer'));
-  const folded = { opacity: 0, y: above ? 16 : -16, clipPath: above ? 'inset(100% 0 0% 0)' : 'inset(0% 0 100% 0)' };
+  const folded = { opacity: 0, y: above ? 10 : -10, clipPath: above ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' };
   return <div ref={container} className="sound-access"
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setPreview(false); }}
     onKeyDown={e => { if (e.key === 'Escape' && preview) { e.stopPropagation(); e.preventDefault(); trigger.current?.focus(); setPreview(false); } }}>
-    <button className="sound-launch" type="button" ref={trigger} aria-haspopup="dialog" aria-expanded={preview || open}
+    <button className="sound-launch" type="button" ref={trigger} aria-expanded={preview}
       aria-label={label} data-playing={p.playing}
       onClick={togglePreview}><SoundIcon name={p.muted || !p.volume ? 'waveform-slash' : 'waveform'} /></button>
-    <AnimatePresence>{preview && !open && <m.section ref={panel} aria-label={pt ? 'Player compacto' : 'Quick player'} className="sound-preview">
-      <m.div className="sound-preview-inner" initial={reduced ? false : folded} exit={folded} animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }} transition={{ duration: reduced ? 0 : motionTokens.selection, ease: motionTokens.ease }}>
-        <div className="sound-preview-title"><PublicationImage asset={p.track.cover} alt="" sizes="92px" />
-          <div><small>{pt ? 'Canal sonoro' : 'Sound channel'}</small><strong>{p.track.title}</strong></div>
+    <AnimatePresence>{preview && !open && <m.section ref={panel} tabIndex={-1}
+      aria-label={pt ? 'Player compacto' : 'Quick player'} className="sound-preview"
+      onTouchStart={event => event.stopPropagation()}
+      onKeyDown={event => { if (event.key.startsWith('Arrow')) event.stopPropagation(); }}>
+      <m.div className="sound-preview-inner sine-glass--smoked"
+        initial={reduced ? false : folded} animate={{ opacity: 1, y: 0, clipPath: 'inset(-24% -12% -24% -12%)' }}
+        exit={reduced ? undefined : { ...folded, transition: { duration: motionTokens.control, ease: motionTokens.ease } }}
+        transition={{ duration: reduced ? 0 : motionTokens.selection, ease: motionTokens.ease }}>
+        <span className="sine-grain-layer" aria-hidden="true" />
+        <span className="sine-brackets sound-preview-frame" aria-hidden="true" />
+        <div className="sound-preview-record">
+          <SoundCover cover={p.track.cover} index={index} reduced={reduced} compact />
+          <div className="sound-preview-info">
+            <div className="sound-preview-meta">
+              <small role="status"><SoundIcon name={p.playing ? 'waveform' : 'pause'} />{status}</small>
+              <span className="mark-meta" aria-hidden="true">TRK-{String(index + 1).padStart(2, '0')} / {String(recordings.length).padStart(2, '0')}</span>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <m.div key={p.track.id} className="sound-preview-title"
+                initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: motionTokens.selection, ease: motionTokens.ease }}>
+                <strong>{p.track.title}</strong>
+                <span>{p.track.artist ?? (pt ? 'Artista desconhecido' : 'Unknown artist')}</span>
+              </m.div>
+            </div>
+            <Playhead/>
+          </div>
         </div>
-        <Playhead/><div className="sound-controls"><Transport/><Volume/></div>
-        {p.failed && <p role="status">{pt ? 'Falha ao carregar o áudio.' : 'Audio could not be loaded.'}</p>}
-        <button className="sound-browse" onClick={launch}>{pt ? 'Abrir catálogo' : 'Open catalog'}</button>
+        <div className="sound-controls">
+          <Transport/><Volume/>
+          <button className="sound-browse pearl-interaction" type="button" aria-haspopup="dialog" onClick={launch}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor">
+              <path d="M1 3.5h2m2 0h10M1 8h2m2 0h10M1 12.5h2m2 0h10" />
+            </svg>
+            <span className="pearl-text">{pt ? 'Faixas' : 'Tracks'}</span>
+          </button>
+        </div>
       </m.div>
     </m.section>}</AnimatePresence>
   </div>;

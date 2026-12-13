@@ -20,6 +20,7 @@
   .character-exhibit .character-artwork { background-color: var(--bg); }
 
   /* Share the frame with the Characters preview so the threshold keeps its artwork. */
+  .scene-art[data-portrait=velvet] { translate: calc(var(--velvet-shift) * .65dvh) 0; }
   .character-exhibit .scene-art {
     --wide-art-width: calc(100dvh * var(--art-ratio));
     --wide-art-slot: calc(var(--wide-art-width) * 1.08);

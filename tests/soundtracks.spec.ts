@@ -2,6 +2,39 @@ import { test, expect } from './browser';
 
 test.use({ launchOptions: { args: ['--autoplay-policy=user-gesture-required'] } });
 
+test('only the track register scrolls when the listening room is resized', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=en&panel=soundtracks#archive-index');
+  const pane = page.getByRole('dialog', { name: 'Soundtracks' });
+  const list = pane.getByRole('list');
+  const player = pane.locator('.sound-console');
+  const close = pane.getByRole('button', { name: 'Close soundtracks' });
+  await expect(pane.getByRole('img', { name: 'SiNE' })).toBeVisible();
+
+  for (const [width, height] of [[2536, 979], [1280, 720], [390, 844], [568, 320]]) {
+    await page.setViewportSize({ width, height });
+    await expect(player).toBeInViewport({ ratio: 1 });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    const controls = await player.boundingBox();
+    const mast = await close.boundingBox();
+    await list.hover();
+    await page.mouse.wheel(0, 1000);
+    await expect(list.getByRole('button').last()).toBeInViewport({ ratio: .99 });
+    expect(await list.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    expect(await pane.evaluate(el => [el.scrollTop, el.scrollHeight - el.clientHeight])).toEqual([0, 0]);
+    expect(await player.boundingBox()).toEqual(controls);
+    expect(await close.boundingBox()).toEqual(mast);
+    await list.evaluate(el => { el.scrollTop = 0; });
+  }
+
+  await pane.getByRole('button', { name: 'Previous track' }).click();
+  await expect(list.getByRole('button').last()).toHaveAttribute('aria-current', 'true');
+  await expect(list.getByRole('button').last()).toBeInViewport({ ratio: .99 });
+  await list.getByText('Track details').click();
+  await expect(list.locator('.sound-summary')).toContainText('Wounded Crown');
+  await expect(player).toBeInViewport({ ratio: 1 });
+});
+
 test('the waveform, quick player and catalog control one recording across archive routes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?lang=en#/history');
@@ -12,7 +45,7 @@ test('the waveform, quick player and catalog control one recording across archiv
   const quick = page.getByRole('region', { name: 'Quick player' });
   await expect(quick.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0);
-  await quick.getByRole('button', { name: 'Open catalog' }).click();
+  await quick.getByRole('button', { name: 'Tracks' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane.locator('.sound-row')).toHaveCount(8);
   await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toHaveAttribute('aria-current', 'true');
@@ -63,7 +96,7 @@ test('soundtracks can open over the registry without losing its scroll or the ex
   await registry.locator('.registry-track').evaluate(el => { el.scrollTop = 300; });
   const opener = registry.getByRole('button', { name: 'Soundtracks' });
   await opener.click();
-  await registry.getByRole('region', { name: 'Quick player' }).getByRole('button', { name: 'Open catalog' }).click();
+  await registry.getByRole('region', { name: 'Quick player' }).getByRole('button', { name: 'Tracks' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane).toBeVisible();
   await pane.getByRole('button', { name: 'Pause Glass Server Archive' }).click();
@@ -97,6 +130,36 @@ test('the compact player opens on click rather than hover and dismisses cleanly'
   await expect(panel).toHaveCount(0);
 });
 
+test('the quick player keeps its horizontal controls and handles slider keys inside the Grand Index', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=en#archive-index');
+  const index = page.locator('#archive-index');
+  const opener = index.getByRole('button', { name: 'Soundtracks', exact: true });
+  await opener.click();
+  const quick = index.getByRole('region', { name: 'Quick player' });
+  const volume = quick.getByRole('slider', { name: 'Volume' });
+  await volume.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(volume).toHaveValue('21');
+  await expect(index).toHaveAttribute('data-domain', 'characters');
+  const previous = quick.getByRole('button', { name: 'Previous track' });
+  await previous.click();
+  await expect(quick.getByText('Wounded Crown Authority')).toBeVisible();
+  await expect(quick.getByText('vaeltheryn')).toBeVisible();
+  const tracks = quick.getByRole('button', { name: 'Tracks', exact: true });
+  for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [568, 320]]) {
+    await page.setViewportSize({ width, height });
+    await expect(quick).toBeInViewport({ ratio: .99 });
+    const bounds = (await quick.boundingBox())!;
+    expect(bounds.width).toBeGreaterThan(bounds.height);
+    for (const control of [previous, volume, tracks]) await expect(control).toBeInViewport({ ratio: .99 });
+    expect((await previous.boundingBox())!.y).toBeCloseTo((await tracks.boundingBox())!.y, 0);
+  }
+  await page.keyboard.press('Escape');
+  await expect(quick).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});
+
 test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?lang=en#/history');
@@ -105,7 +168,7 @@ test('soundtrack shortcuts preserve slider and row keyboard behavior', async ({ 
   expect(await audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   const opener = page.getByRole('button', { name: 'Soundtracks', exact: true });
   await opener.click();
-  await page.getByRole('region', { name: 'Quick player' }).getByRole('button', { name: 'Open catalog' }).click();
+  await page.getByRole('region', { name: 'Quick player' }).getByRole('button', { name: 'Tracks' }).click();
   const pane = page.getByRole('dialog', { name: 'Soundtracks' });
   await expect(pane.getByRole('button', { name: 'Pause Glass Server Archive' })).toBeVisible();
   await page.keyboard.press('Space');

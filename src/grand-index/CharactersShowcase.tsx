@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { usePublishFrameState } from '../chrome/frameState';
 import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
@@ -9,7 +9,7 @@ import { useLocale } from '../site';
 import { imageProps, imageReady } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { parseLocation } from '../navigation';
-import { characterHref, characters, type Character, type CharacterRoute } from './characters';
+import { characterHref, characters, featuredCharacter, type Character, type CharacterRoute } from './characters';
 import { IndividualRegistry, dismissRegistry, openRegistry, selectRegistryCharacter, useRegistryOpen, type RegistryPosition } from './IndividualRegistry';
 import { ExaminationNavigation, ExaminationReading } from './Examination';
 import { DossierSurface } from './DossierSurface';
@@ -23,6 +23,35 @@ import './examination-wide.css';
 
 const registryPreloads = new Set([...characters.slice(0, 3), ...characters.slice(-3)]);
 const wideExamination = '(min-width: 1000px) and (min-aspect-ratio: 2/1)';
+const tallDesktop = '(min-width: 701px) and (max-aspect-ratio: 16/9)';
+
+const rotationMs = 8000;
+
+function useCharacterGallery(active: boolean) {
+  const [index, setIndex] = useState(() => characters.indexOf(featuredCharacter));
+  const [rotating, setRotating] = useState(false);
+  useEffect(() => {
+    if (!active || characters.length < 2) return;
+    let timer: number | undefined;
+    const schedule = () => {
+      window.clearInterval(timer);
+      setRotating(!document.hidden);
+      if (document.hidden) return;
+      timer = window.setInterval(() => {
+        // A nonzero offset gives every other character the same chance.
+        const offset = 1 + Math.floor(Math.random() * (characters.length - 1));
+        setIndex(current => (current + offset) % characters.length);
+      }, rotationMs);
+    };
+    schedule();
+    document.addEventListener('visibilitychange', schedule);
+    return () => {
+      document.removeEventListener('visibilitychange', schedule);
+      window.clearInterval(timer);
+    };
+  }, [active]);
+  return { person: characters[index], rotating: active && rotating };
+}
 
 function FeaturedCaption({ character, hidden = false, outgoing = false, unavailable }: {
   character: Character; hidden?: boolean; outgoing?: boolean; unavailable?: string;
@@ -51,7 +80,7 @@ function FeaturedCaption({ character, hidden = false, outgoing = false, unavaila
     </div>;
 }
 
-export function CharactersShowcase({ active, route, featured }: { active: boolean; href: string; route?: CharacterRoute; featured: Character }) {
+export function CharactersShowcase({ active, route, featured }: { active: boolean; href: string; route?: CharacterRoute; featured?: Character }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
   const expanded = Boolean(route);
@@ -64,7 +93,8 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
   const [anticipated, setAnticipated] = useState<Character>();
   const [failedPreloads, setFailedPreloads] = useState<ReadonlySet<Character['art']>>(() => new Set());
   const intended = open ? selection : undefined;
-  const requested = intended?.person ?? route?.character ?? featured;
+  const rotation = useCharacterGallery(active && !expanded && !featured);
+  const requested = intended?.person ?? route?.character ?? featured ?? rotation.person;
   useLayoutEffect(() => {
     if (open) registryReveal.current = undefined;
     else {
@@ -194,6 +224,8 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
   return <CharacterThreshold className="exhibition character-exhibit" expanded={expanded} reduced={reduced}
     subject={dossier || featuredHandoff || (expanded && pending) ? undefined : character.id}
     data-anomaly={examined.anomaly}
+    data-rotating={rotation.rotating ? '' : undefined}
+    style={{ '--gallery-cycle': rotationMs + 'ms' } as CSSProperties}
     data-gallery-fade={fadingOut ? 'out' : fadingIn ? 'in' : undefined}
     data-dossier={dossier} data-section={section} data-registry={open && expanded}
     data-featured-pending={featuredPending} data-featured-handoff={featuredHandoff}>
@@ -212,7 +244,7 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
           }}>
         <img hidden={hidden} className={hidden ? undefined : 'scene-art'}
           data-portrait={hidden ? undefined : person.id} {...image}
-          sizes={wideExamination + ' ' + (ratio * 100) + 'dvh, ' + image.sizes}
+          sizes={`${wideExamination} ${ratio * 100}dvh, ${tallDesktop} ${ratio * 100}dvh, ${image.sizes}`}
           ref={image => {
             if (!image) return;
             images.current.set(person.id, image);

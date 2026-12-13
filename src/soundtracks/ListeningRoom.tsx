@@ -2,6 +2,7 @@ import { SiNEDiamond, SiNEPlusColumn } from '../chrome/markers';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { AnimatePresence, LayoutGroup, m, useIsPresent } from 'motion/react';
 import { SiNEWindow } from '../chrome/SiNEWindow';
+import { SiNEPrincipalLogo } from '../chrome/SiNEPrincipalLogo';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
@@ -30,15 +31,22 @@ function ListeningRoom() {
   const locale = useLocale();
   const pt = locale === 'pt-br';
   const title = pt ? 'Trilhas Sonoras' : 'Soundtracks';
+  const detailsTitle = pt ? 'Detalhes da faixa' : 'Track details';
   const artist = track.artist ?? (pt ? 'Artista desconhecido' : 'Unknown artist');
   const album = track.album ?? (pt ? 'Álbum desconhecido' : 'Unknown album');
   const dialog = useRef<HTMLDialogElement>(null);
   const signature = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   // The shared hook also updates when the preference changes with the dialog open.
   const reduced = useMotionPreference();
   const present = useIsPresent();
   const trackText = reduced ? fadeVariants : textVariants;
   const panelTiming = { duration: reduced ? .12 : motionTokens.selection, ease: motionTokens.ease };
+  const withdrawn = reduced ? { opacity: 0 } : { y: '-100dvh' };
+  const notes = <>
+    <p className="sound-summary">{track.summary[locale]}</p>
+    <p className="sound-description">{track.subtitle[locale]} · {track.mood[locale]}</p>
+  </>;
   function skip(offset: -1 | 1) {
     setDirection(offset);
     p.skip(offset);
@@ -69,48 +77,54 @@ function ListeningRoom() {
     signature.current?.focus({ preventScroll: true });
     return () => element.close();
   }, []);
+  useLayoutEffect(() => {
+    const catalog = list.current!;
+    // The first observation also reveals a retained selection on reopening.
+    const observer = new ResizeObserver(() => {
+      catalog.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+    });
+    observer.observe(catalog);
+    return () => observer.disconnect();
+  }, [index]);
   useEffect(() => {
     const previous = document.title;
     const caption = title + ' · SiNE Archives';
     document.title = caption;
     return () => { if (document.title === caption) document.title = previous; };
   }, [title]);
-  return <m.dialog ref={dialog} className="sound-pane" aria-labelledby="sound-heading" layoutRoot layoutScroll
+  return <m.dialog ref={dialog} className="sound-pane" aria-labelledby="sound-heading" layoutRoot
     onCancel={e => { e.preventDefault(); closeSoundtracks(); }} onKeyDown={handleKeys}>
-    <m.div className="sound-diffusion" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }} transition={panelTiming} />
     <m.div className="sound-backdrop" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
       exit={{ opacity: 0 }} transition={panelTiming} />
     <m.div className="sound-sheet" inert={!present}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .99 }}
-      animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-      exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .99 }} transition={panelTiming}>
-      <SiNEWindow
-        className="sound-window"
-        surface="obsidian"
-        refCode="SINE-AUD-008"
-        cat={pt ? 'SALA DE AUDIÇÃO' : 'LISTENING ROOM'}
-        headerSlot={<span className="mark-meta sound-track-count" aria-hidden="true">
+      initial={withdrawn} animate={{ opacity: 1, y: '0dvh' }}
+      exit={{ ...withdrawn, transition: panelTiming }}
+      transition={reduced ? panelTiming : { duration: motionTokens.settle, ease: motionTokens.ease }}>
+      <SiNEWindow className="sound-window sine-window--fill" surface="smoked" watermark animateChrome={false}>
+      <header className="sound-mast sine-window-bar">
+        <div className="sound-signature" ref={signature} tabIndex={-1}>
+          <SiNEPrincipalLogo title="SiNE" /><span>Archives</span>
+        </div>
+        <div className="sine-window-meta">
+          <span className="sine-window-meta-item">Ref. SINE-AUD-008</span>
+          <span className="sine-window-meta-val">{pt ? 'Sala de audição' : 'Listening room'}</span>
+          <span>{p.playing ? 'Audio // Live' : 'Channel // Ready'}</span>
+        </div>
+        <span className="mark-meta sound-track-count" aria-hidden="true">
           Tracks {String(index + 1).padStart(2, '0')} / {String(recordings.length).padStart(2, '0')}
-        </span>}
-        status={p.playing ? 'AUDIO // LIVE' : 'CHANNEL // READY'}
-        watermark
-        ticks
-        animateChrome={false}
-      >
-      <div className="sound-window-inner">
-      <header className="sound-mast">
-        <div className="sound-signature" ref={signature} tabIndex={-1}><SoundIcon name="waveform" /><span>SiNE Archives</span></div>
+        </span>
         <button className="sound-close" onClick={closeSoundtracks} aria-label={pt ? 'Fechar trilhas sonoras' : 'Close soundtracks'}>
           {pt ? 'Fechar' : 'Close'}
         </button>
       </header>
+      <span className="sine-window-hairline" aria-hidden="true" />
+      <span className="sine-ticks-h" aria-hidden="true" />
       <div className="sound-announcement" aria-live="polite" aria-atomic="true">
         {pt ? 'Faixa selecionada' : 'Selected track'}. {track.title}
       </div>
       <div className="sound-layout">
         <section className="sound-deck" aria-label={pt ? 'Canal sonoro' : 'Sound channel'}>
-          <div className="sound-deck-label"><span>{pt ? 'Canal sonoro' : 'Sound channel'}</span>
+          <div className="sound-deck-label"><span><SoundIcon name="waveform" />{pt ? 'Canal sonoro' : 'Sound channel'}</span>
             <span role="status">{p.failed ? (pt ? 'Áudio indisponível' : 'Audio unavailable') :
               p.playing ? (pt ? 'Em reprodução' : 'Now playing') : p.audio.current?.dataset.recording
                 ? (pt ? 'Em pausa' : 'Paused') : (pt ? 'Canal pronto' : 'Channel ready')}</span></div>
@@ -118,13 +132,14 @@ function ListeningRoom() {
           <AnimatePresence initial={false} mode="wait" custom={direction}>
             <m.div key={track.id} className="sound-notes" custom={direction} variants={trackText}
               initial="enter" animate="current" exit="exit">
-              <small>{pt ? 'Canção' : 'Song'} · {track.year}</small>
-              <h2>{track.title}</h2><p className="sound-credit">{artist} <span>/</span> {album}</p>
-              <p className="sound-summary">{track.summary[locale]}</p>
-              <p className="sound-description">{track.subtitle[locale]} · {track.mood[locale]}</p>
+              <div className="sound-identity">
+                <small>{pt ? 'Canção' : 'Song'} · {track.year}</small>
+                <h2>{track.title}</h2><p className="sound-credit">{artist} <span>/</span> {album}</p>
+              </div>
+              {notes}
             </m.div>
           </AnimatePresence>
-          <div className="sound-console"><Playhead animated/><div className="sound-controls"><Transport onSkip={skip}/><Volume/></div></div>
+          <div className="sound-console"><Playhead/><div className="sound-controls"><Transport onSkip={skip}/><Volume/></div></div>
         </section>
         <section className="sound-library" aria-labelledby="sound-heading">
           <div className="sound-catalog-title"><small>{pt ? 'Catálogo de áudio' : 'Audio catalog'}</small>
@@ -132,13 +147,11 @@ function ListeningRoom() {
           </div>
           <div className="sound-list-label"><span>{recordings.length} {pt ? 'faixas' : 'tracks'}</span><span>{pt ? 'Duração' : 'Duration'}</span></div>
           <div className="sound-register"><SiNEPlusColumn />
-          <LayoutGroup id="soundtrack-catalog"><m.ol className="sound-list" role="list" initial="closed" animate="open"
-            variants={{ open: { transition: { staggerChildren: reduced ? 0 : .04 } } }}>
+          <LayoutGroup id="soundtrack-catalog"><m.ol ref={list} className="sound-list" role="list" layoutScroll>
           {recordings.map((entry, i) => {
             const selected = track.id === entry.id;
             const pause = selected && p.playing;
-            return <m.li key={entry.id} variants={{ closed: reduced ? { opacity: 0 } : { opacity: 0, y: 8 },
-              open: reduced ? { opacity: 1 } : { opacity: 1, y: 0 } }} transition={panelTiming}>
+            return <li key={entry.id}>
               <button type="button" className="sound-row pearl-interaction" aria-current={selected || undefined}
                 aria-label={(pause ? (pt ? 'Pausar' : 'Pause') : (pt ? 'Tocar' : 'Play')) + ' ' + entry.title}
                 aria-describedby={`sound-artist-${entry.id} sound-mood-${entry.id} sound-duration-${entry.id}`} onClick={() => {
@@ -158,12 +171,16 @@ function ListeningRoom() {
                 <span className="sound-mood" id={`sound-mood-${entry.id}`}>{entry.mood[locale]}</span>
                 <time id={`sound-duration-${entry.id}`} dateTime={`PT${Math.floor(entry.duration)}S`}>{clock(entry.duration)}</time>
               </button>
-            </m.li>;
+              {selected && <details className="sound-row-notes">
+                <summary>{detailsTitle}</summary>
+                {notes}
+              </details>}
+            </li>;
           })}</m.ol></LayoutGroup>
           </div>
         </section>
         <section className="sound-details" aria-labelledby="sound-details-heading">
-          <h2 id="sound-details-heading">{pt ? 'Detalhes da faixa' : 'Track details'}</h2>
+          <h2 id="sound-details-heading">{detailsTitle}</h2>
           <AnimatePresence initial={false} mode="wait" custom={direction}>
             <m.div key={track.id} className="sound-details-content" custom={direction} variants={trackText}
               initial="enter" animate="current" exit="exit">
@@ -178,7 +195,6 @@ function ListeningRoom() {
             </m.div>
           </AnimatePresence>
         </section>
-      </div>
       </div>
       </SiNEWindow>
     </m.div>

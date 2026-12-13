@@ -4,7 +4,7 @@ import { imageProps, preloadImage, prepareImage, type AssetId } from '../images/
 import { motionTokens } from '../motion/system';
 import { recordings } from './catalog';
 
-const coverSizes = '(max-width: 720px) 100px, (min-width: 2150px) 380px, 255px';
+const fullSizes = '(max-width: 655px) 100px, (min-width: 1800px) min(18vw, 450px), 320px';
 const tintCache = new Map<AssetId, string | null>();
 
 function sampleTint(cover: AssetId, image: HTMLImageElement) {
@@ -43,14 +43,17 @@ function sampleTint(cover: AssetId, image: HTMLImageElement) {
   return tint;
 }
 
-export function SoundCover({ cover, index, reduced }: { cover: AssetId; index: number; reduced: boolean }) {
+export function SoundCover({ cover, index, reduced, compact = false }: {
+  cover: AssetId; index: number; reduced: boolean; compact?: boolean;
+}) {
+  const coverSizes = compact ? '(max-width: 420px) 84px, 112px' : fullSizes;
   const [displayed, setDisplayed] = useState(() => ({ cover, available: true, tint: tintCache.get(cover) ?? null }));
   useEffect(() => {
     const previous = recordings[(index - 1 + recordings.length) % recordings.length];
     const next = recordings[(index + 1) % recordings.length];
     preloadImage(previous.cover, coverSizes, 'low');
     preloadImage(next.cover, coverSizes, 'low');
-  }, [index]);
+  }, [index, coverSizes]);
   useEffect(() => {
     if (cover === displayed.cover) return;
     const request = new AbortController();
@@ -59,7 +62,7 @@ export function SoundCover({ cover, index, reduced }: { cover: AssetId; index: n
       () => { if (!request.signal.aborted) setDisplayed({ cover, available: false, tint: null }); },
     );
     return () => request.abort();
-  }, [cover, displayed.cover]);
+  }, [cover, displayed.cover, coverSizes]);
   const transition = { duration: reduced ? motionTokens.control : motionTokens.selection, ease: motionTokens.ease };
   return <div className="sound-art">
     <AnimatePresence initial={false}>

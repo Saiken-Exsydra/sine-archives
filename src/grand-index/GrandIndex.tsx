@@ -3,13 +3,11 @@ import { AnimatePresence, m, useIsPresent } from 'motion/react';
 import { ArchiveUtilities, useLocale } from '../site';
 import { Fullscreen } from '../landing/Fullscreen';
 import { motionTokens, useMotionPreference } from '../motion/system';
-import { characters, featuredCharacter, type Character, type CharacterRoute } from './characters';
+import { type Character, type CharacterRoute } from './characters';
 import { usePublishFrameState } from '../chrome/frameState';
 import { SiNEDiamond } from '../chrome/markers';
 import { domains } from './domains';
 import './grand-index.css';
-
-const rotationMs = 8000;
 
 function ExaminationTools() {
   const pt = useLocale() === 'pt-br';
@@ -48,30 +46,6 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
     return () => observer.disconnect();
   }, [section]);
   usePublishFrameState(ready && inView && !examining ? { sideLabel: domainCode } : undefined);
-  const [galleryCharacter, setGalleryCharacter] = useState(featuredCharacter);
-  const showingGallery = ready && inView && !examining && domains[active].id === 'characters' && !featured;
-  useEffect(() => {
-    if (!showingGallery || !section.current || characters.length < 2) return;
-    const node = section.current;
-    node.style.setProperty('--gallery-cycle', rotationMs + 'ms');
-    let timer: number | undefined;
-    const schedule = () => {
-      window.clearInterval(timer);
-      node.toggleAttribute('data-rotating', !document.hidden);
-      if (!document.hidden) {
-        timer = window.setInterval(() => setGalleryCharacter(current =>
-          characters[(characters.indexOf(current) + 1) % characters.length]), rotationMs);
-      }
-    };
-    schedule();
-    document.addEventListener('visibilitychange', schedule);
-    return () => {
-      node.removeAttribute('data-rotating');
-      node.style.removeProperty('--gallery-cycle');
-      document.removeEventListener('visibilitychange', schedule);
-      window.clearInterval(timer);
-    };
-  }, [showingGallery, section]);
   useLayoutEffect(() => {
     if (!examining) return;
     setPreview(0);
@@ -114,7 +88,7 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
     <AnimatePresence initial={false}>{examining && <ExaminationTools/>}</AnimatePresence>
     <div className="domain-track" style={{ transform: 'translate3d(' + offset + '%,0,0)' }}>{domains.map(({id, Showcase, href}, i) =>
       <div className="domain-room" key={id} inert={i !== active} aria-hidden={i !== active}>
-        <Showcase active={ready && i === active && (id !== 'characters' || inView)} href={href} route={character} featured={featured ?? galleryCharacter}/>
+        <Showcase active={ready && i === active && (id !== 'characters' || inView)} href={href} route={character} featured={featured}/>
       </div>
     )}</div>
     {[-1, 1].map(step => {

@@ -12,18 +12,22 @@
   }
   .scene-art[data-portrait=hisui-kirasagi] { --portrait-offset: -9; }
   .scene-art[data-portrait=alithia-wonderwall] { --portrait-offset: -6; }
-  .scene-art[data-portrait=ayanna-aedh-aibhilyn] { --portrait-offset: -8; }
+  .scene-art[data-portrait=ayanna-verrier] { --portrait-offset: -8; }
   .scene-art[data-portrait=ella-wonderwall] { --portrait-offset: -4; }
-  .scene-art[data-portrait=eloi-du-corvane] { --portrait-offset: -6; }
+  .scene-art[data-portrait=eloi-du-corvane] { --portrait-offset: -16; }
   .scene-art[data-portrait=halken-orveth] { --portrait-offset: -7; }
   .scene-art[data-portrait=rouxinol-kaise] { --portrait-offset: -12; }
   .scene-art[data-portrait=saiken-exsydra] { --portrait-offset: -6; }
+  .scene-art[data-portrait=vrgil-drauker] { --portrait-offset: -12; }
+  /* Let the dossier's own translate replace this shift when it opens. */
+  .scene-art[data-portrait=velvet] { --velvet-shift: -15; translate: calc(var(--velvet-shift) * 1%) 0; }
 }
 /* Portrait screens have horizontal crop room. Center these faces above the caption. */
 .scene-art[data-portrait=alithia-wonderwall] { --phone-frame: 48% center; }
 .scene-art[data-portrait=daniel-degurechaff] { --phone-frame: 43% center; }
 .scene-art[data-portrait=eclesia-wonderwall] { --phone-frame: 43% center; }
 .scene-art[data-portrait=ella-wonderwall] { --phone-frame: 45% center; }
+.scene-art[data-portrait=eloi-du-corvane] { --phone-frame: 65% center; }
 .scene-art[data-portrait=emmanuel-wonderwall] { --phone-frame: 38% center; }
 .scene-art[data-portrait=katherine-flarian] { --phone-frame: 40% center; }
 .scene-art[data-portrait=leonard-von-engelmeyer] { --phone-frame: 44% center; }
@@ -100,6 +104,10 @@
 @media (max-width:700px) {
   .character-exhibit.exhibition { --caption-bottom: 170px; }
   .character-exhibit .scene-art { object-position: var(--phone-frame, var(--mobile-focal)); }
+  .character-exhibit .scene-art[data-portrait=hisui-kirasagi] {
+    height: 62%;
+    mask-image: linear-gradient(black 72%, transparent);
+  }
   .character-lighting::before { background: linear-gradient(0deg, var(--bg) 16%, rgb(16 17 21 / .95) 36%, rgb(16 17 21 / .7) 54%, rgb(16 17 21 / .16) 70%, transparent 82%); }
   .character-lighting::after { background: linear-gradient(0deg, var(--bg) 8%, rgb(16 17 21 / .94) 41%, rgb(16 17 21 / .7) 62%, transparent 83%); }
   .featured-panel {
