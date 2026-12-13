@@ -48,7 +48,7 @@ Established facts:
 - Her registered Redactor classification is **Mechanism Anchor**.
 - Her Anchor expression is structurally related to the perceptual capacity that will eventually let her interface with the Sibyl Fragment.
 - The Apocachynthion knows her as an unusual registered Auroran Redactor.
-- Project Seam is aware of her existence, and Em'manuel Wonderwall has been briefed.
+- Project Seam is aware of her existence, and Al'uxxios Wonderwall has been briefed.
 
 ---
 
@@ -282,9 +282,9 @@ He has authorized killings and suppressions around Ayanna's investigation. He ha
 
 Lacroix is the senior researcher attached to the Sibyl Fragment. He has studied it longer than any other living person and understands less than he once believed he did. He is likely to become important when Ayanna is brought into direct contact with the Fragment.
 
-### VII.6 Em'manuel Wonderwall / Project Seam
+### VII.6 Al'uxxios Wonderwall / Project Seam
 
-Project Seam identified Ayanna as anomalous through the institutional pattern around her: intake irregularity, Lyréne proximity, developmental profile, and non-standard trajectory. A brief reached Em'manuel Wonderwall eleven months ago.
+Project Seam identified Ayanna as anomalous through the institutional pattern around her: intake irregularity, Lyréne proximity, developmental profile, and non-standard trajectory. A brief reached Al'uxxios Wonderwall eleven months ago.
 
 Project Seam has not intervened. It is passively observing. The Vitrified Wing does not know this. The Seat has not struck a Clockwork objective concerning Ayanna, and neither anomaly nor jurisdictional complexity would by itself authorize one.
 
@@ -361,7 +361,7 @@ Possible developments in the conflict include:
 1. **Managed Revelation:** The Wing brings Ayanna into the Sibyl Fragment program early, revealing only enough truth to convert her into a cooperating asset.
 2. **External Exposure:** Solène or another outside vector uncovers enough to trigger federal, Apocachynthion, Church, or corporate attention.
 3. **Anchor Recognition:** Ayanna's Mechanism perception deepens until she can perceive the manipulative architecture around her without needing documents.
-4. **External Seam Intervention:** Em'manuel decides the pattern around Ayanna requires lawful disclosure or protection, collapsing the Wing's model from outside.
+4. **External Seam Intervention:** Al'uxxios decides the pattern around Ayanna requires lawful disclosure or protection, collapsing the Wing's model from outside.
 5. **Apocachynthion Escalation:** Ayanna's deepening Anchor expression triggers institutional review, exposing irregularities the Wing cannot suppress.
 
 The Wing is betting it can execute the first trajectory before any of the others complete.

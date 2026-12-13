@@ -6,7 +6,7 @@
 | **Pre-Empire Name** | Drauker *(archaic royal mononym; House Drauker is named after him)* |
 | **Known Epithets** | The Founder; The First Lord; The Inverted Crown; The Unconsumed *(Obsidian sealed classification)* |
 | **Species / Nature** | Vampire (Antediluvian Progenitor) and Demonic Diviner |
-| **Age** | Approximately 1,300+ Lunar Years as of Imperial Year 1568 *(contemporaneous with Em'manuel Kael Wonderwall; predates the Empire of Synus and the Kingdom of the Twelve Houses)* |
+| **Age** | Approximately 1,300+ Lunar Years as of Imperial Year 1568 *(contemporaneous with Al'uxxios Kael Wonderwall; predates the Empire of Synus and the Kingdom of the Twelve Houses)* |
 | **House Membership** | House Drauker *(Founder and Shadow Patriarch; primary **Maine** line)* |
 | **Divination Tier** | **Unconsumed** *(Obsidian sealed classification; Archtype-equivalent ontological parity)* |
 | **Indwelling Presence** | **Usvael**, Abyssarch of the Inverted Crown |
@@ -34,7 +34,7 @@ V'rgil is the original monarch of the pre-Twelve territorial vampire kingdom and
 
 ### An Immovable Foundation Stone
 
-Like Em'manuel Kael Wonderwall, V'rgil is a structural load-bearing pillar of the Empire rather than a rogue insurgent. While House Drauker is formally part of the Empire, V'rgil maintains an effective empire-within-an-empire across the northern March.
+Like Al'uxxios Kael Wonderwall, V'rgil is a structural load-bearing pillar of the Empire rather than a rogue insurgent. While House Drauker is formally part of the Empire, V'rgil maintains an effective empire-within-an-empire across the northern March.
 
 ### The Church Stalemate
 

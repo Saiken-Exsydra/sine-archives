@@ -654,37 +654,37 @@
       }
     ]
   },
-  "emmanuel-wonderwall-portrait": {
+  "aluxxios-wonderwall-portrait": {
     "category": "character",
     "profile": "portrait",
-    "approval": "31a740bece5b45528bc1cf8cdcbcabcc45befe74dbc02e23c4da4333e2eb3d48",
+    "approval": "ab5e0a4c9d977ca31ceaff2c03975b14eb7dcc18408e182ce31536f15d697df2",
     "sourceBytes": 15882182,
     "sourceWidth": 2040,
     "format": "webp",
     "variants": [
       {
-        "file": "emmanuel-wonderwall-portrait-96-d15c389287f14e81.webp",
+        "file": "aluxxios-wonderwall-portrait-96-d15c389287f14e81.webp",
         "width": 96,
         "height": 144,
         "bytes": 5962,
         "sha256": "d15c389287f14e81b10bc59d997c48e2e9541432bad71af212caacd40ca1b97f"
       },
       {
-        "file": "emmanuel-wonderwall-portrait-320-f3c719d214d7f531.webp",
+        "file": "aluxxios-wonderwall-portrait-320-f3c719d214d7f531.webp",
         "width": 320,
         "height": 480,
         "bytes": 40894,
         "sha256": "f3c719d214d7f53107352286a7ec9dcbf1c41f7725c7598be51c8d2b57219197"
       },
       {
-        "file": "emmanuel-wonderwall-portrait-640-c9046f2e4f5f55d5.webp",
+        "file": "aluxxios-wonderwall-portrait-640-c9046f2e4f5f55d5.webp",
         "width": 640,
         "height": 960,
         "bytes": 113120,
         "sha256": "c9046f2e4f5f55d5e9188745b5cad0945d8861abcc24bdeedd9bc611d0716e61"
       },
       {
-        "file": "emmanuel-wonderwall-portrait-960-addf35dc0b22244a.webp",
+        "file": "aluxxios-wonderwall-portrait-960-addf35dc0b22244a.webp",
         "width": 960,
         "height": 1440,
         "bytes": 197076,
@@ -692,30 +692,30 @@
       }
     ]
   },
-  "emmanuel-wonderwall-hero": {
+  "aluxxios-wonderwall-hero": {
     "category": "character",
     "profile": "hero",
-    "approval": "b7369577f1dcfe33dc994361347179c26c3477e2c293e34e0e957e1d6f9fad4c",
+    "approval": "b810e66d3bc9b37742b155ea7bc521a6eed6433716a260b1b646fb37a247517d",
     "sourceBytes": 15882182,
     "sourceWidth": 5440,
     "format": "webp",
     "variants": [
       {
-        "file": "emmanuel-wonderwall-hero-1280-606754e1a7d72a96.webp",
+        "file": "aluxxios-wonderwall-hero-1280-606754e1a7d72a96.webp",
         "width": 1280,
         "height": 720,
         "bytes": 153888,
         "sha256": "606754e1a7d72a96b813c255b231dac8866c01a4d10a9aefb866057e2013c5a8"
       },
       {
-        "file": "emmanuel-wonderwall-hero-1920-7c3807911a0100c3.webp",
+        "file": "aluxxios-wonderwall-hero-1920-7c3807911a0100c3.webp",
         "width": 1920,
         "height": 1080,
         "bytes": 284948,
         "sha256": "7c3807911a0100c340c7c27a58e17d8a910a5d83fba61b956f8e1f8f92f59009"
       },
       {
-        "file": "emmanuel-wonderwall-hero-2560-a6cbe4e6fe1a31d9.webp",
+        "file": "aluxxios-wonderwall-hero-2560-a6cbe4e6fe1a31d9.webp",
         "width": 2560,
         "height": 1440,
         "bytes": 422430,

@@ -1,11 +1,13 @@
-Visitors are welcomed with a bow. The Haberdasher lifts his top hat, the gold embroidery glints in the firelight, and through the space where his head should be you can see the bookcase behind him quite clearly.
+When you walk in, The Haberdasher takes off the top hat and bows. There's no head under it. You can see the bookcase right through the gap. Nobody makes a big deal of it.
 
-“The Haberdasher hopes the journey was agreeable.”
+"The Haberdasher hopes the trip was okay."
 
-No one in Horaveil remembers the shop opening. One of the oldest stories about it follows a single brown felt hat through three generations. A young merchant had a pocket sewn into the crown to hold the key to her counting room. Her daughter had it taken out. Her grandson wanted it put back.
+Nobody in Horaveil remembers the shop opening. It's just always been there. The most famous story is about one brown felt hat and three generations of the same family.
 
-The Haberdasher asked the boy how business was going. The boy blushed scarlet and pulled out a tiny photograph of his sweetheart.
+A young merchant had a pocket sewn into the crown for the key to her counting room. Her daughter hated it and had it taken out. Her grandson wanted it back.
 
-So they made the pocket big enough for two, and gave him the alteration early as a wedding present. Word spread. Now half the young couples in Horaveil seem to believe a photograph will earn them a free hat.
+The Haberdasher asked the boy how business was going. He went bright red and pulled out a tiny photo of his sweetheart.
 
-The Haberdasher has seen some lovely photographs.
+So The Haberdasher made the pocket big enough for two, and gave him the whole job as an early wedding present. People talked. Now half the young couples in Horaveil think bringing a photo will get them a free hat.
+
+The Haberdasher doesn't mind. The Haberdasher likes looking at the photos.

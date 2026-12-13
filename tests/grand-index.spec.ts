@@ -137,7 +137,7 @@ test('phone swipe, reduced motion and direct domain entries', async ({ page }) =
   await expect(characters).toHaveCSS('outline-style', 'solid');
   await expect(characters.locator('.pearl-text')).toHaveCSS('transition-duration', '0s');
   await characters.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Personagens' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Le’nore Voren Engelmeyer' })).toBeFocused();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Le’nore Voren Engelmeyer' })).toBeVisible();
 });

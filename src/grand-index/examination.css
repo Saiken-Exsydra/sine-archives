@@ -49,12 +49,11 @@
 }
 .character-caption h3 {
   max-inline-size: none; font-size: clamp(30px, min(12.8cqi, 8dvh), 88px); line-height: .98;
-  margin: 10px 0 6px; overflow-wrap: anywhere; padding-block-end: .13em;
+  margin: 10px 0 0; overflow-wrap: anywhere; padding-block-end: .13em;
 }
 .character-caption[data-scroll-all] {
   overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent;
 }
-.character-caption[data-scroll-all] h1 { --assembly-delay: 280ms; }
 .character-caption[data-scroll-all] .examination-reading {
   flex: none; overflow: visible;
 }
@@ -209,7 +208,7 @@
     inset: clamp(64px, 33dvh, 320px) 5vw calc(var(--registry-top) + 54px + var(--examination-dossier-space, 0px));
     width: auto; transition: opacity var(--selection) var(--ease);
   }
-  .character-caption h3 { font-size: clamp(28px, min(9.35cqi, 8dvh), 50px); margin-block: 5px; }
+  .character-caption h3 { font-size: clamp(28px, min(9.35cqi, 8dvh), 50px); margin-block: 0; }
   .examination-nav { --rest-offset: 0 6px; inset: auto 4vw var(--registry-top); width: auto; max-height: none; }
   .compact-affiliation:not([hidden]) { display: flow-root; padding-block-start: 12px; }
   .compact-affiliation:not([hidden]) ~ .examination-content:not([inert]) { padding-block-start: 0; }
@@ -246,7 +245,7 @@
 }
 .examination-file-strip .sine-diamond { width: 6px; opacity: .65; }
 .file-year { margin-left: auto; }
-.examination-divider { flex: none; margin-top: clamp(10px, 2.5dvh, 32px); }
+.examination-divider { flex: none; margin-top: clamp(10px, 1.6dvh, 20px); }
 .examination-nav .sine-plus-column { left: -16px; top: auto; height: 195px; }
 .tab-diamond { display: flex; margin-right: 9px; }
 .tab-diamond .sine-diamond { width: 7px; }

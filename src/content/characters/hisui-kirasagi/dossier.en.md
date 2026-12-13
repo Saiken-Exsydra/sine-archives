@@ -1,12 +1,12 @@
 # PERSONAL DOSSIER — RESTRICTED
 ## HISUI KIRASAGI
-*Filed and maintained by Em'manuel Kael Wonderwall, Wonderwall Seat*
+*Filed and maintained by Al'uxxios Kael Wonderwall, Wonderwall Seat*
 *Seat's private archive — no institutional copy exists*
 
 ---
 
 > *"The flower should have killed her. It does not kill her. What it does instead is something the Index Theorem has no vocabulary for and the Church would call an abomination. I am not certain either of them is wrong. I am certain that she has been in my household for two Imperial Years and no one in it sleeps less safely for her presence."*
-> — E.W., private notation, year 1567
+> — A.K.W., private notation, year 1567
 
 ---
 
@@ -26,7 +26,7 @@
 
 *The Kirasagi name for the inheritance is the Abyssal Flower. The old material from the excavation offers a comparison. It does not establish the Flower's origin. My interest was the measurable response in her vascular readings when the local resonance gradient changed.*
 
-*The placement question arrived independently of all of this. I was already building the architecture around Ec'lesia's household — Sai'ken had been positioned in 1565, and the monitoring infrastructure was in place. What the household lacked was a presence that could function as a passive topology sensor without requiring active briefing. The Apocachynthion's instruments do not register the Flower. Whatever Hisui carried into a room, she carried invisibly to every institutional instrument that might otherwise flag the anomaly. The Flower's internal state, however, responds with measurable precision to the resonance topology around it. She was, functionally, a passive sensor I could position without anyone — including her — knowing she was one.*
+*The placement question arrived independently of all of this. I was already building the architecture around Ec'lesia's household — the monitoring infrastructure was in place. What the household lacked was a presence that could function as a passive topology sensor without requiring active briefing. The Apocachynthion's instruments do not register the Flower. Whatever Hisui carried into a room, she carried invisibly to every institutional instrument that might otherwise flag the anomaly. The Flower's internal state, however, responds with measurable precision to the resonance topology around it. She was, functionally, a passive sensor I could position without anyone — including her — knowing she was one.*
 
 *The chain I constructed is genuine at every step. This is important to me for reasons that are not solely operational. The placement agency that recommended her is a real agency with a real reputation. Hisui Kirasagi is genuinely qualified for high-house domestic service — her training is authentic, her record is clean, her references are from actual households in Hikari. I did not manufacture a person. I identified a person already entering the Empire through legitimate channels and arranged that she would be recommended for this specific posting rather than the three others she was equally qualified for.*
 
@@ -34,9 +34,9 @@
 
 *The Flower's behavior in proximity to Ec'lesia's topology — the structural dampening effect I suspected but could not confirm without direct observation — has been confirmed across two Imperial Years of passive monitoring. She is calmer here than any Kirasagi household record shows her to have been anywhere else in her life. This is, I note, a good outcome for a woman who did not ask for what she carries and has managed it alone since childhood.*
 
-*She does not know I placed her. Sai'ken does not know I placed her. Ec'lesia certainly does not know. This is the architecture as I built it.*
+*She does not know I placed her. Saik'en does not know I placed her. Ec'lesia certainly does not know. This is the architecture as I built it.*
 
-*— E.W., year 1568*
+*— A.K.W., year 1568*
 
 ---
 
@@ -153,9 +153,9 @@ She has not drawn it in Kaltsen.
 
 With Ec'lesia, the Flower settles into its calmest sustained state when Hisui is in active attendance. Whether this is the Remainder's dampening effect or genuine emotional investment producing resonance calm, I cannot separate. I suspect both. The care, however, is real and does not require the topology to confirm it.
 
-With Sai'ken, the Flower does not calm. It oscillates — not dangerously, but in a rhythmic pattern that follows changes in Sai'ken's structural profile. His traversal-phase displacement produces a localized topology distortion. 
+With Saik'en, the Flower does not calm. It oscillates — not dangerously, but in a rhythmic pattern that follows changes in Saik'en's structural profile. His traversal-phase displacement produces a localized topology distortion. 
 
-The two of them are comfortable with each other in a way that exceeds professional routine. Both carry inherited anomalies they did not choose. Both serve a household they entered through channels more complex than they appear. She calls him *the scarecrow* — a reference to his lean build and his habit of standing very still in doorways. He responds with the particular quality of amusement his dossier identifies as the closest thing to unguarded behavior he produces. I note this. I do not interfere with it.
+The two of them are comfortable with each other in a way that exceeds professional routine. Hisui entered the household through an agency. Saik'en came to guard Ec'lesia in Horaveil two Imperial Years later. Neither knows how much I had to do with the other's appointment. She calls him *the scarecrow* — a reference to his lean build and his habit of standing very still in doorways. It is one of the few times I see his guard drop. I note this. I do not interfere with it.
 
 ---
 
@@ -171,9 +171,9 @@ She knows she was sent abroad because her brother could not be. She does not res
 
 **What she does not know:**
 
-She does not know that Em'manuel Kael Wonderwall exists as anything other than the name of the family's distant patriarch — a figure she has never met and has no reason to expect she will. She does not know that the placement chain that brought her here was shaped by someone who had studied her medical-intake documentation months before the placement agency received her file.
+She does not know that Al'uxxios Kael Wonderwall exists as anything other than the name of the family's distant patriarch — a figure she has never met and has no reason to expect she will. She does not know that the placement chain that brought her here was shaped by someone who had studied her medical-intake documentation months before the placement agency received her file.
 
-She does not know what the Remainder is. She does not know what Ec'lesia carries. She does not know what Sai'ken is. She does not know that the calm she feels in this household — the particular quiet of the Flower's internal state that she has never experienced anywhere else in her life — is produced by something in Ec'lesia's topology that no one in the house has been told about.
+She does not know what the Remainder is. She does not know what Ec'lesia carries. She does not know what Saik'en is. She does not know that the calm she feels in this household — the particular quiet of the Flower's internal state that she has never experienced anywhere else in her life — is produced by something in Ec'lesia's topology that no one in the house has been told about.
 
 She knows the Kirasagi account of the inheritance. She does not know why the Calling affected her as it did, or what the later household measurements show.
 
@@ -183,11 +183,11 @@ She knows the Kirasagi account of the inheritance. She does not know why the Cal
 
 I placed Hisui Kirasagi in Ec'lesia's household for three reasons, which I record in descending order of how comfortable I am stating them.
 
-**First:** diagnostic. The Flower's resonance conductivity makes Hisui a passive sensor for the topology around Ec'lesia. What I learn from the Flower's behavior in proximity to the Remainder is data I cannot obtain from any other source, including Sai'ken, whose own anomalous profile produces a different category of interaction.
+**First:** diagnostic. The Flower's resonance conductivity makes Hisui a passive sensor for the topology around Ec'lesia. What I learn from the Flower's behavior in proximity to the Remainder is data I cannot obtain from any other source, including Saik'en, whose own anomalous profile produces a different category of interaction.
 
 **Second:** containment. If proximity to the Remainder's density genuinely dampens the Flower's volatility — and two Imperial Years of monitoring suggest it does — then Hisui is safer here than anywhere else she could be. I have placed someone in a position where their condition is measurably improved by their assignment. This is not altruism. It is efficient architecture. But it is also a good outcome for a woman who did not ask for what she carries.
 
-**Third:** the one I am least comfortable stating. Ec'lesia lives in a household where her mother manages without understanding, her sister is too young to be involved, and Sai'ken is assigned protective function. No one occupies the role of someone who is simply present, without agenda, without mandate, without the weight of what they were placed there to observe. What I have observed over two Imperial Years is that Hisui's service has become something else — something that functions, operationally, as care. She attends to Ec'lesia with an attention that exceeds professional obligation. She has noticed things about Ec'lesia's routines, her stress patterns, her quiet moments of difficulty, that the household administrator's notes do not record.
+**Third:** the one I am least comfortable stating. In Kaltsen her mother managed without understanding and her sister was too young to be involved. In Horaveil Saik'en is responsible for her safety. No one occupies the role of someone who is simply present, without agenda, without mandate, without the weight of what they were placed there to observe. What I have observed over two Imperial Years is that Hisui's service has become something else — something that functions, operationally, as care. She attends to Ec'lesia with an attention that exceeds professional obligation. She has noticed things about Ec'lesia's routines, her stress patterns, her quiet moments of difficulty, that the household administrator's notes do not record.
 
 Whether this is the Flower responding to the Remainder's field, or whether it is simply what happens when a kind person serves someone who needs kindness, I cannot determine. I suspect both. I do not consider the distinction urgent.
 
@@ -205,13 +205,13 @@ If identified through a public incident, the Safeguard Service and Public Health
 
 **Interpersonal risk:** Moderate. The risk is not that Hisui will harm someone. The risk is that she will form attachments to people in a household she was placed in without being told why, and that when the truth of the arrangement is eventually revealed — as it must be — the discovery will damage something she has built in good faith.
 
-I am aware of this. I am aware that the same risk applies to Sai'ken, to Ec'lesia, and to every arrangement I have constructed around people who deserve better than to discover that the architecture of their lives was shaped by a man twelve centuries old who had his reasons.
+I am aware of this. I am aware that the same risk applies to Saik'en, to Ec'lesia, and to every arrangement I have constructed around people who deserve better than to discover that the architecture of their lives was shaped by a man twelve centuries old who had his reasons.
 
 I have had this conversation with myself before. I have not resolved it. I do not expect to.
 
 ---
 
-*Final note, E.W., year 1568:*
+*Final note, A.K.W., year 1568:*
 
 *I visited the estate last month. I conducted the quarterly accounts review with Al'yana that serves as cover for periodic proximity assessment.*
 
@@ -219,7 +219,7 @@ I have had this conversation with myself before. I have not resolved it. I do no
 
 *Ec'lesia came downstairs. She said something to Hisui in passing — I did not hear it. Whatever it was, Hisui smiled. Not the service smile. The other one.*
 
-*Sai'ken was in the doorway. He was watching both of them with the particular quality of attention I have noted in his dossier as the thing I cannot quite name and do not want to name because naming it would collapse it into something less than what it is.*
+*Saik'en was in the doorway. He was watching both of them with an attention I hesitate to name, for fear of making it smaller than it is.*
 
 *Three people in a household I have constructed. None of them know the full shape of what I have built. Each of them is building something within it that I did not design and cannot predict. The house is standing. The people in it are, for the time being, safe.*
 
@@ -234,5 +234,5 @@ I have had this conversation with myself before. I have not resolved it. I do no
 ---
 
 *End of Dossier — Hisui Kirasagi*
-*Filed: Year 1568. Author: Em'manuel Kael Wonderwall.*
+*Filed: Year 1568. Author: Al'uxxios Kael Wonderwall.*
 *No copy exists outside this archive.*

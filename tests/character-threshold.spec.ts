@@ -184,7 +184,7 @@ test('the featured name and artwork stay continuous across the threshold', async
   expect(entrance.middle).toBeLessThan(entrance.floor - 24);
   expect(entrance.middle).toBeGreaterThan(entrance.end + 8);
   await expect(examination).toHaveAttribute('data-identity-travelling', '');
-  await expect(examination.locator('h1')).toBeFocused();
+  await expect(examination.locator('h3[aria-level="1"]')).toBeFocused();
   await expect(exhibit.locator('.character-domain')).toHaveAttribute('inert', '');
   await page.waitForFunction(() => {
     const word = document.querySelector('.character-caption h3 span');

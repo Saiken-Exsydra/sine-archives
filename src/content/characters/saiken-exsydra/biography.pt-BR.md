@@ -1,3 +1,5 @@
-Na infância, perto de Ksyreth, Sai'ken já se movia antes que alguém percebesse razão para alarme. O treinamento o ensinou a agir ao sentir o aviso. Mais difícil era explicá-lo a quem nada sentira.
+Saiken Lasgall grew up with Taven, a structural engineer, and Carine, a teacher who kept an archive in her spare time. When their son began to slip between moments, they took him to the Apocachynthion. His assessment earned him an Inkless registration and a place at SiNE’s Cloister of Applied Structure.
 
-Recrutado pela KT-Exs, hoje zela por Ec'lesia na casa dos Yalara. Ela passou a importar para ele por razões pessoais. Suas ordens deixam pouco espaço para esse afeto, com o qual ele convive todos os dias.
+In five Lunar Years with HourGlass Special Operations, he rose to lead a squad and earned Imperial permission to write his name Saik’en. Then the calls slowed. For the first time in years he had days to himself and no idea what to do with them.
+
+He left HourGlass and applied for civilian security work. His new post took him to Horaveil to guard Ec’lesia Yalara Wonderwall at the Academy of Londrina.

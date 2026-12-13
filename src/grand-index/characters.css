@@ -28,7 +28,7 @@
 .scene-art[data-portrait=eclesia-wonderwall] { --phone-frame: 43% center; }
 .scene-art[data-portrait=ella-wonderwall] { --phone-frame: 45% center; }
 .scene-art[data-portrait=eloi-du-corvane] { --phone-frame: 65% center; }
-.scene-art[data-portrait=emmanuel-wonderwall] { --phone-frame: 38% center; }
+.scene-art[data-portrait=aluxxios-wonderwall] { --phone-frame: 38% center; }
 .scene-art[data-portrait=katherine-flarian] { --phone-frame: 40% center; }
 .scene-art[data-portrait=leonard-von-engelmeyer] { --phone-frame: 44% center; }
 .scene-art[data-portrait=rouxinol-kaise] { --phone-frame: 56% center; }
@@ -98,8 +98,8 @@
   min-height: 54px; padding-inline: 8px;
 }
 .character-domain [aria-hidden] { color: var(--sine-platinum); font: 400 18px/1 var(--font-sans); }
-.character-caption h1.catalog-label { font: 500 11px/1.5 var(--font-sans); letter-spacing: .18em; }
 .character-exhibit :focus-visible:not(h1) { outline: 2px solid var(--focus); outline-offset: -2px; }
+.character-exhibit .character-identity h3:focus { outline: none; }
 .system-reference { display: inline-block; color: var(--sine-pearl); border-bottom: 1px solid var(--border); margin-bottom: 8px; }
 @media (max-width:700px) {
   .character-exhibit.exhibition { --caption-bottom: 170px; }

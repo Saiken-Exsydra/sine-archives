@@ -1,4 +1,4 @@
-import { Component, createRef, Fragment, type ComponentPropsWithoutRef } from 'react';
+import { Component, createRef, Fragment, type ComponentPropsWithoutRef, type Ref } from 'react';
 import { motionTokens } from '../motion/system';
 
 type Position = { x: number; y: number; size: number };
@@ -117,7 +117,7 @@ export class CharacterThreshold extends Component<Props, Record<string, never>, 
   }
 }
 
-export function CharacterName({ name, expanded }: { name: string; expanded?: boolean }) {
-  return <h3 aria-level={expanded ? 2 : 3}>{name.split(/(\s+)/).map((part, index) =>
+export function CharacterName({ name, titleRef }: { name: string; titleRef?: Ref<HTMLHeadingElement> }) {
+  return <h3 ref={titleRef} tabIndex={titleRef ? -1 : undefined} aria-level={titleRef ? 1 : 3}>{name.split(/(\s+)/).map((part, index) =>
     <Fragment key={index}>{index % 2 ? part : <span data-identity-travel>{part}</span>}</Fragment>)}</h3>;
 }

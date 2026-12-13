@@ -123,7 +123,7 @@ test('six standard facts precede optional personal details and independent capab
     await expect(standard).toHaveText([...labels]);
   }
 
-  await page.goto('/?lang=en#/characters/emmanuel-wonderwall');
+  await page.goto('/?lang=en#/characters/aluxxios-wonderwall');
   await expect(page.getByRole('tabpanel').locator('.personal-particulars dt')).toHaveCount(6);
   await expect(page.locator('.overview-details')).toHaveCount(0);
   await expect(page.getByRole('list', { name: 'Redactory' })).toBeVisible();
@@ -131,7 +131,7 @@ test('six standard facts precede optional personal details and independent capab
 
 test('standard Overview fields share columns as the reading panel resizes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/?lang=en#/characters/emmanuel-wonderwall');
+  await page.goto('/?lang=en#/characters/aluxxios-wonderwall');
   const facts = page.locator('.overview-particulars > .personal-particulars');
   await expect(facts.locator('dt')).toHaveText(['Age in IY 1568', 'Born', 'Birthplace', 'Height', 'Residence', 'Nationality']);
   await page.evaluate(() => document.fonts.ready);

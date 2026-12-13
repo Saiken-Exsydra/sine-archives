@@ -4,14 +4,14 @@
 
 ### Formerly Athena Rae  Vessel of the First Radiance  Composite Continuity of A’licia Rae Wonderwall
 
-Filed and maintained by Em’manuel Kael Wonderwall, Wonderwall Seat
+Filed and maintained by Al’uxxios Kael Wonderwall, Wonderwall Seat
 Seat’s private archive — primary-line restricted file
 Meridian Council access by explicit grant only
 
 ---
 
  “I wanted her to be impossible because impossibility would have excused me from recognition. She was not impossible. She was worse. She was structurally coherent.”
- — E.W., private notation, no date given
+ — A.K.W., private notation, no date given
 
 ---
 
@@ -47,7 +47,7 @@ I have written enough documents in my life to know when a sentence is attempting
 
 I am writing the file anyway.
 
-— E.W., Year 1568
+— A.K.W., Year 1568
 
 ---
 
@@ -72,7 +72,7 @@ I am writing the file anyway.
  Mark                                          Mark 3
  Divination Status                             Former Indexed Vessel of the First Radiance; now stable composite continuity
  Composite Identity Status                     Complete fusion achieved at age 38 Lunar Years, c. Imperial Year 1546
- Marital Status                                Wife of Em’manuel Kael Wonderwall
+ Marital Status                                Wife of Al’uxxios Kael Wonderwall
  Relationship to E’lla Rae Wonderwall  KL-83  Non-biological mother; primary maternal figure from E’lla’s transfer out of Project Kaleidoscope until approximately age 17, and continuing emotional confidante thereafter
  House Status                                  De facto political head of the Wonderwall family
  Formal Public Role                            House liaison at the Senate and principal state-facing representative of House Wonderwall
@@ -122,7 +122,7 @@ During and after the Sundering of Selia, while larger names broke themselves aga
 
 I married her during the reorganization period.
 
-The marriage record gives my new name and the date I took it. It tells you very little about what it cost her to give me that name.
+The marriage record gives the date I took her surname and the middle name I chose. It tells you very little about what it cost her to give me that name.
 
 She was not merely my wife. She was the Wonderwall name before I was permitted to use it. She was the reason the name could bear the weight I later placed upon it. She was the person who made my disappearance from the Ex’sydra record politically survivable. She was the first person after the Sundering to look at what I was and not require me to either confess it or deny it.
 
@@ -252,17 +252,15 @@ At sixteen she began losing time during prayer.
 
 At seventeen she produced Light-adjacent Revelation effects during Redactory practice that exceeded her assessed developmental tier.
 
-At eighteen she spoke my first name.
+At eighteen she called me by my full birth name.
 
-Not Em’manuel.
+Al’uxxios Exsydra.
 
-Not Seat.
+For a moment I was trying to remember who had access to the sealed records.
 
-Not Wonderwall.
+Then I realized what I had heard.
 
-Al’uxxios.
-
-No living person outside my highest private archive had cause to speak it with the inflection she used.
+A’licia used to say my name that way when we were alone. No record could have taught Athena how.
 
 That was when I began refusing to see her.
 
@@ -300,7 +298,7 @@ I disliked the answer because it was correct.
 
 ---
 
-## V. EMMANUEL’S REJECTION
+## V. AL'UXXIOS’S REJECTION
 
 I did not accept her.
 
@@ -576,7 +574,7 @@ The First Radiance may possess the deeper structural stability required to recog
 
 ---
 
-## X. RELATIONSHIP WITH EMMANUEL
+## X. RELATIONSHIP WITH AL'UXXIOS
 
 Our marriage is legally explicit and metaphysically indefensible to several existing institutions.
 
@@ -814,9 +812,9 @@ The Accord was not enacted to regularize a common condition. Al'ithia remains th
 
 Her Imperial Year 1559 action ended Kaleidoscope biological production. She rejected both continuation and the proposed destruction of living subjects. The resulting duties are permanent care without compelled study, independent advocacy, preserved evidence, reparations, and subject-controlled disclosure.
 
-Al'ithia sponsored KL-83's adoption as E'lla Rae Wonderwall. Rae, Orren, and Serath witnessed it; Em'manuel sealed it. E'lla was taught to read that act as House recognition of an existing biological daughter rather than the beginning of the parentage she now remembers as natural. The adoption is irrevocable and gives E'lla family standing without corporate assignment. Al'ithia's motherhood is real. So is the injury created by withholding the full project record and allowing a false biological origin to organize her daughter's childhood.
+Al'ithia sponsored KL-83's adoption as E'lla Rae Wonderwall. Rae, Orren, and Serath witnessed it; Al'uxxios sealed it. E'lla was taught to read that act as House recognition of an existing biological daughter rather than the beginning of the parentage she now remembers as natural. The adoption is irrevocable and gives E'lla family standing without corporate assignment. Al'ithia's motherhood is real. So is the injury created by withholding the full project record and allowing a false biological origin to organize her daughter's childhood.
 
-Al'ithia's governing contradiction is therefore not whether she is A'licia or Athena. It is whether she can protect present persons through the House and Company without repeating Em'manuel's habit of making protection indistinguishable from controlled knowledge.
+Al'ithia's governing contradiction is therefore not whether she is A'licia or Athena. It is whether she can protect present persons through the House and Company without repeating Al'uxxios's habit of making protection indistinguishable from controlled knowledge.
 
 ---
 

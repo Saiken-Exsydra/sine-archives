@@ -2,6 +2,33 @@ import { expect, test } from './browser';
 
 const out = 'test-results/react-review/';
 
+test('Singularity parallax keeps the core aligned and resets when motion is reduced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/?lang=pt-br#/characters/vaeltheryn');
+  await page.locator('.dossier-entry').click();
+  const surface = page.locator('.singularity-surface');
+  await expect(surface).toHaveCSS('--dossier-cut', '0%');
+  const paper = surface.locator('.singularity-page-warp');
+  await expect(paper).toHaveCSS('filter', 'none');
+  await surface.hover({ position: { x: 50, y: 100 } });
+  await expect.poll(() => surface.evaluate(el => {
+    const offset = (selector: string) => getComputedStyle(el.querySelector(selector)!).translate;
+    const field = offset('.singularity-field');
+    return parseFloat(field) < 0 && field === offset('.singularity-core-button')
+      && parseFloat(offset('.singularity-page-warp')) > 0;
+  })).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(paper).toHaveCSS('translate', 'none');
+  await expect(surface.locator('.singularity-field')).toHaveCSS('translate', 'none');
+  const core = surface.locator('.singularity-core-button');
+  await expect(core).toHaveCSS('translate', 'none');
+  await core.press('Enter');
+  await expect(surface).toHaveAttribute('data-stage', '1');
+  await core.press('Escape');
+  await expect(page.locator('.dossier-entry')).toBeFocused();
+});
+
 test('Vael’Theryn renders as an enigmatic Unknown record and opens the CSS Singularity Dossier', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?lang=en#/characters/vaeltheryn');

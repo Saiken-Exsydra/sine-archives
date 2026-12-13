@@ -72,21 +72,12 @@
 
 /* --- Singularity Dossier Surface --- */
 
-.singularity-filters {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
 .singularity-surface {
-  --gx: 0px;
-  --gy: 0px;
   --pull: 1;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(circle at calc(50% + var(--gx) * 0.45) calc(50% + var(--gy) * 0.45),
+    radial-gradient(circle,
       #040407 0%,
       #090a0e 24%,
       #101115 58%,
@@ -114,8 +105,15 @@
   inset: -8%;
   z-index: 0;
   pointer-events: none;
-  transform: translate3d(calc(var(--gx) * -0.45), calc(var(--gy) * -0.45), 0) scale(calc(1 + (1 - var(--pull)) * 0.16));
+  transform: scale(calc(1 + (1 - var(--pull)) * 0.16));
   transition: transform 900ms var(--ease);
+}
+
+/* Mask only the ruling so moving accents don't need a shared offscreen layer. */
+.singularity-ruled-lines {
+  position: absolute;
+  inset: 0;
+  opacity: .22;
   mask-image: radial-gradient(circle at 50% 50%,
     transparent 0%,
     transparent 9%,
@@ -123,23 +121,6 @@
     black 48%,
     rgb(0 0 0 / .45) 78%,
     transparent 98%);
-}
-
-.singularity-ruled-lines {
-  position: absolute;
-  inset: 0;
-  opacity: .22;
-  background:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 27px,
-      color-mix(in srgb, var(--sine-platinum) 26%, transparent) 27px 28px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 111px,
-      color-mix(in srgb, var(--sine-ivory) 18%, transparent) 111px 112px
-    );
   transform: perspective(760px) rotateX(8deg) skewY(-1.4deg);
   animation: singularity-page-breathe 19s ease-in-out infinite;
 }
@@ -157,6 +138,7 @@
 .singularity-redactions {
   position: absolute;
   inset: 0;
+  opacity: .7;
 }
 
 .singularity-redactions span {
@@ -188,7 +170,6 @@
   pointer-events: none;
   display: grid;
   place-items: center;
-  transform: translate3d(calc(var(--gx) * 0.22), calc(var(--gy) * 0.22), 0);
 }
 
 .singularity-orbit {
@@ -314,7 +295,6 @@
   cursor: pointer;
   display: grid;
   place-items: center;
-  transform: translate3d(calc(var(--gx) * 0.22), calc(var(--gy) * 0.22), 0);
 }
 
 .singularity-core-button:focus-visible {
@@ -525,7 +505,6 @@
     transition: none !important;
   }
   .singularity-page-warp {
-    filter: none !important;
     transform: none !important;
   }
 }

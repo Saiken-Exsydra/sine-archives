@@ -308,13 +308,13 @@ Her memorandum language is unusually blunt for internal circulation:
 
 S-AE has not endorsed the full theory as doctrine. It has, however, quietly adopted many of its operational consequences. Sites are now rotated more aggressively. Observation schedules are made deliberately irregular. Long-term monitoring arrays are salted with analog noise and false patterns to prevent clean reciprocal learning. Katherine considers these half-measures. She uses them anyway.
 
-The person outside S-AE who has taken the theory most seriously is Em'manuel Kael Wonderwall. He has never formally endorsed it. He has also never permitted it to be buried.
+The person outside S-AE who has taken the theory most seriously is Al'uxxios Kael Wonderwall. He has never formally endorsed it. He has also never permitted it to be buried.
 
 ---
 
 ## XI. RELATIONSHIPS, ALLIANCES, AND FILE-CONNECTED PERSONS
 
-### XI.1 Em'manuel Kael Wonderwall
+### XI.1 Al'uxxios Kael Wonderwall
 
 The Wonderwall Seat has read every memorandum Katherine has written once it became clear that her theory work was not merely operational improvisation. Their relationship is formal, distant, and structurally important.
 
@@ -342,7 +342,7 @@ Katherine's one recorded private remark after their field overlap was: *If I eve
 
 ### XI.4 Le'nore Voren Engelmeyer
 
-Katherine maintains an unpublished side file on the disappearance pattern that has drawn Em'manuel's attention to Le'nore Voren Engelmeyer.
+Katherine maintains an unpublished side file on the disappearance pattern that has drawn Al'uxxios's attention to Le'nore Voren Engelmeyer.
 
 Her interest is not rooted in the deception-anchor classification. It is rooted in the fact that the absence signatures around those disappearances produce minor but repeatable continuity disturbances that do not behave like SOE events and do not behave like ordinary Redactory aftermath either. They do not fit her theory cleanly. That failure of fit is exactly what keeps her watching.
 

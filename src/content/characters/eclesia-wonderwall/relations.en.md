@@ -1,1 +1,3 @@
-Hisui came into Ec’lesia’s household through domestic service. The two developed a personal bond through daily life together. Ec’lesia’s training at Londrina is a separate responsibility from her place in the Yalara branch.
+Al'uxxios Kael Wonderwall has stepped forward publicly as Ec'lesia's direct patron at Londrina, backing her with privileged resources and nominating her as a personal Hand of the Seat under the Meridian Council. Her mother, Al'yana Yalara Wonderwall, regards the elevation with genuine pride, while Al'ithia Wonderwall watches the arrangement with immediate private suspicion.
+
+Following a quiet, unacknowledged afternoon over tea with her cousin E'lla Rae Wonderwall, Ec'lesia has grown determined to understand what connects Stilllight to the primary Kael-Rae line. Outside House politics, she remains grounded by her younger sister El'ytra and by the personal bond she developed with Hisui Kirasagi through daily domestic life.

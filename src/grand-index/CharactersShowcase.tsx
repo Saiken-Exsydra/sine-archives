@@ -275,8 +275,7 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
             {year !== undefined && <span className="file-year">Filed IY {year}</span>}
           </>}
         </div>
-        <h1 className="catalog-label examination-chrome" tabIndex={-1} ref={title}>{domain}</h1>
-        <CharacterName name={examined.name} expanded/>
+        <CharacterName name={examined.name} titleRef={title}/>
         <p className="character-rank" data-identity-travel>{examined.designation[locale]}</p>
         {expanded && failed && <p role="status">{unavailable}</p>}
       </div>

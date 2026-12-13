@@ -24,7 +24,7 @@
       "approximate": true
     },
     "residence": {
-      "en": "Forests of the Central Region (no fixed residence)",
+      "en": "Forests of the central region",
       "pt-BR": "Florestas da Região Central (sem residência fixa)"
     },
     "livedAgeContext": {
@@ -36,18 +36,13 @@
     "profiles": [
       {
         "kind": "elemental",
-        "classification": "Crownborn",
-        "domain": {
-          "en": "Crown-Wound Sympathy, Planetary Nature and Lunar Reflection",
-          "pt-BR": "Simpatia com a Ferida da Coroa, Natureza Planetária e Reflexo Lunar"
+        "classification": {
+          "en": "Crownborn Elemental",
+          "pt-BR": "Elemental Crownborn"
         },
         "authority": {
           "en": "Wound Crown Authority",
           "pt-BR": "Autoridade da Coroa Ferida"
-        },
-        "expression": {
-          "en": "The Mirror of the Wounded Crown",
-          "pt-BR": "O Espelho da Coroa Ferida"
         }
       }
     ]
@@ -55,11 +50,11 @@
   "name": "Sol’ytra",
   "shortName": "Sol’ytra",
   "designation": {
-    "en": "Crownborn Elemental",
+    "en": "CrownBorn Princess",
     "pt-BR": "Elemental Crownborn"
   },
   "summary": {
-    "en": "Sol'ytra moves between long sleeps in the Central forests and a waking life spent in Syr'lene's shadow. She carries the likeness of someone whose sacrifice she is still trying to understand.",
+    "en": "The CrownBorn Princess, the only Elemental born from the Crown. She sleeps in the forests for ages, and when she wakes she lives in the shadow of the woman she was made to look like.",
     "pt-BR": "Sol'ytra alterna longos períodos de sono nas florestas centrais com uma vida desperta à sombra de Syr'lene. Carrega os traços de alguém cujo sacrifício ainda tenta compreender."
   },
   "hero": "solytra-hero",

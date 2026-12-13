@@ -31,14 +31,20 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
   const present = useIsPresent();
   usePublishFrameState(present ? { statusOverride: 'ANOMALY // SINGULARITY' } : undefined);
   const reduced = useMotionPreference();
-  const filterId = useId().replace(/:/g, '');
+  const patternId = useId().replace(/:/g, '');
   const surfaceRef = useRef<HTMLElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const coreRef = useRef<HTMLButtonElement>(null);
   const [stage, setStage] = useState(0);
   const retracted = { '--dossier-cut': '100%' };
 
   useEffect(() => {
     const surface = surfaceRef.current;
-    if (!surface || reduced) return;
+    const page = pageRef.current;
+    const field = fieldRef.current;
+    const core = coreRef.current;
+    if (!surface || !page || !field || !core || reduced) return;
     let raf = 0;
     let targetX = 0;
     let targetY = 0;
@@ -49,8 +55,11 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
       raf = 0;
       currentX += (targetX - currentX) * 0.14;
       currentY += (targetY - currentY) * 0.14;
-      surface!.style.setProperty('--gx', currentX.toFixed(2) + 'px');
-      surface!.style.setProperty('--gy', currentY.toFixed(2) + 'px');
+      // Translate only the moving layers. Inherited variables repainted the surface gradient.
+      const offset = (factor: number) =>
+        `${(currentX * factor).toFixed(2)}px ${(currentY * factor).toFixed(2)}px`;
+      page!.style.translate = offset(-0.45);
+      field!.style.translate = core!.style.translate = offset(0.22);
       if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
         raf = requestAnimationFrame(tick);
       }
@@ -79,6 +88,7 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
       surface.removeEventListener('pointermove', onMove);
       surface.removeEventListener('pointerleave', onLeave);
       if (raf) cancelAnimationFrame(raf);
+      page.style.translate = field.style.translate = core.style.translate = '';
     };
   }, [reduced]);
 
@@ -110,19 +120,21 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
         }
       }}
     >
-      <svg className="singularity-filters" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id={filterId} x="-15%" y="-15%" width="130%" height="130%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.022" numOctaves="2" seed="7" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale={18 + stage * 6} xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Distorted page layers: warped book lines, folded margins, gravitational shear */}
-      <div className="singularity-page-warp" aria-hidden="true"
-        style={reduced ? undefined : { filter: `url(#${filterId})` }}>
-        <div className="singularity-ruled-lines"/>
+      {/* Tile the warped ruling once instead of filtering the animated page every frame. */}
+      <div ref={pageRef} className="singularity-page-warp" aria-hidden="true">
+        <svg className="singularity-ruled-lines" width="100%" height="100%" focusable="false">
+          <defs>
+            <pattern id={patternId} width="360" height="112" patternUnits="userSpaceOnUse"
+              fill="none" stroke="var(--sine-platinum)" strokeOpacity=".26">
+              <path d="M0 14 C38 14 54 8 92 13 S159 15 202 12 S308 14 360 14"/>
+              <path d="M0 42 C54 42 65 47 118 42 S190 39 240 43 S320 42 360 42"/>
+              <path d="M0 70 C30 70 78 65 132 70 S198 72 257 68 S322 70 360 70"/>
+              <path stroke="var(--sine-ivory)" strokeOpacity=".4"
+                d="M0 98 C52 98 74 103 138 97 S227 101 280 98 S330 98 360 98"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#${patternId})`}/>
+        </svg>
         <div className="singularity-redactions">
           <span style={{ '--row': '18%', '--span': '24%', '--shift': '-18%' } as CSSProperties}/>
           <span style={{ '--row': '26%', '--span': '14%', '--shift': '22%' } as CSSProperties}/>
@@ -145,7 +157,7 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
 
         <div className="singularity-chamber">
           {/* Gravitational concentric horizon field aligned to the exact center of the dot */}
-          <div className="singularity-field" aria-hidden="true">
+          <div ref={fieldRef} className="singularity-field" aria-hidden="true">
             <span className="singularity-orbit singularity-orbit-outer"/>
             <span className="singularity-orbit singularity-orbit-mid"/>
             <span className="singularity-orbit singularity-orbit-inner"/>
@@ -154,6 +166,7 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
           </div>
 
           <button
+            ref={coreRef}
             type="button"
             className="singularity-core-button"
             aria-label={stage === 0

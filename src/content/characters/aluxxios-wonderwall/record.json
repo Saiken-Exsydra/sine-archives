@@ -1,16 +1,16 @@
 {
-  "name": "Em’manuel Kael Wonderwall",
-  "shortName": "Em’manuel",
+  "name": "Al’uxxios Kael Wonderwall",
+  "shortName": "Al’uxxios",
   "designation": {
     "en": "The Long Walk",
     "pt-BR": "Archtype · Diretor-executivo da SiNE"
   },
   "summary": {
-    "en": "Em'manuel remembers the founding of SiNE as work he did alongside people he loved. He still directs the Company, and his family's safety still enters into his decisions.",
-    "pt-BR": "Em'manuel se lembra da fundação da SiNE como um trabalho que fez ao lado de pessoas que amava. Ainda dirige a Companhia, e a segurança da família ainda pesa em suas decisões."
+    "en": "Al'uxxios remembers the founding of SiNE as work he did alongside people he loved. He still directs the Company, and his family's safety still enters into his decisions.",
+    "pt-BR": "Al'uxxios se lembra da fundação da SiNE como um trabalho que fez ao lado de pessoas que amava. Ainda dirige a Companhia, e a segurança da família ainda pesa em suas decisões."
   },
-  "hero": "emmanuel-wonderwall-hero",
-  "portrait": "emmanuel-wonderwall-portrait",
+  "hero": "aluxxios-wonderwall-hero",
+  "portrait": "aluxxios-wonderwall-portrait",
   "order": 90,
   "overview": {
     "age": {

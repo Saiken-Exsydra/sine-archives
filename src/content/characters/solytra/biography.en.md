@@ -1,3 +1,7 @@
-The All-Mother made Sol'ytra in the remembered likeness of Syr'lene. Since about Imperial Year 1000 she has spent much of her life asleep in the forests of the Central Region. Awake, she can walk among people in an ordinary dress, call down rain or coax roots from the earth.
+Sol’ytra is the Crownborn Princess, the only Elemental ever born from the Crown. The All-Mother made her around Imperial Year 1000, using the memory of Syr’lene, the woman who sacrificed herself to become the living Anchor of the Lunar Crown. Think of her as the planet's daughter, shaped after the woman in the Moon.
 
-She takes Syr'lene's long guardianship personally. What troubles her is how easily she can come to think that protecting someone ought to hurt.
+She's small and slender, with warm light-brown skin and long, pale purple hair that shimmers like moonlight on flowers. For ceremonies she wears a long white royal gown, and she looks like a princess dressed for a court that doesn't exist anymore. Out among regular people she puts on a plain white dress, braids her hair up and tucks in a few pale purple flowers.
+
+She's about 1,300 years old, but she's spent nearly all of that asleep in the forests of the central region. Awake, she's only lived about 40 years. When there's nothing to do, she sleeps. When there is, she wakes up.
+
+What she wants most is to be Syr’lene. She isn't. She's Terra's, warm and alive and good with plants and rain, and she hasn't worked out whether she's allowed to be herself. The more she uses the Wound Crown, the more she turns into the woman she was copied from. The more she uses the gifts of an ordinary Elemental, the more she turns into herself.

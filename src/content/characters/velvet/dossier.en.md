@@ -3,7 +3,7 @@
 | Field | Entry |
 |---|---|
 | **Full Name** | Vel'vet |
-| **Classification** | Elder Embodied Elemental (Survivor of the Long Inbreath) |
+| **Classification** | Elderborn |
 | **Domain** | Lepidoptera (butterflies, moths, caterpillars) and Metamorphosis |
 | **Origin** | Pre-Fracture Terra; exact emergence unrecorded |
 | **Apparent Age** | Early twenties |
@@ -18,7 +18,7 @@
 
 ## I. Essential Definition
 
-Vel'vet is a pre-Fracture Elder Embodied Elemental whose bounded personhood survived the Long Inbreath without retreating into dormancy or permanent seclusion. Her name is Precursor-rooted and bears no etymological relation to the human fabric, though she finds enduring amusement in mortals hearing softness and luxury inside it.
+Vel'vet is an Elderborn Elemental who emerged before the Fracture. She remained continuously embodied through the Long Inbreath, without retreating into dormancy or permanent seclusion. Her name is Precursor-rooted and bears no etymological relation to the human fabric, though she finds enduring amusement in mortals hearing softness and luxury inside it.
 
 Her domain encompasses Lepidoptera—butterflies, moths, caterpillars—and the underlying principle of metamorphosis. As an expression of the All-Mother's planetary syntax, she exercises complete authority over her own biological architecture and ecological sphere. She is neither a Redactor, a Diviner, a Skyphon, nor a Bloom-bearer.
 
@@ -134,7 +134,7 @@ Vel'vet never becomes serious in a fight. She maintains the exact same bubbly, c
 
 Vel'vet's authority has no arbitrary resource cap. Sustained use taxes her **recursive singularity** in a manner analogous to Redactory strain, producing cumulative fatigue—though where a human practitioner burns out in minutes, Vel'vet can fight continuously for hours.
 
-As an Elder Embodied Elemental, she possesses Recursive Sovereignty against direct bodily Redaction. Genuine threats to her are narrow:
+As an Elemental, she possesses Recursive Sovereignty against direct bodily Redaction. Genuine threats to her are narrow:
 
 * **Archtypes**, who constitute direct peer threats.
 * **Stylus-rank Redactors** equipped with a compatible Anchor and premeditated tactical preparation.
@@ -147,4 +147,4 @@ As an Elder Embodied Elemental, she possesses Recursive Sovereignty against dire
 ## VII. Institutional Visibility
 
 * **Aurora:** Federal authorities maintain files on Vel'vet, but The Eleven actively block formal inquiries or oversight, allowing Aurora's cultural reverence for surviving Elementals to shield her from scrutiny.
-* **SiNE and House Wonderwall:** Both SiNE and Em'manuel Kael Wonderwall are aware of Vel'vet's existence and residence in Cascavelle.
+* **SiNE and House Wonderwall:** Both SiNE and Al'uxxios Kael Wonderwall are aware of Vel'vet's existence and residence in Cascavelle.

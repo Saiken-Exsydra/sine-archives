@@ -535,11 +535,11 @@ Le'nore has not visited the Institute since her arrival. She has not made contac
 
 ## X. SiNE — CROSS-REFERENCE NOTE
 
-A cross-reference file exists in SiNE's S-AE Central Region analytical registry under the designation CENTRAL-ANOMALOUS-1568-CR-07. *Central Region* identifies the SiNE registry that holds the file, not the location of the incidents. SiNE routes western-band liaison anomalies through its central analytical office because it maintains no acknowledged operational branch in Velhara. Em'manuel Kael Wonderwall opened the file through his direct access to the S-AE feed and keeps it in his private investigative archive. It has not been shared with the Council of Volumes, the Page Warden, or any SiNE operational division.
+A cross-reference file exists in SiNE's S-AE Central Region analytical registry under the designation CENTRAL-ANOMALOUS-1568-CR-07. *Central Region* identifies the SiNE registry that holds the file, not the location of the incidents. SiNE routes western-band liaison anomalies through its central analytical office because it maintains no acknowledged operational branch in Velhara. Al'uxxios Kael Wonderwall opened the file through his direct access to the S-AE feed and keeps it in his private investigative archive. It has not been shared with the Council of Volumes, the Page Warden, or any SiNE operational division.
 
 The cross-reference exists because a pattern of disappearances across the Velhara port corridor, Drevholt road, and connected western transit network — thirty-one confirmed incidents across fourteen months — does not fit any known entity taxonomy in the S-AE operational framework. The victims share a consistent profile: socially marginal, without close family networks, their absence registering as absence rather than event. The forensic record is total in its emptiness: no remains, no detectable Redactory engagement signature, no demonic indexing trace, no physical evidence of any kind.
 
-What is present: a weak, brief resonance signal appearing at each incident site within hours of the disappearance, dissipating within days. Field analysts attributed it to geological or cosmological background activity. It appears in the formal incident summaries as a parenthetical. Em'manuel has read those summaries with twelve centuries of learned attention to the difference between things that are the same and things that merely resemble each other. The signal's frequency characteristics are not consistent with any catalogued natural substrate resonance. Its timing is not consistent with ambient geological or cosmological activity. It is consistent, across all thirty-one confirmed incidents, in a way that consistency is only consistent when it has a single source.
+What is present: a weak, brief resonance signal appearing at each incident site within hours of the disappearance, dissipating within days. Field analysts attributed it to geological or cosmological background activity. It appears in the formal incident summaries as a parenthetical. Al'uxxios has read those summaries with twelve centuries of learned attention to the difference between things that are the same and things that merely resemble each other. The signal's frequency characteristics are not consistent with any catalogued natural substrate resonance. Its timing is not consistent with ambient geological or cosmological activity. It is consistent, across all thirty-one confirmed incidents, in a way that consistency is only consistent when it has a single source.
 
 He has traced the incident distribution to a geographic and social network that converges first on *Le'nore Maris Engelmeyer* — a contaminated ancestral label appearing in corrupted astronomical and lineage records — and then on Le'nore Voren Engelmeyer, her formal House identity. He has cross-referenced the Apocachynthion registry. He accepts that she is a genuine Deception-anchor practitioner. He does not accept that the classification explains the disappearance residue. His private notation reads: *Something is resolving into something else at these locations. Deception is present. It is not the cause of this trace. I do not have a name for what is.*
 
@@ -610,7 +610,7 @@ She registers. She attends. She cooperates within the terms she agreed to. The r
 **The Church — Velhara Pastoral District**
 She attends the observances appropriate to her House status. She is unremarkable in formal religious contexts. She has been in the same room as a Votary of Obsidian on one occasion since her relocation. The Votary filed a routine attendance log. The Votary has been experiencing intermittent sourceless unease for three weeks and has not filed a non-routine report. The threshold for filing requires something more specific than *a feeling.* The feeling has not become more specific. It has persisted.
 
-**Em'manuel Kael Wonderwall — Unknown to her**
+**Al'uxxios Kael Wonderwall — Unknown to her**
 One brief, indirect encounter arranged without her awareness of who she was speaking to. She has not recognized the significance of the encounter. He has not forgotten it. The thread connecting them does not yet have a name on her end. On his end, it has a file designation and a notation he has revised three times without being satisfied with any version of it.
 
 ---
@@ -677,13 +677,13 @@ Her primary combat limitation is inexperience, not lack of power. She has not sp
 
 An experienced opponent may exploit overconfidence, emotional fixation, predatory ritual habits, her tendency to play when she should kill immediately, her preference for social control before direct action, her limited experience against equals, her attachment to loved ones, or the loss of subtlety that follows wrath.
 
-### XIV.5 Em'manuel-Level Opposition
+### XIV.5 Al'uxxios-Level Opposition
 
-If Em'manuel Kael Wonderwall personally attempted to eliminate Le'nore, he could theoretically do it.
+If Al'uxxios Kael Wonderwall personally attempted to eliminate Le'nore, he could theoretically do it.
 
 He could not simply remove her.
 
-The engagement would risk massive structural damage, civilian exposure, extreme Redactory expenditure, environmental devastation, forced public revelation of anomalies, and severe political consequences no matter who survived. Even for Em'manuel, confronting an Archtype-level opponent carries those costs.
+The engagement would risk massive structural damage, civilian exposure, extreme Redactory expenditure, environmental devastation, forced public revelation of anomalies, and severe political consequences no matter who survived. Even for Al'uxxios, confronting an Archtype-level opponent carries those costs.
 
 ### XIV.6 Revelation Motif
 

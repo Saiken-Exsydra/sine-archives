@@ -12,7 +12,7 @@ Primary Authority Wound Crown Authority
 Supreme Expression The Mirror of the Wounded Crown
 Domain Crown-Wound Sympathy  Planetary Nature  Lunar Reflection
 Threat Category Catastrophic — Archtype-level response recommended
-Status Singular known entity; first confirmed Crownborn Elemental
+Status Sole Crownborn Elemental
 
 ---
 
@@ -24,7 +24,7 @@ She came into existence around Imperial Year 1000, before the founding of the Em
 
 Her creation followed a singular authority chain: the Page Primordial's still-standing **Worldright** grant to the All-Mother; Terra's accumulated wound-memory; the surviving coupling between Terra and the Lunar Crown; and Syr'lene's sacrificial image held inside that coupling. The All-Mother supplied the local act of person-making. She did not externalize a Page fragment or recreate Precursor architecture.
 
-She is not a Skyphon, not a Redactor, not a Diviner, not a goddess, and not a Primordial fragment. She is an Elemental, but not of the older kind. She is the first and only known **Crownborn**: a unique Elemental expression created after the Fracture from the All-Mother’s wounded planetary self-understanding and the image of Syr’lene.
+She is not a Skyphon, not a Redactor, not a Diviner, not a goddess, and not a Primordial fragment. She is the only **Crownborn** Elemental, a unique expression created after the Fracture from the All-Mother’s wounded planetary self-understanding and the image of Syr’lene.
 
 Crownborn is not a new race. Sol’ytra is not proof that ordinary Elemental births resumed after the Long Inbreath, and she is not a Woundbound re-embodiment of an older local self.
 
@@ -453,5 +453,5 @@ Her full origin — Worldright, All-Motheric syntax, Terra's wound-memory, Crown
 
 ## XV. Summary Profile
 
- Sol’ytra is the first Crownborn Elemental, uniquely created by the All-Mother in the image of Syr’lene after the Fracture. Small, thin, warm light-brown skinned, with prismatic light-purple hair and white princess-like dress, she appears as a living fusion of lunar reverence and earthly nature. In society, she softens her form through common white dress, braided hair, and pale purple flowers, becoming more visibly a daughter of Terra than a reflection of the Moon. Her defining power is Wound Crown Authority every combat technique she uses is a separated fragment of The Mirror of the Wounded Crown, a supreme ability that restructures the battlefield into a near-copy of the wounded lunar surface. Ordinary Elementals command nature. Sol’ytra can do that too, but rarely chooses to. Her true obsession is Syr’lene, and her true danger is that she believes becoming a wound may be the highest form of love.
+ Sol’ytra is the sole Crownborn Elemental, uniquely created by the All-Mother in the image of Syr’lene after the Fracture. Small, thin, warm light-brown skinned, with prismatic light-purple hair and white princess-like dress, she appears as a living fusion of lunar reverence and earthly nature. In society, she softens her form through common white dress, braided hair, and pale purple flowers, becoming more visibly a daughter of Terra than a reflection of the Moon. Her defining power is Wound Crown Authority every combat technique she uses is a separated fragment of The Mirror of the Wounded Crown, a supreme ability that restructures the battlefield into a near-copy of the wounded lunar surface. Ordinary Elementals command nature. Sol’ytra can do that too, but rarely chooses to. Her true obsession is Syr’lene, and her true danger is that she believes becoming a wound may be the highest form of love.
 

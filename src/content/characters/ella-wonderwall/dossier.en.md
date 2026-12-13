@@ -1,13 +1,13 @@
 # PERSONAL DOSSIER — RESTRICTED
 ## E'LLA RAE WONDERWALL
-*Filed and maintained by Em'manuel Kael Wonderwall, Wonderwall Seat*  
+*Filed and maintained by Al'uxxios Kael Wonderwall, Wonderwall Seat*  
 *Seat's private archive — primary-line restricted file*  
 *This dossier governs Seat-private assessment of E'lla's Shore relevance, First Radiance exposure, and Project Kaleidoscope identity conditions.*
 
 ---
 
 > *"She is not the first E'lla. Project Kaleidoscope stopped producing bodies, but its consequences did not stop. E'lla is singular because she is a living person, not because a program's measure finally approved her. The truth I have withheld may make that singularity harder for her to defend. It cannot make it less real."*
-> — E.W., private notation, year 1568
+> — A.K.W., private notation, year 1568
 
 ---
 
@@ -23,7 +23,7 @@
 
 *The methodological problem is obvious. I authorized the institution that arranged the conditions of her birth, Al'ithia ended biological production, and I have continued to teach and assess E'lla while withholding facts necessary to judge my intentions. I am fond of her. I am guilty toward her. I am not neutral. I know this. I am writing the file anyway.*
 
-*- E.W., year 1568*
+*- A.K.W., year 1568*
 
 ---
 
@@ -103,7 +103,7 @@ This is not a title. It is not an ability category. It is not a repeatable Shore
 
 She does not know this in its complete form.
 
-She knows Project Kaleidoscope existed. She knows it studied, conditioned, and altered parts of her childhood; that its purpose concerned House Wonderwall and the historical E'lla; and that adults around her continue to withhold material facts. She believes the project found something unusual in the biological daughter of Al'ithia and Em'manuel and then made that daughter its subject. She does not know that the project came first, that it produced the child designated KL-83, or that Al'ithia and Em'manuel became her parents afterward.
+She knows Project Kaleidoscope existed. She knows it studied, conditioned, and altered parts of her childhood; that its purpose concerned House Wonderwall and the historical E'lla; and that adults around her continue to withhold material facts. She believes the project found something unusual in the biological daughter of Al'ithia and Al'uxxios and then made that daughter its subject. She does not know that the project came first, that it produced the child designated KL-83, or that Al'ithia and Al'uxxios became her parents afterward.
 
 ---
 
@@ -143,7 +143,7 @@ She dislikes crowds, not out of contempt for people but out of fear. Dense envir
 
 The public version of her reads as composed, expensive, difficult to embarrass, and probably safer than she is.
 
-The private version is quieter, lonelier, and under much more continuous strain. With Al'ithia, and at rarer unguarded moments with Em'manuel, the earlier warmth remains visible in physical affection, dry jokes, shared aesthetic attention, and the relief of being allowed to care without first becoming an operational problem.
+The private version is quieter, lonelier, and under much more continuous strain. With Al'ithia, and at rarer unguarded moments with Al'uxxios, the earlier warmth remains visible in physical affection, dry jokes, shared aesthetic attention, and the relief of being allowed to care without first becoming an operational problem.
 
 The Shore-facing version is not singular enough to summarize in one sentence.
 
@@ -315,7 +315,7 @@ It required:
 
 1. The original E'lla Rae Wonderwall's archived genetic and coherence material.
 2. A'licia Rae Wonderwall's Light inheritance.
-3. Em'manuel's centuries-long continuity program.
+3. Al'uxxios's centuries-long continuity program.
 4. Eighty-two prior subject outcomes.
 5. E'lla's singular, self-coherent Light expression.
 6. Absence of the inherited Remainder recognition echo that would otherwise provide an immediate living route.
@@ -750,15 +750,15 @@ This is either confidence or repetition compulsion. I have not yet decided which
 
 ## XI. DISCLOSURE BOUNDARY — WHAT SHE KNOWS AND DOES NOT KNOW
 
-E'lla knows that Project Kaleidoscope existed; that she was experimented upon, observed, conditioned, and developmentally managed; that the project concerned House Wonderwall and an earlier E'lla; and that Al'ithia and Em'manuel have withheld important information. She knows the first E'lla existed, but only through oral tradition, House fragments, partial writings and technical consequences. She has no complete biography or verified complete visual archive. She knows Em'manuel remembers the woman directly, and the intimacy of that memory makes every pause in his recognition difficult to interpret.
+E'lla knows that Project Kaleidoscope existed; that she was experimented upon, observed, conditioned, and developmentally managed; that the project concerned House Wonderwall and an earlier E'lla; and that Al'ithia and Al'uxxios have withheld important information. She knows the first E'lla existed, but only through oral tradition, House fragments, partial writings and technical consequences. She has no complete biography or verified complete visual archive. She knows Al'uxxios remembers the woman directly, and the intimacy of that memory makes every pause in his recognition difficult to interpret.
 
-Her controlling belief is that she was born the biological daughter of Al'ithia and Em'manuel, after which Kaleidoscope identified, studied, and harmed something unusual in their child. Within that mistaken chronology she can truthfully say, **I know what you did to me**, while misunderstanding the deepest institutional meaning of *me*.
+Her controlling belief is that she was born the biological daughter of Al'ithia and Al'uxxios, after which Kaleidoscope identified, studied, and harmed something unusual in their child. Within that mistaken chronology she can truthfully say, **I know what you did to me**, while misunderstanding the deepest institutional meaning of *me*.
 
 She does not know:
 
 - that she is the project subject designated KL-83;
 - that eighty-two subjects preceded her;
-- that Project Kaleidoscope arranged the conditions of her existence before Al'ithia and Em'manuel became her parents;
+- that Project Kaleidoscope arranged the conditions of her existence before Al'ithia and Al'uxxios became her parents;
 - that Project Kaleidoscope stopped producing bodies after her birth, not because it ceased to matter;
 - that Project Kaleidoscope may now be active through her as a living resonance condition;
 - that the figures she dreams of may not be ordinary trauma constructions;
@@ -860,7 +860,7 @@ I am aware that this distinction has not historically improved my speed.
 
 ## XIV. HOUSE, ADOPTION, AND DISCLOSURE ADDENDUM
 
-Al'ithia sponsored E'lla's adoption in Imperial Year 1559. Rae, Orren, and Serath witnessed it; Em'manuel sealed it under the Compact of Held Light. E'lla was taught to understand the instrument as formal House recognition of an already biological daughter, not as the act by which Al'ithia and Em'manuel became her parents. The recognition is irrevocable. It does not require E'lla to work for SiNE, accept the first E'lla as her identity, consent to further research, or enter succession.
+Al'ithia sponsored E'lla's adoption in Imperial Year 1559. Rae, Orren, and Serath witnessed it; Al'uxxios sealed it under the Compact of Held Light. E'lla was taught to understand the instrument as formal House recognition of an already biological daughter, not as the act by which Al'ithia and Al'uxxios became her parents. The recognition is irrevocable. It does not require E'lla to work for SiNE, accept the first E'lla as her identity, consent to further research, or enter succession.
 
 KL-81 and KL-82 are living managed cases born in Imperial Years 1540 and 1542 and released in Imperial Years 1545 and 1547. They are not “degraded E'llas” in current doctrine. They are protected persons whose care and disclosure rights stand independently of KL-83.
 
