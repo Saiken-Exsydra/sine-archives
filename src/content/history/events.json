@@ -132,8 +132,8 @@
     "category": "Collapse",
     "teaser": "Nine Great Houses enter a lunar Rite; Faldryn, Wonderwall, and Whitechurch refuse, and the old Kingdom collapses overnight.",
     "summary": [
-      "Warned by a scholar’s letter, Houses Faldryn, Wonderwall, and Whitechurch refused together as nine Great House Seats — including Selia — entered a high-risk Rite built with Ex’sydran machinery to read a lunar continuation.",
-      "The Rite failed catastrophically. The Kingdom of the Twelve Houses lost its leaders, transport, and credit in a single stroke. During the collapse, the Breaker Columns led by Al’uxxios kept heat, water, passage, and relays alive while the Faldryn-led Green Warrant extinguished House Ex’sydra in law."
+      "Warned by a scholar’s letter, Houses Faldryn, Wonderwall, and Whitechurch refused together as nine Great House Seats — including Selia — entered a high-risk Rite built with Exsydran machinery to read a lunar continuation.",
+      "The Rite failed catastrophically. The Kingdom of the Twelve Houses lost its leaders, transport, and credit in a single stroke. During the collapse, the Breaker Columns led by Al’uxxios kept heat, water, passage, and relays alive while the Faldryn-led Green Warrant extinguished House Exsydra in law."
     ],
     "significance": "Ends the decentralized Kingdom of the Twelve Houses and opens the path to the Empire.",
     "links": [
@@ -280,31 +280,6 @@
     }
   },
   {
-    "id": "project-kaleidoscope",
-    "status": "published",
-    "era": "industry-continuance",
-    "year": "IY 1346",
-    "shortYear": "1346",
-    "title": "Project Kaleidoscope Begins",
-    "category": "Continuance",
-    "teaser": "House Wonderwall’s private Continuance Inquiry enters its biological phase with subject KL-01.",
-    "summary": [
-      "Following the death of the first E’lla Rae Wonderwall in 1267 — who refused a continuity she believed would end her authorship — House Wonderwall opened a private Continuance Inquiry into identity, memory, and persistence.",
-      "In Imperial Year 1346, with the birth of KL-01, that inquiry crossed into a numbered human-subject program: Project Kaleidoscope. Kept sealed from public view for over two centuries, its consequences would eventually reshape the Wonderwall succession and Imperial personhood law."
-    ],
-    "significance": "Launches the two-century Wonderwall continuance program leading to KL-83 (E’lla).",
-    "links": [
-      {
-        "label": "E’lla Wonderwall · Record",
-        "href": "#/characters/ella-wonderwall"
-      },
-      {
-        "label": "Al’ithia Wonderwall · Record",
-        "href": "#/characters/alithia-wonderwall"
-      }
-    ]
-  },
-  {
     "id": "white-vein-calling",
     "status": "published",
     "era": "industry-continuance",
@@ -315,7 +290,7 @@
     "teaser": "An imperial-scale grid cascade and Crown incapacity crisis permanently constrain emergency sovereign power.",
     "summary": [
       "When an imperial-scale grid cascade coincided with Crown incapacity in 1351, Synus faced simultaneous infrastructural and constitutional paralysis.",
-      "The resulting White Vein Articles permanently bounded emergency sovereign authority, established clinical separation standards that later informed AdVita Systems, and paved the way for the Grid and Crown Settlement of 1388."
+      "The resulting White Vein Articles permanently bounded emergency sovereign authority, gave operators an independent duty to isolate unsafe systems, and paved the way for the Grid and Crown Settlement of 1388."
     ],
     "significance": "Establishes lasting constitutional limits on emergency power in the Empire."
   },
@@ -423,29 +398,82 @@
     "significance": "Establishes the reigning sovereign of the present day amid mounting institutional tension."
   },
   {
+    "id": "project-kaleidoscope",
+    "status": "published",
+    "era": "long-green",
+    "year": "c. IY 1548",
+    "shortYear": "1548",
+    "title": "Project Kaleidoscope Begins",
+    "category": "Continuance",
+    "teaser": "SiNE begins a covert search for a living Shorewalker in Horaveil.",
+    "summary": [
+      "The first E’lla Rae Wonderwall could hold open a path through the Dive to the Luminant Shore. In 1267 she took her own life to prevent the Remainder from using her as a bridge. The First Radiance sheltered her continuity.",
+      "After Al’ithia’s fusion stabilized in 1546, Al’uxxios authorized trials in Horaveil. BrightCrystal arrays refracted the First Radiance into seven living subjects. The First Radiance sheltered the six who collapsed under Shore pressure.",
+      "In 1559 the seventh crossed intact. The Sovereign Iris looked back through the child’s Anchor and melted the laboratory. The First Radiance returned the child to the Page. Al’ithia closed the program that day and sealed the vault."
+    ],
+    "significance": "The trials put seven lives at the service of reopening a passage the first E’lla had died to close.",
+    "links": [
+      {
+        "label": "E’lla Wonderwall · Record",
+        "href": "#/characters/ella-wonderwall",
+        "pt-BR": "E’lla Wonderwall · Registro"
+      },
+      {
+        "label": "Al’ithia Wonderwall · Record",
+        "href": "#/characters/alithia-wonderwall",
+        "pt-BR": "Al’ithia Wonderwall · Registro"
+      }
+    ],
+    "pt-BR": {
+      "year": "c. AI 1548",
+      "title": "Início do Projeto Kaleidoscope",
+      "category": "Continuidade",
+      "teaser": "Em Horaveil, a SiNE inicia em segredo a busca por um Shorewalker vivo.",
+      "summary": [
+        "A primeira E’lla Rae Wonderwall conseguia manter aberta uma passagem pelo Dive até a Luminant Shore. Em 1267, tirou a própria vida para impedir que o Remainder a usasse como ponte. A Primeira Radiância acolheu sua continuidade.",
+        "Após a estabilização da fusão de Al’ithia em 1546, Al’uxxios autorizou os ensaios em Horaveil. Arranjos de BrightCrystal refrataram a Primeira Radiância em sete pessoas. A Primeira Radiância acolheu as seis que sucumbiram à pressão da Shore.",
+        "Em 1559, a sétima atravessou intacta. A Íris Soberana olhou de volta pela âncora da criança e derreteu o laboratório. A Primeira Radiância devolveu a menina à Página. Naquele mesmo dia, Al’ithia encerrou o programa e selou o recinto."
+      ],
+      "significance": "Os ensaios puseram sete vidas a serviço da reabertura da passagem que a primeira E’lla morreu para fechar."
+    }
+  },
+  {
     "id": "third-name-accord",
     "status": "published",
     "era": "long-green",
     "year": "IY 1559–1560",
     "shortYear": "1560",
-    "title": "End of Kaleidoscope & Third Name Accord",
+    "title": "The Disclosure and the Third Name Accord",
     "category": "Personhood Law",
-    "teaser": "Al’ithia Rae Wonderwall halts Project Kaleidoscope permanently and secures legal recognition as one present person.",
+    "teaser": "Al’ithia reveals her fusion with the First Radiance and refuses the founder’s claims.",
     "summary": [
-      "In 1559, Al’ithia Rae Wonderwall — the sole confirmed stable third-self — permanently ended Kaleidoscope production, refused the termination of its living subjects, and irrevocably adopted KL-83 as E’lla Rae Wonderwall before filing the Open Register Petition.",
-      "In 1560, the Courts, Senate, Crown, Church, Apocachynthion, Wonderwall, and SiNE ratified the Third Name Accord: recognizing Al’ithia as one present person, barring predecessor claims, and prohibiting compelled fusion or assigned continuity."
+      "In 1559, after the Horaveil vault was sealed, Al’ithia spoke publicly about the life she had begun as Athena Rae and her fusion with the First Radiance. Did A’licia’s estates, contracts, offices and Senate Seat now belong to her? Her answer was brief. “I don’t want any of it.”",
+      "The Empress, Senate, Imperial Court, Church and Apocachynthion negotiated the settlement ratified in 1560. It recognized one present person and barred automatic inheritance through memory. The Articles of Non-Claim bound the Church, Apocachynthion, Wonderwall and SiNE. A sealed schedule protected records of origin and care."
     ],
-    "significance": "Closes Project Kaleidoscope and codifies modern Imperial personhood and continuity law.",
+    "significance": "A refusal became binding law. No institution could claim a composite person as property or compel a fusion to secure a successor.",
     "links": [
       {
         "label": "Al’ithia Wonderwall · Record",
-        "href": "#/characters/alithia-wonderwall"
+        "href": "#/characters/alithia-wonderwall",
+        "pt-BR": "Al’ithia Wonderwall · Registro"
       },
       {
         "label": "E’lla Wonderwall · Record",
-        "href": "#/characters/ella-wonderwall"
+        "href": "#/characters/ella-wonderwall",
+        "pt-BR": "E’lla Wonderwall · Registro"
       }
-    ]
+    ],
+    "pt-BR": {
+      "year": "AI 1559–1560",
+      "title": "A revelação e o Acordo do Terceiro Nome",
+      "category": "Direito da personalidade",
+      "teaser": "Al’ithia revela sua fusão com a Primeira Radiância e renuncia aos direitos da fundadora.",
+      "summary": [
+        "Em 1559, depois que o recinto de Horaveil foi selado, Al’ithia falou publicamente da vida que começara como Athena Rae e de sua fusão com a Primeira Radiância. Caberiam a ela os bens, contratos, cargos e a cadeira de A’licia no Senado? A resposta foi breve. “Não quero nada disso.”",
+        "A Imperatriz, o Senado, a Corte Imperial, a Igreja e o Apocachynthion negociaram o acordo ratificado em 1560. Ele reconheceu Al’ithia como uma só pessoa e vedou a transmissão automática de direitos pela memória. Os artigos de não reivindicação vincularam a Igreja, o Apocachynthion, a Casa Wonderwall e a SiNE. Um anexo sigiloso protegeu os registros de origem e assistência."
+      ],
+      "significance": "Uma recusa ganhou força de lei. Nenhuma instituição poderia reivindicar uma pessoa composta como propriedade nem impor uma fusão para garantir um sucessor."
+    }
   },
   {
     "id": "present-1568",

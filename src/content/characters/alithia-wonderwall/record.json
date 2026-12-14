@@ -3,8 +3,8 @@
   "shortName": "Al’ithia",
   "designation": "Afterlight",
   "summary": {
-    "en": "Petitioners know Al'ithia as the minister who hears them out. E'lla knows how swiftly that same woman can act when her daughter is threatened.",
-    "pt-BR": "Quem apresenta uma petição conhece a ministra que sabe ouvir. E'lla conhece a rapidez com que a mãe age quando a filha corre perigo."
+    "en": "Al’ithia refused every office she might have claimed through A’licia. As House Minister, she now speaks for Wonderwall in the Senate on the strength of her own appointment.",
+    "pt-BR": "Al’ithia abriu mão de todos os cargos que poderia reivindicar por meio de A’licia. Hoje, como ministra da Casa, representa os Wonderwall no Senado por nomeação própria."
   },
   "hero": "alithia-wonderwall-hero",
   "portrait": "alithia-wonderwall-portrait",
@@ -56,6 +56,11 @@
       "institution": "house-wonderwall",
       "kind": "blood-lineage",
       "branch": "Rae"
+    },
+    {
+      "institution": "sine",
+      "kind": "office",
+      "role": "Hearth Meridian"
     }
   ],
   "classifications": {
@@ -65,15 +70,32 @@
         "anchors": [
           {
             "type": "revelation",
-            "depth": "deep"
+            "depth": "deep",
+            "reading": {
+              "en": "Abstract Anchor",
+              "pt-BR": "Âncora abstrata"
+            }
           }
         ],
         "rank": "stylus",
-        "mark": 3
+        "mark": 3,
+        "reach": {
+          "en": "Exceptional within disclosure and concealment",
+          "pt-BR": "Excepcional ao revelar e ocultar"
+        }
       },
       {
-        "kind": "exceptional",
-        "classification": {
+        "kind": "divination",
+        "classification": "Diviner",
+        "alignment": {
+          "en": "First Radiance",
+          "pt-BR": "Primeira Radiância"
+        },
+        "manifestation": {
+          "en": "Light arcs and refractive shields",
+          "pt-BR": "Arcos de luz e escudos refrativos"
+        },
+        "fusionStatus": {
           "en": "Stable composite continuity",
           "pt-BR": "Continuidade composta estável"
         }

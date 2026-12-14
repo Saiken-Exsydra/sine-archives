@@ -1,141 +1,72 @@
 import { test, expect } from './browser';
 
-const bloomThreshold = '#/systems/bloom';
+const bloom = '/#/systems/bloom';
 
-test('Bloom renders the hero with centered custom emblem, top chrome, and hidden Orphan Flower', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`/${bloomThreshold}`);
-
-  const heading = page.getByRole('heading', { level: 1, name: 'Bloom', exact: true });
-  await expect(heading).toBeVisible();
-  await expect(heading).toBeFocused();
-  await expect(page.locator('.bloom')).toHaveAttribute('data-system', 'bloom');
-  await expect(page.getByText('THE EVERLASTING SPRING', { exact: false })).toBeVisible();
-  await expect(page.getByText('An introduction to Elemental inheritance and living syntax.')).toBeVisible();
-
-  // Top chrome: Grand Index + Language toggle
+test('Spring explains inheritance and rerooting with keyboard controls', async ({ page }) => {
+  await page.goto(bloom);
+  await expect(page.getByRole('heading', { name: 'Bloom', exact: true })).toBeFocused();
   await expect(page.getByRole('link', { name: /Grand Index/ })).toBeVisible();
-  await expect(page.locator('.locale-selector')).toBeVisible();
-
-  // Custom Bloom emblem loads and is centered within the hero
-  const emblem = page.locator('.bloom-crest img');
-  await expect(emblem).toBeVisible();
-  await expect.poll(() => emblem.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  const centered = await emblem.evaluate(img => {
-    const box = img.getBoundingClientRect();
-    const center = box.left + box.width / 2;
-    return Math.abs(center - window.innerWidth / 2) <= 2;
-  });
-  expect(centered).toBe(true);
-
-  // Orphan Flower is present in the DOM but strictly hidden and excluded from the accessibility tree
-  const orphan = page.locator('.bloom-orphan');
-  await expect(orphan).toHaveCount(1);
-  await expect(orphan).toHaveAttribute('data-feature-orphan-flower', 'false');
-  await expect(orphan).toHaveAttribute('hidden', '');
-  await expect(orphan).toBeHidden();
-  await expect(page.getByRole('complementary', { name: /Orphan Flower/ })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /Orphan/ })).toHaveCount(0);
-  await expect(page.getByRole('tooltip')).toHaveCount(0);
-
-  // Legacy /threshold route also opens Bloom cleanly
-  await page.goto('/#/systems/bloom/threshold');
-  await expect(heading).toBeVisible();
-  expect(errors).toEqual([]);
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await expect(page.getByText(/Orphan Flower/)).toHaveCount(0);
+  await expect(page.locator('.bloom-identity')).toContainText('Worldright');
+  await expect(page.locator('#reading h2')).toHaveText([
+    'The Elementals', 'The Long Inbreath', 'The Everlasting Spring', 'The Bloom system', 'One Flower, one bearer',
+  ]);
+  await page.locator('.bl-contents').getByRole('link', { name: /The Spring/ }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'The Elementals' })).toBeFocused();
+  await page.getByRole('slider').press('End');
+  await expect(page.getByRole('slider')).toHaveAttribute('aria-valuetext', 'By IY 117');
+  await page.goto(bloom + '/lineages');
+  await expect(page.getByRole('heading', { name: 'One Flower, one bearer' })).toBeFocused();
+  await page.getByRole('button', { name: 'End the family line' }).press('Enter');
+  await expect(page.getByText(/The family line has ended/)).toBeVisible();
+  await page.getByRole('button', { name: 'Reset succession' }).click();
+  await page.getByRole('link', { name: /Return to Bloom/ }).click();
+  await expect(page.locator('h1')).toBeFocused();
+  await expect.poll(() => page.locator('#reading').evaluate(el => el.scrollTop)).toBe(0);
 });
 
-test('Left and Right portals open The Elementals and Lineages and return to Bloom', async ({ page }) => {
-  await page.goto(`/${bloomThreshold}`);
-
-  // Left: The Elementals
-  await page.getByRole('link', { name: /The Elementals/ }).press('Enter');
-  await expect(page).toHaveURL(/#\/systems\/bloom\/elementals$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'The Elementals', exact: true })).toBeFocused();
-  await expect(page.getByRole('heading', { level: 2, name: 'Pre-Fracture Elementals' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'The Everlasting Spring' })).toBeVisible();
-  await page.locator('.bloom-room[data-active="true"]').getByRole('link', { name: /Return to Bloom/ }).press('Enter');
-  await expect(page).toHaveURL(/#\/systems\/bloom$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Bloom', exact: true })).toBeFocused();
-
-  // Right: Lineages
-  await page.getByRole('link', { name: /Lineages/ }).press('Enter');
-  await expect(page).toHaveURL(/#\/systems\/bloom\/lineages$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Lineages', exact: true })).toBeFocused();
-  await expect(page.getByRole('heading', { level: 2, name: 'The Imperial Bloom Registry' })).toBeVisible();
-  await page.locator('.bloom-room[data-active="true"]').getByRole('link', { name: /Return to Bloom/ }).press('Enter');
-  await expect(page).toHaveURL(/#\/systems\/bloom$/);
+test('Garden distinguishes a bond from a crossing and catalogue stays text only', async ({ page }) => {
+  await page.goto('/?lang=pt-br#/systems/bloom/threshold');
+  const nav = page.locator('.bl-nav');
+  await nav.getByRole('link', { name: /Garden/ }).press('Enter');
+  await expect(page.locator('#reading h1')).toBeFocused();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await expect(page.getByText(/metaphysical link/)).toBeVisible();
+  const plate = page.getByRole('img', { name: 'The Garden beside the Shores' });
+  await expect(plate).toHaveAccessibleDescription(/can’t travel along it/);
+  await page.getByRole('button', { name: 'Flower Zero' }).press('Enter');
+  await expect(plate).toHaveAccessibleDescription(/marks Flower Zero/);
+  await page.getByRole('button', { name: 'The Gardener' }).press('Space');
+  await expect(plate).toHaveAccessibleDescription(/point of admission/);
+  await expect(page.getByText(/He decides who enters/)).toBeVisible();
+  await page.getByRole('button', { name: 'Walking Root' }).click();
+  await expect(plate).toHaveAccessibleDescription(/The arrow begins at the Shores/);
+  await expect(page.getByRole('button', { pressed: true, name: 'Walking Root' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'When does he intervene?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hold on to yourself' })).toBeVisible();
+  await nav.getByRole('link', { name: /Flowers/ }).click();
+  await expect(page.locator('.locale-selector')).toHaveCount(0);
+  await expect(page.locator('#reading article')).toHaveCount(2);
+  await expect(page.locator('#reading :is(img,svg,figure)')).toHaveCount(0);
+  await page.getByRole('searchbox').fill('hisui');
+  await expect(page.locator('#reading article')).toHaveCount(1);
+  await expect(page.locator('#reading h2')).toHaveText('The Abyssal Flower');
+  await page.goto(bloom + '?section=flowers');
+  await expect(page.locator('#reading h1')).toHaveText('The Flowers');
 });
 
-test('The Flowers scrolls cleanly, drives the Living Rootline spine, and settles under reduced motion', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`/${bloomThreshold}`);
-
-  const surface = page.locator('.bloom-room');
-  const flowersHeading = page.getByRole('heading', { level: 2, name: 'The Flowers', exact: true });
-  await expect(flowersHeading).not.toBeInViewport();
-
-  await page.getByRole('link', { name: /The Flowers/ }).press('Enter');
-  await expect(page).toHaveURL(/\?section=flowers$/);
-  await expect(flowersHeading).toBeFocused();
-  await expect(flowersHeading).toBeInViewport();
-
-  for (const title of [
-    'What a Flower Is',
-    'Bearers, Succession & Rerooting',
-    'The Garden & Flower Zero',
-    'The Gardener',
-    'The Walking Root',
-  ]) {
-    await expect(page.getByRole('heading', { level: 3, name: title })).toBeAttached();
-  }
-
-  // Scroll through the Rootline timeline and verify strokeDashoffset animates toward 0
-  await surface.evaluate(el => { el.scrollTop = el.scrollHeight; });
-  const lowerOffset = await page.locator('.bloom-rootline-svg path').last().evaluate(
-    path => Number.parseFloat((path as SVGPathElement).style.strokeDashoffset || '999'),
-  );
-  expect(lowerOffset).toBeLessThan(100);
-
-  // Return to Surface link scrolls back to hero
-  await page.getByRole('link', { name: /Return to Surface/ }).click();
-  await expect.poll(() => surface.evaluate(el => el.scrollTop)).toBe(0);
-
-  // Reduced motion renders Rootline fully drawn immediately
+test('all exhibition pages fit small and large screens under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.reload();
-  const reducedOffset = await page.locator('.bloom-rootline-svg path').last().evaluate(
-    path => Number.parseFloat((path as SVGPathElement).style.strokeDashoffset || '999'),
-  );
-  expect(reducedOffset).toBe(0);
-});
-
-test('Bloom has zero horizontal overflow across viewports and captures visual review screenshots', async ({ page }, testInfo) => {
   for (const width of [320, 390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`/${bloomThreshold}`);
-    await expect(page.getByRole('heading', { level: 1, name: 'Bloom', exact: true })).toBeVisible();
-    await expect.poll(() => page.locator('.bloom-crest img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-    expect(overflow, `document overflow at ${width}px`).toBe(false);
-    const roomOverflow = await page.locator('.bloom-room').evaluate(el => el.scrollWidth > el.clientWidth + 1);
-    expect(roomOverflow, `room overflow at ${width}px`).toBe(false);
-
-    if (testInfo.project.name === 'chromium' && width === 1440) {
-      await page.screenshot({ path: 'test-results/bloom-review/bloom-desktop-1440.png' });
-      await page.getByRole('link', { name: /The Flowers/ }).click();
-      await page.locator('.bloom-room').evaluate(el => {
-        const reroot = el.querySelector('.bloom-milestone-node--reroot');
-        if (reroot) reroot.scrollIntoView({ block: 'center', behavior: 'instant' });
-      });
-      await page.waitForTimeout(350);
-      await page.screenshot({ path: 'test-results/bloom-review/bloom-flowers-1440.png' });
-    }
-    if (testInfo.project.name === 'chromium' && width === 390) {
-      await page.screenshot({ path: 'test-results/bloom-review/bloom-mobile-390.png' });
+    for (const path of ['', '/garden', '/flowers']) {
+      await page.goto(bloom + path);
+      await expect(page.locator('#reading h1')).toBeFocused();
+      if (!path) await expect.poll(() => page.locator('.bloom-crest img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      for (const selector of ['html', '#reading', '.bloom-utilities']) {
+        expect(await page.locator(selector).evaluate(el => el.scrollWidth - el.clientWidth), selector + width).toBeLessThanOrEqual(1);
+      }
     }
   }
 });

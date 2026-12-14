@@ -1,3 +1,5 @@
-Quem leva uma petição à Casa Wonderwall costuma encontrar Al'ithia. Ela sabe quanto custa pedir a uma Casa que reconheça um nome. Em 1559 apresentou uma petição em seu próprio nome. Um ano depois, o Acordo do Terceiro Nome reconheceu seu direito de usá-lo.
+Athena Rae cresceu em Lumia, onde a Primeira Radiância era uma presença familiar em casa. Aos quinze anos lunares, iniciou uma comunhão que duraria vinte e três anos. Aos trinta e oito, a mulher que emergiu dessa união escolheu o próprio nome, Al’ithia.
 
-Hoje, como ministra da Casa, ela ouve os pedidos dos outros. Em casa, é mãe de E'lla. O desejo de proteger a filha por vezes a leva a decidir cedo demais do que E'lla precisa.
+Em 1559, ela contou a Synus que a Primeira Radiância preservava a continuidade de A’licia Rae Wonderwall e que as duas vidas haviam se unido nela. Quando lhe perguntaram o que reivindicaria dos bens, cargos e da cadeira da fundadora, respondeu “Não quero nada disso”.
+
+Em 1560, o Império deu força de lei a essa recusa com o Acordo do Terceiro Nome. Al’ithia se afastou da rotina política por cerca de doze anos lunares para criar E’lla. Hoje ocupa o posto de Hearth Meridian e é ministra da Casa Wonderwall.

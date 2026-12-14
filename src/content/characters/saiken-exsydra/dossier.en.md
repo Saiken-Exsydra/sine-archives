@@ -105,7 +105,7 @@ Purely by coincidence, his transfer paperwork crossed **Al'uxxios Wonderwall's**
 * **Stilllight and Gap-Space:** Ec'lesia's **Stilllight** locks a state in place and drags Luminant Shore wake into visibility; Saik'en's **gap-space** lives strictly in the transition between states.
 
 ### 2. Al'uxxios Wonderwall (The Unspoken Bet)
-Al'uxxios knows Saik'en carries Exsydra blood and knows he is not a conventional Redactor, yet even SiNE's instruments have never given him a complete picture of what Saik'en is. Pairing Saik'en with Ec'lesia is a gamble. *if Stilllight can freeze a state and pull hidden iterations into view, what will Ec'lesia see when Saik'en steps between frames?*
+Al'uxxios knows Saik'en carries Exsydra blood and knows he is not a conventional Redactor, yet even SiNE's instruments have never given him a complete picture of what Saik'en is. Pairing Saik'en with Ec'lesia is a gamble. *If Stilllight could hold one of the seven in view across a tea table, what will Ec'lesia see when Saik'en steps between frames?*
 
 ### 3. The Dial & Stasis (Restricted Recon File)
 **The Dial**, a Fragment of Time, noticed Saik'en's gap-space crossings and personally ordered a quiet **Stasis reconnaissance mission** around him.

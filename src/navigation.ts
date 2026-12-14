@@ -11,7 +11,7 @@ const diveLessonPath = divePath + '&lesson=';
 export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curriculum';
 
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | 'book' | DiveLessonId;
-export type BloomView = 'threshold' | 'flowers' | 'elementals' | 'lineages';
+export type BloomView = 'threshold' | 'garden' | 'flowers' | 'elementals' | 'lineages';
 
 export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; bloom?: BloomView; systemsArchive?: true; placeholder?: 'divination' };
 export function parseLocation(hash: string): Location {
@@ -27,7 +27,8 @@ export function parseLocation(hash: string): Location {
   const placeholder = path.match(/^\/systems\/(divination)(?:\/threshold)?$/)?.[1];
   if (placeholder === 'divination') return { home: false, system: null, anchor: false, valid: true, placeholder };
   const bloom = path === bloomPath || path === `${bloomPath}/threshold` ? 'threshold'
-    : path === bloomFlowersPath ? 'flowers'
+    : path === `${bloomPath}/garden` ? 'garden'
+    : path === bloomFlowersPath || path === `${bloomPath}/flowers` ? 'flowers'
     : path === `${bloomPath}/elementals` ? 'elementals'
     : path === `${bloomPath}/lineages` ? 'lineages'
     : undefined;

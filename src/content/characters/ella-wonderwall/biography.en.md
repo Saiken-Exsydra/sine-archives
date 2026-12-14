@@ -1,3 +1,3 @@
-After the White Desert incident in Aurora, E'lla spent much of her recovery making clothes. A piece of fabric could respond to light exactly as she intended. There was comfort in deciding for herself how much a stranger would see.
+E’lla likes the noise of Horaveil. In the workshops, people want to know how a cloth will fall and what it will do under a change of light. She can spend an afternoon answering either question without anyone asking her to stand in for House Wonderwall.
 
-That work has grown into a practice of her own at SiNE. The questions left by Project Kaleidoscope still reach into her family life, even on days when all she wants to settle is how a garment falls.
+At five Lunar Years old she survived what her parents call a resonance accident. She remembers heat, metallic eyes and the force of being pushed backwards. Now she makes light-responsive textiles for SiNE and wears black so complete that even the folds of her sleeves vanish.

@@ -1,1 +1,3 @@
-Como ministra da Casa Wonderwall, Al’ithia assume a responsabilidade pelas pessoas que recorrem à Casa. Al’uxxios detém o voto no Senado como Seat, enquanto ela se ocupa de ouvir as pessoas e construir acordos. Com E’lla, tem uma relação de mãe e filha.
+Al’uxxios é seu marido e seu melhor amigo. Ele ocupa a cadeira da Casa e ela conduz boa parte das negociações no Senado. Em casa, ele tem lá suas opiniões sobre a caligrafia dela. As dela sobre o chá que ele prepara são ainda mais incisivas.
+
+E’lla ainda leva à mãe as perguntas que hesita em fazer ao pai. Quando Al’uxxios anunciou seu patrocínio a Ec’lesia, prima de E’lla, em Londrina, Al’ithia foi a primeira a lhe perguntar em particular o que aquilo significaria para as duas jovens.

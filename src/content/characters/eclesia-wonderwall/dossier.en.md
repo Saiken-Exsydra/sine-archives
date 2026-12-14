@@ -76,11 +76,11 @@ Stilllight remains bounded by Tier 0 conservation, independent Time, and recursi
 
 Ec'lesia's trajectory changed during a private, otherwise ordinary afternoon over tea with **E'lla Rae Wonderwall**.
 
-E'lla carries the continuity and resonance of **Project Kaleidoscope**—and with it, the silent burden of her other iterations trapped within the **Luminant Shore**. Because Stilllight naturally perceives and holds state-trails, Ec'lesia caught a glimpse of something no one else was ever supposed to see: **one of E'lla's trapped iterations trailing behind her.**
+Wonderwalls inherit a sensibility for Light resonance much as Exsydras once sensed cadence. Across the tea table in Horaveil, Ec'lesia caught sight of a pale figure trailing her cousin. It was **one of seven** bound within the composite First Radiance and tethered to E'lla since the Kaleidoscope crossing. Ec'lesia knew none of that.
 
-Acting on pure instinct and curiosity, Ec'lesia reached out with Stilllight to *hold* the anomaly—and accidentally **manifested it into brief, unmistakable focus** right there in the room.
+Curious, she reached out with **Stilllight**. The same Luminant Shore wake that leaves her afterimages hanging in the air pinned the figure into brief, unmistakable Page-side focus.
 
-- **The Silence:** Fortunately, they were completely alone. Neither woman screamed or confronted the other. Once the iteration faded, they simply finished their tea and politely pretended nothing had happened.
+- **The Silence:** Fortunately, they were completely alone. Neither woman screamed or confronted the other. Once the figure faded, they simply finished their tea and politely pretended nothing had happened.
 - **The Fallout:**
   - **Ec'lesia** left with her mind on fire—determined to understand what her Anchor actually is and what on earth was following her cousin.
   - **E'lla** went straight to **Al'uxxios** in quiet alarm.
@@ -89,7 +89,7 @@ Acting on pure instinct and curiosity, Ec'lesia reached out with Stilllight to *
 
 ## IV. THE GILDED LEASH: SPONSORSHIP AND THE MERIDIAN PATH
 
-When E'lla reported what Ec'lesia had seen—and *manifested*—Al'uxxios realized the implication immediately: **there is a living Wonderwall outside the primary vault who can perceive and pull at the trapped iterations in the Luminant Shore.**
+E'lla's report meant that a Wonderwall outside the primary household could see and hold one of the seven. Al'uxxios could no longer rely on the privacy of his daughter's haunting.
 
 Rather than isolating or suppressing her—which would raise alarms across the Hearth Council and the Apocachynthion—Al'uxxios chose **patronage as containment**.
 
@@ -103,7 +103,7 @@ Al'uxxios permitted Ec'lesia to finish her studies as a **Quill** at the Academy
 ### IV.2 The House Dynamics
 
 - **Al'yana Yalara Wonderwall (Mother):** Completely oblivious to the true motive. To Yalara, the Seat personally elevating their daughter into the Meridian inner circle is an immense honor. Al'yana's genuine pride quietly binds Ec'lesia to the arrangement.
-- **Al'ithia Wonderwall:** Immediately suspicious. Knowing the truth of Project Kaleidoscope and E'lla's nature, Al'ithia confronts Al'uxxios privately. Because the two share complete trust regarding E'lla, their conversation is not political theater—it is a grim assessment of a new, unpredictable variable in the Luminant Shore problem.
+- **Al'ithia Wonderwall:** The hour the patronage became public, she confronted her husband privately. They had run Kaleidoscope together. They knew exactly what might happen if E'lla began comparing her childhood memories with the public record of her mother's disclosure.
 - **Ec'lesia:** Too sharp to believe the golden patronage is pure generosity. She knows it is tied to the tea table—and she accepts the sponsorship anyway, because standing directly beside Al'uxxios is the fastest way to uncover the truth about Stilllight, E'lla, and House Wonderwall.
 
 ---
@@ -136,7 +136,7 @@ El'ytra is Ec'lesia's younger sister. Carrying an inert bloodline echo and an or
 
 Everything strange, unstable, or cosmologically entangled within House Wonderwall traces back to the permanent **aperture** created when the original A'licia Rae Wonderwall stabilized at the Luminant Shore as the **First Radiance**. Because of that open seam, the Luminant Shore exerts continuous ontological pressure directly against Page-side reality wherever the Wonderwall bloodline concentrates.
 
-Even cadet branches like Yalara are not immune. Ec'lesia's visible Stilllight afterimages and her accidental ability to perceive and manifest Shore-bound iterations are direct manifestations of the Luminant Shore brushing against Page-side reality through the First Radiance's aperture.
+Even cadet branches like Yalara are not immune. Ec'lesia's visible Stilllight afterimages and her accidental ability to perceive and pin a Shore-bound figure are direct manifestations of the Luminant Shore brushing against Page-side reality through the First Radiance's aperture.
 
 ### VI.2 The Remainder
 
@@ -150,9 +150,9 @@ Ec'lesia is not chosen by prophecy and owes the Remainder neither vesselhood nor
 
 ### VII.1 E'lla Rae Wonderwall
 
-The Tea Table Incident permanently altered the unspoken ground between Ec'lesia and E'lla. E'lla's resonance with the Luminant Shore—and the haunting presence of her trapped Kaleidoscope iterations—is compounded by the First Radiance's aperture. Ec'lesia is the only living Wonderwall outside the primary vault who has seen one of those iterations directly and pulled it briefly into Page-side focus.
+Ec'lesia knows what she held over tea was visible to both of them. She has no name for it. Her inherited Light sensibility picked out a single figure, and Stilllight held it long enough for E'lla to realize her cousin could see it too.
 
-Ec'lesia has no authority to adjudicate which E'lla is "real," nor does she seek to. Her instinct is curiosity and warmth, which makes her both an acute security risk to Al'uxxios's secrecy and a rare external witness who sees E'lla as a person rather than a program artifact.
+E'lla was frightened enough to report the encounter. Ec'lesia left wanting to understand it. Neither cousin knows that the seven are the first E'lla and KL-01 through KL-06.
 
 ### VII.2 Al'uxxios Kael Wonderwall
 

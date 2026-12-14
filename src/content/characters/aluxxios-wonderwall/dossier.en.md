@@ -41,8 +41,8 @@
 | **Biological Status** | Indefinite biological continuation, maintained through Archtype-class recursive self-modification. Not immortal in any cosmological sense. Not mortal in any practical one. |
 | **Institutional Affiliation** | Wonderwall Seat, head of the primary line and hereditary senator for the House. He also holds the distinct corporate office of Chief Executive of SiNE. |
 | **Additional Designation** | Remainder-bearer, primary expression. Over a Lunar millennium of sustained contact — 442 Imperial Years. This designation does not appear in any institutional document. The name has never been spoken where another person could hear it. |
-| **CLOCKWORK Relationship** | Sole objective authority as the Wonderwall Seat under the Accord of the Unspent Beat. The Dial translates; twelve Hourhands execute 144 active Redactor seats. Meridian, Crown, HourGlass, Clepsydra, and Apoc hold no command. |
-| **Project Kaleidoscope** | Authorizing director and primary accountable sponsor. Biological production permanently ended in Imperial Year 1559; care, reparations, protected disclosure, and archive obligations remain active. |
+| **Stasis relationship** | Under the private Wonderwall accord he can originate deployment orders. The Dial commands Stasis through CLOCKWORK and directs the Twelve Hours. The current Aldervenn Seat holds the dynastic relationship. |
+| **Project Kaleidoscope** | Authorizing director and accountable sponsor alongside Al'ithia, his active partner from the first trial. Refractive experimentation permanently ended in Imperial Year 1559; care, reparations, protected disclosure, and archive obligations remain active. |
 | **House Government** | Wonderwall Seat. Al'ithia serves as House Minister of Wonderwall and holds the Hearth Meridian; House recognition and family consequence do not reduce to his corporate command. |
 | **SiNE Government** | Chief executive above the Meridian Council. May issue a Forced Meridian Order but cannot manufacture technical truth, personhood consent, judicial capacity, or Crown sovereignty. |
 | **Shore Contact** | Confirmed private event. Al'uxxios has walked a Shore once. He did not possess the Shores framework at the time and cannot identify which Shore it was. Current interpretation remains theoretical. |
@@ -123,7 +123,7 @@ He crossed it once, cleanly. He did not write about the experience. The Cloister
 
 ### II.5 The Exsydra Line — Five Hundred Lunar Years Later
 
-Around Imperial Year 1333, a Wonderwall predecessor survey of anomalous Northern thinness phenomena returned a recursive architecture profile from a family in Aelketh that Al'uxxios did not immediately understand. He read it twice. He set it aside. He did not pick it up again for three days. The record later entered Project Seam; it predates Clockwork's Year 1381 foundation.
+Around Imperial Year 1333, a Wonderwall predecessor survey of anomalous Northern thinness phenomena returned a recursive architecture profile from a family in Aelketh that Al'uxxios did not immediately understand. He read it twice. He set it aside. He did not pick it up again for three days. The record predates the First Winding of IY 1381.
 
 What the profile documented: a recursive architecture carrying, at its foundational level, the structural character of an Interval-sensitive lineage. Not the same as his own — filtered through generations of ordinary human inheritance and geographical imprinting near a specific Darkmargin location he had been privately researching for two hundred years. But present. Unmistakable. The structural echo of what the Exsydra house had developed across three generations of Anchor work, diminished by time and diluted by distance, but there.
 
@@ -135,7 +135,7 @@ He was lying to himself. He knew he was lying to himself. He filed both states i
 
 He kept the name Exsydra alive in private. The family knew nothing of it. Allowing it to disappear entirely would mean the Founding Houses had won, and there is a part of Al'uxxios — the part that had stood by while they struck his family from the rolls — that will not let them win completely.
 
-A Project Seam profile of the Aelketh lineage returned data in Year 1550 that he held for a full day before annotating. Its structural pattern warranted a protected family file. The predecessor survey of c.1333 and the Apocachynthion survey of 1459 remained distinct holdings. The file concerned the line as a whole. He first took an interest in Taven and Carine’s son when they brought the boy to the Apocachynthion.
+A profile of the Aelketh lineage returned data in Year 1550 that he held for a full day before annotating. Its structural pattern warranted a protected family file. The predecessor survey of c.1333 and the Apocachynthion survey of 1459 remained distinct holdings. The file concerned the line as a whole. He first took an interest in Taven and Carine’s son when they brought the boy to the Apocachynthion.
 
 That file is maintained separately.
 
@@ -163,9 +163,9 @@ The Page's grammar has depth. Any concept that a Redactor can anchor to exists s
 
 Interval does not derive from anything that exists in the Page's own grammar. The relational property of the gap between configurations is not downstream of any other concept. It is the structural condition within which all other configurations exist in relation to each other — not a phenomenon the Page expresses, but a property of how the Page's expressions relate at the grammatical level that underlies all of them. It sits at the bedrock not because Al'uxxios pushed it there across decades of dangerous incremental work, but because that is where Interval exists. The Anchor formed there at the moment of first manifestation.
 
-This means what an Abyssal Anchor always means: Al'uxxios's conceptual home has never sat anywhere but the bottom. It does not mean that route training, Dive tolerance, or ascent discipline are absent from his path, and it does not mean that a practitioner with a derived Anchor could turn that Anchor Abyssal through decades of work. What it costs is that every session of full-capacity Anchor-adjacent work requires an Abyssal Dive to the strata of the Page's conceptual structure, every time. He must still learn to cross the Shallow and Deep bands and return from them, but he does so without the intermediate conceptual home that a Shallow- or Deep-Anchor practitioner possesses.
+Interval's native Depth was Abyssal from first manifestation. Al'uxxios had to learn to cross and return from the Shallow and Deep bands before he could attain the Anchor. His Anchor Line made Interval usable throughout that training, although direct work with the native stratum required surviving the Abyssal band.
 
-The Shallow-Dive capability gap is pronounced. During a Shallow Dive, the Interval Anchor is far below him. He is not near it. The configurations available in the Shallow band are surface impressions of a domain whose natural home is the bedrock — distant from the routing pathway, disconnected from the structural depth where Interval actually lives. A Shallow-Anchor practitioner in a Shallow Dive is working close to their home depth. Al'uxxios in a Shallow Dive is working in conditions his Anchor was never built to optimize for.
+In the shallows he works through his Anchor Line at a considerable remove from Interval's native stratum. He reaches derived relations whose surface behavior accounts for much of the work the association observed. That work draws on Interval even when the native alignment itself is out of reach.
 
 The Apocachynthion's Spatial Coherence classification describes what Shallow-Dive Interval work looks like from the outside. It does not describe what Interval is.
 
@@ -196,19 +196,19 @@ The Exsydra's theoretical framework was wrong about what they were reading. Thei
 
 ### III.3 Dive Phenomenology
 
-The Dive renders itself in the language the practitioner already speaks. Al'uxxios's Dive language is relational presence.
+Al'uxxios's Anchor renders conceptual relations as relational presence. As an Archtype he inhabits Sovereign Depth in permanent hydrostatic equalization; the pressure that ordinary Redactors experience as the weight of the trench has become ambient to him, without breath-hold urgency or a sharp seam between ordinary life and submersion.
 
-When he descends, perception does not reorganize into imagery or architecture or sound. It reorganizes into a direct awareness of structural relationship — not knowledge of how configurations relate, but immediate, felt contact with the relational properties themselves. The gap between any two things in the space he is attending to becomes legible as a thing unto itself: present, defined, with a specific character distinguishable from every adjacent gap. He does not see the interval between two configurations. He is in contact with it the way a hand is in contact with a surface it touches — no mediation, no translation, no representation of a thing that is actually somewhere else. The thing itself.
+When he attends to relations at greater structural Depth, his Anchor's perceptual lens takes neither imagery nor architecture nor sound as its principal form. It reorganizes into a direct awareness of structural relationship — not knowledge of how configurations relate, but immediate, felt contact with the relational properties themselves. The gap between any two things in the space he is attending to becomes legible as a thing unto itself: present, defined, with a specific character distinguishable from every adjacent gap. He does not see the interval between two configurations. He is in contact with it the way a hand is in contact with a surface it touches — no mediation, no translation, no representation of a thing that is actually somewhere else. The thing itself.
 
-At shallow Dive, this contact is approximate. The relational properties he can reach are broad and near-surface — the felt distance between objects, the coarse structural separation between one configuration's present state and whatever it borders. Useful for the Spatial Coherence work the Apocachynthion classifies him by. The phenomenology is recognizable to him but not particularly precise: he knows the gap is there and can characterize it in rough terms.
+At shallow structural relations, this contact is approximate. The relational properties he can reach are broad and near-surface — the felt distance between objects, the coarse structural separation between one configuration's present state and whatever it borders. Useful for the Spatial Coherence work the Apocachynthion classifies him by. The phenomenology is recognizable to him but not particularly precise: he knows the gap is there and can characterize it in rough terms.
 
-As Depth increases, the contact becomes finer. What had been a generalized sense of relational distance resolves into something more exact — not because the interface changes its language, but because the language delivers itself with greater resolution. At mid-Depth, adjacent configurations are distinguishable by the specific character of the gap between them. The structural cost of transitioning from one state to another becomes something he can read directly: not calculated, not inferred, simply present in the phenomenological texture of the interval itself. This is what makes his Dive interface operationally useful at medium Depth — not that he has more force available, but that the information available to him becomes precise enough to matter.
+As Depth increases, the contact becomes finer. What had been a generalized sense of relational distance resolves into something more exact — as his familiar Interval relations become more finely distinguishable. At mid-Depth, adjacent configurations are distinguishable by the specific character of the gap between them. The structural cost of transitioning from one state to another becomes something he can read directly: not calculated, not inferred, simply present in the phenomenological texture of the interval itself. This is what makes his Dive interface operationally useful at medium Depth — not that he has more force available, but that the information available to him becomes precise enough to matter.
 
-At full Archtype Depth, the phenomenology approaches its sharpest expression. The relational structure of a bounded region becomes entirely legible — not the configurations within it, but the gap-properties governing how every configuration within it relates to every adjacent one. This is where the Abyssal Anchor creates its most pronounced phenomenological gap from anything a derived Anchor practitioner can describe. A derived Anchor practitioner descending to their Anchor's stratum arrives at a familiar domain they have been working with for years, increasingly at home. Al'uxxios descending to his Anchor's stratum arrives at the structural layer where the gap-space is the grammar itself — not a feature of the Page's expression, but the condition underlying all expression. The relational presence at that depth has a quality for which he has no word in any language the post-Sundering world uses. He has used the word *weight* in private notation, with the caveat that this is a failure of vocabulary rather than a description.
+At full Archtype Depth, the phenomenology approaches its sharpest expression. The relational structure of a bounded region becomes entirely legible — not the configurations within it, but the gap-properties governing how every configuration within it relates to every adjacent one. For Al'uxxios, attaining Interval means arriving at the structural layer where the gap-space is the grammar itself — not a feature of the Page's expression, but the condition underlying all expression. The relational presence at that depth has a quality for which he has no word in any language the post-Sundering world uses. He has used the word *weight* in private notation, with the caveat that this is a failure of vocabulary rather than a description.
 
-The Remainder complicates this phenomenology in ways he has not fully articulated even to himself. At extreme Depth, the Dive interface and the Remainder's presence become, in his experience, less distinguishable from each other. Both inhabit the gap-space. Both express through relational awareness. Whether what he perceives at the deepest reachable stratum is purely his own Dive rendering or partly the Remainder expressing through his architecture into his own perception is a question he has been sitting with for over a millennium and has not answered.
+The Remainder complicates this phenomenology in ways he has not fully articulated even to himself. At extreme Depth, the Dive interface and the Remainder's presence become, in his experience, less distinguishable from each other. He experiences both through relational awareness. Whether what he perceives at the deepest reachable stratum is purely his own Dive rendering or partly the Remainder expressing through his architecture into his own perception is a question he has been sitting with for over a millennium and has not answered.
 
-He has noted, in private notation: *the interface sharpens exactly as the codex describes — at depth, the language becomes more precise. What I have not been able to determine is whether the precision is mine or whether it is being given to me. At the depth where the question becomes most relevant, I am not well-positioned to run the experiment.*
+He has noted, in private notation: *at Depth, my reading of Interval becomes more precise. What I have not been able to determine is whether the precision is mine or whether it is being given to me. At the depth where the question becomes most relevant, I am not well-positioned to run the experiment.*
 
 ---
 
@@ -226,7 +226,7 @@ This is not what a Time Fragment does. A Time Fragment stops the reading. He sto
 
 Sovereign Depth did not make Interval irrelevant by allowing Al'uxxios to operate outside it. The opposite occurred. After centuries of practice, Interval has become the conceptual language through which he solves even problems that do not appear spatial.
 
-He can instance ordinary objects, alter light or sound, maintain protection, perform material work, and route through distant configuration domains. He keeps tested schematics, Leaves, and private solutions for work whose details are worth preserving; the Cadence often clarifies distant routes but is not required for them. When several methods would answer the same need, he usually changes the relation instead of manufacturing the result. A requested file becomes adjacent to his hand. A corridor ceases to require its full walking distance. A chair occupies the place the conversation requires without visibly crossing the room. A distant listener is no longer adjacent to the path by which the conversation's sound would reach them. A threshold opens onto a bounded interior whose available rooms are not metrically contained behind the visible wall.
+He can instance ordinary objects, alter light or sound, maintain protection, perform material work, and route through distant configuration domains. He keeps tested Scripts, Leaves, and private solutions for work whose details are worth preserving; the Cadence often clarifies distant routes but is not required for them. When several methods would answer the same need, he usually changes the relation instead of manufacturing the result. A requested file becomes adjacent to his hand. A corridor ceases to require its full walking distance. A chair occupies the place the conversation requires without visibly crossing the room. A distant listener is no longer adjacent to the path by which the conversation's sound would reach them. A threshold opens onto a bounded interior whose available rooms are not metrically contained behind the visible wall.
 
 His private working environments may therefore include folded or standing interiors maintained as ordinary habit: storage, meeting space, records, instruments, controlled access, and stable environmental conditions carried beneath the task occupying his conscious attention. Their persistence is not permanent matter and not another universe. They remain inside the Page and Time, depend upon defined spatial support, and are released through conditions established before anyone enters them.
 
@@ -263,15 +263,15 @@ The most conservative current interpretation is that his Interval-domain work br
 
 ### III.A.2 Current Theory
 
-Al'uxxios's current theory of the Shores is not codex-truth in-world.
+Al'uxxios has only his own observations and indirect evidence for his theory of the Shores.
 
 He suspects that Shores are not merely extreme Dive events, but borderlands where the Page's deepest conceptual strata become spatially experienceable under Terra's exceptional thin-site conditions.
 
-He also suspects that A'licia's posthumous persistence, Athena's integration into Al'ithia, and E'lla's White Desert Sinking are not three unrelated anomalies. They are three different contacts with the same class of phenomenon.
+He also suspects that A'licia's posthumous persistence, Athena's integration into Al'ithia, and E'lla's crossing in the Horaveil laboratory are not three unrelated anomalies. They are three different contacts with the same class of phenomenon.
 
 He has not proven this.
 
-Ec'lesia has complicated the theory further. His current private fear is that the Remainder is not merely attached to her, but is using her as a natural Light-domain vector toward the Luminant Shore for reasons he cannot yet identify.
+Ec'lesia has complicated the theory further. Her provisional Persistence-variant Anchor, Stilllight, trails visible afterimages that Al'uxxios recognizes as Luminant Shore wake—direct bloodline bleed from the continuous ontological pressure of the First Radiance's aperture. When E'lla reported in quiet alarm that Ec'lesia had glimpsed and briefly pinned one of the seven bound ghosts over tea in Horaveil, Al'uxxios understood what inherited Light sensibility and Stilllight together could expose. Rather than isolating her and alarming the Hearth Council or the Apocachynthion, he chose patronage as containment: publicly sponsoring her Quill studies at Londrina with top-tier resources and formally nominating her to enter SiNE under the Meridian Council as a personal Hand of the Seat. He assigned Saik'en Lasgall as her uniformed guard. His private fear remains that the Remainder is also drawn toward her through the thinning boundary created by the First Radiance's aperture.
 
 He is careful with the theory because the difference between the Dive becoming spatial at sufficient Depth and stable conceptual borderlands existing at Terra's edge is not semantic. It changes what he believes happened to A'licia. It changes what he thinks Al'ithia is. It changes what E'lla might become.
 
@@ -306,7 +306,9 @@ He was the local Time Fragment that had performed the Twelve-Beat Hold at Luapsi
 
 Vael'Theryn manifested after I understood what he was. Vael did not command him. The Dial, as Clockwork later named him, did not submit to Vael. They regarded one another as two agencies whose domains touch: ordered traversal and Page survivability.
 
-The **Accord of the Unspent Beat** was made in that room. I may originate a mortal objective when HourGlass and the Imperial Military are insufficient. The Dial may accept it, return it, or translate it into an Hour and cadence. I do not own his consent. He does not choose my objective. Vael witnesses the boundary and may act only if the relation becomes a Page-level danger. The Remainder received no place in the agreement.
+I discovered Stasis through its demands on ordinary Imperial systems. People, material, and equipment have to move even when the institution moving them has no public name. I could follow those demands because I knew the machinery of the Empire. I made the accord in the name of my House with Stasis's leadership and the Dial. I can originate a deployment order. I cannot issue one in SiNE’s name, nor command the institution that receives it.
+
+The terms that became the **Accord of the Unspent Beat** began in that room. I may originate a mortal objective when HourGlass and the Imperial Military are insufficient. The Dial may accept it, return it, or translate it into an Hour and cadence. His consent remains his own. Vael witnessed the boundary and may act if the relation threatens the Page. The Remainder was never party to our agreement.
 
 The Dial is intelligent, coherent, pleasant, and more playful than most accounts of Time would permit. His play is in order. He changes which cup is poured first. He answers a corrected question in its original form. He permits me to notice a pause only after I have made the decision the pause was measuring.
 
@@ -386,7 +388,7 @@ He already knew.
 
 She operated as a Redactor for thirty-five Lunar Years. The technical documentation S-RD holds on her work is the most studied corpus in the Company's restricted research archive, but it was deliberately separated from the private biographical context that would make the corpus a reconstructive life record. Regions of the substrate where she had worked were measurably more stable afterward - substantially, in ways that persisted for Imperial decades and in some cases Imperial centuries. He mistook this, at the time, for evidence that the line's future lay in teaching Light to survive the Remainder.
 
-At some point in her third decade, she noticed something happening that she had not authorized and could not stop.
+Her Light Anchor could stabilize the Dive long enough to make the Luminant Shore navigable. In her third decade of work she understood that the Remainder had learned of the Shore through her and was pressing her to serve as its bridge.
 
 She examined the process with the systematic thoroughness her profile made possible and reached conclusions she was prepared to defend. Her conclusion: whatever Al'uxxios thought the Remainder was making possible, the self that would exist at the end of prolonged contact would not be continuous with the self making the assessment now.
 
@@ -402,7 +404,7 @@ He was present. He has not discussed this with anyone. He has carried it for alm
 
 He also understood her refusal well enough to fear what a complete durable biography would do after her death. A House, Church, state, or grieving family could turn her into saint, prophecy, template, political symbol, or posthumous permission for another person to be assigned her place. Within the source-separated archival culture inherited after SOE-001's Year 900 catastrophe, he therefore helped keep her private life deliberately incomplete: technical consequences remained useful; selected writings and testimony survived under divided custody; connective indexes and comprehensive visual-biographical synthesis did not.
 
-This was protection of her self-authorship, not permission for what followed. The contradiction is that he knew cultural reconstruction could violate her and later pursued institutional recurrence through the Continuance Inquiry. Kaleidoscope is not evidence that he failed to understand the principle. It is evidence that grief made him act against a principle he understood.
+He understood why she closed the route. After her death the First Radiance bound her singularity within itself to survive the Shore. Centuries later he authorized the refraction of the very being sheltering her.
 
 ---
 
@@ -418,29 +420,25 @@ The question her death left him with was therefore misframed for centuries. He d
 
 He failed that distinction for a very long time.
 
-This failure became Project Kaleidoscope. Its restricted administrative mandate described a recurrence study of E'lla Rae Wonderwall's Redactory profile. Its actual purpose, held most completely by Al'uxxios, was to create a practitioner who could sustain contact with the Remainder and survive what he mistook for the bloodline's next form. Neither formulation could make a created life into the woman he had lost.
+In Imperial Year 1546 he watched Athena Rae and the First Radiance stabilize as Al'ithia. Within roughly two Imperial Years he had authorized Project Kaleidoscope. He wanted a living Shorewalker. He gave SiNE leave to refract the First Radiance through BrightCrystal arrays to recover the path his daughter had closed. The refraction polarized her bound singularity. He had made her more active in the very place she had refused to take the Remainder.
 
-The designation *Kaleidoscope* reflects the project's method: institutions arranged fragments of a dead woman's archive around living subjects and mistook refraction for continuity. A kaleidoscope does not reproduce its source. It produces another arrangement, and in this case every arrangement was a person.
+He was trying to recover a passage. His wife was trying to understand why she had survived it. She feared the Remainder as much as he did, and that fear gave them an argument they could use each time a child she had defended went back before the arrays.
 
-The Continuance Inquiry began after the first E'lla's death in Imperial Year 1267. Numbered biological production ran from Imperial Year 1346 through KL-83's birth c. Imperial Year 1557: eighty-three human subjects, no further body after her. KL-83 was transferred from project custody in Imperial Year 1559 and later recognized through irrevocable House adoption as E'lla Rae Wonderwall.
+KL-01 through KL-06 collapsed under Shore pressure. The First Radiance took each into itself to survive the Sovereign Iris. All six persist as living, post-human recursive singularities without biological needs. With the first E'lla they account for seven distinct wills within the composite. A'licia's Tidebound continuity remains its core.
 
-She does not know the designation KL-83 or the full numbered series. She knows Kaleidoscope existed, that SiNE altered, observed, and conditioned portions of her early life, that the project concerned the historical E'lla, and that Al'uxxios has withheld more. She believes she was born the biological daughter of Al'ithia and Al'uxxios and only afterward became the project's subject. The truth is the reverse: Kaleidoscope produced KL-83, and they became her parents after her transfer.
+In IY 1559, at five Lunar Years of age, KL-07 crossed intact during a refractive alignment trial in Horaveil. The Sovereign Iris noticed her. Its gaze bled through her Abyssal Light Anchor, melting instruments, walls and personnel into iridescent non-matter. The First Radiance shielded her and thrust her back onto the Page. In the seconds the crossing lasted, all seven bound continuities fastened onto her recursive singularity.
+
+Al'ithia was inside the laboratory. She could not arrest the gaze. Across the bond she felt the First Radiance's fury at what both of them had done. For eleven Imperial Years they had been able to call it containment. That afternoon she could no longer say it.
+
+Al'ithia halted the trials that day, sealed the vault and prohibited further refraction of the First Radiance. Under the Compact of Held Light she irrevocably adopted E'lla into the primary Kael-Rae household.
+
+E'lla believes she is the biological daughter of Al'uxxios and Al'ithia. She remembers a resonance accident during a childhood House assessment. She knows nothing of the adoption, Project Kaleidoscope or any designation from KL-01 through KL-07.
 
 Her history, relationships, refusals, and development belong to her because she lived them. He loves her as the distinct woman she is; he does not mistake her for the first E'lla. His love remains compromised by the facts that he named her after his dead daughter, remembers that daughter more completely than any surviving archive can, and conceals the true order of project and family. Modern E'lla can trust him, seek him out, and still wonder whether a pause, recognition, or remembered preference belongs wholly to her. He has assessed her capacity, as he assesses other House members, but he has neither trained her for the Seat nor nominated her.
 
-The Remainder does not recognize her as an inherited living route.
+He taught her two rules. Keep her native Light closed in public. Come to him immediately if anyone ever saw or touched what came out of her. For twenty Lunar Years he had no occasion to discover how faithfully she had learned the second.
 
-The Remainder's immediate recognition mechanism runs through the accumulated structural echo of living generational inheritance. Biological patterning can reproduce traits; it cannot reproduce what the architecture became through unbroken descent across more than a millennium of Remainder-presence. House adoption grants E'lla complete legal and familial standing, but does not falsify that distinction. Al'uxxios confirmed the project's failure to fabricate the echo and still allowed the work to continue, convinced that sufficient preparation could substitute for inheritance. E'lla's Abyssal Light and singular convergence emerged outside that theory rather than vindicating it.
-
-He then made a second error. He treated lack of inherited recognition as lack of perception.
-
-The White Desert incident disproved that conclusion. E'lla's Light, Shore scar, First Radiance relation, and Kaleidoscope convergence are intensely perceptible to the Remainder. Project Kaleidoscope presents too many supported identity-relations at once, while the recognition reflex preserved in the White Desert's Light interface refuses to let an observer without stable self-address select one as the whole. The Remainder can locate every consequence around E'lla and cannot resolve the woman herself unless she identifies herself or voluntarily addresses it.
-
-The result is not immunity. It is an active relation through failed recognition. The more forcefully the Remainder attempts to solve her, the more surfaces Kaleidoscope gives it to see.
-
-He was wrong. He permitted centuries of created lives to bear the cost of the wrong question.
-
-The thing he needed was growing in an ordinary household in Kaltsen without his involvement or awareness until it was already most of the way developed.
+Ec'lesia had grown up in an ordinary household in Kaltsen, beyond the reach of the arrays.
 
 He has had centuries to learn to accept outcomes that differ from his plans. This particular lesson has not been comfortable.
 
@@ -470,9 +468,9 @@ I can see it because no one else holds all of the necessary positions:
 - I survived Selia and the Green Warrant;
 - my true Anchor is Interval;
 - I addressed the Remainder after the Interval Wound had accumulated enough awareness to answer;
-- I entered the Accord of the Unspent Beat with the Dial under Vael'Theryn's boundary witness;
+- I entered the Accord of the Unspent Beat with Stasis and the Dial. Vael'Theryn witnessed the boundary when the Dial first presented himself;
 - I have observed the Empire for more than a Lunar millennium;
-- I possess sealed Crown, House, SiNE, Project Seam, Clockwork, and cadence records that no lawful archive joins;
+- I possess sealed Crown, House, SiNE, Clockwork, and cadence records that no lawful archive joins;
 - I built institutions designed to carry obligations across broken jurisdictions;
 - I also preserved the divisions that keep their aggregate purpose from ordinary review.
 
@@ -524,21 +522,19 @@ I continue to look without placing the two files in the same causal chain.
 
 ---
 
-### VII.2 The Eighty-Two — Lives and Witness
+### VII.2 The Six and the First
 
-The numbered program produced eighty-three subjects between Imperial Year 1346 and KL-83's birth c. Imperial Year 1557. Its records repeatedly classified divergence as failure and used termination, continued custody, or concealed release as administrative solutions. Al'uxxios prohibited a final purge of the living series, but that refusal does not erase his authority over the system that created them.
+His register counts six losses before KL-07. His daughter sees seven figures. The difference is the first E'lla, whose refusal he remembers and whose protection he can still trace in the first needle. When the Shore draws near, it goes cold and pulls the living woman's hand back.
 
-The eighty-two subjects before E'lla did not share one outcome. Some died through age, illness, procedure, neglect, or containment failure. Some were released under protected identities. Some remained dependent upon undisclosed care; others built lives entirely outside direct custody. KL-81 and KL-82 remain living managed cases whose clinicians do not possess the full project history.
-
-Care, reparations, archive, and disclosure duties now survive through a dispersed chain that the Seat cannot end alone. Al'uxxios bears responsibility for the names and outcomes, but he is not their sole witness or owner. Al'ithia's Imperial Year 1559 order stopped production, refused termination of the living subjects, and placed the surviving record behind independent care and Compact keys.
+He knows why. He has let her blame her stitching.
 
 ---
 
-### VII.3 KL-83 — The Agency of a Living Person
+### VII.3 KL-07 — The Agency of a Living Person
 
-KL-83 is E'lla Rae Wonderwall, a twenty-five-Lunar-Year-old singular person and the last subject born into the numbered series. Al'uxxios gave her the name of the daughter he lost. That act burdens their relationship; it does not make her a replication, recurrence, answer, or corporate asset.
+KL-07 is E'lla Rae Wonderwall, a twenty-five-Lunar-Year-old singular person and the last subject born into the numbered series. Al'uxxios gave her the name of the daughter he lost. That act burdens their relationship; it does not make her a replication, recurrence, answer, or corporate asset.
 
-He loves modern E'lla and is painfully aware that genuine love does not neutralize the architecture through which they became family. She knows enough about Kaleidoscope to recognize concealment and enough about the first E'lla to know that he remembers an intimate person no one else can reconstruct. Her unasked question—*when you look at me, are you remembering her?*—remains reasonable even when the truthful answer is that he knows the difference.
+He loves modern E'lla and is painfully aware that genuine love does not neutralize the architecture through which they became family. She came to him because she believed the account he gave her. The success of that deception is one measure of her trust.
 
 He respects the first E'lla's refusal at forty-one and recognizes the present E'lla's right to refuse every purpose attached to her. He once imagined that the series could answer the Remainder and later allowed Meridian discussion of E'lla's capacity. Neither belief creates a destiny. Her adoption is not conditioned on corporate service, and walking away from the Seat requires no permission from him.
 
@@ -566,11 +562,13 @@ The hereditary Senate seat has been occupied continuously for the full span of t
 
 ### VIII.4 The Third Name Accord
 
-Al'uxxios opposed Al'ithia's Open Register Petition in Imperial Year 1559.
+He had married A'licia roughly 542 Imperial Years ago. For much of the time since, he had thought himself finished with falling in love. Only A'licia's presence in the woman Athena became made it possible again. At first he heard his first wife's inflection and answered the wrong woman. He made Al'ithia pay for his difficulty telling them apart.
 
-He feared, correctly, that public confirmation of the First Radiance would turn A'licia into Church argument, foreign intelligence target, succession weapon, and public myth. He feared that a Crown route into protected-origin evidence would expose Kaleidoscope subjects. He also feared a judgment he did not control.
+What survives between them is half agreement and half devotion. His best friend steals his pens, criticizes his posture and has yet to forgive him for the tea. He returns the favor whenever she hands him anything written in her own hand. Neither needs reassurance of the other's loyalty before an argument.
 
-Al'ithia arranged the petition so that suppressing her would release more than negotiating with her. Al'uxxios joined the Accord after total resealing ceased to be possible.
+In 1559 Al'ithia told the Empire that she had fused with the First Radiance. He knew exactly what it cost her to let strangers argue over A'licia. He also knew where those strangers would have been looking if she had kept quiet. The two of them needed time to bring E'lla home from Horaveil.
+
+She refused the founder's estates, offices and Seat outright. The Crown, Senate, Imperial Court, Church and Apocachynthion spent the following year making that refusal binding beyond her case.
 
 His concessions were material:
 
@@ -581,11 +579,9 @@ His concessions were material:
 - protected-origin evidence is held outside his sole key;
 - renewed continuity manufacture triggers Court and Crown notice.
 
-He obtained method redaction, staged protected-person disclosure, and a rule that living subject identities cannot be exposed merely to punish SiNE.
+The protected-origin schedule kept the child's identity under seal. It could not make the date of her arrival disappear.
 
-He regards the settlement as necessary.
-
-He does not regard necessity as proof that he would have chosen it.
+He trusts Al'ithia's judgment. Both know how little of the public record their daughter would have to read before she began asking them questions.
 
 ---
 
@@ -595,7 +591,7 @@ He does not regard necessity as proof that he would have chosen it.
 
 The succession question, as it currently stands, is structured around two individuals who do not know each other exist in the way that is relevant.
 
-E'lla — twenty-five years old, operationally stable, and carrying a Light-domain expression Project Kaleidoscope pursued but did not author — is a legally eligible but un-nominated future candidate, not the institutional answer to succession. She has the Anchor and capacity that make the discussion plausible. She does not yet possess the full truth required to consent to it. Succession-directed training is suspended. She is perceptible but unresolvable to the Remainder because she is structurally different. Kaleidoscope cultivated Light-bearing conditions but did not reproduce the living hereditary echo through which the Remainder immediately recognizes the line; it instead left too many supported identities around one living center for an incomplete observer to select cleanly.
+E'lla — twenty-five years old, operationally stable, and carrying a Light-domain expression Project Kaleidoscope pursued but did not author — is a legally eligible but un-nominated future candidate, not the institutional answer to succession. She has the Anchor and capacity that make the discussion plausible. She does not yet possess the full truth required to consent to it. Succession-directed training is suspended.
 
 Ec'lesia - twenty-two years old, cadet branch, an ordinary young woman from a minor household who did not ask for any of this - has no institutional relevance to the succession question in any framework the Company's operational structure is aware of. She is a Redactor of genuine but not exceptional documented ability, under monitoring she does not fully understand, carrying a condition the Apocachynthion has authorization to terminate if it escalates.
 
@@ -607,9 +603,9 @@ The Remainder in her is not consuming in the old sense he once feared. It is pre
 
 This is what now makes the two women inseparable in his thinking without making them interchangeable.
 
-E'lla may be able to teach Ec'lesia how not to be swallowed by Light when the Shore opens, and may later judge whether the pressure arriving through her has accepted enough boundary to count as one presence.
+E'lla knows what it costs to keep Light under control when the Shore presses close. It is one of the few things she could tell her cousin without first knowing why he is watching them.
 
-Ec'lesia may be the only living Wonderwall capable of identifying the actual E'lla inside Project Kaleidoscope's field when resemblance becomes louder than identity, and remains the viable passage the Remainder can recognize.
+Ec'lesia can bring one of the seven into focus. He has no evidence that she knows whom she held, or that she could safely do it again.
 
 He did not plan this. He could not have planned this. Their significance to one another is the answer that arrived without him.
 
@@ -647,14 +643,14 @@ He is calculating when the moment for that conversation arrives. This is either 
 
 > *"The Remainder has been with this family for over a Lunar millennium. It will be with this family for longer than that. The first E'lla chose not to let it. Ju'llian did not live long enough to choose. Ec'lesia has not yet chosen anything — she does not know, fully, what the choice is.*
 >
-> *I have two of them now. One who is everything I built and whom the Remainder can perceive but not resolve. One whom the Remainder can recognize as passage and whom I did not build. I find this symmetry neither instructive nor comforting. I find it characteristic of how this has always worked.*
+> *I have two of them now. One who threads seven lives through her hands and thinks the fault is in her stitching. One who reached across a tea table and held a life still long enough for both of them to see it. I find this symmetry neither instructive nor comforting. I find it characteristic of how this has always worked.*
 >
 > *E'lla Rae told me, the last time we spoke properly, that I did not know what I had lost because I had never known myself without it. I have thought about this for almost seven Lunar centuries. I have not stopped thinking about it. I am not sure I will.*
 >
 > *I have time. I am aware that this is what the family has always told itself. I am aware of the historical record on that position. I am still working on it."*
 > — A.K.W., private notation appended to this document, 1568
 
-> *“I am aware of what Kaleidoscope makes me. The vocabulary of violation is adequate. Al'ithia ended production because I had made continued harm into a condition of being prepared. The Remainder is not a metaphor, but neither is necessity absolution. I am not permitted another subject. I am permitted the record, the care, the debt, and whatever judgment follows when the people I concealed from can finally speak.”*
+> *“I am aware of what Kaleidoscope makes me. The vocabulary of violation is adequate. Al'ithia ended production after we had made continued harm into a condition of being prepared. The Remainder is not a metaphor, but neither is necessity absolution. I am not permitted another subject. I am permitted the record, the care, the debt, and whatever judgment follows when the people I concealed from can finally speak.”*
 > — A.K.W., unfiled private notation, amended after the Imperial Year 1559 refusal
 
 ## YEAR 1568 GOVERNANCE ADDENDUM
@@ -665,7 +661,7 @@ Al'uxxios's current political condition is defined by four separations he create
 2. Meridian is not ceremonial. Eleven voting offices can reject him, and every override survives him in the Dissent Ledger.
 3. Clepsydra is not his anomaly property. Its Keeper may refuse a technically false or custody-invalid order.
 4. E'lla, Ec'lesia, Al'ithia, and Saik'en are not instruments of his continuity, regardless of how directly his decisions shaped their conditions.
-5. Clockwork is not Meridian, HourGlass, or Crown property. Its objective authority exists only while he is the recognized Seat and the Dial continues to recognize the accord.
+5. The private accord permits Al'uxxios to originate Stasis deployments. The Dial retains command and consent. Any successor needs separate recognition.
 
 He has not publicly nominated a successor. Al'ithia is the House's de facto public head. E'lla is legally eligible for eventual nomination but has not received the disclosures required for an informed choice. The Empty Seat Protocol is designed to operate without presuming that either woman must replace him.
 

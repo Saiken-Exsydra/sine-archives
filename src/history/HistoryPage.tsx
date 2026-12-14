@@ -13,12 +13,11 @@ import { SiNECalibratedRule, SiNEDiamond, SiNERecordSeal } from '../chrome/marke
 import { SiNEWindow } from '../chrome/SiNEWindow';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
-import { ArchiveUtilities, SkipLink } from '../site';
+import { ArchiveUtilities, SkipLink, useLocale } from '../site';
 import {
   HISTORY_ERAS,
-  HISTORY_EVENTS,
   getEra,
-  getEventById,
+  historyEventsFor,
   type EraId,
   type HistoryEvent,
 } from './timeline';
@@ -54,14 +53,16 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
   const inspectorCloseRef = useRef<HTMLButtonElement>(null);
   const didInitialFocus = useRef(false);
 
-  const selectedEvent = useMemo(() => getEventById(eventId), [eventId]);
+  const locale = useLocale();
+  const events = useMemo(() => historyEventsFor(locale), [locale]);
+  const selectedEvent = events.find(event => event.id === eventId);
   const initialEra = useMemo(
     () => (eraId ? HISTORY_ERAS.find(era => era.id === eraId) : undefined),
     [eraId],
   );
   const selectedIndex = useMemo(
-    () => (selectedEvent ? HISTORY_EVENTS.findIndex(e => e.id === selectedEvent.id) : -1),
-    [selectedEvent],
+    () => (selectedEvent ? events.findIndex(e => e.id === selectedEvent.id) : -1),
+    [selectedEvent, events],
   );
 
   const [activeEraId, setActiveEraId] = useState<EraId>(
@@ -77,13 +78,13 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
     let runningIndex = 0;
     return HISTORY_ERAS.map(era => ({
       era,
-      events: HISTORY_EVENTS.filter(ev => ev.era === era.id).map(ev => ({
+      events: events.filter(ev => ev.era === era.id).map(ev => ({
         event: ev,
         serial: 'CHR-' + String(runningIndex + 1).padStart(2, '0'),
         position: runningIndex++ % 2 === 0 ? ('top' as const) : ('bottom' as const),
       })),
     }));
-  }, []);
+  }, [events]);
 
   // Apply interpolated atmosphere CSS custom properties directly on the shell for 60fps transitions
   const applyAtmosphere = useCallback((progress: number) => {
@@ -308,10 +309,10 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
   const stepEvent = useCallback(
     (delta: -1 | 1) => {
       if (selectedIndex < 0) return;
-      const next = HISTORY_EVENTS[selectedIndex + delta];
+      const next = events[selectedIndex + delta];
       if (next) openEvent(next);
     },
-    [selectedIndex, openEvent],
+    [selectedIndex, openEvent, events],
   );
 
   const jumpToEra = useCallback(
@@ -527,7 +528,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                     <button
                       type="button"
                       className="history-step-btn"
-                      disabled={selectedIndex < 0 || selectedIndex >= HISTORY_EVENTS.length - 1}
+                      disabled={selectedIndex < 0 || selectedIndex >= events.length - 1}
                       onClick={() => stepEvent(1)}
                     >
                       Next <span aria-hidden="true">→</span>
@@ -573,7 +574,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                   </div>
 
                   <div className="history-significance">
-                    <p className="history-significance-label">Lasting Consequence</p>
+                    <p className="history-significance-label">{locale === 'pt-br' ? 'Consequência duradoura' : 'Lasting Consequence'}</p>
                     <p className="history-significance-text">{selectedEvent.significance}</p>
                   </div>
 

@@ -1,563 +1,205 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent, type RefObject } from 'react';
-import { AnimatePresence, m, useIsPresent, type Variants } from 'motion/react';
+import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { AnimatePresence, m, useIsPresent } from 'motion/react';
 import { PublicationImage } from '../images/publication';
 import { motionTokens, useMotionPreference } from '../motion/system';
-import { bloomFlowersPath, bloomPath, type BloomView } from '../navigation';
+import { bloomPath, type BloomView } from '../navigation';
 import { ArchiveUtilities, SkipLink, useLocale } from '../site';
+import { Inbreath, Succession } from './Figures';
+import { Garden } from './Garden';
 import './bloom.css';
 
-/**
- * Feature flag for the Orphan Flower marginal easter egg.
- * Keep false until the Orphan Flower lore is finalized.
- */
-export const ENABLE_ORPHAN_FLOWER = false;
-
-type Room = 'threshold' | 'elementals' | 'lineages';
-type Section = 'threshold' | 'flowers';
-type Passage = { distance: number; axis: 'x' };
-
-const hrefs = {
-  threshold: `#${bloomPath}`,
-  flowers: `#${bloomFlowersPath}`,
-  elementals: `#${bloomPath}/elementals`,
-  lineages: `#${bloomPath}/lineages`,
-} as const;
-
-const positions: Record<Room, number> = {
-  elementals: -1,
-  threshold: 0,
-  lineages: 1,
-};
-
-const slide: Variants = {
-  enter: (passage: Passage) => ({ x: `${passage.distance}%`, opacity: 0 }),
-  visible: {
-    x: '0%',
-    opacity: 1,
-    transition: { duration: motionTokens.settle, ease: motionTokens.ease },
-  },
-  exit: (passage: Passage) => ({
-    x: `${-passage.distance}%`,
-    opacity: 0,
-    transition: { duration: motionTokens.settle, ease: motionTokens.ease },
-  }),
-};
-
-const milestones = [
-  {
-    id: 'flower',
-    side: 'left',
-    numeral: 'I · Architecture',
-    title: 'What a Flower Is',
-    body: 'A completed Flower is a persistent configuration of living syntax sustaining a restricted Elemental inheritance. Unlike Redactory, Bloom belongs to no academy or instrument—it is Terra-local living grammar that holds its nature together across mortal generations as naturally as sap rises through wood.',
-    note: 'Terra-local · Living syntax',
-  },
-  {
-    id: 'rerooting',
-    side: 'right',
-    reroot: true,
-    numeral: 'II · Continuity',
-    title: 'Bearers, Succession & Rerooting',
-    body: 'Xhi’zen’s safeguards enforce a strict law: one active Rootline and one line of succession per Flower. Yet should a bloodline end with no eligible living descendant remaining, the Flower does not perish—its Rootline severs cleanly and reroots in an unrelated bearer anywhere on Terra.',
-    note: 'Severance & lateral shift · Single Rootline Law',
-  },
-  {
-    id: 'garden',
-    side: 'left',
-    numeral: 'III · The Spatial Nexus',
-    title: 'The Garden & Flower Zero',
-    body: 'Adjacent and parallel to the Shores lies the Garden—a quiet spatial dimension sustained by Flower Zero and Xhi’zen’s remnant Authority of Life. It is the living anchor from which every true Rootline descends and the threshold where strained lineages are balanced.',
-    note: 'Parallel to the Shores · Flower Zero',
-  },
-  {
-    id: 'gardener',
-    side: 'right',
-    numeral: 'IV · Stewardship',
-    title: 'The Gardener',
-    body: 'Tended from outside the world by the Gardener, the Garden is neither sanctuary nor throne. When a Flower drifts toward Overbloom or a Rootline threatens the border between tissue and Shore, the Gardener prunes, redirects, or severs the growth before the living substrate tears.',
-    note: 'Pruning & redirection · Quiet tending',
-  },
-  {
-    id: 'walking-root',
-    side: 'left',
-    numeral: 'V · Traversal',
-    title: 'The Walking Root',
-    body: 'Bloom-mediated Shorewalking is neither vessel nor calculation. To walk the Root is to reach the Shores, receive admission to the Garden, and hold self-address under Shore pressure by anchoring one’s identity along the Flower’s unbroken Rootline.',
-    note: 'Symbiogenesis · Self-address under Shore pressure',
-  },
+const base = '#' + bloomPath;
+const chapters = [
+  { id: 'threshold', title: 'The Spring', hint: 'How Elementals came to share their power with humans.', href: base },
+  { id: 'garden', title: 'The Garden', hint: 'Where the Rootline connects and who can enter.', href: base + '/garden' },
+  { id: 'flowers', title: 'The Flowers', hint: 'Meet the Flowers and their bearers.', href: base + '/flowers' },
 ] as const;
+type Chapter = typeof chapters[number]['id'];
 
-const elementalsEntries = [
-  {
-    kicker: 'Origin · Before Borders',
-    title: 'Pre-Fracture Elementals',
-    body: 'Before mortal polities drew borders across Terra, the world was shaped by Elemental presences whose nature preceded formal language, routing, or institutional law.',
-  },
-  {
-    kicker: 'Substrate · Alignment',
-    title: 'Derivative Worldright',
-    body: 'Elemental authority was never seized by command; it operated as derivative Worldright—an intrinsic alignment with Terra’s living substrate rather than an external rule imposed upon it.',
-  },
-  {
-    kicker: 'Transition · Turning Inward',
-    title: 'The Long Inbreath',
-    body: 'As the age shifted and the world began to draw inward, the Elementals faced a choice: vanish completely from mortal memory, or leave behind a quiet, self-sustaining vessel of their nature.',
-  },
-  {
-    kicker: 'Covenant · Xhi’zen & Vodden',
-    title: 'The Everlasting Spring',
-    body: 'Born from the voluntary accord between Xhi’zen and Vodden, the Everlasting Spring established the first living syntax—allowing Elemental inheritance to endure through mortal bearers without consuming them.',
-  },
-] as const;
-
-const lineagesEntries = [
-  {
-    kicker: 'Inheritance · One Line',
-    title: 'Bloom-Bearers & Rerooting',
-    body: 'Each Flower sustains one active Rootline at a time. Whether inherited by blood through single-line succession or claimed unexpectedly through Rerooting, a bearer carries a living syntax older than any empire.',
-  },
-  {
-    kicker: 'Hikari · Noble Houses',
-    title: 'Aristocratic Stewardship',
-    body: 'In Hikari, Bloom succession became the spine of noble prestige and quiet obligation—exemplified by storied lineages such as House Kirasagi and the solemn inheritance of the Abyssal Flower.',
-  },
-  {
-    kicker: 'Aurora · Reverence',
-    title: 'Sacred Stewardship',
-    body: 'Aurora approaches the Everlasting Spring with quiet veneration, treating Bloom not as a dynastic weapon to be marshaled, but as a living covenant to be sheltered and observed.',
-  },
-  {
-    kicker: 'Synus · Administration',
-    title: 'The Imperial Bloom Registry',
-    body: 'Clinical and watchful, Synus tracks Bloom through the Imperial Bloom Registry—maintaining a strict administrative divide between confidential Bloom-bearer records and licensed floritic organisms.',
-  },
-] as const;
-
-function ConservatoryFrame() {
+function Spring() {
   return <>
-    <svg className="bloom-finial" viewBox="0 0 28 18" fill="none" aria-hidden="true">
-      <path d="M14 0 V14 M14 10 C10 10, 8 7, 6 5 M14 10 C18 10, 20 7, 22 5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-    </svg>
-    {(['tl', 'tr', 'bl', 'br'] as const).map(corner => (
-      <svg key={corner} className={`bloom-corner bloom-corner--${corner}`} viewBox="0 0 34 34" fill="none" aria-hidden="true">
-        <path d="M1 33 C1 15, 15 1, 33 1 M5 19 C7 11, 11 7, 19 5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-        <circle cx="19" cy="5" r="1.2" fill="currentColor" />
-      </svg>
-    ))}
+    <div className="bloom-identity">
+      <div>
+        <small>The Everlasting Spring</small>
+        <h1 tabIndex={-1}>Bloom</h1>
+        <p><strong>Elementals</strong> are living expressions of Terra. They answer to the <strong>All-Mother</strong>, the planet’s living consciousness, and each has a will of their own.</p>
+        <p>The All-Mother’s power to shape Terra is called <strong>Worldright</strong>. Each Elemental shares in that power within their own <strong>domain</strong>, the part of the world they embody.</p>
+        <p>These powers come naturally to Elementals. <strong>Bloom</strong> came later, as a way for humans to inherit some of them.</p>
+      </div>
+      <div className="bloom-crest">
+        <PublicationImage asset="bloom-emblem" alt="" sizes="(max-width: 760px) 128px, 260px"
+          loading="eager" fetchPriority="high" data-passage-emblem="bloom" />
+        <small>Fig. 00  ·  The Rootline</small>
+      </div>
+    </div>
+    <nav className="bl-contents" aria-label="Explore Bloom">
+      {chapters.map(({ id, title, hint, href }, i) =>
+        <a key={id} href={i ? href : base + '/elementals'}>
+          <small>0{i+1} <span aria-hidden="true">{i ? '↗' : '↓'}</span></small>
+          <b>{title}</b>{hint}
+        </a>)}
+    </nav>
+    <section id="elementals" className="bl-pair">
+      <div>
+        <small>01 / Life on Terra</small>
+        <h2 tabIndex={-1}>The Elementals</h2>
+        <p>Elementals give the All-Mother a sense of touch. Through them she can feel where Terra hurts and respond to a wound before it spreads.</p>
+        <p>Take an Elemental whose domain is a river. That river is part of their body. They can feel an injury upstream or turn a current as naturally as you move your hand. A river in another valley might be entirely beyond their reach.</p>
+        <p>Before the Fracture, villagers might sit down with the river’s Elemental to work out how much water to divert to their fields. Building a bridge could take some persuading. After all, the Elemental would have to live with its foundations.</p>
+      </div>
+      <div className="bl-note">
+        <small>Before the Fracture</small>
+        <h3>How would you recognize one?</h3>
+        <p>You might have to ask. Elementals can change their shape. One who embodies a mountain could have a familiar human face, and another might spend centuries perfecting a body unlike anything else alive.</p>
+        <p>Some fell in love with humans and raised families with them. Their children founded the Elven peoples. Traits passed down through those families are one of the oldest forms of Elemental inheritance.</p>
+      </div>
+    </section>
+    <section className="bl-pair">
+      <div>
+        <small>02 / IY 0–117</small>
+        <h2>The Long Inbreath</h2>
+        <p>In Year 0, the Moon broke apart. The disaster became known as the <strong>Fracture</strong>. The systems the Skyphons had used to keep Terra stable began to fail, and surges swept through stone, water and living bodies.</p>
+        <p>To keep Terra alive, the All-Mother drew back much of the strength she’d used to sustain Elementals as separate people. That withdrawal continued for more than a century.</p>
+        <p>Some Elementals fell asleep deep in the land or water. Others died. A river might still turn aside at the place where it once refused a bridge, even after the person who made that decision was gone.</p>
+        <p>By the end of the Long Inbreath, very few new Elementals were being born. Some of the old ones still live in their domains today.</p>
+      </div>
+      <Inbreath />
+    </section>
+    <section className="bl-pair">
+      <div>
+        <small>03 / The accord · Around IY 0–1</small>
+        <h2>The Everlasting Spring</h2>
+        <p>Early in the Long Inbreath, some Elementals feared their kind might disappear from much of Terra. They gathered with human families and <strong>Xhi’zen</strong>, the Skyphon of Life, to decide what they could save.</p>
+        <p>Together they made a pact. Each participating Elemental offered a limited part of their power. The families agreed to carry those abilities from one generation to the next.</p>
+        <p>Joining was voluntary. Some Elementals stayed outside the pact. Whatever they chose, their own abilities still came from Worldright.</p>
+      </div>
+      <div className="bl-note">
+        <small>Xhi’zen’s part</small>
+        <h3>How could a power outlive a family?</h3>
+        <p>Even a family that lasted a thousand years might one day have no descendants left. Xhi’zen used her <strong>Authority of Life</strong> to give each inheritance a living form of its own, a <strong>Flower</strong>. If the family line ended, the Flower could carry the gift to someone else.</p>
+        <p>She established the <strong>Garden</strong> to sustain these Flowers and placed a lasting share of her power in <strong>Flower Zero</strong>. An Elemental known as the Gardener became its bearer and took on the care of the Garden.</p>
+        <p>The agreement and the work Xhi’zen did to fulfill it are remembered together as the <strong>Everlasting Spring</strong>.</p>
+      </div>
+    </section>
+    <section className="bl-pair">
+      <div>
+        <small>04 / The inheritance</small>
+        <h2>The Bloom system</h2>
+        <p><strong>Bloom</strong> is the system the Everlasting Spring created. It lets a human carry and use a specific part of an Elemental’s power through a Flower.</p>
+        <p>A Flower is a pattern of <strong>living syntax</strong>. It preserves just the abilities the Elemental agreed to share. The Elemental’s memories, personality and wider authority over their domain stay with them.</p>
+        <p>Someone who carries and uses a Flower is a <strong>Bloom-bearer</strong>. When their Flower’s power shows itself, that’s the Bloom.</p>
+      </div>
+      <div className="bl-note">
+        <small>The Abyssal Flower</small>
+        <h3>What does that look like?</h3>
+        <p>An ancient Elemental had a domain that included flowers and the life around them. Their power came from their connection to Terra.</p>
+        <p><strong>Hisui Kirasagi</strong> inherited the Abyssal Flower through her family. When it responds to resonance, petal-like structures can appear on her forearms. That’s one way the inheritance expresses itself in a human body.</p>
+        <p>Living with a Flower changes the body in other ways, too. Bloom-bearers generally age more slowly, live longer and withstand more physical strain. They can study Redactory or Divination separately.</p>
+      </div>
+    </section>
+    <section id="lineages" className="bl-pair">
+      <div>
+        <small>05 / Succession</small>
+        <h2 tabIndex={-1}>One Flower, one bearer</h2>
+        <p>If a bearer has three children, all three share the same ancestry. Only one can inherit the Flower. Each completed Flower has a single connection to the Garden, called a <strong>Rootline</strong>. It keeps the inheritance together as it passes from person to person.</p>
+        <p>When no eligible living descendant remains, the Flower can <strong>reroot</strong> in someone unrelated anywhere on Terra. Succession happens on its own. Even after centuries in one family, a Flower can pass to a stranger.</p>
+        <details><summary>How do families keep track?</summary>
+          <p>In Hikari, the Kirasagi family has carried the Abyssal Flower for generations. In Aurora, people celebrate succession as an ancestral blessing. In Synus, the Imperial Bloom Registry records family history and evidence of active bearing separately.</p>
+          <p>Elven descent works differently. Several siblings can share traits from an Elemental ancestor. Sharing those traits tells you nothing about who bears a Flower.</p>
+        </details>
+      </div>
+      <Succession />
+    </section>
   </>;
 }
 
-function FlowersSection({ surface, active, reduced }: {
-  surface: RefObject<HTMLDivElement | null>;
-  active: boolean;
-  reduced: boolean;
-}) {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const upperPathRef = useRef<SVGPathElement>(null);
-  const lowerPathRef = useRef<SVGPathElement>(null);
+const flowers = [
+  { name: 'Flower Zero', bearer: 'The Gardener', kind: 'Foundation',
+    text: 'Xhi’zen gave Flower Zero a lasting share of her Authority of Life. It keeps the Garden and its Rootlines working even after the founding Elementals are gone. Its bearer is the Elemental who tends the Garden.' },
+  { name: 'The Abyssal Flower', bearer: 'Hisui Kirasagi', kind: 'Kirasagi succession · Hikari',
+    text: 'This inheritance comes from an ancient Elemental whose domain included flowers and related forms of life. It passes through the Kirasagi family. Its Rootline connects to the Garden like those of the other completed Flowers.' },
+];
 
-  useEffect(() => {
-    const area = surface.current;
-    const timeline = timelineRef.current;
-    const upperPath = upperPathRef.current;
-    const lowerPath = lowerPathRef.current;
-    if (!area || !timeline || !upperPath || !lowerPath) return;
-
-    const upperLen = upperPath.getTotalLength();
-    const lowerLen = lowerPath.getTotalLength();
-    upperPath.style.strokeDasharray = String(upperLen);
-    lowerPath.style.strokeDasharray = String(lowerLen);
-
-    if (reduced) {
-      upperPath.style.strokeDashoffset = '0';
-      lowerPath.style.strokeDashoffset = '0';
-      return;
-    }
-
-    let frame = 0;
-    const updateRootline = () => {
-      frame = 0;
-      const areaRect = area.getBoundingClientRect();
-      const rect = timeline.getBoundingClientRect();
-      const relativeTop = rect.top - areaRect.top;
-      const rawProgress = (area.clientHeight * 0.65 - relativeTop) / Math.max(1, rect.height);
-      const progress = Math.max(0, Math.min(1, rawProgress));
-      const upperProgress = Math.min(1, progress / 0.22);
-      const lowerProgress = Math.max(0, Math.min(1, (progress - 0.25) / 0.75));
-
-      upperPath.style.strokeDashoffset = String(upperLen * (1 - upperProgress));
-      lowerPath.style.strokeDashoffset = String(lowerLen * (1 - lowerProgress));
-    };
-
-    const scheduleUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(updateRootline);
-    };
-
-    updateRootline();
-    if (!active) return;
-    area.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    return () => {
-      area.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [surface, active, reduced]);
-
-  useEffect(() => {
-    const area = surface.current;
-    const timeline = timelineRef.current;
-    if (!area || !timeline) return;
-
-    const cards = Array.from(timeline.querySelectorAll<HTMLElement>('.bloom-milestone'));
-    if (reduced || !('IntersectionObserver' in window)) {
-      cards.forEach(card => card.classList.add('is-revealed'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { root: area, threshold: 0.16 },
-    );
-
-    cards.forEach(card => observer.observe(card));
-    return () => observer.disconnect();
-  }, [surface, reduced]);
-
-  return (
-    <section className="bloom-flowers" id="the-flowers" data-bloom-flowers="" aria-labelledby="bloom-flowers-heading">
-      <div className="bloom-flowers-header">
-        <p className="bloom-flowers-kicker">Living Syntax &amp; Continuity</p>
-        <h2 className="bloom-flowers-title" id="bloom-flowers-heading" tabIndex={-1}>The Flowers</h2>
-        <p className="bloom-flowers-lead">
-          Unlike Redactory, Bloom belongs to no human academy. It is Terra-local living syntax—an
-          enduring accord that carries Elemental inheritance downward through mortal generations.
-        </p>
-      </div>
-
-      <div className="bloom-rootline-timeline" ref={timelineRef}>
-        <div className="bloom-rootline-svg-wrap" aria-hidden="true">
-          <svg className="bloom-rootline-svg" viewBox="0 0 120 1000" preserveAspectRatio="none" fill="none">
-            <path
-              d="M54 0 C52 72, 57 144, 54 218"
-              stroke="rgba(143, 158, 139, 0.18)"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M70 250 C68 450, 62 720, 64 1000"
-              stroke="rgba(143, 158, 139, 0.18)"
-              strokeWidth="1.2"
-            />
-            <path
-              ref={upperPathRef}
-              d="M54 0 C52 72, 57 144, 54 218"
-              stroke="#D4C29A"
-              strokeWidth="1.45"
-              strokeLinecap="round"
-            />
-            <path
-              d="M47 228 L63 228 M59 240 L76 240"
-              stroke="#B08968"
-              strokeWidth="1.1"
-              strokeDasharray="2 2"
-              opacity="0.82"
-            />
-            <path
-              ref={lowerPathRef}
-              d="M70 250 C68 450, 62 720, 64 1000"
-              stroke="#D4C29A"
-              strokeWidth="1.45"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-
-        {milestones.map(item => (
-          <article key={item.id} className={`bloom-milestone bloom-milestone--${item.side}`}>
-            <div className="bloom-milestone-card">
-              <span className="bloom-milestone-numeral">{item.numeral}</span>
-              <h3 className="bloom-milestone-title">{item.title}</h3>
-              <p className="bloom-milestone-body">{item.body}</p>
-              <p className="bloom-milestone-note">{item.note}</p>
-            </div>
-            <div
-              className={`bloom-milestone-node${'reroot' in item && item.reroot ? ' bloom-milestone-node--reroot' : ''}`}
-              aria-hidden="true"
-            />
-          </article>
-        ))}
-      </div>
-
-      <div className="bloom-surface-return">
-        <a className="bloom-return-link" href={hrefs.threshold} data-bloom-section="threshold">
-          <span>Return to Surface</span>
-          <span aria-hidden="true">&uarr;</span>
-        </a>
-      </div>
-    </section>
-  );
+function Flowers() {
+  const [query, setQuery] = useState('');
+  const matches = flowers.filter(entry => Object.values(entry).join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  return <>
+    <small>03 / Open catalogue</small>
+    <h1 tabIndex={-1}>The Flowers</h1>
+    <p>This collection grows as more Flowers and their bearers become known.</p>
+    <label className="bl-search">Find a Flower or bearer
+      <input type="search" value={query} onChange={e => setQuery(e.target.value)} />
+    </label>
+    <small role="status">{matches.length ? matches.length + ' of ' + flowers.length + ' records' : 'No matches. Try a different name.'}</small>
+    {matches.map(entry => <article key={entry.name} className="bl-pair">
+      <div><small>{entry.kind}</small><h2>{entry.name}</h2></div>
+      <div><strong>Bearer · {entry.bearer}</strong><p>{entry.text}</p></div>
+    </article>)}
+  </>;
 }
 
-function Threshold({ surface, active, reduced }: {
-  surface: RefObject<HTMLDivElement | null>;
-  active: boolean;
-  reduced: boolean;
-}) {
-  return (
-    <div className="bloom-shell">
-      <ConservatoryFrame />
-      <section className="bloom-hero" aria-labelledby="bloom-title">
-        <div className="bloom-identity">
-          <div className="bloom-crest">
-            <PublicationImage
-              asset="bloom-emblem"
-              alt=""
-              sizes="(max-width: 760px) 46vw, 222px"
-              loading="eager"
-              fetchPriority="high"
-              data-passage-emblem="bloom"
-            />
-          </div>
-          <p className="bloom-kicker">The Everlasting Spring</p>
-          <h1 id="bloom-title" className="bloom-title" tabIndex={-1} data-bloom-heading="">Bloom</h1>
-          <p className="bloom-subtitle">An introduction to Elemental inheritance and living syntax.</p>
-        </div>
-
-        <nav className="bloom-directions" aria-label="Explore Bloom">
-          <a className="bloom-portal bloom-portal--left" href={hrefs.elementals}>
-            <span className="bloom-portal-arrow" aria-hidden="true">&larr;</span>
-            <span className="bloom-portal-copy">
-              <span className="bloom-portal-label">The Elementals</span>
-            </span>
-          </a>
-
-          <a className="bloom-portal bloom-portal--right" href={hrefs.lineages}>
-            <span className="bloom-portal-arrow" aria-hidden="true">&rarr;</span>
-            <span className="bloom-portal-copy">
-              <span className="bloom-portal-label">Lineages</span>
-            </span>
-          </a>
-
-          <a className="bloom-portal bloom-portal--down" href={hrefs.flowers} data-bloom-section="flowers">
-            <span className="bloom-portal-label">The Flowers</span>
-            <span className="bloom-portal-note">Trace the Rootline</span>
-            <svg className="bloom-stem-arrow" viewBox="0 0 24 36" fill="none" aria-hidden="true">
-              <path
-                d="M12 2 C10 12, 14 20, 12 32 M7 26 C9.5 29, 11 31, 12 33 C13 31, 14.5 29, 17 26"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
-        </nav>
-      </section>
-
-      <FlowersSection surface={surface} active={active} reduced={reduced} />
-    </div>
-  );
+function returnToTop(event: MouseEvent, sameView: boolean, reduced: boolean) {
+  if (!sameView || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const area = document.getElementById('reading');
+  area?.querySelector('h1')?.focus({ preventScroll: true });
+  area?.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
 }
 
-function ConservatorySubRoom({ kicker, title, lead, entries, returnDirection }: {
-  kicker: string;
-  title: string;
-  lead: string;
-  entries: ReadonlyArray<{ kicker: string; title: string; body: string }>;
-  returnDirection: 'left' | 'right';
-}) {
-  return (
-    <div className="bloom-shell">
-      <ConservatoryFrame />
-      <section className="bloom-chamber" aria-labelledby="bloom-chamber-title">
-        <header className="bloom-chamber-header">
-          <p className="bloom-kicker">{kicker}</p>
-          <h1 id="bloom-chamber-title" className="bloom-chamber-title" tabIndex={-1} data-bloom-heading="">
-            {title}
-          </h1>
-          <p className="bloom-chamber-lead">{lead}</p>
-        </header>
-
-        <div className="bloom-entries">
-          {entries.map(entry => (
-            <article key={entry.title} className="bloom-entry">
-              <span className="bloom-entry-kicker">{entry.kicker}</span>
-              <h2>{entry.title}</h2>
-              <p>{entry.body}</p>
-            </article>
-          ))}
-        </div>
-
-        <nav className="bloom-chamber-nav" aria-label={`Return from ${title}`}>
-          <a className="bloom-return-link" href={hrefs.threshold}>
-            {returnDirection === 'left' && <span aria-hidden="true">&larr;</span>}
-            <span>Return to Bloom</span>
-            {returnDirection === 'right' && <span aria-hidden="true">&rarr;</span>}
-          </a>
-          <a className="bloom-return-link" href={hrefs.flowers}>
-            <span>The Flowers</span>
-            <span aria-hidden="true">&darr;</span>
-          </a>
-        </nav>
-      </section>
-    </div>
-  );
-}
-
-function Chamber({ room, section, passage, reduced }: {
-  room: Room;
-  section: Section;
-  passage: Passage;
-  reduced: boolean;
-}) {
+function Reading({ view, chapter, reduced }: { view: BloomView; chapter: Chapter; reduced: boolean }) {
   const active = useIsPresent();
   const surface = useRef<HTMLDivElement>(null);
-  const requestedScroll = useRef<Section | null>(null);
-
-  function showSection(target: Section, smooth: boolean) {
-    const area = surface.current;
-    if (!area) return;
-    const stop = target === 'threshold' ? null : area.querySelector<HTMLElement>('[data-bloom-flowers]');
-    const heading = stop
-      ? stop.querySelector<HTMLElement>('h2')
-      : area.querySelector<HTMLElement>('[data-bloom-heading]');
-    const top = stop ? area.scrollTop + stop.getBoundingClientRect().top - area.getBoundingClientRect().top : 0;
-    heading?.focus({ preventScroll: true });
-    area.scrollTo({ top, behavior: smooth && !reduced ? 'smooth' : 'instant' });
-  }
-
+  const previous = useRef(view);
   useLayoutEffect(() => {
-    if (active) showSection(section, requestedScroll.current === section);
-    requestedScroll.current = null;
-  }, [section, active]);
+    const area = surface.current;
+    if (!area || !active) return;
+    const section = area.querySelector<HTMLElement>('#' + view);
+    (section ?? area).querySelector<HTMLElement>(section ? 'h2' : 'h1')?.focus({ preventScroll: true });
+    area.scrollTo({ top: section?.offsetTop ?? 0, behavior: previous.current !== view && !reduced ? 'smooth' : 'instant' });
+    previous.current = view;
+  }, [view, active, reduced]);
 
-  function followSection(event: MouseEvent<HTMLElement>) {
-    if (room !== 'threshold' || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = (event.target as Element).closest<HTMLElement>('[data-bloom-section]');
-    const target = link?.dataset.bloomSection as Section | undefined;
-    if (!target) return;
-    if (target === section) {
-      event.preventDefault();
-      showSection(target, true);
-    } else {
-      requestedScroll.current = target;
-    }
-  }
-
-  return (
-    <m.div
-      ref={surface}
-      id={active ? 'reading' : undefined}
-      tabIndex={-1}
-      className="bloom-room"
-      data-room={room}
-      data-active={active}
-      inert={!active}
-      onClick={followSection}
-      custom={passage}
-      variants={slide}
-      initial={reduced ? false : 'enter'}
-      animate="visible"
-      exit={reduced ? undefined : 'exit'}
-    >
-      {room === 'threshold' ? (
-        <Threshold surface={surface} active={active} reduced={reduced} />
-      ) : room === 'elementals' ? (
-        <ConservatorySubRoom
-          kicker="Origin · Pre-Fracture"
-          title="The Elementals"
-          lead="Before mortal routing or formal law, Elemental presences held derivative Worldright over Terra—until the Long Inbreath gave rise to the Everlasting Spring."
-          entries={elementalsEntries}
-          returnDirection="right"
-        />
-      ) : (
-        <ConservatorySubRoom
-          kicker="Civilization · Succession"
-          title="Lineages"
-          lead="Every Flower binds its living syntax to one active Rootline, shaping noble houses, sacred stewardship, and imperial registries across Terra."
-          entries={lineagesEntries}
-          returnDirection="left"
-        />
-      )}
-    </m.div>
-  );
+  const next = chapters[chapter === 'threshold' ? 1 : chapter === 'garden' ? 2 : 0];
+  return <m.div ref={surface} className="bloom-room" id={active ? 'reading' : undefined} tabIndex={-1}
+    data-active={active} inert={!active}
+    initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+    exit={reduced ? undefined : { opacity: 0 }}
+    transition={{ duration: motionTokens.settle, ease: motionTokens.ease }}>
+    <div className="bl-page" data-chapter={chapter}>
+      {chapter === 'threshold' ? <Spring /> : chapter === 'garden' ? <Garden /> : <Flowers />}
+      <footer>
+        <a href={base} onClick={event => returnToTop(event, view === 'threshold', reduced)}>↑ Return to Bloom</a>
+        {chapter !== 'flowers' && <a href={next.href}>{next.title} →</a>}
+      </footer>
+    </div>
+  </m.div>;
 }
 
 export function Bloom({ view }: { view: BloomView }) {
   const locale = useLocale();
   const reduced = useMotionPreference();
-  const room: Room = view === 'elementals' || view === 'lineages' ? view : 'threshold';
-  const section: Section = view === 'flowers' ? 'flowers' : 'threshold';
-  const previous = useRef<Room>(room);
-
-  const passage: Passage = {
-    distance: Math.sign(positions[room] - positions[previous.current]) * 16,
-    axis: 'x',
-  };
-
+  const chapter = view === 'elementals' || view === 'lineages' ? 'threshold' : view;
   useLayoutEffect(() => {
-    previous.current = room;
-  }, [room]);
-
-  useLayoutEffect(() => {
-    document.title = view === 'elementals'
-      ? 'The Elementals · Bloom'
-      : view === 'lineages'
-        ? 'Lineages · Bloom'
-        : view === 'flowers'
-          ? 'The Flowers · Bloom'
-          : 'Bloom · The Everlasting Spring';
-  }, [view]);
-
-  return (
-    <div className="bloom" data-system="bloom" style={{ '--settle': `${motionTokens.settle}s` } as CSSProperties}>
-      <SkipLink />
-      <div className="bloom-utilities">
-        <a className="bloom-systems pearl-interaction" href="#archive-index">
-          <span className="bloom-chrome-arrow" aria-hidden="true">&larr;</span>
-          <span className="pearl-text">{locale === 'pt-br' ? 'Grande índice' : 'Grand Index'}</span>
-        </a>
-        <ArchiveUtilities language />
-      </div>
-
-      {/* Feature-flagged Orphan Flower easter egg: invisible, unfocusable, and out of a11y tree until ENABLE_ORPHAN_FLOWER = true */}
-      <aside
-        className="bloom-orphan"
-        data-feature-orphan-flower={String(ENABLE_ORPHAN_FLOWER)}
-        hidden={!ENABLE_ORPHAN_FLOWER}
-        inert={!ENABLE_ORPHAN_FLOWER}
-        aria-hidden={!ENABLE_ORPHAN_FLOWER || undefined}
-        aria-label="Marginal annotation: The Orphan Flower"
-      >
-        <button type="button" className="bloom-orphan-trigger" aria-describedby="bloomOrphanNote" tabIndex={ENABLE_ORPHAN_FLOWER ? 0 : -1}>
-          <svg viewBox="0 0 22 54" width="22" height="54" fill="none" aria-hidden="true">
-            <path
-              d="M14 4 C8 12, 16 24, 9 35 C6 40, 11 46, 13 50"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-            />
-            <circle cx="14" cy="4" r="2.2" fill="currentColor" />
-          </svg>
-        </button>
-        <div className="bloom-orphan-note" id="bloomOrphanNote" role="tooltip">
-          <strong>The Orphan Flower</strong>
-          The Flower that bloomed before the Spring. Never belonged to the Garden; obeys no pruning.
-        </div>
-      </aside>
-
-      <main className="bloom-stage">
-        <AnimatePresence initial={false} custom={passage}>
-          <Chamber key={room} room={room} section={section} passage={passage} reduced={reduced} />
-        </AnimatePresence>
-      </main>
+    document.title = chapter === 'threshold' ? 'Bloom · The Everlasting Spring' : chapters.find(c => c.id === chapter)?.title + ' · Bloom';
+  }, [chapter]);
+  return <div className="bloom" data-system="bloom">
+    <SkipLink />
+    <div className="bloom-utilities">
+      <a className="bloom-systems pearl-interaction" href="#archive-index">
+        <span className="bloom-chrome-arrow" aria-hidden="true">←</span>
+        <span className="pearl-text">{locale === 'pt-br' ? 'Grande índice' : 'Grand Index'}</span>
+      </a>
+      <ArchiveUtilities />
     </div>
-  );
+    <nav className="bl-nav" aria-label="Bloom" lang="en">
+      {chapters.map(({ id, title, href }, i) =>
+        <a key={id} href={href} aria-current={id === chapter ? 'page' : undefined}
+          onClick={event => returnToTop(event, view === id, reduced)}><span>0{i+1} </span>{title}</a>)}
+    </nav>
+    <main className="bloom-stage" lang="en">
+      <AnimatePresence initial={false}>
+        <Reading key={chapter} view={view} chapter={chapter} reduced={reduced} />
+      </AnimatePresence>
+    </main>
+  </div>;
 }

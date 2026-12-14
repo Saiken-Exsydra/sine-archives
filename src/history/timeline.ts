@@ -23,7 +23,15 @@ export function getEra(id: EraId): HistoryEra {
   return HISTORY_ERAS.find(era => era.id === id) ?? HISTORY_ERAS[0];
 }
 
-export function getEventById(id?: string): HistoryEvent | undefined {
-  if (!id) return undefined;
-  return HISTORY_EVENTS.find(event => event.id === id);
+export function historyEventsFor(locale: 'en' | 'pt-br'): readonly HistoryEvent[] {
+  if (locale === 'en') return HISTORY_EVENTS;
+  return HISTORY_EVENTS.map(event => {
+    const copy = event['pt-BR'];
+    if (!copy) return event;
+    return {
+      ...event,
+      ...copy,
+      links: event.links?.map(link => ({ ...link, label: link['pt-BR'] ?? link.label })),
+    };
+  });
 }

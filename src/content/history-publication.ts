@@ -52,20 +52,25 @@ export interface HistoryImage {
 }
 
 export interface HistoryLink {
+  'pt-BR'?: string;
   label: string;
   href: string;
 }
 
-export interface HistoryEvent {
-  id: string;
-  era: EraId;
+interface HistoryEventCopy {
   year: string;
-  shortYear: string;
   title: string;
   category: string;
   teaser: string;
   summary: string[];
   significance: string;
+}
+
+export interface HistoryEvent extends HistoryEventCopy {
+  id: string;
+  era: EraId;
+  shortYear: string;
+  'pt-BR'?: HistoryEventCopy;
   image?: HistoryImage;
   links?: HistoryLink[];
 }
@@ -110,19 +115,24 @@ const eraSchema = z.strictObject({
   }),
 });
 
+const eventCopy = {
+  year: nonEmptyText,
+  title: nonEmptyText,
+  category: nonEmptyText,
+  teaser: nonEmptyText,
+  summary: z.array(nonEmptyText).check(z.minLength(1)),
+  significance: nonEmptyText,
+};
+
 const eventSchema = z.strictObject({
   id: slugSchema,
   status: z.optional(contentStatusSchema),
   retiredNote: z.optional(nonEmptyText),
   retiredAt: z.optional(nonEmptyText),
   era: slugSchema,
-  year: nonEmptyText,
   shortYear: nonEmptyText,
-  title: nonEmptyText,
-  category: nonEmptyText,
-  teaser: nonEmptyText,
-  summary: z.array(nonEmptyText).check(z.minLength(1)),
-  significance: nonEmptyText,
+  ...eventCopy,
+  'pt-BR': z.optional(z.strictObject(eventCopy)),
   image: z.optional(z.strictObject({
     asset: slugSchema,
     alt: nonEmptyText,
@@ -133,6 +143,7 @@ const eventSchema = z.strictObject({
   links: z.optional(z.array(z.strictObject({
     label: nonEmptyText,
     href: nonEmptyText,
+    'pt-BR': z.optional(nonEmptyText),
   }))),
 });
 

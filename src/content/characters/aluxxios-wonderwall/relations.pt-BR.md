@@ -1,1 +1,3 @@
-O Wonderwall Seat e a direção executiva da SiNE lhe atribuem responsabilidades distintas. Al’ithia conduz boa parte da atuação pública da Casa. Nos assuntos da Companhia, o Conselho Meridian pode contestar suas decisões e deixar essa divergência registrada.
+Por muito tempo, foi doloroso para Al’uxxios ouvir a entonação de A’licia na voz de Al’ithia. A mulher com quem se casou se tornou sua melhor amiga. Ela brinca com os rancores que ele guarda há mais tempo do que vive a maioria dos senadores. Ele insiste que a caligrafia dela é uma ameaça maior à Casa.
+
+Ele ocupa a cadeira da Casa enquanto Al’ithia conduz boa parte da atuação pública dos Wonderwall. Nos assuntos da Companhia, o Conselho Meridian pode contestar suas decisões e deixar a divergência registrada. Em casa, E’lla costuma se abrir mais com a mãe, embora tenha procurado o pai logo depois do chá com Ec’lesia.
