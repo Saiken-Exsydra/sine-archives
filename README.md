@@ -8,7 +8,7 @@ The [Imperial Obsidian design philosophy](DESIGN_PHILOSOPHY.md) governs visual a
 
 ## Explore SiNE Archives
 
-The [Infinite Index roadmap and checkpoint record](INFINITE_INDEX.md) tracks the Nacre entrance at `#/systems`, its performance results and the Apocachynthion page handoff.
+The [Infinite Index roadmap and checkpoint record](INFINITE_INDEX.md) documents the Eroding Folio at `#/systems`, the link to The Shores and the Apocachynthion page handoff.
 
 Explore Redactory, Divination, and Bloom in English or Brazilian Portuguese. Select Redactory in [Systems](http://localhost:5174/#/systems) to enter the Pearl-Spectrum [Redactory Dossier](http://localhost:5174/#/systems/redactory). Four integrated wings anchor the room: **The Dive** scrolls directly below the entry header, **The Point** (`#/systems/redactory/instruments`) opens an interactive cross-section of a Redactor’s instrument, **The Library** (`#/systems/redactory/library`) hosts SiNE's Open Periodicals Desk with 1568 IC correspondence, and **The Book** (`#/systems/redactory/book`) decodes Ranks, Marks, Depth, Reach, Synchronization, and Institutional Branches across six reference plates. See the [Redactory Overhaul completion record](docs/history/REDACTORY_OVERHAUL_RECORD.md). The existing [Anchor record](http://localhost:5174/#/systems/redactory/anchor) retains its direct URL.
 

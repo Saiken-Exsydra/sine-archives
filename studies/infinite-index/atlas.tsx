@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { ArchiveUtilities, SkipLink, useLocale } from '../site';
-import { systemsArchivePath } from '../navigation';
-import { SiNEPrincipalLogo } from '../chrome/SiNEPrincipalLogo';
-import { loadAcademy } from '../apocachynthion/loadAcademy';
-import { loadBloom } from '../bloom/loadBloom';
+import { ArchiveUtilities, SkipLink, useLocale } from '../../src/site';
+import { systemsArchivePath } from '../../src/navigation';
+import { SiNEPrincipalLogo } from '../../src/chrome/SiNEPrincipalLogo';
+import { loadAcademy } from '../../src/apocachynthion/loadAcademy';
+import { loadBloom } from '../../src/bloom/loadBloom';
 import { AcademyEmblem, BloomEmblem } from './atlas-art';
-import { PublicationImage } from '../images/publication';
+import { PublicationImage } from '../../src/images/publication';
 import './atlas.css';
 import { NacreRoutes, NacreSky, NacreSphere, useNacreClock } from './nacre';
 

@@ -5,6 +5,7 @@ import type { SystemId } from './content';
 export const academyPath = '/systems/redactory';
 export const bloomPath = '/systems/bloom';
 export const bloomFlowersPath = `${bloomPath}?section=flowers`;
+export const shoresPath = '/systems/shores';
 export const systemsArchivePath = '/systems/archive';
 export const divePath = `${academyPath}?section=dive`;
 const diveLessonPath = divePath + '&lesson=';
@@ -13,7 +14,7 @@ export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curricul
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | 'book' | DiveLessonId;
 export type BloomView = 'threshold' | 'garden' | 'flowers' | 'elementals' | 'lineages';
 
-export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; bloom?: BloomView; systemsArchive?: true; placeholder?: 'divination' };
+export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; bloom?: BloomView; systemsArchive?: true; placeholder?: 'divination' | 'shores' };
 export function parseLocation(hash: string): Location {
   // A dossier can carry one document-local heading inside its hash route.
   const routeHash = hash.replace(/(\/dossier)\?heading=[^#]*$/, '$1');
@@ -24,6 +25,7 @@ export function parseLocation(hash: string): Location {
   const history = path.match(/^\/history(?:\/([a-z0-9-]+))?(?:\?era=([a-z0-9-]+))?$/);
   if (history) return { domain: 'history', historyEventId: history[1], historyEraId: history[2], home: false, system: null, anchor: false, valid: true };
   if (path === '/systems') return { home: false, system: null, anchor: false, valid: true };
+  if (path === shoresPath) return { home: false, system: null, anchor: false, valid: true, placeholder: 'shores' };
   const placeholder = path.match(/^\/systems\/(divination)(?:\/threshold)?$/)?.[1];
   if (placeholder === 'divination') return { home: false, system: null, anchor: false, valid: true, placeholder };
   const bloom = path === bloomPath || path === `${bloomPath}/threshold` ? 'threshold'

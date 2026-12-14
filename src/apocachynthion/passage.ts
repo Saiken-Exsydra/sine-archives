@@ -1,6 +1,6 @@
 import { flushSync } from 'react-dom';
 import { prefersReducedMotion, subscribeToMotionPreference } from '../motion/system';
-import { parseLocation } from '../navigation';
+import { parseLocation, type Location } from '../navigation';
 import { LoadedAcademy, loadAcademy } from './loadAcademy';
 import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
 
@@ -12,17 +12,26 @@ function notifySubscribers() {
   for (const notify of subscribers) notify();
 }
 
+function discipline(route: Location) {
+  if (route.academy) return 'redactory';
+  if (route.bloom) return 'bloom';
+  if (route.placeholder === 'divination') return 'divination';
+}
+
+const passageKeys = { redactory: 'academyPassage', bloom: 'bloomPassage', divination: 'divinationPassage' };
+
 function attachSharedListener() {
   const root = document.documentElement;
   let passage: ViewTransition | undefined;
   let destination: string | undefined;
+  let folioScroll = 0;
+  let focusFrame = 0;
 
   function cancelPassage() {
     passage?.skipTransition();
     passage = undefined;
     destination = undefined;
-    delete root.dataset.academyPassage;
-    delete root.dataset.bloomPassage;
+    for (const key of Object.values(passageKeys)) delete root.dataset[key];
     delete root.dataset.historyPassage;
   }
 
@@ -31,28 +40,59 @@ function attachSharedListener() {
     if (next === destination) return;
     cancelPassage();
     if (next === displayedHash) return;
+    cancelAnimationFrame(focusFrame);
 
     const from = parseLocation(displayedHash);
     const to = parseLocation(next);
-    const isIndex = (route: ReturnType<typeof parseLocation>) => route.valid && !route.domain && !route.system && !route.home && !route.systemsArchive && !route.placeholder;
-    const enteringAcademy = (isIndex(from) || from.home) && to.academy === 'threshold';
-    const returningAcademy = Boolean(from.academy) && (isIndex(to) || next === '#archive-index');
-    const enteringBloom = (isIndex(from) || from.home) && to.bloom === 'threshold';
-    const returningBloom = Boolean(from.bloom) && (isIndex(to) || next === '#archive-index');
+    const entering = (from.home || /^#\/systems\/?$/.test(displayedHash))
+      && (to.academy === 'threshold' || to.bloom === 'threshold' || to.placeholder === 'divination');
+    const emblemKind = entering ? discipline(to) : next === '#archive-index' ? discipline(from) : undefined;
     const enteringHistory = from.home && to.domain === 'history';
     const returningHistory = from.domain === 'history' && (next === '#archive-index' || to.home);
+    if (entering) folioScroll = document.querySelector('#archive-index .ef-room')?.scrollTop ?? 0;
     const commit = () => {
       displayedHash = next;
       notifySubscribers();
     };
+    const update = () => {
+      if (window.location.hash !== next || displayedHash === next) return;
+      flushSync(commit);
+      if (!emblemKind || entering) return;
+      // A short landscape viewport can scroll the folio inside the Grand Index.
+      // Restore it before the browser measures the returning emblem.
+      const index = document.getElementById('archive-index');
+      const room = index?.querySelector('.ef-room');
+      const plate = room?.querySelector<HTMLElement>(`[data-destination="${emblemKind}"]`);
+      if (!room || !plate) return;
+      room.scrollTop = folioScroll;
+      plate.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      // On Back, restore keyboard focus after native fragment navigation focuses the section.
+      if (history.state?.folioDestination === emblemKind) {
+        focusFrame = requestAnimationFrame(() => {
+          if (document.activeElement === index) plate.focus({ preventScroll: true });
+        });
+      }
+    };
 
-    if ((!enteringAcademy && !returningAcademy && !enteringBloom && !returningBloom && !enteringHistory && !returningHistory)
+    if ((!emblemKind && !enteringHistory && !returningHistory)
       || !document.startViewTransition || document.hidden || prefersReducedMotion()) {
-      commit();
+      if (emblemKind && !entering) update();
+      else commit();
       return;
     }
 
-    if (enteringHistory || returningHistory) {
+    function begin(load?: Promise<unknown>) {
+      destination = next;
+      const active = document.startViewTransition(load ? async () => { await load.catch(() => {}); update(); } : update);
+      passage = active;
+      // Skipping a capture rejects ready even when the route update succeeds.
+      void active.ready.catch(() => {});
+      void active.finished.catch(() => {}).finally(() => {
+        if (passage === active) cancelPassage();
+      });
+    }
+
+    if (!emblemKind) {
       const title = document.querySelector('[data-history-title]:not([hidden] *, [inert] *)');
       const box = title?.getBoundingClientRect();
       const inView = Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.width > 0);
@@ -60,23 +100,12 @@ function attachSharedListener() {
         commit();
         return;
       }
-      destination = next;
       const sharedReturn = returningHistory && next === '#archive-index' && inView;
       root.dataset.historyPassage = enteringHistory ? 'enter' : sharedReturn ? 'return' : 'recede';
-      const update = () => {
-        if (window.location.hash === next && displayedHash !== next) flushSync(commit);
-      };
-      const active = document.startViewTransition(update);
-      passage = active;
-      void active.ready.catch(() => {});
-      void active.finished.catch(() => {}).finally(() => {
-        if (passage === active) cancelPassage();
-      });
+      begin();
       return;
     }
 
-    const isBloomPassage = enteringBloom || returningBloom;
-    const emblemKind = isBloomPassage ? 'bloom' : 'redactory';
     const emblem = document.querySelector(`[data-passage-emblem="${emblemKind}"]:not([hidden] *, [inert] *)`);
     const box = emblem?.getBoundingClientRect();
     const inView = box && box.top >= 0 && box.bottom <= window.innerHeight && box.width > 0;
@@ -85,29 +114,15 @@ function attachSharedListener() {
 
     // Navigation still works if there is no decoded, visible emblem to carry across.
     const shared = Boolean(inView && ready);
-    const entering = isBloomPassage ? enteringBloom : enteringAcademy;
     if (entering && !shared) {
       commit();
       return;
     }
 
-    destination = next;
-    root.dataset[isBloomPassage ? 'bloomPassage' : 'academyPassage'] = shared ? entering ? 'enter' : 'return' : 'recede';
-    const update = () => {
-      if (window.location.hash === next && displayedHash !== next) flushSync(commit);
-    };
+    root.dataset[passageKeys[emblemKind]] = shared ? entering ? 'enter' : 'return' : 'recede';
     // A fast activation can reach the shared passage before the Systems preload finishes.
-    const needsLoad = isBloomPassage ? enteringBloom && !LoadedBloom : enteringAcademy && !LoadedAcademy;
-    const loader = isBloomPassage ? loadBloom : loadAcademy;
-    const active = document.startViewTransition(needsLoad
-      ? async () => { await loader().catch(() => {}); update(); }
-      : update);
-    passage = active;
-    // Skipping a capture rejects ready even when the route update succeeds.
-    void active.ready.catch(() => {});
-    void active.finished.catch(() => {}).finally(() => {
-      if (passage === active) cancelPassage();
-    });
+    begin(entering && to.academy && !LoadedAcademy ? loadAcademy()
+      : entering && to.bloom && !LoadedBloom ? loadBloom() : undefined);
   }
 
   window.addEventListener('hashchange', changed);
@@ -119,6 +134,7 @@ function attachSharedListener() {
   return () => {
     window.removeEventListener('hashchange', changed);
     window.removeEventListener('popstate', changed);
+    cancelAnimationFrame(focusFrame);
     unsubscribeMotion();
     cancelPassage();
   };

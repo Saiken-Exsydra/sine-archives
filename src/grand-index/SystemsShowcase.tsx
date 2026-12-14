@@ -1,5 +1,5 @@
-import { Atlas } from '../infinite-index/atlas';
+import { ErodingFolioIndex } from '../eroding-folio/ErodingFolioIndex';
 
 export function SystemsShowcase({ active }: { active: boolean }) {
-  return <Atlas embedded active={active}/>;
+  return <ErodingFolioIndex embedded active={active}/>;
 }

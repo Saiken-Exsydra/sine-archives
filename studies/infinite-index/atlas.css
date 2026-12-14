@@ -66,29 +66,3 @@
 @media(max-width:700px) {
   .atlas[data-embedded] .nacre-switch {left:var(--margin);right:auto;bottom:16px;}
 }
-
-.atlas.archive-entry-page {
-  display: grid;
-  place-items: center;
-  min-height: 100svh;
-  padding: 24px 20px;
-  background: var(--bg);
-  text-align: center;
-}
-.atlas.archive-entry-page h1 {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.archive-entry-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .65em;
-  min-height: 44px;
-  margin-block-start: 20px;
-  border-block-start: 1px solid var(--border);
-  color: var(--sine-platinum);
-  font: 1rem/1.25 Georgia, serif;
-}

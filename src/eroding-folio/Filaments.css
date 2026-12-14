@@ -1,0 +1,59 @@
+.ef-salt, .ef-filaments {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ef-salt { height: calc(var(--tide) + 50px); }
+.ef-filaments { z-index: 1; }
+.ef-thread { color: var(--sine-pearl); }
+.ef-thread-divination { color: #f6d89c; }
+.ef-thread-bloom { color: #dce3d5; }
+.ef-trace {
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--selection) var(--ease);
+}
+.ef-thread-divination .ef-trace { filter: drop-shadow(0 0 3px #f5cf8980); }
+.ef-thread-bloom .ef-trace { stroke-width: .9; }
+.ef-contact {
+  opacity: 0;
+  transition: opacity var(--control) var(--ease);
+}
+.ef-spark { filter: drop-shadow(0 0 4px currentColor); }
+.ef-annotation {
+  font: italic 12px var(--font-serif);
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: #090b10;
+  stroke-width: 3px;
+}
+@media (max-width: 600px) {
+  .ef-annotation { font-size: 10px; }
+}
+
+.ef-sheet:has(.ef-redactory:is(:hover, :focus-visible, :active)) .ef-thread-redactory,
+.ef-sheet:has(.ef-divination:is(:hover, :focus-visible, :active)) .ef-thread-divination,
+.ef-sheet:has(.ef-bloom:is(:hover, :focus-visible, :active)) .ef-thread-bloom {
+  .ef-trace { stroke-dashoffset: 0; transition-duration: var(--settle); }
+  .ef-contact { opacity: 1; transition-delay: var(--selection); }
+}
+
+.ef-crest { transition: opacity var(--selection) var(--ease); }
+.ef-glass { transition: border-color var(--selection) var(--ease); }
+.ef-sheet:has(.ef-shores:is(:hover, :focus-visible, :active)) {
+  .ef-crest { opacity: 1; }
+  .ef-glass { border-color: rgb(248 247 244 / .57); }
+  .ef-contact { opacity: 1; }
+  [data-playing="true"] & .ef-spark { animation: ef-pulse calc(3 * var(--settle)) ease-in-out infinite; }
+}
+@keyframes ef-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .54; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-sheet :is(.ef-trace, .ef-contact, .ef-crest, .ef-glass) { transition: none !important; }
+  .ef-sheet .ef-spark { animation: none !important; }
+}

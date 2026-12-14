@@ -1,8 +1,8 @@
 import { memo } from 'react';
 import { ArchiveUtilities, useLocale } from '../../src/site';
 import logo from '../../src/art/SiNE-Principal-Logo.svg';
-import { Phenomenon } from '../../src/infinite-index/atlas-art';
-import '../../src/infinite-index/atlas.css';
+import { Phenomenon } from './atlas-art';
+import './atlas.css';
 
 type Point = [number, number];
 export type StudyEdition = 'engraving' | 'section';

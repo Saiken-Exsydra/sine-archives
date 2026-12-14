@@ -71,26 +71,27 @@ test('all exhibition pages fit small and large screens under reduced motion', as
   }
 });
 
-test('the Bloom pollen petals reveal on attention and release while the ivory petals and rootline stay visible', async ({ page }) => {
+test('the Bloom filament responds to pointer and keyboard without a Garden caption', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#/systems');
   const link = page.getByRole('link', { name: 'Bloom', exact: true });
-  const pollen = link.locator('.bloom-pollen-reveal');
-  await expect(pollen).toHaveCSS('opacity', '0');
+  const contact = page.locator('.ef-thread-bloom .ef-contact');
+  await expect(link).toHaveText('BloomFlower · Rootline');
+  await expect(contact).toHaveCSS('opacity', '0');
   await link.hover();
-  await expect(pollen).toHaveCSS('opacity', '1');
+  await expect(contact).toHaveCSS('opacity', '1');
   await page.screenshot({ path: 'test-results/bloom-review/infinite-index-1440.png' });
   await page.mouse.move(0, 0);
-  await expect(pollen).toHaveCSS('opacity', '0');
+  await expect(contact).toHaveCSS('opacity', '0');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.keyboard.press('Tab');
   await link.focus();
-  await expect(pollen).toHaveCSS('opacity', '1');
+  await expect(contact).toHaveCSS('opacity', '1');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#\/systems\/bloom$/);
 });
 
-test('the Infinite Index Bloom emblem crosses into Bloom and returns with reversed endpoints', async ({ page }) => {
+test('the Infinite Index Bloom emblem crosses into Bloom and returns to the Grand Index', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
 
@@ -123,9 +124,25 @@ test('the Infinite Index Bloom emblem crosses into Bloom and returns with revers
 
   await page.goBack();
   await expect(root).toHaveAttribute('data-test-bloom-passage', 'return');
+  await expect(page).toHaveURL(/#archive-index$/);
   await expect(page.getByRole('link', { name: 'Bloom', exact: true })).toBeFocused();
   await expect(root).not.toHaveAttribute('data-bloom-passage');
   expect(errors).toEqual([]);
+});
+
+test('Bloom returns to its visible position in a scrolled landscape Grand Index', async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.goto('/#archive-index');
+  await page.getByRole('button', { name: 'Show Systems' }).click();
+  const plate = page.locator('#archive-index .ef-bloom');
+  await plate.hover();
+  const before = await plate.boundingBox();
+  expect(await page.locator('.ef-room').evaluate(room => room.scrollTop)).toBeGreaterThan(0);
+  await plate.click();
+  await page.getByRole('link', { name: 'Grand Index', exact: true }).click();
+  await expect(plate).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('html')).not.toHaveAttribute('data-bloom-passage');
+  expect(await plate.boundingBox()).toEqual(before);
 });
 
 test('the embedded Infinite Index and the Grand Index return share reversed bloom endpoints', async ({ page }) => {

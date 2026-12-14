@@ -158,6 +158,7 @@ const staticHashRoutes = new Set([
   '#/history',
   '#/systems',
   '#/systems/archive',
+  '#/systems/shores',
   '#/systems/redactory',
   '#/systems/redactory?section=dive',
   '#/systems/redactory/instruments',

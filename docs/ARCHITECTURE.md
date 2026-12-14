@@ -15,7 +15,8 @@ All routes are parsed by [src/navigation.ts](../src/navigation.ts) and dispatche
 | `#/characters/<id>` / `<section>` | `CharactersShowcase` → `Examination` (`src/grand-index/Examination.tsx`) | `src/content/characters/<id>/record.json` + lazy `{biography,abilities,relations}.{en,pt-BR}.md` | Live |
 | `#/characters/<id>/dossier` | `CharactersShowcase` → `DossierSurface` (`src/grand-index/DossierSurface.tsx`) | Lazy `dossier.en.md` + lazy `dossierDocument.tsx` (`marked`) | Live |
 | `#/history` | `DomainPage` (`src/grand-index/DomainPage.tsx`) | `src/content/history/{eras,events}.json` (via `src/history/timeline.ts`) | Live |
-| `#/systems` | `SystemsEntrance` → `Atlas` (`src/infinite-index/atlas.tsx`) | `src/infinite-index/nacre.tsx` | Live |
+| `#/systems` | `SystemsEntrance` → `ErodingFolioIndex` (`src/eroding-folio/ErodingFolioIndex.tsx`) | Also embedded in the Grand Index by `SystemsShowcase` | Live |
+| `#/systems/shores` | `SystemsEntrance` → `ShoresEntry` (`src/eroding-folio/Shoreline.tsx`) | Text only, with a return to `#/systems` | Placeholder / WIP |
 | `#/systems/archive` | `SystemsEntrance` → `ArchiveEntry` (`src/infinite-index/ArchiveEntry.tsx`) | Bilingual placeholder entry | Placeholder / WIP |
 | `#/systems/redactory` | `SystemsEntrance` → lazy `Apocachynthion` (`src/apocachynthion/Apocachynthion.tsx`) | Pearl-Spectrum SiNE Dossier Entry, four-wing ledger and persistent rail (`The Dive`, `The Point`, `Library`, `The Book`) | Live |
 | `#/systems/redactory?section=dive` (`&lesson=<id>`) | `Apocachynthion` → `Dive` (`src/apocachynthion/dive/`) | `curriculum.ts`, `lesson-copy.ts`, unified hairline diagrams, Synchronization strip | Live |

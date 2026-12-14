@@ -1,0 +1,73 @@
+.archive-entry-page {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 24px 20px;
+  background: var(--bg);
+  text-align: center;
+}
+.archive-entry-page h1 {
+  margin: 0;
+  font: 400 clamp(2rem, 4vw, 3.5rem)/1.1 Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.archive-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  margin-block-start: 20px;
+  border-block-start: 1px solid var(--border);
+  color: var(--sine-platinum);
+  font: 1rem/1.25 Georgia, serif;
+}
+
+.divination-emblem {
+  display: block;
+  width: clamp(96px, min(32vw, 23svh), 196px);
+  height: auto;
+  margin: 0 auto clamp(20px, 4svh, 44px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-academy-passage]:not([data-academy-passage='recede']) [data-passage-emblem='redactory']:not([hidden] *, [inert] *) {
+    view-transition-name: academy-insignia;
+  }
+  :root[data-divination-passage]:not([data-divination-passage='recede']) [data-passage-emblem='divination']:not([hidden] *, [inert] *) {
+    view-transition-name: divination-insignia;
+  }
+  :root[data-bloom-passage]:not([data-bloom-passage='recede']) [data-passage-emblem='bloom']:not([hidden] *, [inert] *) {
+    view-transition-name: bloom-insignia;
+  }
+
+  :root:is([data-academy-passage], [data-divination-passage], [data-bloom-passage]) {
+    &::view-transition { pointer-events: none; background: var(--bg); }
+    &::view-transition-group(*) {
+      animation-duration: var(--settle);
+      animation-timing-function: var(--ease);
+    }
+    &::view-transition-old(*), &::view-transition-new(*) { animation-duration: var(--selection); }
+    &::view-transition-old(root) {
+      animation: discipline-depart .45s var(--ease) both;
+      mix-blend-mode: normal;
+    }
+    &::view-transition-new(root) {
+      animation: discipline-arrive .44s var(--ease) .21s both;
+      mix-blend-mode: normal;
+    }
+  }
+  :root[data-bloom-passage]::view-transition { background: #121714; }
+
+  /* Pull out of the reading room as the folio grows back into place. */
+  :root:is([data-academy-passage='return'], [data-divination-passage='return'], [data-bloom-passage='return']) {
+    --depart-scale: 1.012;
+    --arrive-scale: .984;
+  }
+  :root:is([data-academy-passage='recede'], [data-divination-passage='recede'], [data-bloom-passage='recede']) {
+    &::view-transition-group(root) { animation-duration: .48s; }
+    &::view-transition-new(root) { animation-delay: 0s; }
+  }
+}
+@keyframes discipline-depart { to { opacity: 0; transform: scale(var(--depart-scale, .984)); } }
+@keyframes discipline-arrive { from { opacity: 0; transform: scale(var(--arrive-scale, 1.012)); } }

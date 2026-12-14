@@ -1,6 +1,6 @@
 import { memo, useId, useLayoutEffect, useEffect, useRef, useState } from 'react';
 import { animate } from 'motion/react';
-import { motionTokens, useMotionPreference } from '../motion/system';
+import { motionTokens, useMotionPreference } from '../../src/motion/system';
 
 import { hasCachedSky, orbitLights, paintRing, paintSky, twinklingStars } from './starlight';
 import './nacre.css';

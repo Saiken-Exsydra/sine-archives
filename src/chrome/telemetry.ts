@@ -115,6 +115,10 @@ export function resolveArchiveTelemetry(
     return { ref: 'SINE-DIV-001', cat: 'DIVINATION // THRESHOLD', status, indexCode: 'DV' };
   }
 
+  if (loc.placeholder === 'shores') {
+    return { ref: 'SINE-SHR-000', cat: 'THE SHORES', status, indexCode: 'SH' };
+  }
+
   if (loc.systemsArchive) {
     return { ref: 'SINE-ARC-SYS', cat: 'THE ARCHIVE // CORE', status, indexCode: 'AR' };
   }

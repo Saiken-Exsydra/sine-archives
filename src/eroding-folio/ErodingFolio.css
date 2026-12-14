@@ -1,0 +1,385 @@
+.ef-folio {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-inline: 5%;
+  overflow: clip;
+  background: #05070b;
+}
+
+.ef-masthead { height: 60px; border-color: var(--glass-border-subtle); }
+.ef-room { position: relative; flex: 1; display: grid; grid-template-rows: auto 1fr; }
+.ef-trail, .ef-title p {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  color: var(--sine-platinum);
+  font: 500 10px/1.5 var(--font-sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.ef-trail { margin-top: 3svh; --pearl-ink: var(--sine-platinum); }
+.ef-trail a { padding-block: 14px; }
+.ef-trail [aria-hidden] { color: var(--mark-meta); }
+.ef-motion {
+  position: absolute;
+  top: 3svh;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--sine-platinum);
+  font: 500 10px/1.4 var(--font-sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ef-motion:hover { color: var(--sine-ivory); }
+.ef-motion:focus-visible { outline: 2px solid var(--focus); }
+
+.ef-stage {
+  --stack-inset: 5%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 24rem;
+  margin-block: 2svh max(6svh, 44px);
+}
+.ef-stage a { scroll-margin-block: 14px; }
+.ef-depth {
+  --distance: 1100;
+  --spacing: 88;
+  position: absolute;
+  inset: 0 var(--stack-inset);
+  z-index: -1;
+  pointer-events: none;
+  perspective: calc(var(--distance) * 1px);
+  background: radial-gradient(ellipse at 50% 45%, #191d26, transparent 74%);
+}
+.ef-depth::after {
+  /* Mask the obsidian veil, keeping the upper planes out of a new compositing layer.
+     The extra 5% covers their travel when tilted. */
+  content: '';
+  position: absolute;
+  inset: 0 -5% -5%;
+  background: #05070b;
+  -webkit-mask-image: linear-gradient(transparent var(--fade-start, 74%), #000 82%);
+  mask-image: linear-gradient(transparent var(--fade-start, 74%), #000 82%);
+}
+.ef-stack {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(calc(-1 * var(--my, 0deg))) rotateY(var(--mx, 0deg))
+    translateZ(-88px) scale(1.08);
+  transition: transform var(--selection) var(--ease);
+}
+.ef-plane {
+  --edge: calc(.08 - var(--depth) * .0075);
+  --z: calc(var(--depth) * var(--spacing));
+  position: absolute;
+  /* Project the sheets once during layout so the tilted stack shares a single surface. */
+  inset: calc(50% * var(--z) / (var(--distance) + var(--z)));
+  border: 1px solid rgb(244 246 250 / var(--edge));
+  background:
+    linear-gradient(115deg, rgb(205 210 222 / .042), transparent 25% 76%, rgb(189 238 240 / .022)),
+    rgb(10 13 20 / .13);
+  box-shadow: inset 0 0 28px rgb(0 0 0 / .14);
+}
+.ef-plane::before, .ef-plane::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+}
+.ef-plane::before {
+  background:
+    linear-gradient(90deg, transparent, var(--sine-pearl) 16%, transparent 52%) top,
+    linear-gradient(transparent, var(--sine-ivory) 27%, transparent 69%) left,
+    linear-gradient(transparent 35%, var(--sine-platinum) 78%, transparent) right;
+  background-size: 100% 1px, 1px 100%, 1px 100%;
+  background-repeat: no-repeat;
+  opacity: calc(3 * var(--edge));
+}
+.ef-plane::after {
+  /* Keep the animated reflection close to the spine, above the static glass. */
+  --rim: linear-gradient(90deg, rgb(248 247 244 / .55), transparent);
+  z-index: 1;
+  right: auto;
+  width: 18%;
+  background:
+    var(--rim) top / 100% 1px no-repeat,
+    linear-gradient(rgb(248 247 244 / .55), rgb(248 247 244 / .22) 65%, rgb(248 247 244 / .55)) left / 1px 100% no-repeat,
+    radial-gradient(ellipse at left, rgb(205 210 222 / .065), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--control) var(--ease) calc((8 - var(--depth)) * var(--control) / 5);
+}
+.ef-folio:is(.ef-illuminated, :has(.ef-spine:focus-visible)) .ef-plane::after {
+  opacity: calc(1 - var(--depth) * .08);
+  transition-delay: calc(var(--depth) * var(--control) / 3);
+}
+
+.ef-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 64px;
+  color: var(--sine-platinum);
+}
+.ef-spine::before, .ef-spine::after {
+  content: '';
+  flex: 1;
+  width: 1px;
+  background: linear-gradient(transparent, var(--mark-registration));
+}
+.ef-spine::after { transform: rotate(180deg); }
+.ef-mark { width: 32px; transition: color var(--control) var(--ease); }
+.ef-spine:is(:hover, :focus-visible, :active) .ef-mark { color: var(--sine-ivory); }
+.ef-inscription {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.ef-name {
+  font: 400 18px/1 var(--font-serif);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+.ef-description { font: 400 11px/1.4 var(--font-sans); letter-spacing: .04em; }
+
+@media (min-width: 901px) and (min-height: 561px) {
+  /* Four ledger ticks extend in faint hairlines to the first plane. */
+  .ef-stage::before {
+    --tick: linear-gradient(90deg, currentColor 9px, rgb(205 210 222 / .45) 9px calc(100% - 1.5vw), transparent);
+    content: '';
+    position: absolute;
+    inset: 50% calc(100% - var(--stack-inset) - 1.5vw) auto 28px;
+    height: min(52%, 288px);
+    transform: translateY(-40%);
+    pointer-events: none;
+    color: var(--sine-platinum);
+    background:
+      linear-gradient(transparent, currentColor 12% 88%, transparent) left,
+      var(--tick) 0 14%, var(--tick) 0 38%, var(--tick) 0 62%, var(--tick) 0 86%;
+    background-size: 1px 100%, 100% 1px, 100% 1px, 100% 1px, 100% 1px;
+    background-repeat: no-repeat;
+    opacity: .16;
+  }
+  .ef-description {
+    color: rgb(248 247 244 / .65);
+    font-weight: 500;
+    letter-spacing: .1em;
+  }
+  .ef-stage:has(.ef-spine:is(:hover, :focus-visible, :active))::before { opacity: .42; }
+  .ef-spine:is(:hover, :focus-visible, :active) .ef-description { color: var(--sine-pearl); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ef-stage::before { transition: opacity var(--control) var(--ease); }
+    .ef-description { transition: color var(--control) var(--ease); }
+  }
+}
+
+.ef-sheet {
+  --tide: clamp(96px, 13svh, 150px);
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(78%, 1120px);
+  margin-block: clamp(28px, 5svh, 70px) 2svh;
+  padding: clamp(24px, 4svh, 52px) min(3%, 42px) calc(var(--tide) + 20px);
+  transition: transform var(--settle) var(--ease), opacity var(--selection) var(--ease);
+}
+.ef-glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgb(244 246 250 / .31);
+  border-bottom: 0;
+  /* Dissolve both the glass and its rails before the highest part of the crest. */
+  -webkit-mask-image: linear-gradient(#000 76%, transparent calc(100% - var(--tide) * .64));
+  mask-image: linear-gradient(#000 76%, transparent calc(100% - var(--tide) * .64));
+  background:
+    linear-gradient(125deg, rgb(205 210 222 / .045), transparent 30%),
+    rgb(9 11 16 / .88);
+  backdrop-filter: blur(var(--glass-blur-md));
+}
+/* Avoid resampling the moving stack through a full-page blur on every frame. */
+.ef-stage[data-tilting] .ef-glass {
+  backdrop-filter: none;
+  background-color: rgb(9 11 16 / .95);
+}
+.ef-sheet::before, .ef-sheet::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-top: 1px solid var(--sine-pearl);
+  pointer-events: none;
+}
+.ef-sheet::before { left: 0; border-left: 1px solid var(--sine-pearl); }
+.ef-sheet::after { right: 0; border-right: 1px solid var(--sine-pearl); }
+.ef-folio:is(.ef-illuminated, :has(.ef-spine:focus-visible)) .ef-sheet {
+  transform: scale(.985);
+  opacity: .8;
+}
+.ef-title { text-align: center; }
+.ef-title p { margin: 0 0 clamp(12px, 2svh, 24px); justify-content: center; }
+.ef-title p::before, .ef-title p::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border-strong);
+}
+.ef-title :is(h1, h2) {
+  margin: 0;
+  font: 400 clamp(2rem, min(4.4vw, 7svh), 4.5rem)/1.08 var(--font-serif);
+  letter-spacing: -.055em;
+}
+.ef-title em { color: var(--sine-ivory); }
+
+@media (min-width: 901px) and (min-height: 1120px) {
+  .ef-stage { align-self: center; height: min(78svh, 960px); }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+  .ef-trail { margin-top: 1svh; }
+  .ef-motion { top: 1svh; }
+  .ef-stage { margin-top: 1svh; }
+  .ef-sheet { margin-block: 4svh 1svh; padding-block: 3svh var(--tide); }
+}
+@media (max-width: 900px), (max-height: 560px) {
+  .ef-stage { grid-template-rows: auto 1fr; row-gap: clamp(10px, 5svh - 30px, 24px); margin-top: 1svh; }
+  .ef-depth { grid-row: 2; inset-inline: 0; }
+  .ef-depth::after { inset-inline: 0; --fade-start: 78%; }
+  .ef-plane::after {
+    --rim: linear-gradient(rgb(248 247 244 / .55), transparent);
+    right: -1px;
+    bottom: auto;
+    width: auto;
+    height: 18%;
+    background:
+      var(--rim) left / 1px 100% no-repeat,
+      var(--rim) right / 1px 100% no-repeat,
+      linear-gradient(90deg, rgb(248 247 244 / .55), rgb(248 247 244 / .22), rgb(248 247 244 / .55)) top / 100% 1px no-repeat,
+      radial-gradient(ellipse at top, rgb(205 210 222 / .065), transparent 70%);
+  }
+  .ef-spine {
+    position: static;
+    transform: none;
+    grid-row: 1;
+    width: auto;
+    min-height: 48px;
+    flex-direction: row;
+    gap: 14px;
+  }
+  .ef-spine::before, .ef-spine::after {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--mark-registration));
+  }
+  .ef-inscription { writing-mode: horizontal-tb; transform: none; justify-items: start; gap: 4px; }
+  .ef-name { font-size: 16px; }
+  .ef-sheet { grid-row: 2; width: 91%; margin-block: 3svh; }
+}
+@media (max-width: 900px) {
+  .ef-sheet { --tide: 96px; padding-block: 24px 138px; margin-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .ef-folio { padding-inline: 6%; }
+  .ef-masthead { height: 56px; }
+  .ef-trail, .ef-title p { font-size: 9px; }
+  .ef-depth { --spacing: 50; }
+  .ef-sheet { --tide: 92px; width: 94%; padding: 24px 4% 130px; margin-block: 14px 0; }
+  .ef-title p { display: block; letter-spacing: .1em; text-wrap: balance; }
+  .ef-title p::before, .ef-title p::after { display: none; }
+}
+@media (max-width: 460px) {
+  .ef-motion span + span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .ef-motion span:first-child { font-size: 14px; }
+  .ef-dot { display: none; }
+  .ef-terra { display: block; }
+}
+@media (max-height: 560px) {
+  .ef-motion { top: 0; }
+  .ef-trail { margin-top: 0; }
+  .ef-stage { margin-block: 0 24px; min-height: 15rem; row-gap: 12px; }
+  .ef-title p { margin-bottom: .75rem; }
+  .ef-title :is(h1, h2) { font-size: clamp(2rem, 9svh, 3rem); }
+}
+
+/* The Grand Index provides its own masthead and a fixed-height domain frame. */
+.ef-folio[data-embedded] {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  padding: calc(var(--folio-top) + 50px) var(--margin) 64px;
+}
+.ef-folio[data-embedded] .ef-room {
+  position: static;
+  grid-template-rows: 1fr;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.ef-folio[data-embedded] .ef-motion { inset: auto auto 16px var(--margin); }
+.ef-folio[data-embedded] .ef-stage { margin: 12px 4%; }
+@media (max-width: 900px), (max-height: 560px) {
+  .ef-folio[data-embedded] .ef-stage { margin: 0 0 10px; }
+  .ef-folio[data-embedded] .ef-sheet { padding-block: 18px 126px; margin-block: 12px 0; }
+  .ef-folio[data-embedded] .ef-plate { min-height: 82px; padding-block: 6px; }
+}
+@media (max-width: 900px) and (max-height: 740px) {
+  .ef-folio[data-embedded] .ef-engraving { max-width: 126px; }
+  .ef-folio[data-embedded] .ef-plates { margin-top: 6px; }
+  .ef-folio[data-embedded] .ef-sheet { padding-top: 12px; margin-top: 4px; }
+}
+@media (min-width: 701px) {
+  .ef-folio[data-embedded] .ef-motion { bottom: 25px; }
+}
+@media (max-width: 900px) and (max-height: 686px) {
+  .ef-folio[data-embedded] {
+    padding-block: calc(var(--folio-top) + 41px) 58px;
+  }
+  .ef-folio[data-embedded] .ef-stage { row-gap: 4px; margin-bottom: 4px; }
+  .ef-folio[data-embedded] .ef-spine { min-height: 44px; }
+  .ef-folio[data-embedded] .ef-sheet { --tide: 72px; padding-block: 10px 94px; }
+  .ef-folio[data-embedded] .ef-title p { margin-bottom: 6px; }
+  .ef-folio[data-embedded] .ef-title h2 { font-size: 27px; }
+  .ef-folio[data-embedded] .ef-plate { min-height: clamp(66px, 15svh - 20px, 82px); padding-block: 4px; }
+  .ef-folio[data-embedded] .ef-engraving { max-width: clamp(100px, 24svh - 36px, 124px); }
+  .ef-folio[data-embedded] .ef-shores-title { font-size: 25px; }
+}
+.ef-folio[data-embedded] .ef-depth { overflow: clip; }
+@media (max-height: 686px) {
+  .ef-folio[data-embedded] .ef-shores { padding-block: 4px; gap: 6px; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .ef-folio[data-embedded] .ef-sheet { width: 84%; }
+  .ef-folio[data-embedded] .ef-discipline { font-size: 3.5vw; }
+  .ef-folio[data-embedded] .ef-concept { letter-spacing: .1em; }
+}
+@media (max-height: 620px) {
+  .ef-folio[data-embedded] .ef-title p { display: none; }
+}
+@media (min-width: 901px) and (max-height: 660px) {
+  .ef-folio[data-embedded] { padding-block: calc(var(--folio-top) + 40px) 60px; }
+  .ef-folio[data-embedded] .ef-stage { margin-block: 4px; row-gap: 4px; }
+  .ef-folio[data-embedded] .ef-sheet { --tide: 72px; padding-block: 12px 78px; margin-block: 10px 0; }
+  .ef-folio[data-embedded] .ef-title h2 { font-size: 32px; }
+  .ef-folio[data-embedded] .ef-plates { margin-top: 10px; }
+  .ef-folio[data-embedded] .ef-engraving { max-width: 160px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-stack { transform: none; transform-style: preserve-3d; }
+  .ef-plane { inset: 0; transform: translateZ(calc(-1px * var(--z))); }
+  .ef-stack, .ef-plane::after, .ef-mark, .ef-sheet { transition: none; }
+}

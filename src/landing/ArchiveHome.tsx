@@ -48,10 +48,10 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
       shelf.current?.focus({ preventScroll: true });
       shelf.current?.scrollIntoView({
         block: 'start',
-        behavior: restore || document.documentElement.dataset.academyPassage || document.documentElement.dataset.bloomPassage || document.documentElement.dataset.historyPassage ? 'instant' : 'auto',
+        behavior: restore || (returning && returnDomain === 'systems') || document.documentElement.dataset.historyPassage ? 'instant' : 'auto',
       });
     } else if (returning) { window.scrollTo({ top: 0, behavior: 'instant' }); title.current?.focus({ preventScroll: true }); }
-  }, [atIndex, returning, viewingCharacter]);
+  }, [atIndex, returning, returnDomain, viewingCharacter]);
   useEffect(() => {
     if (viewingCharacter) return;
     const entrance = hero.current!;

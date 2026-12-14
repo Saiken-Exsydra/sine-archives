@@ -1,12 +1,12 @@
 # The Infinite Index
 
-The Infinite Index serves the Grand Index Systems room and the direct Systems entrance. Redactory opens the Apocachynthion Threshold. Bloom opens its own entrance. The Archive and Divination retain their work-in-progress pages.
+The Infinite Index serves the Grand Index Systems room and the direct Systems entrance. Redactory opens the Apocachynthion Threshold. Bloom opens its own entrance. The Archive and Divination retain their work-in-progress pages. The Shores has a text-only work-in-progress page that returns to the Infinite Index.
 
-Quick links: [Acceptance and performance record](#final-acceptance-and-academy-entrance) · [Motion and replay instructions](MOTION_ARCHITECTURE.md#nacre--resting-systems-entrance) · [Website development and review](README.md#run-locally) · [Historical Phase I–X ledger](docs/history/INFINITE_INDEX_HISTORY.md).
+[Eroding Folio](#eroding-folio) · [Motion and replay](MOTION_ARCHITECTURE.md#eroding-folio) · [Website development and review](README.md#run-locally) · [Historical Phase I–X ledger](docs/history/INFINITE_INDEX_HISTORY.md)
 
-Use the Imperial Obsidian design philosophy, the Pearl Spectrum precedents, and the governing Archive sources when extending the Index; preserve keyboard focus, bilingual labels, reduced motion, and rendering cleanup.
+Use the Imperial Obsidian design philosophy, the Pearl Spectrum precedents, and the governing Archive sources when extending the Index. Preserve keyboard focus, bilingual labels, reduced motion, and rendering cleanup.
 
-## Final acceptance and Academy entrance
+## Historical Nacre acceptance and Academy entrance
 
 An engraved scale surrounds the fixed singularity. Light travels along the three curves in both directions across the composition. The Academy and Bloom emblems retain their shared transitions. Divination uses the Church’s Tenfold Firmament master through the publication pipeline.
 
@@ -38,11 +38,31 @@ Develop and commit in the website checkout on `main`. Review Systems at `http://
 
 Run `npm run verify` for the build and unit checks, and `npm test` for headless Chromium regressions. Run `node tools/measure-systems.mjs <label>` against a live preview when benchmarking Systems changes. Follow the [publishing workflow](AGENTS.md#publishing) before pushing to `origin/main`.
 
+## Eroding Folio
+
+The [Infinite Index](http://localhost:5174/?lang=en#/systems) and the Systems room of the Grand Index share [ErodingFolioIndex](src/eroding-folio/ErodingFolioIndex.tsx). The Archive occupies the spine beside the sheet, or above it on narrow screens. Three illustrated links lead to the disciplines. The text at the torn edge opens [The Shores](http://localhost:5174/?lang=en#/systems/shores).
+
+The standalone Index owns its masthead, breadcrumb and heading. The embedded version uses the Grand Index controls and a level-two heading. Both support keyboard navigation and reduced motion. The original Nacre entrance remains available as a [development study](http://localhost:5174/studies/infinite-index/?study=nacre).
+
+Selecting Redactory, Divination or Bloom sets the Systems room of the Grand Index (`#archive-index`) as the return destination from either entrance. Browser Back also restores focus to the selected discipline and remembers whether motion was paused. The standalone `#/systems` route remains available for direct visits and the return from The Shores.
+
+The table records the links and artwork used by the live Index. Resolve the approved IDs through `src/images/publication.tsx`. The filenames in `public/media/` come from `src/images/manifest.json` and may change when artwork is updated.
+
+| Destination | Index link | Current artwork |
+| --- | --- | --- |
+| The Archive | `#/systems/archive` | Inline spine mark and layered CSS planes. |
+| Redactory | `#/systems/redactory` | `apocachynthion-emblem` · `public/media/apocachynthion-emblem-1024-3bc0d8b65149fa5e.svg` |
+| Divination | `#/systems/divination/threshold` | `church-emblem` · `public/media/church-emblem-1254-3e073542e248f8cf.svg` |
+| Bloom | `#/systems/bloom` | `bloom-emblem` · `public/media/bloom-emblem-1024-9e74dfabe658755b.svg` |
+| The Shores | `#/systems/shores` | Text only. |
+
+Keep the Shores logo private. Adding artwork requires separate [approval](ASSET_PIPELINE.md). The [Shores lesson](http://localhost:5174/?lang=en#/systems/redactory?section=dive&lesson=shores) remains part of the Academy.
+
 ## Navigation and reading records
 
-The Grand Index exhibition in `src/grand-index/SystemsShowcase.tsx` offers the Systems entrance and three destinations. `src/infinite-index/atlas.tsx` presents the Nacre Infinite Index. The lazy-loaded `src/Systems.tsx` presents the Divination, Bloom, and Anchor reading records.
+The [Systems showcase](src/grand-index/SystemsShowcase.tsx) embeds the same five links as the standalone Index. The lazy-loaded `src/Systems.tsx` presents the Divination, Bloom, and Anchor reading records.
 
-Preserve `#/systems/archive`, `#/systems/redactory`, `#/systems/divination/threshold`, `#/systems/divination`, `#/systems/bloom`, and `#/systems/redactory/anchor`, including direct visits, Back, breadcrumb returns, the unavailable-path message and focus on arrival. `src/navigation.ts` parses these routes. `src/content.ts` reads six checked-in Markdown editions, including the Anchor extract. `src/site.tsx` owns shared locale and header controls.
+Preserve `#/systems/shores`, `#/systems/archive`, `#/systems/redactory`, `#/systems/divination/threshold`, `#/systems/divination`, `#/systems/bloom`, and `#/systems/redactory/anchor`, including direct visits, Back, breadcrumb returns, the unavailable-path message and focus on arrival. `src/navigation.ts` parses these routes. `src/content.ts` reads six checked-in Markdown editions, including the Anchor extract. `src/site.tsx` owns shared locale and header controls.
 
 The reading pages keep their illustrated links across layout changes. GSAP Flip measures those elements. Keep reading routes and focus behavior independent of the Index artwork.
 
@@ -52,10 +72,10 @@ Use the configured private Archive for governing material: **Codices / Cosmology
 
 | Governing idea | Visual interpretation |
 | --- | --- |
-| Archive as informational possibility | An open field continues beyond the central figure; the visible geometry is a finite study, never a gravitational hub supplying three streams of power. |
-| Redactory selects and stabilizes a permissible configuration | One path among alternatives becomes precise and holds its alignment; institutional marks belong to the crossing. |
-| Divination expresses a domain through fragment–vessel fusion | Two independently legible forms come into register and yield a third visible pattern in their overlap. |
-| Bloom expresses Elemental inheritance through a Flower and preserves succession | A recognizable form carries through successive expressions with a fine local relation revealing continuity. |
+| Archive as informational possibility | The layered planes continue behind the sheet. The spine reveals their depth. |
+| Redactory selects and stabilizes a permissible configuration | An engraved depth scale frames the Academy emblem. |
+| Divination expresses a domain through fragment–vessel fusion | Two sets of refractive arcs frame the Church emblem. |
+| Bloom expresses Elemental inheritance through a Flower and preserves succession | Paired leafy stems frame the emblem. A curved filament runs from Flower · Rootline to the shore on hover or keyboard focus. |
 
 Keep private origins and endpoint relationships out of public copy, accessible descriptions, and client assets. Existing corporate marks live in `src/art/`; follow [ASSET_PIPELINE.md](ASSET_PIPELINE.md) for new publication symbols or illustrations.
 

@@ -1,5 +1,5 @@
 import { memo, useId } from 'react';
-import { imageProps } from '../images/publication';
+import { imageProps } from '../../src/images/publication';
 
 type Point = [number, number];
 const { sin, cos, PI } = Math;

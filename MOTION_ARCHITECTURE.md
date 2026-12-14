@@ -10,23 +10,19 @@ For a new interaction, define its settled, keyboard-accessible state first. Reus
 
 ## Source map
 
-### Nacre · resting Systems entrance
+### Eroding Folio
 
-Open the [Systems entrance](http://localhost:5174/#/systems), the [moving Nacre study](http://localhost:5174/studies/infinite-index/?study=nacre) or its [matched still](http://localhost:5174/studies/infinite-index/?study=nacre&still=1). The singularity stays fixed while the scale turns once every 64 seconds and the inclined ring tilts over 22 seconds. Staggered highlights follow the three paths over seven seconds. Stars near the ring brighten and fade over six seconds.
+The [Infinite Index](http://localhost:5174/#/systems) and the Grand Index Systems room share the [Folio](src/eroding-folio/ErodingFolioIndex.tsx). Moving the pointer tilts only the planes behind the glass. Hover or keyboard-focus The Archive to illuminate them in sequence. Each discipline traces a path to the torn edge. The Shores lights the three points where the paths meet that edge.
 
-The [visibility controller](src/infinite-index/nacre.tsx) measures the fixed centers of the four links after layout changes. SVG strokes and [CSS motion paths](src/infinite-index/nacre.css) share the same curves. [Canvas drawing](src/infinite-index/starlight.ts) separates the seeded sky and ring from a small layer of moving grains. The grains read the ring’s animation time. Pause holds the frame, including the grains. Hidden and offscreen rooms suspend playback. Leaving Systems releases the canvases. Reduced motion and the still link show the fixed composition.
+[Filaments](src/eroding-folio/Filaments.tsx) measures each link and the shoreline after layout changes. [SaltLight](src/eroding-folio/SaltLight.tsx) suspends its animation frame offscreen and in hidden tabs. Leaving the Index releases the canvas, pointer listeners and observers. Pause stops particle motion, tilt and pulsing. Reduced motion also removes transitions. Direct links work without image decoding or a canvas context.
 
-Hover or keyboard-focus **The Archive** in the live Index to brighten the sphere and accelerate the scale and ring. Their playback rate rises to five times normal and settles over 1.3 seconds, preserving their positions throughout. Paused and reduced-motion views brighten the artwork without speeding up. Select the sphere or its label to open the Archive, then return to restore focus to the link.
+The three discipline emblems share a [650 ms transition](src/apocachynthion/SystemsEntrance.css). The Grand Index link and browser Back carry each emblem to its plate in the Systems room as the folio grows back into place. Divination uses the Church emblem above its work-in-progress message. When a reading room has scrolled past its emblem, the return uses a short fade.
 
-For replay, reload the moving link. Try Pause, switch locale, resume and toggle the browser's reduced-motion preference. Enter a record and return with Back. The [Infinite Index checkpoint](INFINITE_INDEX.md) records desktop and phone measurements and review media.
-
-### Redactory Academy emblem
-
-The Apocachynthion master supplies the crescent, writing instrument and book through its named SVG groups. The instrument and book stay fixed while the crescent fades in over 420 ms and out over 240 ms. Hover, visible keyboard focus and touch press share this reveal. Reduced motion and still mode switch states immediately.
+To review, use the [Systems tests](tests/systems.spec.ts) and check both entrances, including Back and the return link from [The Shores](http://localhost:5174/#/systems/shores). The [moving Nacre study](http://localhost:5174/studies/infinite-index/?study=nacre) and [matched still](http://localhost:5174/studies/infinite-index/?study=nacre&still=1) remain available for historical comparison in development.
 
 ### Apocachynthion Threshold
 
-The [passage controller](src/apocachynthion/passage.ts) matches the approved emblem in the Infinite Index to the same master in the Threshold. The browser carries it between the two positions over 650 ms using a named view transition. The outgoing field fades and recedes over 450 ms. The new field starts to appear after 210 ms and finishes with the emblem. Returning reverses the shared geometry and restores focus in the Index used to enter the Academy. Direct URLs, reduced motion and browsers without view transitions open the requested route immediately. If artwork is unavailable, navigation still resolves without waiting for it.
+The [passage controller](src/apocachynthion/passage.ts) matches the approved emblem in the Infinite Index to the same master in the Threshold. The browser carries it between the two positions over 650 ms using a named view transition. The outgoing field fades and recedes over 450 ms. The new field starts to appear after 210 ms and finishes with the emblem. Returning reverses the shared geometry into the Grand Index. Direct URLs, reduced motion and browsers without view transitions open the requested route immediately. If artwork is unavailable, navigation still resolves without waiting for it.
 
 The Infinite Index starts loading the Academy when the Systems room opens. The [Apocachynthion layout](src/apocachynthion/Apocachynthion.tsx) keeps the Redactory rail and shared utilities still. Its four links follow the order of The Dive, The Point, Library and The Book. Moving to a later wing brings it in from the right. Earlier wings enter from the left. Both rooms travel together across one viewport width over the shared 650 ms settle. The outgoing room becomes inert immediately. Opening a Library article moves the rooms vertically, and returning reverses the slide.
 

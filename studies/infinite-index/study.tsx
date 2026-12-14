@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Field, Sculpture, type Study } from './geometry';
-import { Atlas } from '../../src/infinite-index/atlas';
+import { Atlas } from './atlas';
 import { StudyAtlas } from './study-atlas';
 import { MotionProvider } from '../../src/motion/system';
 import { LanguageSelector, useLocale } from '../../src/site';

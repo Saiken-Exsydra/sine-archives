@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { m } from 'motion/react';
+import { PublicationImage } from '../images/publication';
 import { reveal, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
 
@@ -15,8 +16,10 @@ export function ArchiveEntry({ subject }: { subject?: 'divination' }) {
   }, [subject]);
   useLayoutEffect(() => { document.title = `${name} · SiNE Archives`; }, [name]);
 
-  return <main className="atlas archive-entry-page">
-    <m.div initial={reduced ? false : 'hidden'} animate="visible" variants={reveal}>
+  return <main className="archive-entry-page">
+    <m.div initial={reduced || document.documentElement.dataset.divinationPassage ? false : 'hidden'} animate="visible" variants={reveal}>
+      {subject === 'divination' && <PublicationImage asset="church-emblem" alt="" sizes="196px" loading="eager"
+        className="divination-emblem" data-passage-emblem="divination" />}
       <h1 ref={heading} tabIndex={-1}>{pt ? 'Esta página está em construção.' : 'This page is a work in progress.'}</h1>
       <a href="#archive-index" className="archive-entry-link pearl-interaction">
         <span aria-hidden="true">←</span>

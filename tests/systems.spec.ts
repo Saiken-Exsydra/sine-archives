@@ -5,7 +5,7 @@ test('Systems opens the Threshold and the established Anchor URL still resolves'
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/#/systems');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Infinite Index');
-  await page.locator('.door, .system-portal').filter({ hasText: 'Redactory' }).click();
+  await page.locator('.ef-plate, .system-portal').filter({ hasText: 'Redactory' }).click();
   await expect(page).toHaveURL(/#\/systems\/redactory$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Redactory');
   await page.goto('/#/systems/redactory/anchor');
@@ -21,22 +21,22 @@ test('Systems opens the Threshold and the established Anchor URL still resolves'
   expect(errors).toEqual([]);
 });
 
-test('all three public systems can be selected without leaving the website', async ({ page }) => {
+test('Back from each discipline opens its plate in the Grand Index, even from the standalone Index', async ({ page }) => {
   await page.goto('/#/systems');
   for (const name of ['Divination', 'Bloom', 'Redactory']) {
-    await page.locator('.door, .system-portal').filter({ hasText: name }).click();
+    await page.locator('.ef-plate, .system-portal').filter({ hasText: name }).click();
     if (name === 'Redactory') await expect(page.locator('.academy-identity')).toBeVisible();
     else if (name === 'Bloom') {
       await expect(page).toHaveURL(/#\/systems\/bloom$/);
       await expect(page.locator('.bloom-identity')).toBeVisible();
-      await page.goBack();
-      await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
     } else {
       await expect(page).toHaveURL(`/#/systems/${name.toLowerCase()}/threshold`);
       await expect(page.getByRole('heading', { name: 'This page is a work in progress.' })).toBeFocused();
-      await page.goBack();
-      await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
     }
+    await page.goBack();
+    await expect(page).toHaveURL(/#archive-index$/);
+    await expect(page.locator('#archive-index')).toHaveAttribute('data-domain', 'systems');
+    await expect(page.getByRole('link', { name, exact: true })).toBeFocused();
   }
   await page.goto('/#/systems/bloom/anchor');
   await expect(page.getByText('Page not found.')).toBeVisible();
@@ -64,11 +64,11 @@ test('keyboard navigation keeps full portal color and suppresses motion under a 
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
   await expect(page).toHaveURL(/#\/systems$/);
-  await page.locator('.door, .system-portal').filter({ hasText: 'Redactory' }).focus();
-  const art = page.locator('.door-0 .academy-crescent');
+  await page.locator('.ef-plate, .system-portal').filter({ hasText: 'Redactory' }).focus();
+  const art = page.locator('.ef-redactory .ef-emblem');
   await expect(art).toHaveCSS('opacity', '1');
   await expect(art).toHaveCSS('filter', 'none');
-  await expect(page.locator('.nacre')).toHaveAttribute('data-ambient', 'still');
+  await expect(page.locator('.ef-folio')).toHaveAttribute('data-playing', 'false');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await page.getByRole('link', { name: 'Skip to content' }).focus();
@@ -87,10 +87,10 @@ test('layout fits small phones and wide desktops, including expanded content', a
       if (route !== 'systems') await expect(page.locator('.archive-app')).toHaveAttribute('data-motion', 'settled');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       expect(overflow, `${width}px / ${route}`).toBe(false);
-      await expect(page.locator('.door, .system-portal')).toHaveCount(3);
-      expect(await page.locator('.system-field, .atlas-room').evaluate(field => {
+      await expect(page.locator('.ef-plate, .system-portal')).toHaveCount(3);
+      expect(await page.locator('.system-field, .ef-room').evaluate(field => {
         const bounds = field.getBoundingClientRect();
-        return Array.from(field.querySelectorAll('.door, .system-portal')).every(portal => {
+        return Array.from(field.querySelectorAll('.ef-plate, .system-portal')).every(portal => {
           const box = portal.getBoundingClientRect();
           return box.left >= bounds.left - 1 && box.right <= bounds.right + 1 && box.top >= bounds.top - 1 && box.bottom <= bounds.bottom + 1;
         });
@@ -104,13 +104,14 @@ test('layout fits small phones and wide desktops, including expanded content', a
 
 test('rapid navigation and live reduced-motion changes settle cleanly', async ({ page }) => {
   await page.goto('/#/systems');
-  await page.locator('.door, .system-portal').filter({ hasText: 'Redactory' }).click();
+  await page.locator('.ef-plate, .system-portal').filter({ hasText: 'Redactory' }).click();
   await page.locator('.redactory-ledger [data-wing=instruments]').click();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goBack();
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Infinite Index');
-  await expect(page.locator('.door, .system-portal').first()).toBeVisible();
+  await expect(page).toHaveURL(/#archive-index$/);
+  await expect(page.locator('#archive-index')).toHaveAttribute('data-domain', 'systems');
+  await expect(page.locator('.ef-folio[data-embedded] .ef-redactory')).toBeFocused();
 });
 
 test('archive index supports both locales, keyboard entry and direct record links', async ({ page }) => {
@@ -141,13 +142,18 @@ test('archive index supports both locales, keyboard entry and direct record link
     await page.keyboard.press('Enter');
     await expect(page.locator('#archive-index')).toBeFocused();
     await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('.atlas[data-embedded] .nacre-sphere')).toBeVisible();
+    await expect(page.locator('.ef-folio[data-embedded] .ef-shores')).toBeVisible();
+    await expect(page.locator('.ef-stage a')).toHaveCount(5);
+    await page.getByRole('link', { name: 'The Shores' }).press('Enter');
+    await expect(page.getByRole('heading', { name: 'The Shores' })).toBeFocused();
+    await page.goBack();
+    await expect(page.locator('#archive-index')).toBeFocused();
     await page.getByRole('link', { name: 'Redactory', exact: true }).focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#\/systems\/redactory$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
     await page.goBack();
-    await expect(page.locator('#archive-index')).toBeFocused();
+    await expect(page.locator('#archive-index .ef-redactory')).toBeFocused();
     for (const name of ['Redactory', 'Divination', 'Bloom']) {
       await page.getByRole('link', { name, exact: true }).click();
       const status = locale === 'en' ? 'This page is a work in progress.' : 'Esta página está em construção.';
@@ -157,6 +163,7 @@ test('archive index supports both locales, keyboard entry and direct record link
         : (locale === 'en' ? 'Grand Index' : 'Grande índice');
       await page.getByRole('link', { name: back, exact: true }).click();
       await expect(page.locator('#archive-index')).toBeFocused();
+      await expect(page.locator('#archive-index')).toHaveAttribute('data-domain', 'systems');
     }
     await page.goto(`/?lang=${locale}#/`);
     const next = locale === 'en' ? 'pt-br' : 'en';
@@ -169,70 +176,143 @@ test('archive index supports both locales, keyboard entry and direct record link
   }
 });
 
+test('Divination carries the Church emblem back to the same Grand Index plate on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = update => {
+      const crossing = start(update);
+      void crossing.ready.then(() => {
+        const movement = document.getAnimations().find(animation =>
+          animation instanceof CSSAnimation && animation.animationName.includes('group-anim-divination-insignia'));
+        if (movement?.effect instanceof KeyframeEffect) {
+          const points = movement.effect.getKeyframes().map(frame => frame.transform);
+          const root = document.documentElement;
+          root.setAttribute('data-test-' + root.dataset.divinationPassage, JSON.stringify(points));
+        }
+      }).catch(() => {});
+      return crossing;
+    };
+  });
+  await page.goto('/#archive-index');
+  await page.getByRole('button', { name: 'Show Systems' }).click();
+  await page.locator('.ef-divination').click();
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-test-enter', /matrix/);
+  await expect(root).not.toHaveAttribute('data-divination-passage');
+  const points = JSON.parse((await root.getAttribute('data-test-enter'))!);
+  expect(points[0]).not.toEqual(points.at(-1));
+  await page.getByRole('link', { name: 'Return to the Grand Index' }).click();
+  await expect(root).toHaveAttribute('data-test-return', JSON.stringify(points.reverse()));
+  await expect(root).not.toHaveAttribute('data-divination-passage');
+  await expect(page.locator('#archive-index .ef-divination')).toBeInViewport();
+});
+
+test('The Shores is text-only and returns to its visible Index link, including after a direct visit', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('request', request => { if (/shores.*\.(png|svg|webp|avif)/i.test(request.url())) errors.push(request.url()); });
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const locale of ['en', 'pt-br']) {
+    const index = '/?lang=' + locale + '#/systems';
+    const shores = page.getByRole('link', { name: 'The Shores', exact: true });
+    await page.goto(index);
+    await expect(page.locator('.ef-stage a')).toHaveCount(5);
+    await expect(page.locator('.ef-stage img')).toHaveCount(3);
+    await page.locator('.ef-stage img').evaluateAll(images => Promise.all(images.map(img => (img as HTMLImageElement).decode())));
+    await expect(shores).toHaveAttribute('href', '#/systems/shores');
+    await shores.click();
+    await expect(page).toHaveURL(index + '/shores');
+    await expect(page.getByRole('heading', { name: 'The Shores' })).toBeFocused();
+    await expect(page.locator('.ef-salt')).toHaveCount(0);
+    await page.goBack();
+    await expect(shores).toBeFocused();
+    await expect(shores).toBeInViewport();
+    await page.goForward();
+    await page.reload();
+    await expect(page).toHaveTitle('The Shores · SiNE Archives');
+    await expect(page.getByRole('heading', { name: 'The Shores' })).toBeFocused();
+    await expect(page.getByRole('main')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('main')).toContainText('This page is a work in progress.');
+    await expect(page.locator('main :is(img, svg, canvas, picture)')).toHaveCount(0);
+    const back = page.getByRole('link', { name: 'Return to the Infinite Index', exact: true });
+    await expect(back).toHaveAttribute('href', '#/systems');
+    await page.keyboard.press('Tab');
+    await expect(back).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(index);
+    await expect(shores).toBeFocused();
+    await expect(shores).toBeInViewport();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'en' ? 'The Infinite Index' : 'O Índice Infinito');
+  }
+  expect(errors).toEqual([]);
+});
+
 test('the resting Index keeps its route and paused motion when toggling motion', async ({ page }) => {
   await page.goto('/?lang=en#/systems');
-  const room = page.locator('.nacre');
+  const room = page.locator('.ef-folio');
   await expect(room).toHaveAttribute('data-playing', 'true');
   await page.getByRole('button', { name: /Pause motion/ }).click();
   await expect(page.locator('.locale-selector')).toHaveCount(0);
   await page.getByRole('button', { name: /Resume motion/ }).click();
   await expect(room).toHaveAttribute('data-playing', 'true');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(room).toHaveAttribute('data-ambient', 'still');
+  await expect(room).toHaveAttribute('data-playing', 'false');
 });
 
-test('the Archive brightens and briefly accelerates its orbits before opening its own page', async ({ page }) => {
+test('the Archive spine illuminates the stack and returns focus after navigation', async ({ page }) => {
   await page.goto('/?lang=en#/systems');
-  const room = page.locator('.nacre');
   const link = page.getByRole('link', { name: 'The Archive', exact: true });
-  const art = link.locator('.nacre-sphere');
-  const rates = () => art.evaluate(el => el.getAnimations({ subtree: true }).map(animation => animation.playbackRate));
-  await expect(room).toHaveAttribute('data-playing', 'true');
-  await expect.poll(rates).toEqual([1, 1]);
+  const sheet = page.locator('.ef-sheet');
+  const planes = page.locator('.ef-plane');
+  await expect(planes).toHaveCount(9);
   await link.hover();
-  await expect.poll(async () => (await rates()).filter(rate => rate > 2).length, { intervals: [16, 50, 100] }).toBe(2);
-  await expect(art).toHaveCSS('filter', 'brightness(1.5)');
-  await expect.poll(rates).toEqual([1, 1]);
+  await expect(sheet).toHaveCSS('opacity', '0.8');
+  await expect.poll(() => planes.last().evaluate(el => Number(getComputedStyle(el, '::after').opacity))).toBeGreaterThan(0);
   await link.click();
   await expect(page).toHaveURL(/#\/systems\/archive$/);
   await expect(page.getByRole('heading', { name: 'This page is a work in progress.' })).toBeFocused();
+  await expect(page.locator('.ef-salt')).toHaveCount(0);
   await page.goBack();
   await expect(link).toBeFocused();
   await page.getByRole('button', { name: /Pause motion/ }).click();
   await link.hover();
-  await expect(art).toHaveCSS('filter', 'brightness(1.5)');
-  await expect.poll(rates).toEqual([1, 1]);
+  await expect(sheet).toHaveCSS('opacity', '0.8');
 });
 
-test('the sky ignores pointer movement, suspends its grains and keeps all three paths registered after resize', async ({ page }) => {
+test('the stack tilts independently and all three filaments meet the shoreline after resize', async ({ page }) => {
   await page.goto('/?lang=en#/systems');
-  const field = page.locator('.nacre');
-  await expect(field).toHaveAttribute('data-playing', 'true');
-  const church = page.locator('.church-emblem');
+  const church = page.locator('.ef-divination img');
   await expect(church).toHaveAttribute('src', /church-emblem-.*\.svg$/);
   await church.evaluate(image => (image as HTMLImageElement).decode());
-  const sky = () => field.evaluate(el => el.querySelector('.nacre-stars')!.outerHTML + el.querySelector('.nacre-sphere')!.outerHTML);
-  const initialSky = await sky();
+  const stack = page.locator('.ef-stack');
+  const sheet = page.locator('.ef-sheet');
+  const box = await sheet.boundingBox();
   await page.mouse.move(360, 300, { steps: 5 });
-  expect(await sky() === initialSky).toBe(true);
-  await expect(field.locator('.nacre-lens')).toHaveCount(0);
-  const grains = () => page.locator('.nacre-grains').evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  await expect(stack).toHaveAttribute('style', /--mx:/);
+  expect(await sheet.boundingBox()).toEqual(box);
+  const grains = () => page.locator('.ef-salt').evaluate(el => (el as HTMLCanvasElement).toDataURL());
   const first = await grains();
   await expect.poll(async () => await grains() !== first).toBe(true);
   await page.getByRole('button', { name: /Pause motion/ }).click();
-  await expect(field).not.toHaveAttribute('data-playing', 'true');
-  const held = await grains();
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  expect(await grains() === held).toBe(true);
+  await expect(stack).not.toHaveAttribute('style', /--mx:/);
+  await expect(page.locator('.ef-salt')).toHaveCount(0);
   for (const [width, height] of [[390, 844], [1440, 900]]) {
     await page.setViewportSize({ width, height });
-    await expect.poll(() => field.evaluate(room => {
-      const seats = room.querySelectorAll('.nacre-seat');
-      const paths = Array.from(room.querySelectorAll<SVGPathElement>('.nacre-response'));
-      return paths.filter((path, i) => {
+    await expect.poll(() => sheet.evaluate(room => {
+      const edge = room.querySelector<SVGPathElement>('.ef-coast defs path')!;
+      const paths = Array.from(room.querySelectorAll<SVGPathElement>('.ef-trace'));
+      return paths.filter(path => {
         const end = path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM()!);
-        const box = seats[i].getBoundingClientRect();
-        return Math.hypot(end.x - box.x - box.width / 2, end.y - box.y - box.height / 2) < 1;
+        const matrix = edge.getScreenCTM()!;
+        let lo = 0, hi = edge.getTotalLength();
+        for (let i = 0; i < 16; i++) {
+          const mid = (lo + hi) / 2;
+          if (edge.getPointAtLength(mid).matrixTransform(matrix).x < end.x) lo = mid;
+          else hi = mid;
+        }
+        return Math.abs(edge.getPointAtLength(lo).matrixTransform(matrix).y - end.y) < 1;
       }).length;
     })).toBe(3);
   }
@@ -244,7 +324,7 @@ test('systems remain navigable if the Church image and canvas rendering are unav
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null });
   });
   await page.goto('/?lang=en#/systems');
-  await expect(page.locator('.nacre-sphere svg').first()).toBeVisible();
+  await expect(page.locator('.ef-coast').first()).toBeVisible();
   await page.getByRole('link', { name: 'Divination', exact: true }).click();
   await expect(page).toHaveURL(/#\/systems\/divination\/threshold$/);
 });
@@ -274,19 +354,42 @@ test('work-in-progress routes show one keyboard-accessible return link in both l
   }
 });
 
-test('the Academy crescent reveals on attention and releases while the book and pen stay visible', async ({ page }) => {
+test('the Redactory filament reveals on attention and releases while the emblem stays visible', async ({ page }) => {
   await page.goto('/#/systems');
   const link = page.getByRole('link', {name:'Redactory', exact:true});
-  const crescent = link.locator('.academy-crescent');
-  await expect(crescent).toHaveCSS('opacity','0');
+  const contact = page.locator('.ef-thread-redactory .ef-contact');
+  await expect(link.locator('.ef-emblem')).toBeVisible();
+  await expect(contact).toHaveCSS('opacity','0');
   await link.hover();
-  await expect(crescent).toHaveCSS('opacity','1');
+  await expect(contact).toHaveCSS('opacity','1');
   await page.mouse.move(0,0);
-  await expect(crescent).toHaveCSS('opacity','0');
+  await expect(contact).toHaveCSS('opacity','0');
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.keyboard.press('Tab');
   await link.focus();
-  await expect(crescent).toHaveCSS('opacity','1');
+  await expect(contact).toHaveCSS('opacity','1');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#\/systems\/redactory$/);
+});
+
+test('the embedded Folio keeps five targets clear of the Grand Index controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=pt-br#archive-index');
+  await expect(page.locator('#archive-index')).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  const room = page.locator('.ef-folio[data-embedded]');
+  await expect(room.locator('h2')).toHaveText('O Índice Infinito');
+  await expect(room.locator('.ef-stage a')).toHaveCount(5);
+  for (const [width, height] of [[320, 568], [375, 667], [768, 1024], [915, 540], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => room.locator('.ef-stage a').evaluateAll(links => links.filter(link => {
+      const rect = link.getBoundingClientRect();
+      const target = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return target?.closest('a') !== link;
+    }).map(link => link.textContent)), { message: 'Obscured links at ' + width }).toEqual([]);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(room.locator('.ef-salt')).toHaveCount(1);
+  await page.keyboard.press('ArrowRight');
+  await expect(room.locator('.ef-salt')).toHaveCount(0);
 });
