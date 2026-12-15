@@ -59,7 +59,8 @@ For local review, open [Making the hammer](http://localhost:5174/#/systems/redac
 | Pearl Spectrum reveal on lettering, edges or glass | [Shared optical styles](src/grand-index/pearl-interaction.css) and [surface precedents](DESIGN_PHILOSOPHY.md#pearl-spectrum-in-practice). Use the 300 ms selection interval for reveal and the 180 ms control interval for withdrawal. |
 | Shared easing, durations or reduced-motion behavior | [Motion provider and tokens](src/motion/system.tsx) |
 | First interaction, phase changes or reveal intervals | [Awakening controller](src/landing/sequence.ts) |
-| How the emblem, wordmark and controls follow the clock | [ArchiveHome](src/landing/ArchiveHome.tsx) and [landing layout](src/landing/landing.css) |
+| Emblem, inscription and controls | [ArchiveHome](src/landing/ArchiveHome.tsx) and [landing layout](src/landing/landing.css) |
+| Entrance and Grand Index crossing | [useIndexPassage](src/landing/useIndexPassage.ts) |
 | Ripple width, damping, light or resolution | [Material parameters](src/motion/obsidian/material.ts) and [fragment shader](src/motion/obsidian/surface.frag.glsl) |
 | CSS crest, fallback timing or resizing | [Surface stylesheet](src/motion/obsidian/surface.css) and [ObsidianSurface](src/motion/obsidian/ObsidianSurface.tsx) |
 | Index link, scroll fade or pulse | [ScrollIndicator](src/landing/ScrollIndicator.tsx) |
@@ -71,16 +72,18 @@ For local review, open [Making the hammer](http://localhost:5174/#/systems/redac
 | Track | Time after interaction |
 | --- | --- |
 | Reflected wave | 0–3.5 s |
+| Open ring turns and settles, light passes across the 17 rays | 0–1.815 s |
 | Emblem rises | 0.4–1.6 s |
 | ARCHIVES appears | 0.8–2.1 s |
 | Institutional motto appears | 1.65-2.55 s |
-| Masthead wordmark appears | 1.7–2.9 s |
 | Language and fullscreen controls appear | 2.0–3.2 s |
 | Index link appears | 2.7–3.5 s |
 
-At 3.5 s the interface is manifested and the canvas unmounts. Scrolling 22% of the hero height enters exploration and can finish the introduction early. Returning above that threshold restores the manifested composition. The Index link focuses the directory and uses native scrolling. Its hairline pulse pauses offscreen and while the document is hidden.
+At 3.5 s the interface is manifested and the canvas unmounts. The circular emblem carries the identity alone. Its open ring pivots around (519, 448) while the Wonderwall quill remains upright. The glass facets echo the rays. A deliberate gesture can skip the introduction. Passing 22% of the viewport enters exploration and returning above that threshold restores the manifested composition.
 
-The homepage uses native vertical scroll snap for the entrance and Grand Index. Both sections follow the dynamic viewport height. If a viewport resize displaces an already aligned Grand Index, the existing scroll observer restores its position immediately. The document ends at the Grand Index, and its horizontal domain track uses that same height throughout selection. On short displays, exhibit text and links can scroll within their own regions. Use Playwright to scroll down and back up, then resize the viewport or toggle page fullscreen with the Grand Index in view to check that the current section stays aligned.
+The entrance and Grand Index are the only vertical snap targets. Activating Index, a wheel gesture, vertical swipe or paging key starts a 1.3-second crossing. The controller temporarily suspends snapping, advances the actual scroll position and restores mandatory snap at the destination. Nested reading areas keep their normal scroll while they can move in that direction. The Index link records the departure position for Back and focuses the Index on arrival. Reduced motion, hiding the document or tabbing during a crossing settles it immediately.
+
+In browsers with scroll timelines, the emblem, title and motto recede together in perspective. The rising edge covers the inscription while the active exhibition travels behind the glass. The opaque obsidian backing keeps the artwork hidden until the edge passes. In other browsers the sections travel together. Both follow the dynamic viewport height. To replay, scroll down and back up, then resize or toggle fullscreen with the Index in view. Check the landing position, try the horizontal domain controls and confirm a short caption still scrolls independently.
 
 The Soundtracks waveform is available from page load. Keyboard input releases the remaining controls before the browser processes the original keystroke. Dormant visitors using assistive technology can activate “Open the archive.” Reduced motion gives immediate access, skips the canvas, disables the pulse and uses immediate index scrolling. Direct routes also bypass the introduction.
 
@@ -90,7 +93,7 @@ A completed or intentionally skipped introduction sets `sine.awakening.v1` in se
 
 [ObsidianSurface](src/motion/obsidian/ObsidianSurface.tsx) accepts a start timestamp from `performance.now()` in milliseconds and an optional material configuration. A null start produces the static CSS finish. [material.ts](src/motion/obsidian/material.ts) defines the normalized origin measured from the bottom left, amplitude, damping, strength of reflection, wavefront width, duration and resolution limits.
 
-The [renderer](src/motion/obsidian/renderer.ts) draws one fullscreen triangle. The [fragment shader](src/motion/obsidian/surface.frag.glsl) computes a single broad crest in units of the shorter viewport edge. Its travel distance includes the farthest corner and enough margin for the crest to leave the frame. Its slope tilts reflected light. A resize updates the drawing buffer and aspect correction. The backing store targets at most 1.25 device pixels per CSS pixel and approximately 786,432 pixels in total.
+The [renderer](src/motion/obsidian/renderer.ts) draws one fullscreen triangle. The [fragment shader](src/motion/obsidian/surface.frag.glsl) computes a single broad crest in units of the shorter viewport edge. Its travel distance includes the farthest corner and enough margin for the crest to leave the frame. Its slope tilts reflected light. A resize updates the drawing buffer and aspect correction. The backing store targets at most 1.25 device pixels per CSS pixel and approximately 393,216 pixels in total. The shader skips the lighting calculation beyond four crest widths, where the reflected alpha rounds to zero. The emblem and lettering stay at native resolution.
 
 The surface starts with a layered CSS reflection and loads the shader on demand. Failed initialization or context loss leaves the reflection running on the same clock. Restoring the context recreates the GPU resources at the current time. The renderer suspends drawing when hidden or offscreen. Cleanup cancels frames and animations, disconnects observers, removes listeners and releases the WebGL resources.
 

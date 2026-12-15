@@ -1,5 +1,40 @@
 import { expect, test } from './browser';
 
+test('one wheel gesture carries the inscription behind the Index and always settles', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => sessionStorage.setItem('sine.awakening.v1', '1'));
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T00:00:02Z'));
+  await page.goto('/');
+  const root = page.locator('html');
+  const title = page.locator('.archive-title');
+  const start = (await title.boundingBox())!;
+  await page.mouse.move(40, 180);
+  await page.mouse.wheel(0, 100);
+  await expect(root).toHaveAttribute('data-index-passage', 'enter');
+  await page.clock.runFor(480);
+  const middle = (await title.boundingBox())!;
+  expect(middle.width).toBeLessThan(start.width * .8);
+  expect(middle.y).toBeGreaterThan(300);
+  const edge = (await page.locator('#archive-index').boundingBox())!.y;
+  expect(edge).toBeGreaterThan(0);
+  expect(edge).toBeLessThan(900);
+  await page.screenshot({ path: 'test-results/awakening/depth.png' });
+  // Inertia should neither restart the crossing nor leave an intermediate stop.
+  await page.mouse.wheel(0, 200);
+  await page.clock.runFor(900);
+  await expect(root).toHaveCSS('scroll-snap-type', 'y mandatory');
+  await expect(page.locator('#archive-index')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.index-indicator')).toHaveAttribute('data-pulse', 'false');
+  await expect(page.locator('.sine-vf-calibration .sine-vf-code').last()).toHaveText('100%');
+  await page.mouse.wheel(0, -100);
+  await expect(root).toHaveAttribute('data-index-passage', 'return');
+  await page.clock.runFor(360);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.awakening-hero')).toBeInViewport({ ratio: 1 });
+  await expect(root).toHaveCSS('scroll-snap-type', 'y mandatory');
+});
+
 test('the home viewport snaps in both directions and ends at the Grand Index', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => sessionStorage.setItem('sine.awakening.v1', '1'));

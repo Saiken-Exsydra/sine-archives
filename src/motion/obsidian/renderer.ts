@@ -42,8 +42,10 @@ export function createRenderer(canvas: HTMLCanvasElement, config: Ripple) {
     return {
       resize(width: number, height: number) {
         const ratio = Math.min(devicePixelRatio, config.pixelRatio, Math.sqrt(config.pixelBudget / Math.max(1, width * height)));
-        canvas.width = Math.max(1, Math.round(width * ratio));
-        canvas.height = Math.max(1, Math.round(height * ratio));
+        const w = Math.max(1, Math.round(width * ratio));
+        const h = Math.max(1, Math.round(height * ratio));
+        if (canvas.width !== w) canvas.width = w;
+        if (canvas.height !== h) canvas.height = h;
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(resolution, canvas.width, canvas.height);
       },

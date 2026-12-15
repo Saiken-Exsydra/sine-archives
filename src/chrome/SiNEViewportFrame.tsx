@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { m, useMotionValue, useScroll } from 'motion/react';
+import { m, useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from 'motion/react';
 import { getAppHash, subscribeToAppHash } from '../apocachynthion/passage';
 import { useMotionPreference } from '../motion/system';
 import { usePlayer } from '../soundtracks/Playback';
@@ -9,6 +9,13 @@ import { useFrameOverrides } from './frameState';
 import { SiNEFocalTicks } from './markers';
 import './chrome.css';
 
+// A change of percentage should only render the digits, not the seal and markers.
+function ScrollPercentage({ progress }: { progress: MotionValue<number> }) {
+  const [percent, setPercent] = useState(() => Math.round(progress.get() * 100));
+  useMotionValueEvent(progress, 'change', value => setPercent(Math.round(value * 100)));
+  return <>{String(percent).padStart(2, '0')}%</>;
+}
+
 export function SiNEViewportFrame() {
   const hash = useSyncExternalStore(subscribeToAppHash, getAppHash);
   const { sideLabel, focal, folio, statusOverride } = useFrameOverrides();
@@ -16,7 +23,6 @@ export function SiNEViewportFrame() {
   const reduced = useMotionPreference();
   const { scrollYProgress } = useScroll();
   const localProgress = useMotionValue(0);
-  const [readout, setReadout] = useState('00%');
 
   const telemetry = resolveArchiveTelemetry(hash, {
     hash,
@@ -29,8 +35,6 @@ export function SiNEViewportFrame() {
     const updateProgress = (value: number) => {
       const clamped = Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
       localProgress.set(clamped);
-      const pct = String(Math.round(clamped * 100)).padStart(2, '0') + '%';
-      setReadout((prev) => (prev === pct ? prev : pct));
     };
 
     const syncFromWindow = () => {
@@ -105,7 +109,7 @@ export function SiNEViewportFrame() {
               style={{ scaleX: reduced ? 1 : localProgress }}
             />
           </span>
-          <span className="sine-vf-code">{folio ?? readout}</span>
+          <span className="sine-vf-code">{folio ?? <ScrollPercentage progress={localProgress} />}</span>
         </span>
       </div>
     </div>

@@ -105,7 +105,7 @@ export function SiNECircularEmblem({
               key={i}
               d={d}
               className="sine-emblem-ray"
-              style={mode === 'loading' ? ({ '--ray-index': i } as CSSProperties) : undefined}
+              style={mode === 'loading' || mode === 'hero' ? ({ '--ray-index': i } as CSSProperties) : undefined}
             />
           ))}
         </m.g>

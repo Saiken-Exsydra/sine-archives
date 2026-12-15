@@ -5,11 +5,12 @@ import { cubicBezier, m as motion, useMotionValue, useTransform, type MotionStyl
 import { Fullscreen } from './Fullscreen';
 import type { CharacterRoute } from '../grand-index/characters';
 import { GrandIndex } from '../grand-index/GrandIndex';
-import { HeaderContents, SkipLink, useLocale } from '../site';
+import { ArchiveUtilities, SkipLink, useLocale } from '../site';
 import { SiNECircularEmblem } from '../chrome/SiNECircularEmblem';
 import { ObsidianSurface } from '../motion/obsidian/ObsidianSurface';
 import { score, useAwakening } from './sequence';
 import { ScrollIndicator } from './ScrollIndicator';
+import { useIndexPassage } from './useIndexPassage';
 import './landing.css';
 
 const settle = cubicBezier(...motionTokens.ease);
@@ -31,18 +32,19 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
   const wordY = useTransform(word, [0,1], [12,0]);
   const motto = useTrack(time, score.motto);
   const mottoY = useTransform(motto, [0, 1], [5, 0]);
-  const wordmark = useTrack(time, score.header);
-  const controls = useTrack(time, score.controls);
-  const controlsOpacity = useTransform(() => wordmark.get() * controls.get());
-  const wordmarkVisibility = useTransform(wordmark, value => value > 0 ? 'visible' : 'hidden');
+  const controlsOpacity = useTrack(time, score.controls);
   const controlsVisibility = useTransform(controlsOpacity, value => value > 0 ? 'visible' : 'hidden');
   const index = useTrack(time, score.index);
 
   const viewingCharacter = Boolean(character);
+  const enterIndex = useIndexPassage(hero, shelf, !viewingCharacter, finish);
   const wasExpanded = useRef(viewingCharacter);
+  const wasAtIndex = useRef(atIndex);
   useLayoutEffect(() => {
     const restore = wasExpanded.current;
+    const backToEntrance = wasAtIndex.current && !atIndex;
     wasExpanded.current = viewingCharacter;
+    wasAtIndex.current = atIndex;
     if (viewingCharacter) { window.scrollTo({top:0,behavior:'instant'}); return; }
     if (atIndex || restore) {
       shelf.current?.focus({ preventScroll: true });
@@ -50,7 +52,10 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
         block: 'start',
         behavior: restore || (returning && returnDomain === 'systems') || document.documentElement.dataset.historyPassage ? 'instant' : 'auto',
       });
-    } else if (returning) { window.scrollTo({ top: 0, behavior: 'instant' }); title.current?.focus({ preventScroll: true }); }
+    } else if (returning || backToEntrance) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      title.current?.focus({ preventScroll: true });
+    }
   }, [atIndex, returning, returnDomain, viewingCharacter]);
   useEffect(() => {
     if (viewingCharacter) return;
@@ -80,25 +85,29 @@ export function ArchiveHome({ atIndex, returning, returnDomain, character }: { c
   return <div className="archive-app archive-home" data-character-domain={viewingCharacter} data-depth="home" data-phase={phase} data-motion={ready ? 'settled' : phase}>
     <SkipLink inert={!ready} />
     {!viewingCharacter && <motion.header className="masthead home-masthead" style={{
-      '--wordmark-opacity': wordmark, '--wordmark-visibility': wordmarkVisibility,
       '--masthead-controls-opacity': controlsOpacity, '--masthead-controls-visibility': controlsVisibility,
     } as MotionStyle}>
-      <HeaderContents language={phase !== 'exploration'} controls={utilities => <nav className="masthead-controls" aria-label={pt ? 'Navegação' : 'Navigation'}>{utilities}<Fullscreen /></nav>} />
+      <nav className="masthead-controls" aria-label={pt ? 'Navegação' : 'Navigation'}>
+        <ArchiveUtilities language={phase !== 'exploration'} />
+        <Fullscreen />
+      </nav>
     </motion.header>}
     <main id="reading" tabIndex={-1}>
       <section ref={hero} className="awakening-hero" aria-label="SiNE Archives">
         <ObsidianSurface start={start} />
-        <div className="hero-origin">
-          <SiNECircularEmblem mode="hero" className="hero-emblem" label="SiNE" style={{ y }} luminance={lift} />
-          {phase === 'dormant' && <button className="awaken-access" aria-label={pt ? 'Abrir o arquivo' : 'Open the archive'} onClick={() => { flushSync(() => finish()); title.current?.focus({ preventScroll: true }); }} />}
+        <div className="entrance-depth">
+          <div className="hero-origin">
+            <SiNECircularEmblem mode="hero" className="hero-emblem" label="SiNE" style={{ y }} luminance={lift} />
+            {phase === 'dormant' && <button className="awaken-access" aria-label={pt ? 'Abrir o arquivo' : 'Open the archive'} onClick={() => { flushSync(() => finish()); title.current?.focus({ preventScroll: true }); }} />}
+          </div>
+          <div className="archive-inscription" aria-hidden={!ready}>
+            <motion.h1 className="archive-title" ref={title} aria-label="SiNE Archives" lang="en" tabIndex={-1} style={{ opacity: word, y: wordY }}>ARCHIVES</motion.h1>
+            <motion.p className="archive-motto" style={{ opacity: motto, y: mottoY }}>
+              {pt ? 'A Arquitetura do Conhecimento' : 'The Architecture of Knowledge'}
+            </motion.p>
+          </div>
         </div>
-        <div className="archive-inscription" aria-hidden={!ready}>
-          <motion.h1 className="archive-title" ref={title} aria-label="SiNE Archives" lang="en" tabIndex={-1} style={{ opacity: word, y: wordY }}>ARCHIVES</motion.h1>
-          <motion.p className="archive-motto" style={{ opacity: motto, y: mottoY }}>
-            {pt ? 'A Arquitetura do Conhecimento' : 'The Architecture of Knowledge'}
-          </motion.p>
-        </div>
-        <ScrollIndicator reveal={index} scroll={scroll} ready={ready} />
+        <ScrollIndicator reveal={index} scroll={scroll} ready={ready} onClick={enterIndex} />
       </section>
       <GrandIndex character={character} section={shelf} ready={ready} returnDomain={returnDomain} />
     </main>

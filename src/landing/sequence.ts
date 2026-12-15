@@ -7,7 +7,7 @@ import { useMotionPreference } from '../motion/system';
 const key = 'sine.awakening.v1';
 let completed = false;
 export const score = {
-  emblem: [0.4, 1.6], word: [0.8, 2.1], motto: [1.65, 2.55], header: [1.7, 2.9],
+  emblem: [0.4, 1.6], word: [0.8, 2.1], motto: [1.65, 2.55],
   controls: [2, 3.2], index: [2.7, ripple.duration],
 } as const;
 
@@ -36,6 +36,8 @@ export function useAwakening(atIndex: boolean) {
   const time = useMotionValue(phase === 'dormant' ? 0 : ripple.duration);
   const running = useRef(false);
   const finish = useCallback((explore = false) => {
+    // A gesture can skip the introduction before the wake listener runs.
+    running.current = true;
     time.set(ripple.duration); rememberVisit();
     setStart(null); setPhase(explore ? 'exploration' : 'manifested');
   }, [time]);

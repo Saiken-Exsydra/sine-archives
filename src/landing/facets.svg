@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <!-- One cut of glass. Its reflected face, fine edge and receding shadow
+         converge below the inscription, like the rays of the circular emblem. -->
+    <linearGradient id="cut" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#f8f7f4" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#cdd2de" stop-opacity=".045"/>
+      <stop offset=".92" stop-color="#bdeef0" stop-opacity=".115"/>
+      <stop offset=".985" stop-color="#f8f7f4" stop-opacity=".24"/>
+      <stop offset=".999" stop-color="#f8f7f4" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#bdeef0" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="900">
+      <stop stop-color="#f8f7f4" stop-opacity="0"/>
+      <stop offset=".14" stop-color="#f5e9d0" stop-opacity=".3"/>
+      <stop offset=".24" stop-color="#f8f7f4"/>
+      <stop offset=".3" stop-color="#bdeef0" stop-opacity=".65"/>
+      <stop offset=".42" stop-color="#e2cbef" stop-opacity=".23"/>
+      <stop offset=".6" stop-color="#cdd2de" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#bdeef0" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e2cbef" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glint">
+      <stop stop-color="#e2cbef" stop-opacity="0"/>
+      <stop offset=".66" stop-color="#bdeef0" stop-opacity=".14"/>
+      <stop offset=".94" stop-color="#f8f7f4" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#f5e9d0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#030407" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#030407" stop-opacity="0"/>
+    </linearGradient>
+    <g id="ray" transform="translate(0 -1100)">
+      <path fill="url(#cut)" d="M-185 -100H0V1100Z"/>
+      <path fill="url(#shade)" d="M0 -100H102L0 1100Z"/>
+      <path stroke="url(#spectrum)" d="M0 0V900"/>
+    </g>
+    <g id="reflection">
+      <path fill="url(#glint)" d="M0 -173Q-18 -10 0 173Z"/>
+      <path stroke="#f8f7f4" d="M0 -85V85"/>
+    </g>
+    <g id="leaves">
+      <use href="#ray" transform="skewX(54)" opacity=".38"/>
+      <use href="#ray" transform="skewX(49)" opacity=".5"/>
+      <use href="#ray" transform="skewX(44)" opacity=".26"/>
+      <use href="#ray" transform="skewX(40)" opacity=".65"/>
+      <use href="#ray" transform="skewX(36)" opacity=".35"/>
+      <use href="#ray" transform="skewX(32)" opacity=".8"/>
+      <use href="#ray" transform="skewX(28)" opacity=".36"/>
+      <use href="#ray" transform="skewX(24)" opacity=".74"/>
+    </g>
+  </defs>
+  <g transform="translate(720 1100)">
+    <use href="#leaves"/>
+    <use href="#reflection" transform="skewX(32) translate(0 -900)" opacity=".48"/>
+    <use href="#reflection" transform="skewX(44) translate(0 -728) scale(.7 .85)" opacity=".28"/>
+    <g transform="scale(-1 1)">
+      <use href="#leaves"/>
+      <use href="#ray" transform="skewX(20)" opacity=".32"/>
+      <use href="#reflection" transform="skewX(40) translate(0 -632)" opacity=".58"/>
+      <use href="#reflection" transform="skewX(28) translate(0 -752) scale(.66 1.35)" opacity=".38"/>
+    </g>
+  </g>
+</svg>

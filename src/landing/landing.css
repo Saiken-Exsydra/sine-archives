@@ -17,21 +17,51 @@ html:has(.archive-home[data-character-domain='false'])::-webkit-scrollbar { disp
   touch-action: pan-y pinch-zoom;
 }
 .archive-home[data-character-domain='false'] :is(.systems-catalog, .history-caption, .featured-panel)::-webkit-scrollbar { display: none; }
+html[data-index-passage]:has(.archive-home) { scroll-snap-type: none; }
+html[data-index-passage] .archive-home { pointer-events: none; }
 .archive-home .home-masthead {
-  position: absolute; z-index: 2; top: env(safe-area-inset-top, 0px);
+  position: absolute; z-index: 2;
+  justify-content: flex-end;
+  top: max(env(safe-area-inset-top), clamp(10px, 3vh, 40px));
   inset-inline: var(--gutter);
   border-bottom: 0;
-}
-.home-masthead .wordmark {
-  opacity: var(--wordmark-opacity, 0); visibility: var(--wordmark-visibility, hidden);
 }
 .home-masthead :is(.locale-selector, .fullscreen-control) {
   opacity: var(--masthead-controls-opacity, 0); visibility: var(--masthead-controls-visibility, hidden);
 }
+
+/* Keep the glass opaque to the exhibition travelling beneath it. */
 .awakening-hero {
-  --emblem-size: clamp(100px, min(9.4vw, 19vh), 180px);
-  position: relative; isolation: isolate;
+  position: relative; isolation: isolate; z-index: 1;
+  overflow: clip;
+  --emblem-size: clamp(130px, min(12.6vw, 20vh), 270px);
+  background: var(--bg);
 }
+.awakening-hero .obsidian {
+  background:
+    radial-gradient(ellipse at 46% 33%, rgb(205 210 222 / .07), transparent 48%),
+    linear-gradient(154deg, #0d0f14 16%, #191c23 38%, #0b0c10 69%);
+}
+.awakening-hero .obsidian::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./facets.svg') center / 100% 100% no-repeat;
+  mask-image: radial-gradient(ellipse 62% 77% at 50% 60%, transparent 25%, black 76%),
+    linear-gradient(transparent, black 23%, black 84%, transparent);
+  mask-composite: intersect;
+}
+.awakening-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  opacity: 0;
+  background: var(--sine-pearl-spectrum);
+  mask-image: linear-gradient(90deg, transparent, black 39%, #0004 65%, transparent);
+  pointer-events: none;
+}
+.entrance-depth { position: absolute; inset: 0; }
 .hero-origin {
   position: absolute; left: 50%; top: 50%; width: var(--emblem-size); aspect-ratio: 716 / 1004;
   transform: translate(-50%, -50%);
@@ -40,59 +70,140 @@ html:has(.archive-home[data-character-domain='false'])::-webkit-scrollbar { disp
 .awaken-access { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; }
 .awaken-access:focus-visible { outline: 2px solid var(--focus); outline-offset: 8px; }
 .archive-inscription {
-  position: absolute; inset-inline: 0; top: calc(50% + var(--emblem-size)*.26 + clamp(14px, 2vh, 26px));
+  position: absolute; inset-inline: 0; top: calc(50% + var(--emblem-size) * .26 + 2.8vh);
   text-align: center;
 }
 .archive-title {
-  max-width: none; margin: 0; padding-inline-start: .19em;
-  font: 400 clamp(36px, min(5.8vw, 9vh), 100px)/1 Georgia, 'Times New Roman', serif;
-  letter-spacing: .19em; color: var(--sine-pearl);
+  width: fit-content; max-width: none; margin: 0 auto;
+  letter-spacing: .21em; padding-inline-start: .21em;
+  font: 400 clamp(42px, min(6.1vw, 9vh), 120px)/1 var(--font-serif);
+  background: var(--sine-pearl-spectrum);
+  background-clip: text;
+  color: transparent;
 }
 .archive-motto {
-  margin: clamp(12px, 2.1vh, 23px) 0 0;
-  padding-inline: calc(var(--gutter) + .15em) var(--gutter);
+  margin: clamp(14px, 2.4vh, 32px) 0 0;
+  padding-inline: calc(var(--gutter) + .13em) var(--gutter);
   color: var(--sine-platinum);
-  font: 400 clamp(13px, 1.25vw, 19px)/1.3 Georgia, 'Times New Roman', serif;
-  letter-spacing: .15em;
+  font: 400 clamp(14px, 1.22vw, 22px)/1.3 var(--font-serif);
+  letter-spacing: .13em;
   text-wrap: balance;
 }
 .index-indicator {
-  position: absolute; left: 50%; bottom: max(clamp(15px, 4.2vh, 54px), env(safe-area-inset-bottom));
-  transform: translateX(-50%); min-width: 78px; min-height: 44px;
-  display: flex; flex-direction: column; align-items: center; padding: 8px;
-  color: var(--sine-platinum); font-size: 10px; line-height: 1.3; letter-spacing: .32em; text-indent: .32em;
+  position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  width: clamp(176px, 21vw, 360px);
+  min-height: clamp(88px, 12vh, 138px);
+  padding: 16px 8px max(20px, env(safe-area-inset-bottom));
+  font: 500 clamp(11px, .8vw, 14px)/1.4 var(--font-sans);
+  letter-spacing: .32em; text-indent: .32em;
+  color: var(--sine-pearl);
 }
-.indicator-line { width: 1px; height: clamp(17px, 3.6vh, 42px); margin-top: 10px; background: var(--border); overflow: hidden; }
+.index-indicator:focus-visible { outline-offset: -3px; }
+.indicator-line { width: 1px; height: clamp(17px, 3.6vh, 42px); margin-top: 9px; background: var(--mark-annotation); overflow: hidden; }
 .indicator-line::after { content: ''; display: block; height: 65%; background: linear-gradient(transparent, var(--sine-pearl)); animation: descend 2.8s infinite; animation-play-state: paused; }
 .index-indicator[data-pulse='true'] .indicator-line::after { animation-play-state: running; }
 .index-indicator i { width: 6px; height: 6px; margin-top: -6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
-.index-indicator:is(:hover, :focus-visible) { color: var(--sine-pearl); }
-.index-indicator:is(:hover, :focus-visible) i { color: var(--sine-aqua); }
+.index-indicator:is(:hover, :focus-visible) { color: var(--sine-aqua); }
 @keyframes descend { 0%, 23% { transform: translateY(-110%); opacity: 0; } 40% { opacity: .85; } 83%, 100% { transform: translateY(180%); opacity: 0; } }
-.awakening-hero .obsidian { mask-image: linear-gradient(black 90%, transparent); }
-@media (max-width: 560px) {
-  .awakening-hero { --emblem-size: clamp(100px, 27vw, 132px); }
-  .archive-title { font-size: clamp(30px, 8.7vw, 44px); }
+
+/* Sweep just the ring about its authored pivot. The quill never turns. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-phase='awakening'] .hero-emblem .sine-emblem-ring-rotor {
+    transform-box: fill-box;
+    /* Local (0, 0) is the SVG's (519, 448), measured from the ring bounds. */
+    transform-origin: 338px 342px;
+    animation: align-ring 1.6s var(--ease) both;
+  }
+  [data-phase='awakening'] .hero-emblem .sine-emblem-ray,
+  [data-phase='manifested'] .hero-emblem:hover .sine-emblem-ray {
+    stroke: var(--sine-pearl);
+    animation: catch-light 880ms var(--ease) both;
+    animation-delay: calc(55ms * (var(--ray-index) + 1));
+  }
+  [data-phase='awakening'] .obsidian::before {
+    animation: reveal-facets 2.5s var(--ease) both;
+  }
+  [data-phase='dormant'] .obsidian::before { opacity: .36; }
 }
-@media (max-width: 360px) { .archive-home .home-masthead { inset-inline: 16px; } }
-@media (max-height: 500px) {
-  .awakening-hero { --emblem-size: 66px; }
-  .archive-inscription { top: calc(50% + 24px); }
-  .archive-title { font-size: 28px; }
-  .index-indicator { bottom: max(2px, env(safe-area-inset-bottom)); }
+@keyframes align-ring { from { rotate: 0deg; } 22% { rotate: -46deg; } to { rotate: 0deg; } }
+@keyframes catch-light {
+  0%, 100% { stroke-width: 0; }
+  18% { stroke-width: 4; }
 }
-@media (max-height: 320px) {
-  .archive-motto { margin-top: 6px; }
-  .indicator-line { margin-top: 4px; }
+@keyframes reveal-facets {
+  from { opacity: .36; scale: 1.06; }
+  to { opacity: 1; scale: 1; }
+}
+
+/* Keep the native snap targets fixed. Only the room inside the Index rises
+   behind the cover. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .archive-home[data-character-domain=false] .grand-index {
+      overflow: visible;
+      clip-path: inset(-50% 0 0);
+    }
+    .grand-index[data-examining=false] .domain-track {
+      animation: reveal-room linear both;
+      animation-timeline: scroll(root);
+    }
+    .entrance-depth {
+      animation: recede linear both;
+      animation-timeline: scroll(root);
+    }
+    .awakening-hero::after {
+      animation: glass-edge linear both;
+      animation-timeline: scroll(root);
+    }
+    .grand-index[data-examining=false] :is(.index-folio, .sound-index-access):not(:focus-within) {
+      animation: register-labels linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes reveal-room { from { translate: 0 -38%; } to { translate: 0 0; } }
+/* Counter the page's upward movement so the rising edge physically covers
+   the mark. Keep all three elements together on a single plane in depth. */
+@keyframes recede {
+  from { transform: translateY(0) perspective(100dvh) translateZ(0) rotateX(0); opacity: 1; }
+  35% { opacity: .8; }
+  68% { opacity: .3; }
+  to { transform: translateY(88%) perspective(100dvh) translateZ(-158dvh) rotateX(24deg); opacity: 0; }
+}
+@keyframes glass-edge {
+  0%, 100% { opacity: 0; }
+  12%, 84% { opacity: 1; }
+}
+@keyframes register-labels { 0%, 60% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (max-width: 700px) {
+  .archive-home .home-masthead { justify-content: center; }
+  .awakening-hero { --emblem-size: clamp(105px, 32vw, 144px); }
+  .awakening-hero .obsidian::before { inset-inline: -13%; }
+  .archive-title { font-size: 10.2vw; letter-spacing: .16em; padding-inline-start: .16em; }
+  .archive-motto { font-size: clamp(13px, 3.4vw, 16px); letter-spacing: .09em; }
+}
+@media (max-height: 560px) {
+  .archive-home .home-masthead { top: env(safe-area-inset-top); justify-content: flex-end; }
+  .awakening-hero { --emblem-size: 19vh; }
+  .archive-inscription { top: 57%; }
+  .archive-title { font-size: 8vh; }
+  .archive-motto { margin-top: 6px; font-size: 12px; }
+  .index-indicator { min-height: 44px; padding: 6px 6px max(14px, env(safe-area-inset-bottom)); }
+  .indicator-line { height: 16px; margin-top: 4px; }
+}
+@media (forced-colors: active) {
+  .awakening-hero .obsidian, .awakening-hero::after { display: none; }
+  .archive-title { color: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   .indicator-line::after { animation: none; opacity: 0; }
 }
-
-
 @media (prefers-reduced-motion: no-preference) {
   html:has(.archive-home[data-character-domain='false']) { scroll-behavior: smooth; }
 }
 
 .archive-home[data-phase='dormant'] :is(.archive-inscription, .index-indicator, .grand-index) { visibility: hidden; }
-.index-indicator:focus-visible { opacity: 1 !important; }
+html:not([data-index-passage]) .index-indicator:focus-visible { opacity: 1 !important; }

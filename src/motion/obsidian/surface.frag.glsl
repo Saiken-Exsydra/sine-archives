@@ -13,6 +13,11 @@ void main() {
   float travel = length(farCorner) + 4.0 * width;
   // The slope of one Gaussian crest lights its leading face and shades its trailing face.
   float offset = (radius - progress * travel) / width;
+  // Beyond four widths the reflected alpha rounds to zero in the 8-bit buffer.
+  if (abs(offset) > 4.0) {
+    gl_FragColor = vec4(0.0);
+    return;
+  }
   float slope = amplitude * offset * exp(-0.5 * offset * offset - damping * progress);
   slope *= smoothstep(0.0, 0.12, time);
   vec2 normal = slope * point / max(0.025, radius);

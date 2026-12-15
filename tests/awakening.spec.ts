@@ -36,7 +36,8 @@ test('a single impact drives the material and the ordered reveal', async ({ page
   await page.clock.runFor(650);
   expect(await page.locator('.archive-title').evaluate(el => Number(getComputedStyle(el).opacity))).toBeGreaterThan(.5);
   await expect(page.locator('.archive-motto')).toHaveCSS('opacity', '0');
-  await expect(page.locator('.home-masthead .wordmark')).toHaveCSS('opacity','0');
+  await expect(page.locator('.home-masthead .wordmark')).toHaveCount(0);
+  await expect(page.locator('.home-masthead .locale-selector')).toHaveCSS('opacity','0');
   await page.screenshot({ path: images + '/04-wordmark.png' });
   await page.clock.runFor(1000);
   await expect(page.locator('.index-indicator')).toHaveCSS('opacity','0');
@@ -45,6 +46,8 @@ test('a single impact drives the material and the ordered reveal', async ({ page
   await expect(phase(page)).toHaveAttribute('data-phase', 'manifested');
   await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.locator('.archive-motto')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.home-masthead .wordmark')).toHaveCount(0);
+  await expect(page.locator('.index-indicator')).toHaveCSS('border-top-width', '0px');
   await page.screenshot({ path: images + '/05-desktop.png' });
   await move(page);
   await page.reload();
@@ -166,7 +169,7 @@ async function sampleLanguageSelection(option: Locator) {
   return option.evaluate(async link => {
     const masthead = link.closest('header')!;
     const insetBounds = () => masthead.querySelector('.locale-selection')!.getBoundingClientRect();
-    const controls = Array.from(masthead.querySelectorAll('.wordmark :is(img, svg), .locale-selector, .fullscreen-control, .fullscreen-control svg'));
+    const controls = Array.from(masthead.querySelectorAll('.sound-launch, .locale-selector, .fullscreen-control, .fullscreen-control svg'));
     const boxes = () => controls.map(control => control.getBoundingClientRect().toJSON());
     const fixed = boxes();
     const initial = insetBounds().toJSON();
@@ -201,12 +204,12 @@ test('the floating header stays aligned as the language inset slides and resizes
     await page.setViewportSize({ width, height });
     await expect.poll(async () => Math.abs((await inset.boundingBox())!.width - (await english.boundingBox())!.width)).toBeLessThan(.5);
     for (const option of [portuguese, english]) {
-      const { initial, target, frames, shifted, fixed: [logo, group, toggle, icon] } = await sampleLanguageSelection(option);
+      const { initial, target, frames, shifted, fixed: [sound, group, toggle, icon] } = await sampleLanguageSelection(option);
       expect(shifted).toBe(false);
       expect(toggle.width).toBe(group.height);
       expect(toggle.height).toBe(group.height);
       expect(toggle.y).toBe(group.y);
-      expect(logo.y + logo.height / 2).toBeCloseTo(group.y + group.height / 2, 0);
+      expect(sound.y + sound.height / 2).toBeCloseTo(group.y + group.height / 2, 0);
       expect(icon.y + icon.height / 2).toBeCloseTo(toggle.y + toggle.height / 2, 0);
       expect(icon.x + icon.width / 2).toBeCloseTo(toggle.x + toggle.width / 2, 0);
       expect(frames.some(({ x, width }) =>
