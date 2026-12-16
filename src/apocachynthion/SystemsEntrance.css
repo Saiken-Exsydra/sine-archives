@@ -1,35 +1,3 @@
-.archive-entry-page {
-  display: grid;
-  place-items: center;
-  min-height: 100svh;
-  padding: 24px 20px;
-  background: var(--bg);
-  text-align: center;
-}
-.archive-entry-page h1 {
-  margin: 0;
-  font: 400 clamp(2rem, 4vw, 3.5rem)/1.1 Georgia, serif;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.archive-entry-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .65em;
-  min-height: 44px;
-  margin-block-start: 20px;
-  border-block-start: 1px solid var(--border);
-  color: var(--sine-platinum);
-  font: 1rem/1.25 Georgia, serif;
-}
-
-.divination-emblem {
-  display: block;
-  width: clamp(96px, min(32vw, 23svh), 196px);
-  height: auto;
-  margin: 0 auto clamp(20px, 4svh, 44px);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   :root[data-academy-passage]:not([data-academy-passage='recede']) [data-passage-emblem='redactory']:not([hidden] *, [inert] *) {
     view-transition-name: academy-insignia;
@@ -58,6 +26,7 @@
     }
   }
   :root[data-bloom-passage]::view-transition { background: #121714; }
+  :root[data-divination-passage]::view-transition { background: #0c0b0a; }
 
   /* Pull out of the reading room as the folio grows back into place. */
   :root:is([data-academy-passage='return'], [data-divination-passage='return'], [data-bloom-passage='return']) {

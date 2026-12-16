@@ -54,7 +54,7 @@ export function SiNEViewportFrame() {
 
     const bindScroller = () => {
       const candidate =
-        document.querySelector('.academy-room[data-active="true"]') ??
+        document.querySelector('.academy-room[data-active="true"], .dv-reading, .sh-reading') ??
         document.querySelector('.dossier-scroll');
       if (candidate === activeScroller) return;
       activeScroller?.removeEventListener('scroll', syncFromScroller);

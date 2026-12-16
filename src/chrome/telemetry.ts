@@ -111,11 +111,11 @@ export function resolveArchiveTelemetry(
     };
   }
 
-  if (loc.placeholder === 'divination') {
-    return { ref: 'SINE-DIV-001', cat: 'DIVINATION // THRESHOLD', status, indexCode: 'DV' };
+  if (loc.divination) {
+    return { ref: 'SINE-DIV-001', cat: 'DIVINATION // ' + loc.divination.toUpperCase(), status, indexCode: 'DV' };
   }
 
-  if (loc.placeholder === 'shores') {
+  if (loc.shores) {
     return { ref: 'SINE-SHR-000', cat: 'THE SHORES', status, indexCode: 'SH' };
   }
 

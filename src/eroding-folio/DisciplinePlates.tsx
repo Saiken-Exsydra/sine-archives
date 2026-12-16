@@ -1,5 +1,5 @@
 import { PublicationImage } from '../images/publication';
-import { academyPath, bloomPath } from '../navigation';
+import { academyPath, bloomPath, divinationPath } from '../navigation';
 import { useLocale } from '../site';
 import './DisciplinePlates.css';
 
@@ -42,21 +42,16 @@ function Rootstock() {
 
 const disciplines = [
   { id: 'redactory', title: 'Redactory', caption: 'Index · Route', path: academyPath, asset: 'apocachynthion-emblem', Motif: DepthScale },
-  { id: 'divination', title: 'Divination', caption: 'Fuse · Manifest', path: '/systems/divination/threshold', asset: 'church-emblem', Motif: Refraction },
+  { id: 'divination', title: 'Divination', caption: 'Fuse · Manifest', path: divinationPath + '/threshold', asset: 'church-emblem', Motif: Refraction },
   { id: 'bloom', title: 'Bloom', caption: 'Flower · Rootline', path: bloomPath, asset: 'bloom-emblem', Motif: Rootstock },
 ] as const;
 
-export function DisciplinePlates({ active, paused }: { active: boolean; paused: boolean }) {
+export function DisciplinePlates({ active }: { active: boolean }) {
   const pt = useLocale() === 'pt-br';
   const captions = { redactory: 'Indexação · Rota', divination: 'Fusão · Manifestação', bloom: 'Flower · Rootline' };
   return <nav className="ef-plates" aria-label={pt ? 'Sistemas' : 'Systems'}>
     {disciplines.map(({ id, title, caption, path, asset, Motif }) =>
-      <a key={id} data-destination={id} href={'#' + path} className={`ef-plate ef-${id} pearl-interaction`} aria-label={title}
-        onClick={event => {
-          if (event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-          // Give native Back the same destination as the room's Grand Index link, even from #/systems.
-          history.replaceState({ ...history.state, grandDomain: 'systems', folioDestination: id, folioPaused: paused }, '', '#archive-index');
-        }}>
+      <a key={id} data-destination={id} href={'#' + path} className={`ef-plate ef-${id} pearl-interaction`} aria-label={title}>
         <span className="ef-engraving">
           <svg className="ef-motif" viewBox="-150 -85 300 170" aria-hidden="true" fill="none" stroke="currentColor">
             <Motif />

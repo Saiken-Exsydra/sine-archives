@@ -1,5 +1,6 @@
 import { z } from 'zod/mini';
 import type { AssetId } from '../images/publication.ts';
+import { archivePath, archiveTopics } from '../infinite-index/archiveRoutes.ts';
 import {
   contentStatusSchema,
   failContent,
@@ -157,7 +158,9 @@ const staticHashRoutes = new Set([
   '#/characters',
   '#/history',
   '#/systems',
-  '#/systems/archive',
+  '#' + archivePath('singularity'),
+  '#' + archivePath('map'),
+  ...archiveTopics.map(topic => '#' + archivePath(topic)),
   '#/systems/shores',
   '#/systems/redactory',
   '#/systems/redactory?section=dive',
@@ -166,6 +169,9 @@ const staticHashRoutes = new Set([
   '#/systems/redactory/anchor',
   '#/systems/divination',
   '#/systems/divination/threshold',
+  '#/systems/divination/vessel',
+  '#/systems/divination/constellations',
+  '#/systems/divination/covenant',
   '#/systems/bloom',
   '#/systems/bloom/threshold',
   '#/systems/bloom?section=flowers',

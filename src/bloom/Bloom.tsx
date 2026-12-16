@@ -185,17 +185,24 @@ export function Bloom({ view }: { view: BloomView }) {
   return <div className="bloom" data-system="bloom">
     <SkipLink />
     <div className="bloom-utilities">
-      <a className="bloom-systems pearl-interaction" href="#archive-index">
-        <span className="bloom-chrome-arrow" aria-hidden="true">←</span>
-        <span className="pearl-text">{locale === 'pt-br' ? 'Grande índice' : 'Grand Index'}</span>
-      </a>
+      <div className="bl-crumbs">
+        <a className="bloom-systems pearl-interaction" href="#archive-index">
+          <span aria-hidden="true">←</span>
+          <span className="pearl-text">{locale === 'pt-br' ? 'Grande índice' : 'Grand Index'}</span>
+        </a>
+        <span aria-hidden="true">/</span>
+        <a className="pearl-interaction" href={base} aria-current={view === 'threshold' ? 'page' : undefined}
+          onClick={event => returnToTop(event, view === 'threshold', reduced)}>
+          <span className="pearl-text">Bloom</span>
+        </a>
+      </div>
+      <nav className="bl-nav" aria-label="Bloom" lang="en">
+        {chapters.map(({ id, title, href }, i) =>
+          <a key={id} href={href} aria-current={id === chapter ? 'page' : undefined}
+            onClick={event => returnToTop(event, view === id, reduced)}><span>0{i+1} </span>{title}</a>)}
+      </nav>
       <ArchiveUtilities />
     </div>
-    <nav className="bl-nav" aria-label="Bloom" lang="en">
-      {chapters.map(({ id, title, href }, i) =>
-        <a key={id} href={href} aria-current={id === chapter ? 'page' : undefined}
-          onClick={event => returnToTop(event, view === id, reduced)}><span>0{i+1} </span>{title}</a>)}
-    </nav>
     <main className="bloom-stage" lang="en">
       <AnimatePresence initial={false}>
         <Reading key={chapter} view={view} chapter={chapter} reduced={reduced} />

@@ -1,6 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useArchivePassage } from '../infinite-index/archivePassage';
+import { loadArchive } from '../infinite-index/loadArchive';
 import { loadAcademy } from '../apocachynthion/loadAcademy';
 import { loadBloom } from '../bloom/loadBloom';
+import { loadDivination } from '../divination/loadDivination';
+import { loadShores } from '../shores/loadShores';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { systemsArchivePath } from '../navigation';
 import { HeaderContents, SkipLink, useLocale } from '../site';
@@ -29,10 +33,15 @@ export function ErodingFolioIndex({ embedded = false, active }: {
   const playing = active && !reduced && !paused;
   const archiveName = pt ? 'O Archive' : 'The Archive';
   const [illuminated, setIlluminated] = useState(false);
+  const [spineFocused, setSpineFocused] = useState(false);
+  useArchivePassage(stage, playing, illuminated || spineFocused);
 
   useEffect(() => {
     if (!active) return;
+    void loadShores().catch(() => {});
+    void loadArchive().catch(() => {});
     void loadAcademy().catch(() => {});
+    void loadDivination().catch(() => {});
     void loadBloom().catch(() => {});
   }, [active]);
 
@@ -80,7 +89,7 @@ export function ErodingFolioIndex({ embedded = false, active }: {
   }, [active, embedded, pt]);
 
   return <div className={illuminated ? 'ef-folio ef-illuminated' : 'ef-folio'}
-    data-embedded={embedded || undefined} data-playing={playing}>
+    data-embedded={embedded || undefined} data-playing={playing} data-paused={paused}>
     {!embedded && active && <>
       <SkipLink />
       <header className="masthead ef-masthead"><HeaderContents /></header>
@@ -91,7 +100,13 @@ export function ErodingFolioIndex({ embedded = false, active }: {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{pt ? 'Sistemas' : 'Systems'}</span>
       </nav>}
-      <div className="ef-stage" ref={stage}>
+      <div className="ef-stage" ref={stage} onClick={event => {
+        if (event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-destination]');
+        if (!link) return;
+        // Native Back should reopen the Grand Index even from a direct visit to #/systems.
+        history.replaceState({ ...history.state, grandDomain: 'systems', folioDestination: link.dataset.destination, folioPaused: paused }, '', '#archive-index');
+      }}>
         <div className="ef-depth" aria-hidden="true">
           <div className="ef-stack" ref={stack}>{planes}</div>
         </div>
@@ -102,10 +117,12 @@ export function ErodingFolioIndex({ embedded = false, active }: {
               {pt ? 'O Índice' : 'The Infinite'} <em>{pt ? 'Infinito' : 'Index'}</em>
             </Heading>
           </div>
-          <DisciplinePlates active={active} paused={paused} />
+          <DisciplinePlates active={active} />
           <Shoreline active={active} playing={playing} />
         </section>
         <a className="ef-spine pearl-interaction" data-destination="archive" aria-label={archiveName} href={'#' + systemsArchivePath}
+          onFocus={event => setSpineFocused(event.currentTarget.matches(':focus-visible'))}
+          onBlur={() => setSpineFocused(false)}
           onPointerEnter={event => { if (event.pointerType !== 'touch') setIlluminated(true); }}
           onPointerLeave={() => setIlluminated(false)}
           onPointerCancel={() => setIlluminated(false)}>

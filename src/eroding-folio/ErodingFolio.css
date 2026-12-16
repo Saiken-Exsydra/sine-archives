@@ -383,3 +383,20 @@
   .ef-plane { inset: 0; transform: translateZ(calc(-1px * var(--z))); }
   .ef-stack, .ef-plane::after, .ef-mark, .ef-sheet { transition: none; }
 }
+
+/* The same layer carries the glass from the tilted stack across the route change. */
+.ef-parallax {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 35;
+  pointer-events: none;
+}
+:root[data-archive-passage="exit"] .ef-sheet {
+  transition: none;
+  transform: scale(.985);
+}
+:root[data-archive-passage="exit"] .ef-glass { backdrop-filter: none; }
+:root[data-archive-passage="exit"] .ef-plane::after { opacity: calc(1 - var(--depth) * .08); }
+:root[data-archive-passage="settle"] .ef-sheet { transition: none; }

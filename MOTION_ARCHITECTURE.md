@@ -14,6 +14,16 @@ For a new interaction, define its settled, keyboard-accessible state first. Reus
 
 The [Infinite Index](http://localhost:5174/#/systems) and the Grand Index Systems room share the [Folio](src/eroding-folio/ErodingFolioIndex.tsx). Moving the pointer tilts only the planes behind the glass. Hover or keyboard-focus The Archive to illuminate them in sequence. Each discipline traces a path to the torn edge. The Shores lights the three points where the paths meet that edge.
 
+[Saltfall](src/shores/saltfall.ts) carries the three emblems to the waterline in 1.9 seconds, using two settles and two selection intervals. It samples the visible emblems when available and follows the first break of the [seeded tide](src/shores/tide.ts). The [passage](src/shores/shoresPassage.ts) changes rooms while only the grains are visible. Browser Back and Forward reverse the clock in place. Both Grand Index links bring the coast into view before returning to the Systems room of the Grand Index.
+
+Direct visits, paused or reduced motion, forced colors and unavailable canvas rendering skip Saltfall. Escape, Tab, resizing the viewport or hiding the tab settles the current destination. [Shores regressions](tests/shores.spec.ts) cover both entrances, interruptions and cleanup.
+
+The Archive spine uses [Parallax](src/infinite-index/archivePassage.ts) in both entrances. Hover or keyboard focus traces the glass edges. Activation lifts the sheet and carries the viewer through the stack to the singularity. The 1.6-second sequence uses two settles and one selection interval. The URL updates immediately. Once the sheet clears, the Archive takes focus and its central light becomes the vanishing point. A worker prepares the static stars during the crossing.
+
+The return takes 1.3 seconds. Back from the singularity or the expanded map gathers the sky into one light. On the map, six points of light trace arcs from the symbols to the center. The same corridor then runs in reverse, aligning with the restored Index stack. A final reflection lands on the Archive mark. Browser Back returns to the original Index entrance.
+
+Replay this from [Systems](http://localhost:5174/?lang=en#/systems) or the Systems room of the Grand Index. Check Back on both sides of the route change. Escape, Tab and a viewport resize finish the passage. Direct links, paused motion, reduced motion and unavailable canvas rendering skip the flight. [Archive regressions](tests/singularity.spec.ts) cover interrupted navigation and fallbacks.
+
 [Filaments](src/eroding-folio/Filaments.tsx) measures each link and the shoreline after layout changes. [SaltLight](src/eroding-folio/SaltLight.tsx) suspends its animation frame offscreen and in hidden tabs. Leaving the Index releases the canvas, pointer listeners and observers. Pause stops particle motion, tilt and pulsing. Reduced motion also removes transitions. Direct links work without image decoding or a canvas context.
 
 The three discipline emblems share a [650 ms transition](src/apocachynthion/SystemsEntrance.css). The Grand Index link and browser Back carry each emblem to its plate in the Systems room as the folio grows back into place. Divination uses the Church emblem above its work-in-progress message. When a reading room has scrolled past its emblem, the return uses a short fade.

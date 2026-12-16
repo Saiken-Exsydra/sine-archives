@@ -1,4 +1,4 @@
-import { memo, useId, useLayoutEffect, useRef } from 'react';
+import { memo, useId } from 'react';
 import { shoresPath } from '../navigation';
 import { Filaments } from './Filaments';
 import { SaltLight } from './SaltLight';
@@ -26,7 +26,9 @@ function waterline(x: number, width: number, height: number) {
   return (y0 + (y1 - y0) * t * t * (3 - 2 * t)) * height / 120;
 }
 
-export const Shoreline = memo(function Shoreline({ active, playing }: { active: boolean; playing: boolean }) {
+export const Shoreline = memo(function Shoreline({ active, playing }: {
+  active: boolean; playing: boolean;
+}) {
   const id = useId();
   const line = '#' + id + '-edge';
   return <>
@@ -78,18 +80,3 @@ export const Shoreline = memo(function Shoreline({ active, playing }: { active: 
     </a>
   </>;
 });
-
-export function ShoresEntry() {
-  const heading = useRef<HTMLHeadingElement>(null);
-  useLayoutEffect(() => {
-    document.title = 'The Shores · SiNE Archives';
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    heading.current?.focus({ preventScroll: true });
-  }, []);
-
-  return <main className="ef-placeholder ef-title" id="reading" tabIndex={-1} lang="en">
-    <h1 ref={heading} tabIndex={-1}>The <em>Shores</em></h1>
-    <p>This page is a work in progress.</p>
-    <a className="pearl-interaction pearl-text" href="#/systems"><span aria-hidden="true">← </span>Return to the Infinite Index</a>
-  </main>;
-}

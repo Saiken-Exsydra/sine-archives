@@ -21,7 +21,7 @@ const Systems = lazy(() => import('./Systems'));
 function App() {
   const hash = useSyncExternalStore(subscribeToAppHash, getAppHash);
   const locale = useLocale();
-  const { home, domain, characterId, historyEventId, historyEraId, section, valid, system, academy, bloom, publicationId, systemsArchive, placeholder } = parseLocation(hash);
+  const { home, domain, characterId, historyEventId, historyEraId, section, valid, system, academy, divination, bloom, publicationId, systemsArchive, shores } = parseLocation(hash);
   const returnDomain = useRef('characters');
   const visitedEntrance = useRef(home);
   const hasLeft = useRef(!home);
@@ -41,8 +41,8 @@ function App() {
             <span className="sine-calibration-label">CALIBRATING // ARCHIVE</span>
           </div>
         </main>
-      }>{academy || bloom || (valid && !system)
-      ? <SystemsEntrance academy={academy} bloom={bloom} publicationId={publicationId} archive={systemsArchive} placeholder={placeholder} /> : <Systems fromHome={visitedEntrance.current} />}</Suspense>;
+      }>{academy || divination || bloom || (valid && !system)
+      ? <SystemsEntrance academy={academy} divination={divination} bloom={bloom} publicationId={publicationId} archive={systemsArchive} shores={shores} /> : <Systems fromHome={visitedEntrance.current} />}</Suspense>;
 }
 
 createRoot(document.getElementById('root')!).render(<StrictMode><MotionProvider><SoundProvider><App /><Soundtracks /><SiNEViewportFrame /></SoundProvider></MotionProvider></StrictMode>);

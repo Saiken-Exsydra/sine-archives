@@ -1,27 +1,36 @@
 import { lazy, useLayoutEffect, useRef, useState } from 'react';
 import { prepareImage } from '../images/publication';
-import { ShoresEntry } from '../eroding-folio/Shoreline';
-import { ArchiveEntry } from '../infinite-index/ArchiveEntry';
+import { LoadedShores, loadShores } from '../shores/loadShores';
+import { LoadedArchive, loadArchive } from '../infinite-index/loadArchive';
+import type { ArchiveView } from '../infinite-index/archiveRoutes';
 import { ErodingFolioIndex } from '../eroding-folio/ErodingFolioIndex';
 import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
-import type { AcademyView, BloomView } from '../navigation';
+import { LoadedDivination, loadDivination } from '../divination/loadDivination';
+import type { AcademyView, BloomView, DivinationView, ShoresView } from '../navigation';
 import { LoadedAcademy, loadAcademy } from './loadAcademy';
 import './SystemsEntrance.css';
 
 // Cold visits suspend. A preloaded room must render synchronously for the view-transition snapshot.
 const LazyAcademy = lazy(async () => ({ default: await loadAcademy() }));
 const LazyBloom = lazy(async () => ({ default: await loadBloom() }));
+const LazyDivination = lazy(async () => ({ default: await loadDivination() }));
+const LazyShores = lazy(async () => ({ default: await loadShores() }));
+const LazyArchive = lazy(async () => ({ default: await loadArchive() }));
 
-export default function SystemsEntrance({ academy, bloom, publicationId, archive, placeholder }: {
+export default function SystemsEntrance({ academy, divination, bloom, publicationId, archive, shores }: {
   academy?: AcademyView;
+  divination?: DivinationView;
   bloom?: BloomView;
   publicationId?: string;
-  archive?: boolean;
-  placeholder?: 'divination' | 'shores';
+  archive?: ArchiveView;
+  shores?: ShoresView;
 }) {
+  const ArchiveEntry = LoadedArchive ?? LazyArchive;
   const AcademyRoom = LoadedAcademy ?? LazyAcademy;
   const BloomRoom = LoadedBloom ?? LazyBloom;
-  const destination = placeholder ?? (archive ? 'archive' : academy ? 'redactory' : bloom ? 'bloom' : undefined);
+  const DivinationRoom = LoadedDivination ?? LazyDivination;
+  const ShoresRoom = LoadedShores ?? LazyShores;
+  const destination = shores ? 'shores' : archive ? 'archive' : academy ? 'redactory' : divination ? 'divination' : bloom ? 'bloom' : undefined;
   const index = !destination;
   const [hasIndex, setHasIndex] = useState(index);
   const returnFocus = useRef<typeof destination>(destination);
@@ -66,7 +75,9 @@ export default function SystemsEntrance({ academy, bloom, publicationId, archive
       <ErodingFolioIndex active={index} />
     </div>}
     {academy && <AcademyRoom view={academy} publicationId={publicationId} />}
+    {divination && <DivinationRoom view={divination} />}
     {bloom && <BloomRoom view={bloom} />}
-    {placeholder === 'shores' ? <ShoresEntry /> : (archive || placeholder) && <ArchiveEntry subject={placeholder} />}
+    {shores && <ShoresRoom view={shores} />}
+    {archive && <ArchiveEntry view={archive} />}
   </div>;
 }

@@ -1,0 +1,298 @@
+/* The aperture of the folio opens onto a horizon at the sky / sea seam. */
+.sh-coast {
+  --distance: #927074;
+  --tide-color: #9e192e;
+  --tide-ink: #eca5a1;
+  --wet: #48202b;
+  --sand: #0b0b10;
+  --sand-grain: #bbb4b5;
+  --sky-height: clamp(246px, 46svh - 118px, 480px);
+  --sea-height: clamp(282px, 54svh - 146px, 524px);
+  --run: paused;
+  isolation: isolate;
+  position: relative;
+}
+.sh-coast[data-playing=true] { --run: running; }
+.sh-coast[data-shore=luminant] {
+  --distance: #bbd2e4;
+  --tide-color: #91becd;
+  --tide-ink: #e6f4ff;
+  --wet: #adb5c8;
+  --sand: #faf4e8;
+  --sand-grain: #716a70;
+}
+.sh-sky {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: var(--sky-height);
+  padding: 44px 5% 54px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 24% 13% at 50% 101%, var(--sine-ivory), transparent 93%),
+    radial-gradient(ellipse 58% 31% at 50% 107%, var(--distance) 10%, transparent 94%),
+    radial-gradient(ellipse 108% 60% at 50% 116%, var(--wet) 9%, transparent 78%),
+    radial-gradient(ellipse at 50% 120%, #1a1e2d, #090c14 66%, #06080d);
+}
+.sh-sky::before, .sh-landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--chrome-grain);
+  opacity: .05;
+}
+.sh-planes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(black, transparent 89%);
+}
+.sh-planes i {
+  position: absolute;
+  inset: 7% 5% 0;
+  border: 1px solid var(--mark-ghost);
+  background: linear-gradient(118deg, #cdd2de06, transparent 23%);
+}
+.sh-planes i:nth-child(2) { inset: 11% 8% 0; }
+.sh-planes i:last-child { inset: 14% 11% 0; }
+.sh-sky small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  letter-spacing: .22em;
+}
+.sh-sky small::before, .sh-sky small::after {
+  content: '';
+  width: min(9vw, 140px);
+  height: 1px;
+  background: var(--glass-border-strong);
+}
+.sh-sky h1 {
+  color: var(--sine-pearl);
+  font: 400 clamp(4.5rem, min(8vw, 10svh), 8.5rem)/1.08 var(--font-serif);
+  margin: .08em 0 .13em;
+  letter-spacing: -.06em;
+}
+.sh-sky em { color: var(--sine-ivory); }
+.sh-sky p {
+  font-size: clamp(1rem, 1.24vw, 1.175rem);
+  margin: 0;
+  max-width: 56ch;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.sh-coast figure { margin: 0; }
+.sh-scene {
+  position: relative;
+  height: var(--sea-height);
+}
+.sh-landscape, .sh-land, .sh-swell, .sh-water, .sh-break, .sh-horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.sh-landscape { background: var(--sand); overflow-x: clip; }
+.sh-break { top: 27.7778%; height: 55.5556%; }
+.sh-landscape::after {
+  background: linear-gradient(90deg, #06070c, transparent 38% 62%, #05060b), var(--chrome-grain);
+  opacity: .12;
+}
+.sh-horizon {
+  inset: -1px 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--distance) 24%, var(--sine-pearl) 48% 52%, var(--distance) 76%, transparent);
+}
+.sh-horizon::before, .sh-horizon i, .sh-horizon i::before, .sh-horizon i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.sh-horizon::before {
+  width: 62%;
+  height: 60px;
+  background: radial-gradient(ellipse closest-side, #fff3e2a8, #ebdeff26 42%, transparent);
+}
+.sh-horizon i {
+  width: 1px;
+  height: 102px;
+  background: linear-gradient(transparent, var(--sine-pearl), transparent);
+}
+.sh-horizon i::before {
+  width: 84px;
+  height: 84px;
+  border: 1px solid #fff4e443;
+  border-radius: 50%;
+}
+.sh-horizon i::after {
+  width: 34px;
+  height: 46px;
+  background: var(--sine-pearl);
+  clip-path: polygon(50% 0, 56% 43%, 100% 50%, 56% 57%, 50% 100%, 44% 57%, 0 50%, 44% 43%);
+}
+
+/* Each button includes its leader and the diamond it points to. */
+.sh-pin {
+  --reach: calc(var(--sea-height) * .12);
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 10px;
+  gap: 4px;
+  color: var(--sine-pearl);
+  text-shadow: 0 1px 5px #03050a, 0 0 14px #03050a;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+}
+.sh-pin-archive { top: 49%; left: 20%; }
+.sh-pin-shores { top: 64%; left: 50%; }
+.sh-pin-page { top: 51%; left: 80%; transform: translateX(-50%); }
+.sh-pin span {
+  font: 400 clamp(1.5rem, min(2.3vw, 3.6svh), 2.35rem)/1.1 var(--font-serif);
+  letter-spacing: -.04em;
+}
+.sh-pin i {
+  width: 1px;
+  height: var(--reach);
+  background: currentColor;
+  opacity: .8;
+  position: relative;
+  margin-top: 6px;
+}
+.sh-pin i::before, .sh-pin i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.sh-pin i::before { background: currentColor; width: 7px; height: 7px; }
+.sh-pin i::after { width: 15px; height: 15px; border: 1px solid currentColor; opacity: 0; box-shadow: 0 0 2px #090c15; }
+.sh-pin:is([aria-pressed=true], :hover, :focus-visible) i::after { opacity: 1; }
+.sh-pin[aria-pressed=true] :is(i, small) { color: var(--sine-aqua); opacity: 1; }
+.sh-pin[aria-pressed=true] i::before { box-shadow: 0 0 10px currentColor; }
+.sh-pin-page i { order: -1; margin: 0 0 6px; transform: rotate(180deg); }
+.sh-coast[data-shore=luminant] .sh-pin-page,
+.sh-coast[data-shore=luminant] .sh-pin-page :is(small, i) {
+  color: #141926;
+  text-shadow: none;
+}
+.sh-coast figcaption {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 9px;
+  padding: 7px 5% 26px;
+  background: var(--sh-field);
+}
+.sh-coast figcaption::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  height: calc(var(--sea-height) * .10);
+  background: linear-gradient(transparent, var(--sh-field));
+  pointer-events: none;
+}
+.sh-gloss { display: grid; text-align: center; max-width: 64ch; font-size: .96em; }
+.sh-gloss p { grid-area: 1 / 1; margin: 0; text-wrap: balance; }
+.sh-gloss [aria-hidden=true] { visibility: hidden; opacity: 0; }
+.sh-controls, .sh-controls [role=group], .sh-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sh-controls button {
+  padding: 0 16px;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--mark-registration);
+  color: var(--sine-platinum);
+}
+.sh-controls button:hover { background-color: var(--mark-ghost); }
+.sh-controls button[aria-pressed=true] { border-color: var(--sine-aqua); color: var(--sine-pearl); }
+.sh-controls i { width: 8px; height: 8px; background: #bc5664; transform: rotate(45deg); }
+.sh-controls button + button i { background: var(--sine-ivory); }
+.sh-controls .sh-pause { margin-left: 20px; min-width: 148px; }
+.sh-pause span { font-size: 14px; }
+
+@media (min-width: 861px) and (max-height: 810px) {
+  .sh-sky { padding-block: 36px 44px; }
+  .sh-horizon i::before { width: 60px; height: 60px; }
+  .sh-coast figcaption { gap: 4px; }
+}
+@media (max-width: 720px) {
+  .sh-coast { --sky-height: 236px; --sea-height: clamp(300px, 37svh, 380px); }
+  .sh-planes i { inset: 4% 3% 0; }
+  .sh-planes i:nth-child(2) { inset: 7% 5% 0; }
+  .sh-planes i:last-child { inset: 10% 7% 0; }
+  .sh-sky { padding: 34px 6% 52px; }
+  .sh-sky h1 { font-size: clamp(3.25rem, 15vw, 5rem); margin-block: .2em; }
+  .sh-sky small { font-size: .6rem; gap: .8em; letter-spacing: .14em; }
+  .sh-sky p { font-size: .96rem; }
+  .sh-pin { --reach: 34px; }
+  .sh-pin span { font-size: 1.38rem; }
+  .sh-pin small { font-size: .59rem; }
+  .sh-pin-archive { top: 43%; left: 24%; }
+  .sh-pin-shores { top: 52%; left: 70%; }
+  .sh-pin-page { left: 40%; top: 66%; --reach: 22px; }
+  .sh-coast figcaption { padding-top: 10px; }
+  .sh-controls button { padding-inline: 7px; gap: 6px; letter-spacing: .06em; font-size: .62rem; }
+  .sh-controls .sh-pause { margin-left: 10px; min-width: 104px; }
+  .sh-landscape::after { opacity: .1; }
+  .sh-water, .sh-break, .sh-land { left: -22%; width: 144%; }
+}
+@media (max-width: 360px) {
+  .sh-controls button { padding-inline: 5px; }
+  .sh-controls .sh-pause { margin-left: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sh-swell { transform-origin: 50% 0; animation: sh-swell 8s ease-in-out infinite var(--run); }
+  .sh-glitter { transform-origin: center; animation: sh-glitter 4s ease-in-out infinite alternate var(--run); }
+  .sh-backwash { animation: sh-backwash 8s ease-in-out infinite var(--run); }
+  .sh-pin i::after, .sh-gloss p { transition: opacity var(--selection) var(--ease); }
+  .sh-sky :is(small, h1, p) { animation: sh-title var(--settle) var(--ease); }
+  .sh-planes i { animation: sh-unfold var(--settle) var(--ease) both; }
+  .sh-planes i:nth-child(2) { animation-delay: 55ms; }
+  .sh-planes i:last-child { animation-delay: 110ms; }
+}
+.sh-saltfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+}
+:root[data-shores-passage] {
+  & .ef-glass { backdrop-filter: none; }
+  & .ef-title { opacity: var(--salt-title); }
+  & :is(.ef-caption, .ef-trail, .ef-motion, .ef-masthead, .ef-spine, .ef-shores, .ef-filaments, .ef-coast) {
+    opacity: var(--salt-labels);
+  }
+  & :is(.ef-glass, .ef-depth, .ef-salt) { opacity: var(--salt-glass); }
+  & .ef-motif { opacity: calc(.48 * var(--salt-glass)); transition: none; }
+  & .sh-coast { --run: paused; }
+  & :is(.sh-sky, .sh-horizon) { opacity: var(--salt-sky); }
+  & .sh-break { opacity: var(--salt-foam); }
+  & :is(.sh-rail, .sh-guide, .sh-coast figcaption) { opacity: var(--salt-rail); }
+  & :is(.ef-engraving, .sh-pin, .sh-sky > *, .sh-break) { will-change: transform, opacity; }
+}
+@keyframes sh-title { from { opacity: .35; transform: translateY(20px); } }
+@keyframes sh-unfold { from { transform: translateY(12%) scaleX(.78); border-color: var(--mark-registration); } }
+@keyframes sh-swell {
+  0%, 100% { transform: scaleY(1); }
+  44% { transform: scaleY(1.057); }
+  80% { transform: scaleY(.992); }
+}
+@keyframes sh-glitter { to { opacity: .58; transform: scaleX(1.12); } }
+@keyframes sh-backwash { 48% { transform: translate(6px, -15px); opacity: .42; } }

@@ -16,15 +16,16 @@ All routes are parsed by [src/navigation.ts](../src/navigation.ts) and dispatche
 | `#/characters/<id>/dossier` | `CharactersShowcase` → `DossierSurface` (`src/grand-index/DossierSurface.tsx`) | Lazy `dossier.en.md` + lazy `dossierDocument.tsx` (`marked`) | Live |
 | `#/history` | `DomainPage` (`src/grand-index/DomainPage.tsx`) | `src/content/history/{eras,events}.json` (via `src/history/timeline.ts`) | Live |
 | `#/systems` | `SystemsEntrance` → `ErodingFolioIndex` (`src/eroding-folio/ErodingFolioIndex.tsx`) | Also embedded in the Grand Index by `SystemsShowcase` | Live |
-| `#/systems/shores` | `SystemsEntrance` → `ShoresEntry` (`src/eroding-folio/Shoreline.tsx`) | Text only, with a return to `#/systems` | Placeholder / WIP |
-| `#/systems/archive` | `SystemsEntrance` → `ArchiveEntry` (`src/infinite-index/ArchiveEntry.tsx`) | Bilingual placeholder entry | Placeholder / WIP |
+| `#/systems/shores` and its `/margin`, `/crossing`, `/paths` chapters | `SystemsEntrance` → lazy `Shores` (`src/shores/Shores.tsx`) | English guide for both locales, interactive Abyssal and Luminant coast, inline diagrams and a return to the Systems room at `#archive-index` | Live |
+| `#/systems/archive`, `/map`, `/read/<topic>` | `SystemsEntrance` → lazy `ArchiveEntry` (`src/infinite-index/ArchiveEntry.tsx`) | Singularity, searchable cosmology map and English readings for both locales in `src/infinite-index/cosmology.ts` | Live |
 | `#/systems/redactory` | `SystemsEntrance` → lazy `Apocachynthion` (`src/apocachynthion/Apocachynthion.tsx`) | Pearl-Spectrum SiNE Dossier Entry, four-wing ledger and persistent rail (`The Dive`, `The Point`, `Library`, `The Book`) | Live |
 | `#/systems/redactory?section=dive` (`&lesson=<id>`) | `Apocachynthion` → `Dive` (`src/apocachynthion/dive/`) | `curriculum.ts`, `lesson-copy.ts`, unified hairline diagrams, Synchronization strip | Live |
 | `#/systems/redactory/instruments` | `Apocachynthion` → `InstrumentsBench` (`src/apocachynthion/instruments/`) | The Point, an interactive cross-section of the casing, crystal core, Leaf bay and protected register. The original route remains addressable. | Live |
 | `#/systems/redactory/library` (`/<pub-id>`) | `Apocachynthion` → `Library` / `AcademyReader` (`src/apocachynthion/library/`) | Open Periodicals Desk (`src/content/library/<id>/`), topic desk filters, outlet hairlines & threaded correspondence | Live |
 | `#/systems/redactory/book` | `Apocachynthion` → `BookCompendium` (`src/apocachynthion/library/BookCompendium.tsx`) | Six-plate Reference Compendium (`Ranks`, `Marks`, `Depth`, `Reach`, `Synchronization`, `Institutional Branches`) | Live |
 | `#/systems/redactory/anchor` | Lazy `Systems` (`src/Systems.tsx`) | `src/content.ts` (`redactorySystem.md` excerpt) | Live |
-| `#/systems/divination` / `#/systems/divination/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/divinationSystem.md` | Threshold WIP; record live |
+| `#/systems/divination` / `#/systems/divination/threshold` | `SystemsEntrance` → lazy `Divination` (`src/divination/Divination.tsx`) | English guide for both locales with the Church emblem, shared utilities and chapter rail | Live |
+| `#/systems/divination/vessel`, `/constellations`, `/covenant` | `Divination` → `Figures` and `Constellations` | Addressable sections on one reading surface with interactive inline SVG figures | Live |
 | `#/systems/bloom` / `#/systems/bloom/threshold` | `SystemsEntrance` (placeholder threshold) / lazy `Systems` | `src/content/{en,pt-br}/bloom.md` | Threshold WIP; record live |
 | `/studies/infinite-index/` (dev server only) | `studies/infinite-index/study.tsx` + `study-atlas.tsx` | Procedural comparison studies (`fold`, `leaves`, `tide`, `engraving`, `nacre`, `section`) | Dev-only |
 
