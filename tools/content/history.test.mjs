@@ -41,6 +41,9 @@ function fixture() {
       links: [
         { label: 'Character', href: '#/characters/demo-person' },
         { label: 'Library', href: '#/systems/redactory/library/index-theorem' },
+        { label: 'Book', href: '#/systems/redactory/book' },
+        { label: 'Garden', href: '#/systems/bloom/garden' },
+        { label: 'Paths', href: '#/systems/shores/paths' },
       ],
     },
     {

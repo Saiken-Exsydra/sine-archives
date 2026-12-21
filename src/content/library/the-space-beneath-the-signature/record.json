@@ -14,6 +14,21 @@
         "practice",
         "law"
       ]
+    },
+    "pt-br": {
+      "title": "O espaço abaixo da assinatura",
+      "description": "Uma dúvida enviada à redação sobre a contratação de um Redactor.",
+      "attribution": "Advogada Sera Dain · The Margin Review",
+      "type": "Correspondência jurídica",
+      "keywords": [
+        "redactory",
+        "mark",
+        "limites",
+        "margins",
+        "grau de formação",
+        "prática",
+        "direito"
+      ]
     }
   }
 }

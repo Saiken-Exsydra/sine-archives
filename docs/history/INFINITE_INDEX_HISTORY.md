@@ -1,6 +1,6 @@
 # The Infinite Index — Historical Phase Log (Phases I–X)
 
-This archive preserves the Phase I–X audit measurements, visual study rounds, and approval ledger moved out of [INFINITE_INDEX.md](../../INFINITE_INDEX.md).
+This archive preserves the Phase I–X audit measurements, visual study rounds, and approval ledger moved out of [INFINITE_INDEX.md](../INFINITE_INDEX.md).
 
 ## Phase I baseline measurements
 

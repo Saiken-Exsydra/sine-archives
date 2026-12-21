@@ -1,7 +1,7 @@
 import { SiNECalibratedRule } from '../chrome/markers';
 import { type CSSProperties } from 'react';
 import { PublicationImage } from '../images/publication';
-import { HISTORY_ERAS, type EraId } from '../history/timeline';
+import { historyErasFor, type EraId } from '../history/timeline';
 import { useLocale } from '../site';
 
 const ERA_YEAR_LABELS: Record<EraId, string> = {
@@ -33,7 +33,7 @@ export function HistoryShowcase({ href }: { href: string }) {
       <div className="history-stage-grid">
         <div className="history-hero">
           <p className="history-eyebrow catalog-label">
-            {pt ? 'Cronologia imperial · IY 0 — 1568' : 'Imperial chronology · IY 0 — 1568'}
+            {pt ? 'Cronologia imperial · AI 0 — 1568' : 'Imperial chronology · IY 0 — 1568'}
           </p>
 
           <a className="history-title-link pearl-interaction" href={href}>
@@ -47,7 +47,8 @@ export function HistoryShowcase({ href }: { href: string }) {
           <span className="history-hero-rule"><SiNECalibratedRule diamond /></span>
 
           <p className="history-subtext">
-            From the Twelvefold Fracture of the Moon to the Long Green of 1568 — seven eras of crowns, compacts, and surviving records.
+            {pt ? 'Da Fratura da Lua ao ano de 1568, conheça sete eras de reinados e acordos pelos registros que chegaram até nós.'
+              : 'From the Twelvefold Fracture of the Moon to the Long Green of 1568 — seven eras of crowns, compacts, and surviving records.'}
           </p>
 
           <a className="domain-entry history-entry pearl-interaction" href={href}>
@@ -62,7 +63,7 @@ export function HistoryShowcase({ href }: { href: string }) {
         >
           <div className="history-era-axis" aria-hidden="true" />
           <ol className="history-era-list">
-            {HISTORY_ERAS.map(era => (
+            {historyErasFor(locale).map(era => (
               <li
                 key={era.id}
                 className="history-era-item"
@@ -78,7 +79,7 @@ export function HistoryShowcase({ href }: { href: string }) {
                     <span className="history-era-reveal-name">{era.label}</span>
                   </span>
                   <span className="history-era-tick" aria-hidden="true" />
-                  <span className="history-era-year">{ERA_YEAR_LABELS[era.id]}</span>
+                  <span className="history-era-year">{pt ? ERA_YEAR_LABELS[era.id].replace('IY', 'AI').replace('Pre-', 'Pré-') : ERA_YEAR_LABELS[era.id]}</span>
                 </a>
               </li>
             ))}

@@ -1,6 +1,6 @@
 # SiNE Archives — Institutional Marking & Characters Redesign Master Plan (Applied & Archived)
 
-> **Status: Applied & Archived** — Implemented and shipped on `main` in commit `a2842bb` (*Establish Institutional Marking across the SiNE Archives*). Preserved in `docs/history/` for historical design and implementation context only. For the live, canonical specification, see [docs/INSTITUTIONAL_MARKING.md](../INSTITUTIONAL_MARKING.md) and [DESIGN_PHILOSOPHY.md](../../DESIGN_PHILOSOPHY.md#institutional-marking).
+> **Status: Applied & Archived** — Implemented and shipped on `main` in commit `a2842bb` (*Establish Institutional Marking across the SiNE Archives*). Preserved in `docs/history/` for historical design and implementation context only. For the live, canonical specification, see [docs/INSTITUTIONAL_MARKING.md](../INSTITUTIONAL_MARKING.md) and [DESIGN_PHILOSOPHY.md](../DESIGN_PHILOSOPHY.md#institutional-marking).
 
 This document is the complete, step-by-step implementation blueprint for establishing **Institutional Marking** as a canonical pillar of Imperial Obsidian, redesigning the **Characters** section (Grand Index room, Examination, Registry of Individuals with live filters, Complete Dossier, and Singularity record) using the **approved SVG masters already stored in `The Archive/`**, extending the marking grammar across the rest of the website, and documenting the entire system.
 

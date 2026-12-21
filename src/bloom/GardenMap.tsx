@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { DiagramSvg } from '../apocachynthion/illustrations/AcademyFigure';
+import { useLocale } from '../site';
 
 export type Focus = 'rootline' | 'zero' | 'gardener' | 'walking';
 
@@ -65,10 +66,12 @@ function Tide({ clip }: { clip: string }) {
 }
 
 export function GardenMap({ focus, description }: { focus: Focus; description: string }) {
+  const pt = useLocale() === 'pt-br';
   const id = useId();
   const walking = focus === 'walking';
   const gate = walking || focus === 'gardener';
-  return <DiagramSvg className="bl-map" viewBox="0 0 600 424" label="The Garden beside the Shores" description={description}>
+  return <DiagramSvg className="bl-map" viewBox="0 0 600 424"
+    label={pt ? 'O Jardim ao lado das Margens' : 'The Garden beside the Shores'} description={description}>
     <defs>
       <radialGradient id={id+'grove'}>
         <stop stopColor="#465739"/><stop offset="1" stopColor="#10221d"/>
@@ -86,7 +89,7 @@ export function GardenMap({ focus, description }: { focus: Focus; description: s
       {Array.from({length: 76}, (_, i) => <circle key={i} cx={10+(i*173)%580} cy={73+(i*i*13)%296}
         r={i%5 ? .7 : 1.4} opacity={.18+i%7*.08}/>)}
     </g>
-    <text x="300" y="28">Bearer on Terra</text>
+    <text x="300" y="28">{pt ? 'Portador em Terra' : 'Bearer on Terra'}</text>
     <g transform="translate(300 71)" stroke="currentColor" fill="#141f1b">
       <circle r="25" strokeDasharray="1 4"/>
       <circle r="20"/>
@@ -114,14 +117,14 @@ export function GardenMap({ focus, description }: { focus: Focus; description: s
         : <path d="M0-11 6 0 0 11 -6 0Z" fill={gate ? '#f4e1a1' : '#15231d'}/>}
     </g>
     {gate && <>
-      <text className="bl-bond" x="300" y="149">{walking ? 'Admission' : 'The Gardener'}</text>
+      <text className="bl-bond" x="300" y="149">{walking ? (pt ? 'Entrada' : 'Admission') : (pt ? 'O Jardineiro' : 'The Gardener')}</text>
       <path d="M300 163V213" stroke="currentColor" strokeDasharray="3 4"/>
     </>}
     {focus === 'zero' && <>
       <path d="M185 244L299 163" stroke="#fff6ce" strokeWidth="1.8"/>
       <text className="bl-bond" x="300" y="149">Flower Zero</text>
     </>}
-    <text x="160" y="412">The Garden</text>
-    <text x="440" y="412">The Shores</text>
+    <text x="160" y="412">{pt ? 'O Jardim' : 'The Garden'}</text>
+    <text x="440" y="412">{pt ? 'As Margens' : 'The Shores'}</text>
   </DiagramSvg>;
 }

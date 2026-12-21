@@ -14,6 +14,20 @@
         "academy",
         "formation"
       ]
+    },
+    "pt-br": {
+      "title": "A Nib de quinta classe que precisou recomeçar",
+      "description": "O que uma manifestação de quinta classe revela a quem orienta a formação de um aluno e o que fica de fora.",
+      "attribution": "Quill Teren Oss · The Academy Common Room",
+      "type": "Relato de ensino",
+      "keywords": [
+        "redactory",
+        "classe pública",
+        "grau de formação",
+        "nib",
+        "academia",
+        "formação"
+      ]
     }
   }
 }

@@ -17,11 +17,12 @@ for (const [locale, width, height, surface, stage, climbLabel, attemptLabel] of 
     const room = page.locator('.academy-room');
     const lesson = (id: string) => dive.locator('[data-dive-lesson="' + id + '"]');
     await expect(lesson('redactory')).toBeVisible();
-    const techTrigger = lesson('anchor-line').getByRole('button', { name: /Technical Note/i });
+    const pt = locale === 'pt-br';
+    const techTrigger = lesson('anchor-line').getByRole('button', { name: pt ? /Nota técnica/i : /Technical Note/i });
     await expect(techTrigger).toHaveAttribute('aria-expanded', 'false');
     await techTrigger.click();
     await expect(techTrigger).toHaveAttribute('aria-expanded', 'true');
-    await expect(lesson('anchor-line').locator('.dive-tech-drawer')).toContainText('Ferrous Tension');
+    await expect(lesson('anchor-line').locator('.dive-tech-drawer')).toContainText(pt ? 'tensão no ferro' : 'Ferrous Tension');
     await techTrigger.click();
     await expect(techTrigger).toHaveAttribute('aria-expanded', 'false');
     const log = await dive.locator('[data-dive-lesson]').evaluateAll(sections => sections.map(el => el.getAttribute('data-dive-lesson')));
@@ -75,9 +76,9 @@ for (const [locale, width, height, surface, stage, climbLabel, attemptLabel] of 
     const sinkingStudy = dive.locator('.dive-sinking-study');
     await expect(sinkingStudy).toHaveAttribute('data-sinking-state', 'drifting');
     await expect(sinkingStudy).toHaveAttribute('data-sync-stage', 'correspondence');
-    await sinkingStudy.getByRole('button', { name: /Convergence/ }).click();
+    await sinkingStudy.getByRole('button', { name: pt ? /Convergência/ : /Convergence/ }).click();
     await expect(sinkingStudy).toHaveAttribute('data-sync-stage', 'convergence');
-    await expect(sinkingStudy.locator('.sync-notation-readout')).toContainText('contact axis');
+    await expect(sinkingStudy.locator('.sync-notation-readout')).toContainText(pt ? 'eixo de contato' : 'contact axis');
     await sinkingStudy.getByRole('button', { name: climbLabel }).click();
     await expect(sinkingStudy).toHaveAttribute('data-sinking-state', 'recovered');
 

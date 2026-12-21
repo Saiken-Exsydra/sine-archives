@@ -13,6 +13,19 @@
         "compensation",
         "civil affairs"
       ]
+    },
+    "pt-br": {
+      "title": "O sino tocou. Quem pagou pelo pão?",
+      "description": "Os pedidos de indenização de um padeiro após um Chamado e o que ele pode cobrar quando a requisição é legal.",
+      "attribution": "Oren Vel · The Civic Almanac",
+      "type": "Reportagem sobre indenizações",
+      "keywords": [
+        "chamados",
+        "legislação dos chamados",
+        "requisição",
+        "indenização",
+        "assuntos civis"
+      ]
     }
   }
 }

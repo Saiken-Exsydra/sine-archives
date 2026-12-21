@@ -1,3 +1,4 @@
+import type { Locale } from '../content';
 import { shortSlug } from '../chrome/telemetry';
 import { insignia, institutions, type Character } from '../content/characters';
 import { localize } from '../content/character-model';
@@ -41,14 +42,14 @@ export function parseFocalPoint(focal = 'center') {
   return { x: percent(parts[0]), y: percent(parts[1]) };
 }
 
-export function primaryAffiliationSummary(person: Character) {
+export function primaryAffiliationSummary(person: Character, locale: Locale) {
   const primary = person.affiliations?.find(entry => entry.primary);
   if (!primary) return;
   const institution = institutions.get(primary.institution);
   if (!institution) return;
   const parent = institution.parent ? institutions.get(institution.parent) : undefined;
-  const name = localize(institution.name).en;
-  const label = name.replace(/^House |^Ardeatan | lineage$| Pharmaceuticals$/g, '').replace(/ household$/, ' HH.');
+  const name = localize(institution.name)[locale];
+  const label = name.replace(/^House |^Casa |^Ardeatan |^Linhagem ardeatana | lineage$| Pharmaceuticals$| Farmacêutica$/g, '').replace(/ household$/, ' HH.');
   const emblem = primary.institution === 'sine' ? 'sine' as const : institution.emblem ?? parent?.emblem;
   return { label: label.toUpperCase(), emblem };
 }

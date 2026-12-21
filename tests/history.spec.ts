@@ -145,7 +145,7 @@ test('Grand Index History room renders centered title, interactive era ledger, a
   await page.screenshot({ path: path.join(shotDir, 'grand-index-history-phone.png') });
 });
 
-test('Wonderwall history uses Portuguese copy without changing routes or unrelated events', async ({ page }) => {
+test('Portuguese chronology keeps the same links across eras and events', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?lang=pt-br#/history/project-kaleidoscope');
@@ -156,5 +156,7 @@ test('Wonderwall history uses Portuguese copy without changing routes or unrelat
   await page.goto('/?lang=pt-br#/history/third-name-accord');
   await expect(drawer).toContainText('Não quero nada disso');
   await page.goto('/?lang=pt-br#/history/white-vein-calling');
-  await expect(drawer.locator('h2')).toHaveText('The White Vein Calling');
+  await expect(drawer.locator('h2')).toHaveText('O Chamado do Veio Branco');
+  await expect(page.getByRole('heading', { name: 'Indústria e continuidade' })).toBeAttached();
+  await expect(drawer).toContainText('Crise constitucional');
 });

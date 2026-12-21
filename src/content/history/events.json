@@ -17,7 +17,23 @@
       "asset": "history-skyphons-time",
       "alt": "Abstract celestial composition evoking deep pre-Fracture cosmology and temporal architecture.",
       "caption": "Deep-time cosmological motif — Archive visual record.",
-      "fit": "cover"
+      "fit": "cover",
+      "pt-BR": {
+        "alt": "Composição abstrata de astros que evoca o cosmos e a estrutura do tempo antes da Fratura.",
+        "caption": "O cosmos no passado distante. Registro visual do Archive."
+      }
+    },
+    "pt-BR": {
+      "year": "Antes da Fratura",
+      "title": "A era dos Skyphons",
+      "category": "Cosmologia",
+      "teaser": "Doze corpos de origem não humana ocupam seus lugares na Coroa Lunar. Ali nascem doze consciências.",
+      "summary": [
+        "Muito antes do Calendário Imperial, doze corpos verdadeiros, muito diferentes de qualquer ser humano, chegaram ao sistema Vael’Khar. Os Precursores construíram Assentos na Lua e um sistema de tradução na Coroa. O resultado pegou todos de surpresa. Doze pessoas conscientes passaram a existir ali.",
+        "Os Skyphons aceitaram usar corpos de aparência humana para interagir com o mundo e mudaram a Terra antiga. Do contato entre os Precursores, os primeiros humanos e os Elementais nasceram as bases de línguas, calendários, formas de escrita, sistemas de medida e instituições pelo planeta inteiro."
+      ],
+      "significance": "Surgem a estrutura lunar de doze partes e as bases culturais de Terra.",
+      "shortYear": "PRÉ"
     }
   },
   {
@@ -33,7 +49,19 @@
       "Known in older traditions as the Quiet Moon Night, the Night of Ksy’luer lasted a single night long before Year 0. The heavens darkened unnaturally, compasses and senses drifted northward toward the Dark Side, and harmonic irregularities rippled through the world.",
       "Precursors, Skyphons, and Elementals all registered the abnormality, yet the Lunar Crown continued functioning and the phenomenon ended cleanly by dawn. No public record has ever established its cause."
     ],
-    "significance": "The earliest recorded anomaly in the Crown’s history — distinct from, and older than, the Fracture."
+    "significance": "The earliest recorded anomaly in the Crown’s history — distinct from, and older than, the Fracture.",
+    "pt-BR": {
+      "year": "Era primordial · Antes do ano zero",
+      "title": "A noite de Ksy’luer",
+      "category": "Anomalia",
+      "teaser": "Por uma noite, o céu escurece e a harmonia da Coroa Lunar sofre alterações sem explicação.",
+      "summary": [
+        "Muito antes do ano zero, houve uma noite que as tradições mais antigas chamam de Noite da Lua Silenciosa. O céu escureceu de um jeito estranho. As bússolas e os sentidos se voltaram para o norte, na direção do Lado Escuro. Ondas de instabilidade harmônica percorreram o mundo.",
+        "Precursores, Skyphons e Elementais perceberam a anomalia. Mesmo assim, a Coroa Lunar continuou funcionando e, ao amanhecer, tudo voltou ao normal. Até hoje, nenhum registro público explica o que aconteceu."
+      ],
+      "significance": "É a primeira anomalia registrada na história da Coroa. Aconteceu muito antes da Fratura e foi um fenômeno distinto.",
+      "shortYear": "PRÉ"
+    }
   },
   {
     "id": "the-fracture",
@@ -52,9 +80,21 @@
     "links": [
       {
         "label": "Syr’lene · Character Record",
-        "href": "#/characters/syralene"
+        "href": "#/characters/syralene",
+        "pt-BR": "Syr’lene · Registro"
       }
-    ]
+    ],
+    "pt-BR": {
+      "year": "AI 0",
+      "title": "A Fratura (Luapside)",
+      "category": "Cataclismo",
+      "teaser": "O Selo de Doze partes cede em sequência. Na décima segunda batida, a Lua se parte e começa o Calendário Imperial.",
+      "summary": [
+        "Durante uma tentativa de transferir carga na Lua, um fragmento estranho reagiu à pressão externa e rompeu o selo, parte por parte. Onze Skyphons usaram suas Autoridades para conter o colapso, preservar a atmosfera, distribuir o calor extremo e abrir uma última faixa de céu onde ainda era possível sobreviver.",
+        "Um Fragmento do Tempo manteve a contenção por doze batidas. Foi o bastante para Syr’lene transferir sua Anchor de Projeção na décima primeira. Na seguinte, a Lua se dividiu no Fragmento Lunar e no Anel. Os Precursores se retiraram de imediato. É a partir desse momento que se contam os anos imperiais."
+      ],
+      "significance": "Começa o ano zero do Calendário Imperial. Restam a Coroa Lunar partida, o Anel e os Skyphons sem seus Assentos."
+    }
   },
   {
     "id": "long-inbreath",
@@ -69,7 +109,18 @@
       "In the aftermath of the Fracture, the All-Mother redirected planetary coherence toward the wounded Crown. Old Elemental embodiment retracted across generations, leaving Elven peoples with biological continuity while stripping away much of their ancestral world.",
       "At the same time, participating Elementals entered the accord known as the Everlasting Spring — entrusting aspects of their domain inheritances beyond individual bloodlines, while Xhi’zen completed the Flower system and the Garden."
     ],
-    "significance": "Reshapes the balance between humanity, Elven lineages, and the surviving Elemental world."
+    "significance": "Reshapes the balance between humanity, Elven lineages, and the surviving Elemental world.",
+    "pt-BR": {
+      "year": "AI 0–117",
+      "title": "A Longa Inspiração e a Primavera Eterna",
+      "category": "Mudança ecológica",
+      "teaser": "Ao longo de gerações, os Elementais perdem sua forma física. Os sobreviventes fazem pactos com mortais para preservar seus dons.",
+      "summary": [
+        "Depois da Fratura, a All-Mother, a consciência viva de Terra, redirecionou para a Coroa ferida a força que mantinha o planeta coeso. Aos poucos, os Elementais foram perdendo seus corpos. Os povos élficos mantiveram a herança biológica, mas perderam boa parte do mundo dos antepassados.",
+        "Nessa mesma época, alguns Elementais aderiram ao pacto da Primavera Eterna. Eles aceitaram que parte dos dons de seus domínios pudesse passar a outras linhagens. Xhi’zen concluiu o sistema das Flowers e o Jardim."
+      ],
+      "significance": "Muda o equilíbrio entre a humanidade, as linhagens élficas e os Elementais que sobreviveram."
+    }
   },
   {
     "id": "twelve-names-vigil",
@@ -89,7 +140,22 @@
       "asset": "history-church-vigil",
       "alt": "Architectural emblem and sanctuary study associated with the Church.",
       "caption": "The Church — custodian of the Vigil of the Severed Crown.",
-      "fit": "cover"
+      "fit": "cover",
+      "pt-BR": {
+        "alt": "Emblema arquitetônico e estudo de um santuário da Igreja.",
+        "caption": "A Igreja guarda a tradição da Vigília da Coroa Partida."
+      }
+    },
+    "pt-BR": {
+      "year": "AI 42",
+      "title": "Primeira Vigília dos Doze Nomes",
+      "category": "Liturgia",
+      "teaser": "A mais antiga liturgia completa que chegou até nós conserva os nomes dos doze Skyphons, mesmo depois de se perder o sentido técnico de cada um.",
+      "summary": [
+        "No terceiro ano depois da Fratura, foram reunidos os relatos conhecidos como Testemunhos Abertos. Embora se contradissessem, eles serviram de base para os precursores da Igreja estabelecerem a Primeira Vigília dos Doze Nomes.",
+        "A liturgia preservou os doze nomes pessoais e quatro expressões — Expressão, Habitação, Retorno e Devir. Daí nasceu a tradição de fé da Vigília da Coroa Partida, enquanto o funcionamento original da tecnologia dos Precursores caía no esquecimento."
+      ],
+      "significance": "A Vigília dá origem ao calendário litúrgico e aos registros mais antigos da Igreja."
     }
   },
   {
@@ -105,7 +171,18 @@
       "In Imperial Year 742, an intense Calling propagated heterogeneously through BrightCrystal-linked Coalition warning and supply networks, turning shared infrastructure into a vector of cascading failure.",
       "In response, segmentation, manual cutoffs, local caches, independent clocks, and non-crystal fallback ceased to be precautions and became permanent civilizational survival doctrine."
     ],
-    "significance": "Permanent doctrine of hardware isolation and non-crystal fallback across every later era."
+    "significance": "Permanent doctrine of hardware isolation and non-crystal fallback across every later era.",
+    "pt-BR": {
+      "year": "AI 742",
+      "title": "Colapso da Corrente Brilhante",
+      "category": "Infraestrutura",
+      "teaser": "Um Chamado atinge as redes de BrightCrystal da Coalizão. Dividi-las em setores passa a ser regra.",
+      "summary": [
+        "No ano imperial 742, um Chamado intenso se espalhou de forma desigual pelas redes de alerta e abastecimento da Coalizão. Os mesmos cristais de BrightCrystal que ligavam os sistemas fizeram as falhas se alastrarem em cadeia.",
+        "A partir daí, dividir redes, instalar chaves de corte manual, manter reservas locais, usar relógios independentes e ter alternativas sem cristais viraram medidas permanentes de sobrevivência."
+      ],
+      "significance": "Desde então, toda geração aprende a isolar equipamentos e manter os serviços funcionando mesmo sem cristais."
+    }
   },
   {
     "id": "ledger-famine",
@@ -120,7 +197,18 @@
       "Around Imperial Year 900, the cognitohazardous, transversal entity designated SOE-001 — “That Which Gives Chase” — compelled the mass destruction and disabling of records, computers, archives, and the early institutional network.",
       "Physical goods remained intact while ownership, contracts, and obligations became unprovable for decades. From that trauma, Synus built its lasting habits: divided custody, sealed provenance, independent witnesses, and bounded local computing rather than a generalized Internet."
     ],
-    "significance": "Explains why modern Synus relies on divided custody, physical ledgers, and bounded networks."
+    "significance": "Explains why modern Synus relies on divided custody, physical ledgers, and bounded networks.",
+    "pt-BR": {
+      "year": "~AI 900",
+      "title": "A crise dos registros (SOE-001)",
+      "category": "Crise dos arquivos",
+      "teaser": "“Aquilo que Persegue” força a destruição das primeiras redes e arquivos. Os bens continuam lá. Como provar de quem são?",
+      "summary": [
+        "Por volta do ano imperial 900, uma entidade capaz de atravessar sistemas e afetar a mente de quem entrava em contato com ela obrigou Synus a destruir ou desativar em massa registros, computadores, arquivos e a primeira rede das instituições. Recebeu o código SOE-001 e o nome “Aquilo que Persegue”.",
+        "Os bens ficaram intactos. Por décadas, porém, ninguém conseguia comprovar a propriedade de muitos deles, nem os contratos ou as dívidas. Synus passou a dividir a guarda dos registros, selar comprovantes de origem e exigir testemunhas independentes. A computação ficou restrita a redes locais, sem uma internet geral."
+      ],
+      "significance": "É por isso que Synus ainda divide a guarda dos documentos, mantém livros de registro em papel e limita o alcance das redes."
+    }
   },
   {
     "id": "sundering-of-selia",
@@ -139,9 +227,21 @@
     "links": [
       {
         "label": "Al’uxxios Wonderwall · Record",
-        "href": "#/characters/aluxxios-wonderwall"
+        "href": "#/characters/aluxxios-wonderwall",
+        "pt-BR": "Al’uxxios Wonderwall · Registro"
       }
-    ]
+    ],
+    "pt-BR": {
+      "year": "AI 1025",
+      "title": "A queda de Selia",
+      "category": "Colapso",
+      "teaser": "Nove Grandes Casas entram num Rito lunar. Faldryn, Wonderwall e Whitechurch se recusam. O antigo Reino cai da noite para o dia.",
+      "summary": [
+        "Uma carta de alerta levou as Casas Faldryn, Wonderwall e Whitechurch a recusar juntas a participação. Nove Grandes Casas, entre elas Selia, comprometeram seus Assentos num Rito de alto risco. Usariam máquinas de Exsydra para ler uma continuação lunar.",
+        "O fracasso foi devastador. De uma só vez, o Reino das Doze Casas perdeu seus líderes, seus transportes e seu crédito. Sob o comando de Al’uxxios, as Colunas Breaker mantiveram o aquecimento, a água, as vias de passagem e as comunicações. Por iniciativa dos Faldryn, o Mandado Verde extinguiu legalmente a Casa Exsydra."
+      ],
+      "significance": "Termina o Reino descentralizado das Doze Casas e abre-se caminho para o Império."
+    }
   },
   {
     "id": "settlement-fifteen-seals",
@@ -161,14 +261,30 @@
       "asset": "history-apocachynthion",
       "alt": "The Apocachynthion academy and Redactory institution.",
       "caption": "The Apocachynthion — chartered in IY 1026 under the First Charter of Inscription.",
-      "fit": "cover"
+      "fit": "cover",
+      "pt-BR": {
+        "alt": "O Apocachynthion, academia e órgão regulador de Redactory.",
+        "caption": "A Primeira Carta de Inscrição oficializou o Apocachynthion em AI 1026."
+      }
     },
     "links": [
       {
         "label": "Enter the Apocachynthion",
-        "href": "#/systems/redactory"
+        "href": "#/systems/redactory",
+        "pt-BR": "Entrar no Apocachynthion"
       }
-    ]
+    ],
+    "pt-BR": {
+      "year": "AI 1026",
+      "title": "O Acordo dos Quinze Selos e o Apocachynthion",
+      "category": "Direito imperial",
+      "teaser": "Nasce o Império de Synus sob o comando da Casa Faldryn. O Apocachynthion recebe sua carta de Redactory.",
+      "summary": [
+        "Com o Acordo dos Quinze Selos, doze dinastias sobreviventes e três Casas mercantis recém-elevadas formaram o Senado Imperial. A Casa Faldryn recebeu a Coroa Verde e o comando militar soberano.",
+        "A Primeira Carta de Inscrição instituiu o Apocachynthion como academia e órgão regulador de Redactory no Império. O Pacto do Chão de Fábrica reuniu o capital das Casas, os acordos dos trabalhadores e as Colunas Breaker numa instituição de serviços que daria origem à SiNE."
+      ],
+      "significance": "Surgem o Império de Synus, o Senado Imperial, o Apocachynthion e a instituição que viria a ser a SiNE."
+    }
   },
   {
     "id": "voren-works",
@@ -187,13 +303,26 @@
     "links": [
       {
         "label": "Le’nore Engelmeyer · Record",
-        "href": "#/characters/lenore-engelmeyer"
+        "href": "#/characters/lenore-engelmeyer",
+        "pt-BR": "Le’nore Engelmeyer · Registro"
       },
       {
         "label": "Leonard von-Engelmeyer · Record",
-        "href": "#/characters/leonard-von-engelmeyer"
+        "href": "#/characters/leonard-von-engelmeyer",
+        "pt-BR": "Leonard von-Engelmeyer · Registro"
       }
-    ]
+    ],
+    "pt-BR": {
+      "year": "AI 1043",
+      "title": "Destruição do complexo Voren",
+      "category": "Cataclismo",
+      "teaser": "Uma falha industrial ligada a Redactory mata mais de 12 mil pessoas. Os 43 sobreviventes marcados pela tragédia se dispersam a leste e a oeste.",
+      "summary": [
+        "Em meio ao Grande Cisma de 1027 a 1058, uma falha industrial e de Redactory devastou as forjas do complexo Voren, do ramo leal dos Engelmeyer. Mais de 12 mil pessoas morreram e as cidades vizinhas foram evacuadas.",
+        "A contenção de emergência evitou uma tragédia ainda maior. Os 43 sobreviventes registrados, todos com cicatrizes, seguiram para oeste e leste pelo corredor de fornalhas do sul. Os registros públicos ainda não esclarecem o que deu início ao desastre."
+      ],
+      "significance": "Começa a longa dispersão do ramo de Voren. A segurança industrial no sul passa por uma revisão."
+    }
   },
   {
     "id": "ardeatan-federation",
@@ -213,7 +342,22 @@
       "asset": "history-ardeatus",
       "alt": "Fortified industrial walls and furnace cathedral of Ardeatus.",
       "caption": "Ardeatus — forged from eastern states and southern furnace corridors in IY 1058.",
-      "fit": "cover"
+      "fit": "cover",
+      "pt-BR": {
+        "alt": "Muralhas industriais fortificadas e catedral das fornalhas de Ardeatus.",
+        "caption": "Ardeatus nasceu em AI 1058 da união dos estados do leste com os corredores de fornalhas do sul."
+      }
+    },
+    "pt-BR": {
+      "year": "AI 1058",
+      "title": "Formação da federação de Ardeatus",
+      "category": "Soberania",
+      "teaser": "Grupos de migrantes do sul e estados do leste formam uma federação e adotam o nome Ardeatus.",
+      "summary": [
+        "Depois de trinta anos de Grande Cisma, os estados já estabelecidos no leste e as alianças de migrantes do sul ratificaram um acordo federal permanente fora da autoridade imperial. A nova federação recebeu o nome de Ardeatus.",
+        "Famílias da indústria que tiveram de deixar suas terras se integraram à federação. Entre elas estavam os Engelmeyer que migraram para o leste e mais tarde formariam a linhagem independente dos von-Engelmeyer. A nova potência passou a fazer frente ao Império de Synus."
+      ],
+      "significance": "Ardeatus se torna o principal rival do Império no leste e um contrapeso na diplomacia."
     }
   },
   {
@@ -234,7 +378,23 @@
       "asset": "history-stasis",
       "alt": "Official emblem of Stasis.",
       "caption": "Stasis — private undertaking of the early Imperial era.",
-      "fit": "contain"
+      "fit": "contain",
+      "pt-BR": {
+        "alt": "Emblema oficial da Stasis.",
+        "caption": "A Stasis surgiu como iniciativa privada no início do Império."
+      }
+    },
+    "pt-BR": {
+      "year": "Início do Império",
+      "title": "Fundação da Stasis",
+      "category": "Instituição",
+      "teaser": "Uma expedição à distante Plataforma Submersa dá origem a uma iniciativa privada que passa ao comando de Dial.",
+      "summary": [
+        "Durante um Chamado no início do Império, a expedição Aldervenn chegou aos confins da Plataforma Submersa. O Senado recusou financiamento para investigar o que o grupo trouxe de volta. O Assento Aldervenn decidiu bancar o projeto por conta própria, fora dos canais do Estado.",
+        "Quando o projeto quase acabou, a figura conhecida como Dial interveio para salvá-lo e assumiu o comando. Assim nasceu a Stasis, uma instituição discreta, dividida em setores de acesso restrito. Trabalha ao lado do governo imperial com certa autonomia."
+      ],
+      "significance": "Surge a Stasis, instituição reservada que atua na guarda e na observação sob o comando de Dial.",
+      "shortYear": "INÍCIO"
     }
   },
   {
@@ -255,7 +415,22 @@
       "asset": "history-thornwall",
       "alt": "Northern frontier fortification overlooking rugged coastal terrain.",
       "caption": "Thornwall — anchored along the northern defense architecture.",
-      "fit": "cover"
+      "fit": "cover",
+      "pt-BR": {
+        "alt": "Fortificação na fronteira norte com vista para a costa acidentada.",
+        "caption": "Thornwall integra a linha de defesa do norte."
+      }
+    },
+    "pt-BR": {
+      "year": "AI 1241",
+      "title": "Reconhecimento do Norte",
+      "category": "Defesa",
+      "teaser": "A Coroa assume em definitivo a defesa do Limiar e oficializa as Legiões da Noite.",
+      "summary": [
+        "Durante séculos, guarnições regionais e tropas convocadas pelas Casas enfrentaram incursões na costa norte. Em 1241, o Reconhecimento do Norte deu uma estrutura permanente ao comando dessa guerra que já durava gerações.",
+        "A defesa do Limiar se tornou uma obrigação da Coroa. A fronteira norte passou a contar com as Legiões da Noite em serviço permanente, verbas estáveis, turnos de abastecimento, rotas de evacuação e registros próprios de serviço."
+      ],
+      "significance": "A Guerra do Limiar passa a ocupar um lugar permanente nas decisões do governo imperial."
     }
   },
   {
@@ -276,7 +451,22 @@
       "asset": "history-sine",
       "alt": "Corporate emblem of Synus Integrated Nexus Enterprise (SiNE).",
       "caption": "Synus Integrated Nexus Enterprise — chartered IY 1271.",
-      "fit": "contain"
+      "fit": "contain",
+      "pt-BR": {
+        "alt": "Emblema da Synus Integrated Nexus Enterprise (SiNE).",
+        "caption": "A Synus Integrated Nexus Enterprise recebeu sua carta em AI 1271."
+      }
+    },
+    "pt-BR": {
+      "year": "AI 1271",
+      "title": "A carta da SiNE",
+      "category": "Instituição",
+      "teaser": "A Synus Integrated Nexus Enterprise recebe a carta que reúne os serviços essenciais do Império.",
+      "summary": [
+        "Dois séculos e meio depois do Pacto do Chão de Fábrica, a carta da Synus Integrated Nexus Enterprise deu à Companhia e a seus serviços um nome comum e uma única identidade jurídica.",
+        "A SiNE passou a cuidar de tudo, das redes de BrightCrystal e ferrovias aos instrumentos harmônicos da Magi Systems em 1291. De gestão privada, a Companhia se tornou essencial à vida civil e assumiu por lei a obrigação de manter os serviços públicos em funcionamento."
+      ],
+      "significance": "A carta formaliza o papel central da SiNE na indústria e na infraestrutura de Synus."
     }
   },
   {
@@ -292,7 +482,18 @@
       "When an imperial-scale grid cascade coincided with Crown incapacity in 1351, Synus faced simultaneous infrastructural and constitutional paralysis.",
       "The resulting White Vein Articles permanently bounded emergency sovereign authority, gave operators an independent duty to isolate unsafe systems, and paved the way for the Grid and Crown Settlement of 1388."
     ],
-    "significance": "Establishes lasting constitutional limits on emergency power in the Empire."
+    "significance": "Establishes lasting constitutional limits on emergency power in the Empire.",
+    "pt-BR": {
+      "year": "AI 1351",
+      "title": "O Chamado do Veio Branco",
+      "category": "Crise constitucional",
+      "teaser": "Uma pane em cadeia atinge a rede de todo o Império quando a Coroa está sem condições de governar. A crise deixa limites permanentes ao poder de emergência.",
+      "summary": [
+        "Em 1351, uma falha se espalhou pela rede em escala imperial no mesmo momento em que a Coroa ficou incapaz de agir. Tanto os serviços essenciais quanto as instituições de governo de Synus ficaram paralisados.",
+        "Os Artigos do Veio Branco limitaram de vez os poderes da Coroa em emergências. Os operadores passaram a ter o dever de isolar sistemas perigosos por conta própria. Foi o primeiro passo para o Acordo da Rede e da Coroa de 1388."
+      ],
+      "significance": "A Constituição passa a limitar o poder imperial mesmo em situações de emergência."
+    }
   },
   {
     "id": "glassthreaders-orbit",
@@ -307,7 +508,18 @@
       "In 1404, SiNE uncovered the first known Glass Sink alongside nine dormant Precursor GlassThreaders in a buried Central Band installation. By 1407, Entropy achieved partial activation using BrightCrystal resonance arrays and Synchronization-class Redactors.",
       "Under Al’uxxios’s direct authorization, the first two GlassThreaders reached orbit in 1415. Twelve years later, in 1427, the first successful Thread opened between orbit and the underground Sink — ushering in the age of the Glass Lattice."
     ],
-    "significance": "Restores orbital Precursor architecture and transforms imperial communications and observation."
+    "significance": "Restores orbital Precursor architecture and transforms imperial communications and observation.",
+    "pt-BR": {
+      "year": "AI 1404–1427",
+      "title": "Os GlassThreaders e o primeiro Thread orbital",
+      "category": "Tecnologia",
+      "teaser": "A SiNE encontra nove GlassThreaders inativos dos Precursores, leva os aparelhos à órbita e abre a primeira conexão.",
+      "summary": [
+        "Em 1404, numa instalação soterrada na Faixa Central, a SiNE descobriu o primeiro Glass Sink conhecido e nove GlassThreaders inativos dos Precursores. Em 1407, a Entropy conseguiu ativar parte do sistema com conjuntos de ressonância de BrightCrystal e Redactors da classe de Sincronização.",
+        "Com autorização direta de Al’uxxios, os dois primeiros GlassThreaders entraram em órbita em 1415. Doze anos depois, em 1427, abriu-se pela primeira vez um Thread, uma ligação entre a órbita e o Sink subterrâneo. Começava a era da rede Glass Lattice."
+      ],
+      "significance": "A recuperação da tecnologia orbital dos Precursores transforma as comunicações e a observação no Império."
+    }
   },
   {
     "id": "charter-of-clepsydra",
@@ -328,7 +540,22 @@
       "alt": "Visual study representing Clepsydra, custodian of the Glass Lattice.",
       "caption": "Clepsydra — independent custody authority, chartered IY 1428.",
       "fit": "cover",
-      "focalPoint": "50% 25%"
+      "focalPoint": "50% 25%",
+      "pt-BR": {
+        "alt": "Representação da Clepsydra, guardiã da rede Glass Lattice.",
+        "caption": "A Clepsydra recebeu sua carta de autonomia em AI 1428."
+      }
+    },
+    "pt-BR": {
+      "year": "AI 1428",
+      "title": "A carta da Clepsydra",
+      "category": "Custódia",
+      "teaser": "A Clepsydra ganha autonomia para controlar os níveis de acesso mais restritos do sistema Glass.",
+      "summary": [
+        "A SiNE e as autoridades imperiais entenderam que deixar a infraestrutura orbital de Glass nas mãos de um só grupo político ou comercial era um risco. Em 1428, criaram a Clepsydra como órgão independente de custódia.",
+        "Em 1441, a Clepsydra pôs essa autonomia em prática. Com base no Primeiro Acordo de Recusa, negou um pedido da Coroa para ativar um Thread. Ficou claro que a Coroa podia pedir a ativação e a equipe técnica podia recusar."
+      ],
+      "significance": "A guarda dos recursos de Glass passa a ser independente, com direito de recusa por motivos técnicos."
     }
   },
   {
@@ -349,7 +576,22 @@
       "asset": "history-hourglass",
       "alt": "Insignia of HourGlass — SiNE Integrated Forces.",
       "caption": "HourGlass (S-IF) — formalized under the Operational Services Accord of IY 1466.",
-      "fit": "contain"
+      "fit": "contain",
+      "pt-BR": {
+        "alt": "Insígnia da HourGlass, as Forças Integradas da SiNE.",
+        "caption": "O Acordo de Serviços Operacionais de AI 1466 oficializou a HourGlass (S-IF)."
+      }
+    },
+    "pt-BR": {
+      "year": "AI 1466",
+      "title": "O Acordo de Serviços Operacionais e a HourGlass",
+      "category": "Segurança",
+      "teaser": "As forças da SiNE e as do Império se separam oficialmente. A HourGlass assume as operações da Companhia à vista do público.",
+      "summary": [
+        "O Acordo de Serviços Operacionais de 1466 definiu em lei onde terminava a atuação da SiNE e começava a das forças imperiais. A intenção era evitar que a segurança privada da infraestrutura se confundisse com o comando militar da Coroa.",
+        "O acordo permitiu a atuação conjunta em crises sem unir automaticamente os comandos. Também oficializou a HourGlass, as Forças Integradas da SiNE, como força operacional pública da Companhia, com o dever de prestar contas."
+      ],
+      "significance": "O acordo define a divisão de funções que ainda vale para os exércitos da Coroa e a HourGlass."
     }
   },
   {
@@ -365,7 +607,18 @@
       "Eight years after the Two-Front Levy Crisis nearly broke Imperial logistics between the eastern Ardeatan front and northern Threshold pressure, the Empire authorized its sole black-needle deployment.",
       "The strike deflected the Drowned and was widely accepted as a decisive kill, but carved a permanent scar into the Drowned Shelf and produced sealed liability statutes that still weigh on the Crown decades later."
     ],
-    "significance": "Leaves a permanent scar on the Drowned Shelf and an unresolved political shadow."
+    "significance": "Leaves a permanent scar on the Drowned Shelf and an unresolved political shadow.",
+    "pt-BR": {
+      "year": "AI 1481",
+      "title": "Hollowed Abyss",
+      "category": "Guerra do Limiar",
+      "teaser": "O único uso da Agulha Negra desvia o Drowned e deixa uma cicatriz permanente na Plataforma Submersa.",
+      "summary": [
+        "Oito anos antes, a Crise de Mobilização em Duas Frentes quase esgotara a capacidade do Império de abastecer as tropas. A pressão vinha de Ardeatus no leste e do Limiar no norte. Foi nesse contexto que o Império autorizou o único uso da Agulha Negra.",
+        "O golpe desviou o Drowned e muita gente deu sua morte como certa. Ficou uma cicatriz permanente na Plataforma Submersa. Décadas depois, as normas sigilosas que atribuem responsabilidade pelo ocorrido ainda pesam sobre a Coroa."
+      ],
+      "significance": "A marca na Plataforma Submersa permanece, assim como as dúvidas sobre a responsabilidade política pelo ataque."
+    }
   },
   {
     "id": "the-long-green",
@@ -380,7 +633,18 @@
       "Va’lor Senn Faldryn ascended in 1496, inaugurating the fifty-year era known as the Long Green. Under his reign, the mature airborne Citadels Custodia and Concordia entered Imperial service as mobile strategic aviation reserves and enduring national symbols.",
       "Paid CrystalLink routes opened across industrial and municipal corridors, the Meridian assumed its modern ten-office structure, and Va’lor voluntarily accepted periodic fitness reviews under the Long-Reign Review Act."
     ],
-    "significance": "Defines the modern institutional, military, and civic landscape of the Empire."
+    "significance": "Defines the modern institutional, military, and civic landscape of the Empire.",
+    "pt-BR": {
+      "year": "AI 1496–1546",
+      "title": "O Longo Verde e as cidadelas aéreas",
+      "category": "Soberania",
+      "teaser": "Em cinquenta anos de reinado, Va’lor Senn Faldryn traz estabilidade, as cidadelas Custodia e Concordia e o acesso público à CrystalLink.",
+      "summary": [
+        "Va’lor Senn Faldryn subiu ao trono em 1496. Começavam os cinquenta anos do Longo Verde. As cidadelas aéreas Custodia e Concordia entraram em serviço como reservas estratégicas móveis da aviação imperial e se tornaram símbolos nacionais.",
+        "A CrystalLink abriu rotas pagas nos corredores industriais e municipais. O Meridian ganhou a estrutura atual de dez repartições. Por vontade própria, Va’lor se submeteu a avaliações periódicas de aptidão previstas na Lei de Revisão de Reinados Longos."
+      ],
+      "significance": "O reinado dá forma a boa parte das instituições, das forças armadas e da vida civil do Império de hoje."
+    }
   },
   {
     "id": "accession-artvice",
@@ -395,7 +659,18 @@
       "After the death of Va’lor’s designated Green Heir in 1536 reopened the succession, Art’vice Miren Faldryn completed the Six Recognitions upon Va’lor’s passing in 1546, ascending as the Third-Letter Crown.",
       "Legally complete yet socially contested by main-line factions who still treat her cadet origin as an argument, her reign was tested early by the 1551 Glass Rain Calling, which separated civil evacuation authority from command of Glass assets."
     ],
-    "significance": "Establishes the reigning sovereign of the present day amid mounting institutional tension."
+    "significance": "Establishes the reigning sovereign of the present day amid mounting institutional tension.",
+    "pt-BR": {
+      "year": "AI 1546",
+      "title": "A coroação de Art’vice",
+      "category": "Soberania",
+      "teaser": "Após a morte de Va’lor, Art’vice Miren Faldryn completa os Seis Reconhecimentos e se torna imperatriz.",
+      "summary": [
+        "A morte do Herdeiro Verde escolhido por Va’lor reabriu a sucessão em 1536. Quando Va’lor morreu, em 1546, Art’vice Miren Faldryn completou os Seis Reconhecimentos e assumiu o trono como Coroa da Terceira Letra.",
+        "A posse cumpriu todos os requisitos legais. Ainda assim, grupos da linhagem principal contestavam a origem de Art’vice num ramo secundário da família. Em 1551, o Chamado da Chuva de Vidro pôs o reinado à prova e separou a decisão de evacuar civis do comando dos recursos de Glass."
+      ],
+      "significance": "A atual imperatriz assume o trono em meio a tensões crescentes entre as instituições."
+    }
   },
   {
     "id": "project-kaleidoscope",
@@ -492,12 +767,25 @@
     "links": [
       {
         "label": "Browse Characters",
-        "href": "#/characters"
+        "href": "#/characters",
+        "pt-BR": "Ver personagens"
       },
       {
         "label": "Explore Systems",
-        "href": "#/systems"
+        "href": "#/systems",
+        "pt-BR": "Explorar sistemas"
       }
-    ]
+    ],
+    "pt-BR": {
+      "year": "AI 1568",
+      "title": "O presente · Ano 1568",
+      "category": "Era atual",
+      "teaser": "A história começa aqui. O Império tenta equilibrar a defesa do Limiar ao norte, a contenção a leste e as divisões discretas dentro das Casas.",
+      "summary": [
+        "No ano imperial 1568, Synus chega ao auge de seu desenvolvimento técnico. Custodia e Concordia patrulham os céus, a CrystalLink conecta as províncias e o Apocachynthion mede a prática de Redactory com o Teorema do Índice. Por trás dessa aparente estabilidade, a tensão aumenta.",
+        "Os padrões dos Chamados estão mudando. Os arquivos sigilosos de Hollowed Abyss e Himmelreich ainda guardam questões sem resposta. Nas Casas Wonderwall e Engelmeyer, na Academia e na fronteira, uma nova geração entra em cena."
+      ],
+      "significance": "É o momento em que se passa a história de SiNE Archives."
+    }
   }
 ]

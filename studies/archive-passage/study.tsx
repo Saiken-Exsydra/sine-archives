@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { createRoot } from 'react-dom/client';
 import { GrandIndex } from '../../src/grand-index/GrandIndex';
 import { SiNEViewportFrame } from '../../src/chrome/SiNEViewportFrame';
-import { getAppHash, subscribeToAppHash } from '../../src/apocachynthion/passage';
+import { getAppHash, subscribeToAppHash } from '../../src/systems/passage';
 import ArchiveEntry from '../../src/infinite-index/ArchiveEntry';
 import { archiveView } from '../../src/infinite-index/archiveRoutes';
 import { MotionProvider, motionTokens, useMotionPreference } from '../../src/motion/system';

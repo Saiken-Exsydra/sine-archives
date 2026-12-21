@@ -11,7 +11,7 @@ function DepthScale() {
         <path key={i} d={`M94 ${i * 5 - 60}h${i % 12 === 0 ? -13 : i % 3 === 0 ? -7 : -3}`} />)}
     </g>)}
     <g className="ef-depth-labels" stroke="none" fill="currentColor" textAnchor="end">
-      {['Shallow', 'Deep', 'Abyssal'].map((label, i) =>
+      {(useLocale() === 'pt-br' ? ['Rasa', 'Profunda', 'Abissal'] : ['Shallow', 'Deep', 'Abyssal']).map((label, i) =>
         <text key={label} x="-101" y={i * 60 - 57}>{label}</text>)}
     </g>
   </>;
@@ -48,7 +48,7 @@ const disciplines = [
 
 export function DisciplinePlates({ active }: { active: boolean }) {
   const pt = useLocale() === 'pt-br';
-  const captions = { redactory: 'Indexação · Rota', divination: 'Fusão · Manifestação', bloom: 'Flower · Rootline' };
+  const captions = { redactory: 'Mudanças na realidade', divination: 'Fusão divina', bloom: 'Herança viva' };
   return <nav className="ef-plates" aria-label={pt ? 'Sistemas' : 'Systems'}>
     {disciplines.map(({ id, title, caption, path, asset, Motif }) =>
       <a key={id} data-destination={id} href={'#' + path} className={`ef-plate ef-${id} pearl-interaction`} aria-label={title}>

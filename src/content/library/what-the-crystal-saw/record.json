@@ -13,6 +13,19 @@
         "forensics",
         "evidence"
       ]
+    },
+    "pt-br": {
+      "title": "O que o cristal viu",
+      "description": "Até que ponto os vestígios deixados no BrightCrystal servem como prova?",
+      "attribution": "Neral Vos · The Assay Bench",
+      "type": "Comentário pericial",
+      "keywords": [
+        "brightcrystal",
+        "ressonância",
+        "análise",
+        "perícia",
+        "provas"
+      ]
     }
   }
 }

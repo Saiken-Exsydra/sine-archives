@@ -5,6 +5,9 @@ import { readFile } from 'node:fs/promises';
 // Chromium reads the built site without starting or contacting a development server.
 export async function serveBuild(context: BrowserContext, baseURL: string) {
   const dist = path.resolve('dist');
+  await context.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route =>
+    route.fulfill({ status: 200, contentType: 'text/css', body: '' }),
+  );
   await context.route(`${baseURL}/**`, async route => {
     const pathname = new URL(route.request().url()).pathname;
     const file = path.resolve(dist, '.' + (pathname === '/' ? '/index.html' : pathname));

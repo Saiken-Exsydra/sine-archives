@@ -145,24 +145,25 @@ test('the Index tide opens the coast, pauses, and settles on a live motion prefe
 test('coast labels, chapter links and direct visits work with the keyboard in either locale', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const locale of ['en', 'pt-br']) {
+    const pt = locale === 'pt-br';
     const url = coast.replace('lang=en', 'lang=' + locale);
     await page.goto(url);
     await expect(page.locator('.sh h1')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.locator('.sh-pin-archive')).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#sh-gloss p:visible')).toContainText('every possible pattern');
+    await expect(page.locator('#sh-gloss p:visible')).toContainText(pt ? 'todas as formas possíveis' : 'every possible pattern');
     await page.locator('.sh-pin-page').press('Space');
-    await expect(page.locator('#sh-gloss p:visible')).toContainText('footprint');
-    await page.getByRole('button', { name: 'Luminant' }).press('Enter');
+    await expect(page.locator('#sh-gloss p:visible')).toContainText(pt ? 'pegada' : 'footprint');
+    await page.getByRole('button', { name: pt ? 'Luminosa' : 'Luminant' }).press('Enter');
     await expect(page.locator('.sh-coast')).toHaveAttribute('data-shore', 'luminant');
-    await page.getByRole('link', { name: 'The Margin' }).press('Enter');
+    await page.getByRole('link', { name: pt ? 'A borda' : 'The Margin' }).press('Enter');
     await expect(page).toHaveURL(url + '/margin');
     await expect(page.locator('#sh-margin')).toBeFocused();
-    await expect(page.getByRole('img', { name: /Terra’s margin/ })).toBeVisible();
-    await page.getByRole('link', { name: 'Three Paths' }).press('Enter');
+    await expect(page.getByRole('img', { name: pt ? /borda de Terra/ : /Terra’s margin/ })).toBeVisible();
+    await page.getByRole('link', { name: pt ? 'Três caminhos' : 'Three Paths' }).press('Enter');
     await expect(page.locator('#sh-paths')).toBeFocused();
-    await expect(page.locator('.sh-routes h3')).toHaveText(['Palimpsest', 'Theophany', 'The Walking Root']);
+    await expect(page.locator('.sh-routes h3')).toHaveText(pt ? ['Palimpsesto', 'Teofania', 'Walking Root'] : ['Palimpsest', 'Theophany', 'The Walking Root']);
     for (const route of ['redactory', 'divination', 'bloom']) {
       await expect(page.locator(`.sh-routes a[href="#/systems/${route}"]`)).toBeVisible();
     }
@@ -172,7 +173,7 @@ test('coast labels, chapter links and direct visits work with the keyboard in ei
     await page.reload();
     await expect(page.locator('#sh-crossing')).toBeFocused();
     await expect(page.locator('#sh-crossing')).toBeInViewport();
-    await expect(page.locator('.sh-rail nav [aria-current]')).toContainText('The Crossing');
+    await expect(page.locator('.sh-rail nav [aria-current]')).toContainText(pt ? 'A travessia' : 'The Crossing');
   }
 });
 

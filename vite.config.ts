@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { freshManifestPlugin, localServer, localStatusPlugin } from './tools/local-server.mjs';
 
 const privateArchivePaths = ['**/The Archive', '**/The Archive/**'];
-const watchIgnoredPaths = [...privateArchivePaths, '**/test-results/**', '**/backups/**', '**/dist/**', '**/.asset-pipeline/**'];
+const watchIgnoredPaths = [...privateArchivePaths, '**/test-results/**', '**/backups/**', '**/dist/**', '**/.asset-pipeline/**', '**/.codex-attachments/**'];
 
 export default defineConfig({
   plugins: [localStatusPlugin(), freshManifestPlugin()],
@@ -25,7 +25,7 @@ export default defineConfig({
     watch: { ignored: watchIgnoredPaths },
     fs: {
       deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.asset-sources.local.json',
-        '**/.character-sources.local.json', '**/.asset-pipeline/**', '**/.soundtrack-sources/**', ...privateArchivePaths],
+        '**/.character-sources.local.json', '**/.asset-pipeline/**', '**/.codex-attachments/**', '**/.soundtrack-sources/**', ...privateArchivePaths],
     },
   },
 });

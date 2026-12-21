@@ -1,7 +1,6 @@
 import { fieldScale, glow, paintField, type Mote } from './fieldPaint';
 import { takeField } from './prepareField';
 
-const tau = 2 * Math.PI;
 type Context = CanvasRenderingContext2D;
 
 function paintDust(fx: Context, motes: Mote[], width: number, height: number, clock: number, mx: number, my: number) {

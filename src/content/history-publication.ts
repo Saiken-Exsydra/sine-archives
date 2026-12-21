@@ -42,10 +42,12 @@ export interface HistoryEra {
   span: string;
   summary: string;
   atmosphere: EraAtmosphere;
+  'pt-BR'?: Pick<HistoryEra, 'label' | 'span' | 'summary'>;
 }
 
 export interface HistoryImage {
   asset: AssetId;
+  'pt-BR'?: Pick<HistoryImage, 'alt' | 'caption'>;
   alt: string;
   caption: string;
   fit: 'cover' | 'contain';
@@ -71,7 +73,7 @@ export interface HistoryEvent extends HistoryEventCopy {
   id: string;
   era: EraId;
   shortYear: string;
-  'pt-BR'?: HistoryEventCopy;
+  'pt-BR'?: HistoryEventCopy & { shortYear?: string };
   image?: HistoryImage;
   links?: HistoryLink[];
 }
@@ -106,6 +108,7 @@ const eraSchema = z.strictObject({
   label: nonEmptyText,
   span: nonEmptyText,
   summary: nonEmptyText,
+  'pt-BR': z.optional(z.strictObject({ label: nonEmptyText, span: nonEmptyText, summary: nonEmptyText })),
   atmosphere: z.strictObject({
     primary: rgbTriplet,
     secondary: rgbTriplet,
@@ -133,11 +136,12 @@ const eventSchema = z.strictObject({
   era: slugSchema,
   shortYear: nonEmptyText,
   ...eventCopy,
-  'pt-BR': z.optional(z.strictObject(eventCopy)),
+  'pt-BR': z.optional(z.strictObject({ ...eventCopy, shortYear: z.optional(nonEmptyText) })),
   image: z.optional(z.strictObject({
     asset: slugSchema,
     alt: nonEmptyText,
     caption: nonEmptyText,
+    'pt-BR': z.optional(z.strictObject({ alt: nonEmptyText, caption: nonEmptyText })),
     fit: z.enum(['cover', 'contain']),
     focalPoint: z.optional(nonEmptyText),
   })),
@@ -162,10 +166,14 @@ const staticHashRoutes = new Set([
   '#' + archivePath('map'),
   ...archiveTopics.map(topic => '#' + archivePath(topic)),
   '#/systems/shores',
+  '#/systems/shores/margin',
+  '#/systems/shores/crossing',
+  '#/systems/shores/paths',
   '#/systems/redactory',
   '#/systems/redactory?section=dive',
   '#/systems/redactory/instruments',
   '#/systems/redactory/library',
+  '#/systems/redactory/book',
   '#/systems/redactory/anchor',
   '#/systems/divination',
   '#/systems/divination/threshold',
@@ -174,6 +182,8 @@ const staticHashRoutes = new Set([
   '#/systems/divination/covenant',
   '#/systems/bloom',
   '#/systems/bloom/threshold',
+  '#/systems/bloom/garden',
+  '#/systems/bloom/flowers',
   '#/systems/bloom?section=flowers',
   '#/systems/bloom/elementals',
   '#/systems/bloom/lineages',

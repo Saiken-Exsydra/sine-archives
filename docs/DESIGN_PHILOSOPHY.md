@@ -12,20 +12,20 @@ An institution leaves evidence of how it files and reads its records. Use regist
 
 Derive identifiers, counts and coordinates from published data. Preserve clear space around faces, controls and prose. Budget roughly three annotation groups per desktop quadrant. Below 1024px retain identifiers and essential controls, clearing the margins. File tabs use only square and 45° cuts.
 
-Platinum carries metadata at 62%, annotations at 40%, registration at 24% and ghost frames at 7%. Reserve Ice Aqua for the active mark and Pearl for the reading hierarchy. A calibrated rule draws once on the shared settle. Reduced motion shows the finished state. Hide decorations from assistive technology and forced colors, preserving system selection cues. See [Institutional Marking](docs/INSTITUTIONAL_MARKING.md).
+Platinum carries metadata at 62%, annotations at 40%, registration at 24% and ghost frames at 7%. Reserve Ice Aqua for the active mark and Pearl for the reading hierarchy. A calibrated rule draws once on the shared settle. Reduced motion shows the finished state. Hide decorations from assistive technology and forced colors, preserving system selection cues. See [Institutional Marking](INSTITUTIONAL_MARKING.md).
 
 ## Identity and color
 
 | Role | Governing reference |
 | --- | --- |
 | SiNE corporate identity | The approved `SiNE-Principal-Logo.svg` and `SiNE-Circular-Emblem.svg` establish the corporate marks and their optical gradients. Use the approved runtime copies in `src/art/`. |
-| Imperial Obsidian interface | Use the dark architectural field and the optical materials described below. See the [website palette inventory and digital roles](README.md#archive-index-and-visual-identity) for values and assignments already in use. |
+| Imperial Obsidian interface | Use the dark architectural field and the optical materials described below. See the [website palette inventory and digital roles](../README.md#archive-index-and-visual-identity) for values and assignments already in use. |
 | Wonderwall Pearl Spectrum | Use approved tones and restrained iridescence for optical accents. The House specifications govern its palette, quill, and other House motifs. |
 | Subject and institution colors | Use the relevant identity specification where one exists. Keep contextual color cues local to their subject and preserve original artwork colors. |
 
 Find the logo masters and Design Systems index under `Artworks/Design Systems/` in the configured private Archive. Consult the corporate masters and the structured specification, CSS palette, and design brief in `Artworks/Design Systems/House Wonderwall/` before adding or changing color tokens. Reuse an approved color when it meets the need. Pearl accents should support SiNE's identity and remain selective even where the two palettes share tones.
 
-Imperial Obsidian sets the material and lighting environment. The five approved Pearl Spectrum colors supply the digital palette. Pearl White anchors character names and reading values, Pale Platinum supports metadata, and Ice Aqua outlines visible keyboard focus. Soft Ivory also serves as the Redactory reading accent. [Shared digital tokens](src/styles.css)
+Imperial Obsidian sets the material and lighting environment. The five approved Pearl Spectrum colors supply the digital palette. Pearl White anchors character names and reading values, Pale Platinum supports metadata, and Ice Aqua outlines visible keyboard focus. Soft Ivory also serves as the Redactory reading accent. [Shared digital tokens](../src/styles.css)
 
 ## Pearl Spectrum in practice
 
@@ -40,7 +40,7 @@ Compose the approved colors as light on a single material. Begin with a broad ar
 | III · Complete Dossier | The current contents entry carries spectral lettering and a pearl rail. Other entries reveal the lettering on interaction. The tapered glass seam brightens beside the portrait on desktop and beneath it on phones. Reading type stays steady. |
 | IV · Grand Index | Domain titles hold a stationary spectrum. Edge labels, domain links and individual Systems entries reveal it in their lettering. Follow the vertical labels on desktop and the horizontal labels on phones. The illustrations retain their authored color. |
 
-For a new control, start with the closest example above. Share the same color stops and reveal a fixed gradient in the reading direction. Let it hold under sustained attention and withdraw on departure. Keep selection legible after the pointer leaves, give keyboard focus a distinct outline, and let reduced motion show the settled state immediately. In forced colors, use system text and structural cues. Review the result over the actual artwork at desktop and phone sizes. [Palette and gradient](src/styles.css) · [Shared interaction styles](src/grand-index/pearl-interaction.css) · [Motion score and replay](MOTION_ARCHITECTURE.md#shared-motion)
+For a new control, start with the closest example above. Share the same color stops and reveal a fixed gradient in the reading direction. Let it hold under sustained attention and withdraw on departure. Keep selection legible after the pointer leaves, give keyboard focus a distinct outline, and let reduced motion show the settled state immediately. In forced colors, use system text and structural cues. Review the result over the actual artwork at desktop and phone sizes. [Palette and gradient](../src/styles.css) · [Shared interaction styles](../src/grand-index/pearl-interaction.css) · [Motion score and replay](MOTION_ARCHITECTURE.md#shared-motion)
 
 Keep the interface palette consistent across subjects. Artwork, heraldry, maps and published illustrations keep their authored colors. Use local contrast gradients to make the interface legible over the artwork. Functional colors for status, warnings and other established meanings retain their role and have a textual or structural cue when the distinction matters.
 
@@ -104,7 +104,7 @@ On a phone, place the section choices within thumb reach above the Registry thre
 
 Choose techniques for visual fidelity, readability, accessibility, maintenance, browser compatibility, and performance. CSS custom properties and reusable React components can carry common treatments. Backdrop filters, procedural textures, pointer-responsive reflections, SVG displacement, and WebGL refraction or chromatic dispersion are available options. Keep ordinary components lightweight and use heavier optical effects only where they materially improve the experience. Provide readable fallbacks, keyboard access, touch support, and reduced-motion behavior. Clean up effects when their components unmount.
 
-Develop and refine Imperial Obsidian in the website checkout on `main`. Follow the [publishing workflow](AGENTS.md#publishing). Keep component, material, and animation work within the scope of each author-directed task. Do not create a separate material lab, Experience Lab, experimental site, sandbox application, or branch for this design system.
+Develop and refine Imperial Obsidian in the website checkout on `main`. Follow the [publishing workflow](../AGENTS.md#publishing). Keep component, material, and animation work within the scope of each author-directed task. Do not create a separate material lab, Experience Lab, experimental site, sandbox application, or branch for this design system.
 
 ## Established requirements and open decisions
 

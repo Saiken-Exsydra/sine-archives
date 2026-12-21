@@ -1,7 +1,7 @@
-“The weather” gives Saik’en a moment’s warning. He still has to find the danger. He steps into the gap between one moment and the next, where everything around him hangs cold and silent. He has a few seconds to look around and choose where to step back in.
+“O tempo” dá a Saik’en um instante de aviso. De onde vem o perigo, ele ainda precisa descobrir. Saik’en dá um passo para dentro do intervalo entre um momento e outro. Ali, tudo à sua volta fica suspenso, frio e silencioso. Ele tem alguns segundos para olhar em volta e escolher por onde voltar.
 
-Every change of direction comes due on his return. He feels the accumulated strain in his joints, ribs and inner ear. After several crossings his knees stiffen and his nose may bleed. Sometimes all he needs to move across the threshold is part of a stride.
+Na volta, cada mudança de direção cobra seu preço. Saik’en sente o esforço acumulado nas articulações, nas costelas e no ouvido interno. Depois de várias travessias, os joelhos ficam rígidos e o nariz pode sangrar. Às vezes, para cruzar o limiar, ele nem precisa completar um passo.
 
-His issued Point has recorded every nearby disturbance and never once logged a Script of his own. Listening to his squad describe what a Dive feels like, Saik’en came to think of himself as a “broken Redactor.”
+O Point que recebeu em serviço registrou todas as perturbações por perto, mas nunca um único Script dele. De tanto ouvir os colegas de equipe descreverem a sensação de entrar no Dive, Saik’en passou a se ver como um “Redactor com defeito”.
 
 [Redactory](#/systems/redactory)

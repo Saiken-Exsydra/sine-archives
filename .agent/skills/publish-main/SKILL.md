@@ -13,10 +13,10 @@ Cloudflare Pages builds and publishes every push to `origin/main`.
 ## Procedure
 
 1. **Validate before committing:**
-   - Run `npm.cmd run verify` (`assets:check`, `content:check`, TypeScript checks for `src/`, `tests/`, and `studies/`, `vite build`, `content:test`, `assets:test`, `archive:test`).
+   - Run `npm.cmd run verify` (`assets:check`, `content:check`, TypeScript checks for `src/`, `tests/`, and `studies/`, `vite build`, `content:test`, `assets:test`, `archive:test`, `upscale:test`).
    - Run `npm.cmd test` (headless Chromium Playwright regression suite against `dist/`).
 2. **Create the local commit on `main`:**
-   - Review `git status` and `git diff` to ensure no private Archive files, local maps (`.asset-sources.local.json`, `.character-sources.local.json`), logs, or `test-results/` artifacts are included.
+   - Review `git status` and `git diff` to ensure no private Archive files, local maps (`.asset-sources.local.json`, `.character-sources.local.json`), `.codex-attachments/`, logs, or `test-results/` artifacts are included.
    - Stage explicit paths and commit locally on `main`.
 3. **Mandatory push confirmation gate:**
    - Identify the exact commit hash and subject in the chat.

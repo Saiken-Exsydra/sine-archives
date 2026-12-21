@@ -38,8 +38,8 @@ const copy = {
     },
   },
   'pt-br': {
-    label: 'Drowning: a subida por conta própria desapareceu',
-    description: 'Anéis de contenção cercam o Redactor no Shallow, no Deep ou no Abyssal. Tentar subir encontra um bloqueio acima do ponto e força o retorno.',
+    label: 'Drowning · Já não dá pra subir sem ajuda',
+    description: 'Anéis vermelhos prendem o Redactor em qualquer uma das três faixas. Toda vez que ele tenta subir, uma barreira acima do ponto o empurra pra baixo.',
     surface: 'SUPERFÍCIE',
     synchronizer: 'SYNCHRONIZER · SEM PASSAGEM',
     bandLabel: 'Drowning pode ocorrer em qualquer faixa',
@@ -49,10 +49,10 @@ const copy = {
       abyssal: 'ABYSSAL',
     },
     attemptButton: 'Tentar subir',
-    hint: 'Escolha qualquer faixa e tente arrastar para cima ou acionar a subida.',
+    hint: 'Escolha uma faixa. Depois, arraste pra cima ou aperte o botão pra tentar subir.',
     states: {
-      trapped: 'PRESO · SEM RETORNO AUTÔNOMO',
-      blocked: 'SUBIDA BLOQUEADA · SEM CAMINHO DE VOLTA',
+      trapped: 'PRESO · SEM VOLTA POR CONTA PRÓPRIA',
+      blocked: 'SUBIDA BLOQUEADA · VOCÊ PRECISA DE AJUDA',
     },
   },
 } as const;

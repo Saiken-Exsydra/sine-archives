@@ -15,6 +15,7 @@ import {
 import { InscriptionPlate } from './InscriptionPlate';
 import {
   periodicalTopics,
+  topicIds,
   resolvePeriodicalMeta,
   type PeriodicalTopicId,
 } from './periodicals';
@@ -40,14 +41,14 @@ function Collection() {
 
   // Present the 8 Redactory-focused 1568 IC periodicals first in the Open Periodicals Desk
   const ordered = [...entries].sort((a, b) => {
-    const aCore = resolvePeriodicalMeta(a.id).redactoryCore ? 0 : 1;
-    const bCore = resolvePeriodicalMeta(b.id).redactoryCore ? 0 : 1;
+    const aCore = resolvePeriodicalMeta(a.id, locale).redactoryCore ? 0 : 1;
+    const bCore = resolvePeriodicalMeta(b.id, locale).redactoryCore ? 0 : 1;
     if (aCore !== bCore) return aCore - bCore;
     return a.edition.title.localeCompare(b.edition.title, locale);
   });
 
   const results = ordered.filter(({ id, search }) => {
-    const meta = resolvePeriodicalMeta(id);
+    const meta = resolvePeriodicalMeta(id, locale);
     const topicMatch = topic === 'all' || meta.topic === topic;
     const queryMatch = terms.every((term) => search.includes(term));
     return topicMatch && queryMatch;
@@ -57,7 +58,7 @@ function Collection() {
     <section className="lib-catalog" aria-labelledby="collection-title">
       <div className="lib-catalog-head">
         <div className="lib-catalog-titlegroup">
-          <span className="lib-desk-kicker">1568 IC · {entries.length} PUBLICATIONS</span>
+          <span className="lib-desk-kicker">{pt ? '1568 CI' : '1568 IC'} · {entries.length} {pt ? 'PUBLICAÇÕES' : 'PUBLICATIONS'}</span>
           <h2 id="collection-title" tabIndex={-1}>
             {pt ? 'A coleção' : 'The collection'}
           </h2>
@@ -78,24 +79,24 @@ function Collection() {
       </div>
 
       {/* Topic Filter Hairline Bar */}
-      <div className="lib-topic-bar" role="group" aria-label="Filter publications by desk topic">
-        {periodicalTopics.map((item) => {
-          const selected = topic === item.id;
+      <div className="lib-topic-bar" role="group" aria-label={pt ? 'Filtrar publicações por assunto' : 'Filter publications by desk topic'}>
+        {topicIds.map((id) => {
+          const selected = topic === id;
           const count =
-            item.id === 'all'
+            id === 'all'
               ? ordered.length
-              : ordered.filter((entry) => resolvePeriodicalMeta(entry.id).topic === item.id).length;
+              : ordered.filter((entry) => resolvePeriodicalMeta(entry.id, locale).topic === id).length;
           return (
             <button
-              key={item.id}
+              key={id}
               type="button"
               className="lib-topic-btn"
               aria-pressed={selected}
               data-selected={selected}
-              data-topic={item.id}
-              onClick={() => setTopic(item.id)}
+              data-topic={id}
+              onClick={() => setTopic(id)}
             >
-              <span>{item.label}</span>
+              <span>{periodicalTopics[id][locale]}</span>
               <span className="lib-topic-count" aria-hidden="true">
                 {String(count).padStart(2, '0')}
               </span>
@@ -107,7 +108,7 @@ function Collection() {
       {results.length ? (
         <ul>
           {results.map(({ id, edition: e, serial }) => {
-            const meta = resolvePeriodicalMeta(id);
+            const meta = resolvePeriodicalMeta(id, locale);
             return (
               <SiNEPanel
                 as="li"
@@ -123,7 +124,7 @@ function Collection() {
                     <span className="lib-serial" aria-hidden="true">
                       REF: SINE-LIB-{serial}
                     </span>
-                    <span className="lib-entry-topic"> · {meta.topicLabel}</span>
+                    <span className="lib-entry-topic"> · {periodicalTopics[meta.topic][locale]}</span>
                     {e.type ? ` · ${e.type}` : ''}
                   </span>
                   <h3>
@@ -132,9 +133,9 @@ function Collection() {
                   <p>{e.description}</p>
                   <small>
                     <span className="lib-byline">{e.attribution}</span>
-                    <span> · 1568 IC</span>
+                    <span> · {pt ? '1568 CI' : '1568 IC'}</span>
                     {meta.thread?.relation === 'subsequent' && (
-                      <span className="lib-thread-pill"> · THREADED CORRESPONDENCE</span>
+                      <span className="lib-thread-pill"> · {pt ? 'TROCA DE CARTAS' : 'THREADED CORRESPONDENCE'}</span>
                     )}
                   </small>
                 </div>
@@ -188,7 +189,7 @@ export function Library({
               <span className="pearl-text">{name}</span>
             </a>
           </h1>
-          <span className="lib-desk-badge">OPEN PERIODICALS · 1568 IC</span>
+          <span className="lib-desk-badge">{pt ? 'PERIÓDICOS ABERTOS · 1568 CI' : 'OPEN PERIODICALS · 1568 IC'}</span>
           {navigation}
         </header>
         {documentId ? (
@@ -202,9 +203,11 @@ export function Library({
         ) : (
           <>
             <div className="lib-provenance" role="note">
-              <span className="lib-provenance-tag">EDITOR’S NOTE</span>
+              <span className="lib-provenance-tag">{pt ? 'NOTA DA REDAÇÃO' : 'EDITOR’S NOTE'}</span>
               <span className="lib-provenance-text">
-                These articles express their authors’ views. They carry no official authority within the Apocachynthion.
+                {pt
+                  ? 'Os artigos refletem a opinião de quem os escreveu e não representam a posição oficial do Apocachynthion.'
+                  : 'These articles express their authors’ views. They carry no official authority within the Apocachynthion.'}
               </span>
             </div>
             <SiNEPanel as="section" surface="smoked" grain className="lib-feature">
@@ -212,7 +215,7 @@ export function Library({
                 {featured && (
                   <>
                     <p className="lib-label">
-                      REF: SINE-LIB-00 · FEATURED{featured.type ? ` · ${featured.type}` : ''}
+                      REF: SINE-LIB-00 · {pt ? 'DESTAQUE' : 'FEATURED'}{featured.type ? ` · ${featured.type}` : ''}
                     </p>
                     <h2>{featured.title}</h2>
                     <p className="lib-sub">{featured.description}</p>

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { useLocale } from '../site';
 import './Filaments.css';
 
 const SHOW_CONVERGENCE_LABELS = false;
@@ -65,6 +66,7 @@ function measure(svg: SVGSVGElement, waterline: Waterline): Thread[] {
 
 export function Filaments({ waterline }: { waterline: Waterline }) {
   const overlay = useRef<SVGSVGElement>(null);
+  const pt = useLocale() === 'pt-br';
   const [threads, setThreads] = useState<Thread[]>([]);
   useLayoutEffect(() => {
     const svg = overlay.current!;
@@ -86,7 +88,7 @@ export function Filaments({ waterline }: { waterline: Waterline }) {
           </g>
           {SHOW_CONVERGENCE_LABELS &&
             <text className="ef-annotation" textAnchor={i === 0 ? 'start' : 'end'} x={labelX} y={labelY}>
-              {['Palimpsest', 'Theophany', 'The Walking Root'][i]}
+              {(pt ? ['Palimpsesto', 'Teofania', 'Walking Root'] : ['Palimpsest', 'Theophany', 'The Walking Root'])[i]}
             </text>}
         </g>
       </g>)}

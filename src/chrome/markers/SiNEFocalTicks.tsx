@@ -1,6 +1,9 @@
-export function SiNEFocalTicks({ x, y }: { x: number; y: number }) {
+import type { Locale } from '../../content';
+
+export function SiNEFocalTicks({ x, y, locale = 'en' }: { x: number; y: number; locale?: Locale }) {
+  const coordinate = (value: number) => value.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return <span aria-hidden="true" className="sine-focal">
-    <span style={{ left: x + '%' }}>X {x.toFixed(1)}</span>
-    <span style={{ top: y + '%' }}>Y {y.toFixed(1)}</span>
+    <span style={{ left: x + '%' }}>X {coordinate(x)}</span>
+    <span style={{ top: y + '%' }}>Y {coordinate(y)}</span>
   </span>;
 }

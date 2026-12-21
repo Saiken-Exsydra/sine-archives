@@ -5,13 +5,19 @@
     "en": "The Interval",
     "pt-BR": "Edgerunner"
   },
-  "summary": "Saik’en calls it “the weather.” A clear sky, no sign of trouble, and he knows it’s about to rain. By the time anyone else senses danger, he’s already moved.",
+  "summary": {
+    "en": "Saik’en calls it “the weather.” A clear sky, no sign of trouble, and he knows it’s about to rain. By the time anyone else senses danger, he’s already moved.",
+    "pt-BR": "Saik’en chama isso de “o tempo”. O céu está limpo, não há sinal de problema, mas ele sabe que vai chover. Quando os outros percebem o perigo, ele já saiu do lugar."
+  },
   "hero": "saiken-exsydra-hero",
   "portrait": "saiken-exsydra-portrait",
   "order": 140,
   "overview": {
     "age": {
-      "wording": "About 25–26 Lunar Years",
+      "wording": {
+        "en": "About 25–26 Lunar Years",
+        "pt-BR": "Cerca de 25 ou 26 anos lunares"
+      },
       "asOfImperialYear": 1568
     },
     "birth": {
@@ -39,8 +45,14 @@
     "profiles": [
       {
         "kind": "exceptional",
-        "classification": "Inkless Redactor (registered)",
-        "assessment": "Assessors can measure the disturbance each time he moves through gap-space. They have never detected an Anchor.",
+        "classification": {
+          "en": "Inkless Redactor (registered)",
+          "pt-BR": "Redactor sem tinta (registrado)"
+        },
+        "assessment": {
+          "en": "Assessors can measure the disturbance each time he moves through gap-space. They have never detected an Anchor.",
+          "pt-BR": "A equipe de avaliação consegue medir a perturbação toda vez que ele atravessa o espaço intersticial. Até hoje, ninguém detectou uma Anchor."
+        },
         "expression": {
           "en": "Brief gap-space traversal",
           "pt-BR": "Travessia breve pelo espaço intersticial"
@@ -55,15 +67,27 @@
     {
       "institution": "sine",
       "kind": "employment",
-      "branch": "Wonderwall Jurisdiction",
-      "role": "Security personnel",
+      "branch": {
+        "en": "Wonderwall Jurisdiction",
+        "pt-BR": "Jurisdição Wonderwall"
+      },
+      "role": {
+        "en": "Security personnel",
+        "pt-BR": "Agente de segurança"
+      },
       "primary": true
     },
     {
       "institution": "sine",
       "kind": "former-service",
-      "branch": "HourGlass Special Operations",
-      "role": "Squad leader"
+      "branch": {
+        "en": "HourGlass Special Operations",
+        "pt-BR": "Operações Especiais da HourGlass"
+      },
+      "role": {
+        "en": "Squad leader",
+        "pt-BR": "Líder de esquadrão"
+      }
     }
   ]
 }

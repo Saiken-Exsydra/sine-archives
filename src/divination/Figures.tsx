@@ -1,3 +1,5 @@
+import { figureCopy } from './figureCopy';
+import { useLocale } from '../site';
 import { useId, useState } from 'react';
 import { AcademyFigure, DiagramSvg } from '../apocachynthion/illustrations/AcademyFigure';
 import { SiNERegistrationMark } from '../chrome/markers';
@@ -15,6 +17,7 @@ function Dial({ r, divisions = 48 }: { r: number; divisions?: number }) {
 }
 
 export function Firmament() {
+  const text = figureCopy[useLocale()];
   return <figure className="dv-crest">
     <SiNERegistrationMark variant="crop" />
     <div>
@@ -26,14 +29,14 @@ export function Firmament() {
           <path d="M112-143Q228-60 226 0T112 143" strokeDasharray="1 5" />
           <path d="M133 0H248M211-6 223 0 211 6 199 0Z" />
           <path d="M189-36Q193-7 214 0Q193 7 189 36Q185 7 164 0Q185-7 189-36Z" fill="currentColor" stroke="none" />
-          {radial(10).map((angle, i) => <path key={i} d={`M${170+i*6} -${i%3+1}v${(i%3+1)*2}`} opacity=".54" />)}
+          {radial(10).map((_, i) => <path key={i} d={`M${170+i*6} -${i%3+1}v${(i%3+1)*2}`} opacity=".54" />)}
           <path d="M0 -138V-172M-4-154 0-166 4-154 0-146Z" transform={`scale(1 ${side})`} />
         </g>)}
       </svg>
-      <PublicationImage asset="church-emblem" alt="The Church emblem with seven filled and three hollow orbital marks"
+      <PublicationImage asset="church-emblem" alt={text.emblem}
         loading="eager" fetchPriority="high" sizes="(max-width: 720px) 100px, 290px" data-passage-emblem="divination" />
     </div>
-    <figcaption>Fig. 00 &nbsp; / &nbsp; The Tenfold Firmament</figcaption>
+    <figcaption>{text.firmament}</figcaption>
   </figure>;
 }
 
@@ -74,15 +77,11 @@ function Flame({ hunger = false }: { hunger?: boolean }) {
   </g>;
 }
 
-const practice = [
-  ['Communion', 'The bond holds. You feel the angel’s fire as heat in your hands, even before you decide to use it.'],
-  ['Intention', 'You choose to seal the wound. You direct the heat to the cut and hold it there.'],
-  ['Manifestation', 'The heat cauterizes the wound. You let the flame go. The wound stays closed.'],
-];
-
 export function Practice() {
+  const text = figureCopy[useLocale()];
   const [step, setStep] = useState(0);
-  return <AcademyFigure title="From contact to flame" indicator={<small>Fig. 01</small>}
+  const { practice } = text;
+  return <AcademyFigure title={text.practiceTitle} indicator={<small>Fig. 01</small>}
     caption={<span aria-live="polite">{practice[step][1]}</span>}>
     <DiagramSvg viewBox="0 0 420 190" label={practice[step][0]} description={practice[step][1]}>
       <g transform="translate(210 95)" stroke="currentColor" fill="none">
@@ -106,39 +105,37 @@ export function Practice() {
         </g>
       </g>
       <text x="141" y="26">Pathway</text>
-      <text x="74" y="177">Presence</text><text x="210" y="177">Vessel</text><text x="346" y="177">Fire</text>
+      <text x="74" y="177">{text.presence}</text><text x="210" y="177">{text.vessel}</text><text x="346" y="177">{text.fire}</text>
     </DiagramSvg>
-    <div role="group" aria-label="Ordinary practice" className="dv-options">
+    <div role="group" aria-label={text.practiceGroup} className="dv-options">
       {practice.map(([label], i) => <button key={label} aria-pressed={step === i} onClick={() => setStep(i)}>{label}</button>)}
     </div>
   </AcademyFigure>;
 }
 
 export function Fire() {
-  return <AcademyFigure title="Two natures of fire" indicator={<small>Fig. 02</small>}>
-    <DiagramSvg viewBox="0 0 420 238" label="Angelic and demonic fire"
-      description="A narrow flame holds at the cut. A hungry flame reaches outward for more fuel.">
+  const text = figureCopy[useLocale()];
+  return <AcademyFigure title={text.natures} indicator={<small>Fig. 02</small>}>
+    <DiagramSvg viewBox="0 0 420 238" label={text.compareFire}
+      description={text.flames}>
       {sides.map(side => <g key={side} transform={`translate(${210+side*105} 101)`}>
         <Dial r={84} divisions={72}/>
         <Flame hunger={side > 0} />
-        <text y="124">{side < 0 ? 'Angelic fire' : 'Demonic fire'}</text>
+        <text y="124">{side < 0 ? text.angelic : text.demonic}</text>
       </g>)}
     </DiagramSvg>
   </AcademyFigure>;
 }
 
-const openings = [
-  ['Manifestation', 'The opening already admits enough of the angel’s fire to seal the cut. You decide when to use it.'],
-  ['Covenant', 'The angel agrees to a wider opening for this act alone. More of the same domain can pass through.'],
-];
-
 export function Aperture() {
+  const text = figureCopy[useLocale()];
   const [wide, setWide] = useState(false);
   const id = useId();
-  const [label, text] = openings[Number(wide)];
-  return <AcademyFigure title="The Aperture" indicator={<small>Fig. 04</small>}
-    caption={<span aria-live="polite">{text}</span>}>
-    <DiagramSvg viewBox="0 0 420 192" label={label + ' through the Aperture'} description={text}>
+  const { openings } = text;
+  const [label, description] = openings[Number(wide)];
+  return <AcademyFigure title={text.opening} indicator={<small>Fig. 04</small>}
+    caption={<span aria-live="polite">{description}</span>}>
+    <DiagramSvg viewBox="0 0 420 192" label={label + text.throughOpening} description={description}>
       <defs>
         <linearGradient id={id}>
           <stop stopColor="currentColor" stopOpacity=".4" />
@@ -162,18 +159,19 @@ export function Aperture() {
           </g>
         </g>)}
       </g>
-      <text x="73" y="178">Presence</text><text x="347" y="178">Vessel</text>
+      <text x="73" y="178">{text.presence}</text><text x="347" y="178">{text.vessel}</text>
     </DiagramSvg>
-    <div role="group" aria-label="Compare openings" className="dv-options">
+    <div role="group" aria-label={text.compareOpenings} className="dv-options">
       {openings.map(([name], i) => <button key={name} aria-pressed={name === label} onClick={() => setWide(i === 1)}>{name}</button>)}
     </div>
   </AcademyFigure>;
 }
 
 export function Survival() {
-  return <AcademyFigure title="The fate of the vessel" indicator={<small>Fig. 05</small>}
-    caption="The ivory point marks the person. In Theophany the Presence shines through them. In Possession only the Presence acts.">
-    <DiagramSvg viewBox="0 0 420 180" label="Theophany and Possession" description="The vessel’s own point of light remains on the left. On the right the Presence takes its place.">
+  const text = figureCopy[useLocale()];
+  return <AcademyFigure title={text.fate} indicator={<small>Fig. 05</small>}
+    caption={text.survival}>
+    <DiagramSvg viewBox="0 0 420 180" label={text.compareFates} description={text.points}>
       {sides.map(side => <g key={side} transform={`translate(${210+side*105} 90)`} stroke="currentColor" fill="none">
         <Dial r={72} divisions={64}/>
         <circle r="58" opacity=".44"/>
@@ -187,8 +185,8 @@ export function Survival() {
       </g>)}
     </DiagramSvg>
     <div className="dv-voices">
-      <div><strong>Theophany</strong>“Through me, while I remain me.”</div>
-      <div><strong>Possession</strong>“Instead of me.”</div>
+      <div>{text.theophany}</div>
+      <div>{text.possession}</div>
     </div>
   </AcademyFigure>;
 }

@@ -37,15 +37,15 @@ Reparar um objeto danificado com seu material sobrevivente, moldar metal ou conc
 
 O **Dive** é a interface de compressão da Redactory, não um lugar físico ou alucinação. Ele é vivido como descida porque a Page possui profundidade conceitual: expressões rasas são específicas; as mais profundas são mais amplas e fundamentais.
 
-Todo Redactor tem uma **Anchor**, sua rota conceitual mais estável para o trabalho difícil. Uma Anchor não é categoria de poder, lista de feitiços, Mark ou garantia de habilidade de combate.
+Todo Redactor tem uma **Anchor**, uma ideia familiar que serve de ponto de apoio durante o Dive. Ela ajuda nas tarefas difíceis, mas não define uma categoria de poder, uma lista de feitiços, um Mark ou a habilidade de lutar.
 
 Três medidas devem permanecer separadas:
 
-- **Anchor Depth** é inerente à Anchor: Shallow, Deep ou Abyssal.
-- **Dive Depth** é a faixa alcançada em um ato: Shallow, Deep ou Abyssal.
-- **Reach** é a distância lateral a partir da Anchor, para rotas adjacentes ou estranhas.
+- **Anchor Depth** é a profundidade da própria Anchor. Pode ser Shallow (rasa), Deep (profunda) ou Abyssal (abissal).
+- **Dive Depth** é a profundidade que você alcança em cada Dive, da faixa rasa à abissal.
+- **Reach** é o alcance, ou seja, até onde você consegue se afastar da sua Anchor e explorar outras possibilidades.
 
-O treinamento pode aprofundar familiaridade de rota, precisão, tolerância, recuperação e acesso utilizável. Ele não muda a classe de Depth da Anchor.
+O treinamento pode ajudar você a conhecer melhor cada rota, ganhar precisão, aguentar mais pressão, se recuperar e ir mais fundo. A profundidade da Anchor continua a mesma.
 
 ## Custo, falha e recuperação
 

@@ -20,7 +20,6 @@ export type OutletStyleKey =
 
 export interface PeriodicalMeta {
   topic: Exclude<PeriodicalTopicId, 'all'>;
-  topicLabel: string;
   outletKey: OutletStyleKey;
   outletName: string;
   deskStamp: string;
@@ -35,106 +34,106 @@ export interface PeriodicalMeta {
   };
 }
 
-export const periodicalTopics: readonly { id: PeriodicalTopicId; label: string }[] = [
-  { id: 'all', label: 'ALL' },
-  { id: 'public-science', label: 'PUBLIC SCIENCE' },
-  { id: 'clinical-academy', label: 'CLINICAL & ACADEMY' },
-  { id: 'law-forensics', label: 'LAW & FORENSICS' },
-  { id: 'trade-press', label: 'TRADE & PRESS' },
-  { id: 'civic-empire', label: 'IMPERIAL CIVIC' },
-];
+export const periodicalTopics: Record<PeriodicalTopicId, { en: string; 'pt-br': string }> = {
+  all: { en: 'ALL', 'pt-br': 'TODOS' },
+  'public-science': { en: 'PUBLIC SCIENCE', 'pt-br': 'CIÊNCIA E SOCIEDADE' },
+  'clinical-academy': { en: 'CLINICAL & ACADEMY', 'pt-br': 'CLÍNICA E ACADEMIA' },
+  'law-forensics': { en: 'LAW & FORENSICS', 'pt-br': 'DIREITO E PERÍCIA' },
+  'trade-press': { en: 'TRADE & PRESS', 'pt-br': 'INDÚSTRIA E IMPRENSA' },
+  'civic-empire': { en: 'IMPERIAL CIVIC', 'pt-br': 'VIDA CIVIL NO IMPÉRIO' },
+};
 
-export const periodicalRegistry: Record<string, PeriodicalMeta> = {
+export const topicIds = Object.keys(periodicalTopics) as PeriodicalTopicId[];
+
+const registry = (pt: boolean): Record<string, PeriodicalMeta> => ({
   'index-theorem': {
     topic: 'public-science',
-    topicLabel: 'PUBLIC SCIENCE',
     outletKey: 'civic-almanac',
     outletName: 'The Civic Almanac',
-    deskStamp: 'THE CIVIC ALMANAC · SCIENCE & SOCIETY · SPECIAL FEATURE',
+    deskStamp: pt ? 'THE CIVIC ALMANAC · CIÊNCIA E SOCIEDADE · REPORTAGEM ESPECIAL' : 'THE CIVIC ALMANAC · SCIENCE & SOCIETY · SPECIAL FEATURE',
     redactoryCore: true,
     thread: {
       relation: 'subsequent',
-      heading: 'Subsequent Correspondence',
+      heading: pt ? 'Cartas em resposta à reportagem' : 'Subsequent Correspondence',
       targetId: 'a-correction-concerning-the-hammer',
       targetTitle: 'A Correction Concerning the Hammer',
       targetAttribution: "Prof. Cor'ven Hale & Odile Fenn · The Civic Almanac",
-      note: 'An Ashgate Lane joiner challenges Hale’s hammer repair claim—and persuades him that a mended chair leg is the truer test of stable reconfiguration.',
+      note: pt
+        ? 'Uma marceneira de Ashgate Lane questiona o que Hale disse sobre o conserto do martelo. E o convence de que consertar o pé de uma cadeira é um teste melhor de reconfiguração estável.'
+        : 'An Ashgate Lane joiner challenges Hale’s hammer repair claim—and persuades him that a mended chair leg is the truer test of stable reconfiguration.',
     },
   },
   'a-correction-concerning-the-hammer': {
     topic: 'public-science',
-    topicLabel: 'PUBLIC SCIENCE',
     outletKey: 'civic-almanac',
     outletName: 'The Civic Almanac',
-    deskStamp: 'THE CIVIC ALMANAC · SCIENCE & SOCIETY · CORRESPONDENCE',
+    deskStamp: pt ? 'THE CIVIC ALMANAC · CIÊNCIA E SOCIEDADE · CORRESPONDÊNCIA' : 'THE CIVIC ALMANAC · SCIENCE & SOCIETY · CORRESPONDENCE',
     redactoryCore: true,
     thread: {
       relation: 'preceding',
-      heading: 'Original Feature in Correspondence',
+      heading: pt ? 'Reportagem que deu origem à carta' : 'Original Feature in Correspondence',
       targetId: 'index-theorem',
       targetTitle: 'You Are Living on a Page',
       targetAttribution: "Prof. Cor'ven Hale · The Civic Almanac",
-      note: 'The 17 Marten 1568 IC feature introducing the Index Theorem, the Page, and the original hammer illustration that prompted Odile Fenn’s letter.',
+      note: pt
+        ? 'A reportagem de 17 de Marten de 1568 CI apresenta o Teorema do Índice, a Página e o exemplo do martelo que levou Odile Fenn a escrever.'
+        : 'The 17 Marten 1568 IC feature introducing the Index Theorem, the Page, and the original hammer illustration that prompted Odile Fenn’s letter.',
     },
   },
   'an-eight-in-the-morning-edition': {
     topic: 'trade-press',
-    topicLabel: 'TRADE & PRESS',
     outletKey: 'press-room',
     outletName: 'The Press Room',
-    deskStamp: 'THE PRESS ROOM · EDITORIAL TRAINING COLUMN',
+    deskStamp: pt ? 'THE PRESS ROOM · COLUNA DE FORMAÇÃO JORNALÍSTICA' : 'THE PRESS ROOM · EDITORIAL TRAINING COLUMN',
     redactoryCore: true,
   },
   'which-way-was-up': {
     topic: 'clinical-academy',
-    topicLabel: 'CLINICAL & ACADEMY',
     outletKey: 'dive-medicine',
     outletName: 'Journal of Dive Medicine',
-    deskStamp: 'JOURNAL OF DIVE MEDICINE · CLINICAL OBSERVATIONS DOCKET',
+    deskStamp: pt ? 'JOURNAL OF DIVE MEDICINE · REGISTRO DE OBSERVAÇÕES CLÍNICAS' : 'JOURNAL OF DIVE MEDICINE · CLINICAL OBSERVATIONS DOCKET',
     redactoryCore: true,
   },
   'the-fifth-class-nib-who-had-to-start-again': {
     topic: 'clinical-academy',
-    topicLabel: 'CLINICAL & ACADEMY',
     outletKey: 'academy-common',
     outletName: 'The Academy Common Room',
-    deskStamp: 'THE ACADEMY COMMON ROOM · PEDAGOGICAL RETROSPECTIVE',
+    deskStamp: pt ? 'THE ACADEMY COMMON ROOM · RETROSPECTIVA DE ENSINO' : 'THE ACADEMY COMMON ROOM · PEDAGOGICAL RETROSPECTIVE',
     redactoryCore: true,
   },
   'the-space-beneath-the-signature': {
     topic: 'law-forensics',
-    topicLabel: 'LAW & FORENSICS',
     outletKey: 'margin-review',
     outletName: 'The Margin Review',
-    deskStamp: 'THE MARGIN REVIEW · CONTRACTS & PRACTICE · LEGAL DESK',
+    deskStamp: pt ? 'THE MARGIN REVIEW · CONTRATOS E EXERCÍCIO PROFISSIONAL · REDAÇÃO JURÍDICA' : 'THE MARGIN REVIEW · CONTRACTS & PRACTICE · LEGAL DESK',
     redactoryCore: true,
   },
   'what-the-crystal-saw': {
     topic: 'law-forensics',
-    topicLabel: 'LAW & FORENSICS',
     outletKey: 'assay-bench',
     outletName: 'The Assay Bench',
-    deskStamp: 'THE ASSAY BENCH · EVIDENCE & FORENSIC EXAMINATION',
+    deskStamp: pt ? 'THE ASSAY BENCH · PROVAS E EXAME PERICIAL' : 'THE ASSAY BENCH · EVIDENCE & FORENSIC EXAMINATION',
     redactoryCore: true,
   },
   'ninety-eight-percent-of-what': {
     topic: 'trade-press',
-    topicLabel: 'TRADE & PRESS',
     outletKey: 'industrial-reader',
     outletName: 'The Industrial Reader',
-    deskStamp: 'THE INDUSTRIAL READER · WORKSHOP & TRADE SPECIFICATION',
+    deskStamp: pt ? 'THE INDUSTRIAL READER · OFICINA E ESPECIFICAÇÕES TÉCNICAS' : 'THE INDUSTRIAL READER · WORKSHOP & TRADE SPECIFICATION',
     redactoryCore: true,
   },
-};
+});
 
-export function resolvePeriodicalMeta(id: string): PeriodicalMeta {
+const registries = { en: registry(false), 'pt-br': registry(true) };
+
+export function resolvePeriodicalMeta(id: string, locale: keyof typeof registries): PeriodicalMeta {
+  const pt = locale === 'pt-br';
   return (
-    periodicalRegistry[id] ?? {
+    registries[locale][id] ?? {
       topic: 'civic-empire',
-      topicLabel: 'IMPERIAL CIVIC',
       outletKey: 'civic-dispatch',
-      outletName: 'Open Periodicals Desk',
-      deskStamp: 'OPEN PERIODICALS DESK · 1568 IC CIVIC DISPATCH',
+      outletName: pt ? 'Redação de periódicos abertos' : 'Open Periodicals Desk',
+      deskStamp: pt ? 'REDAÇÃO DE PERIÓDICOS ABERTOS · NOTÍCIAS DA VIDA CIVIL DE 1568 CI' : 'OPEN PERIODICALS DESK · 1568 IC CIVIC DISPATCH',
       redactoryCore: false,
     }
   );

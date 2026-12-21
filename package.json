@@ -9,7 +9,7 @@
     "upscale:test": "node --test tools/upscale/cli.test.mjs",
     "check": "tsc --noEmit && tsc -p tsconfig.tests.json --noEmit",
     "build": "npm run assets:check && npm run content:check && npm run check && vite build",
-    "verify": "npm run build && npm run content:test && npm run assets:test && npm run archive:test",
+    "verify": "npm run build && npm run content:test && npm run assets:test && npm run archive:test && npm run upscale:test",
     "clean:test-results": "node -e \"import('node:fs').then(fs => fs.rmSync('test-results', { recursive: true, force: true }))\"",
     "test": "playwright test",
     "test:install": "playwright install chromium",

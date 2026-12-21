@@ -42,7 +42,10 @@
       "institution": "house-wonderwall",
       "kind": "office",
       "primary": true,
-      "role": "Wonderwall Seat"
+      "role": {
+        "en": "Wonderwall Seat",
+        "pt-BR": "Assento da Casa Wonderwall"
+      }
     },
     {
       "institution": "sine",

@@ -62,7 +62,9 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
           window.dispatchEvent(new HashChangeEvent('hashchange'));
         }}>{locale === 'en' ? 'Complete Dossier' : 'Dossiê completo'}</DossierControl>
       <span className="dossier-status-tag mark-note" aria-hidden="true">
-        {character.anomaly === 'singularity' ? 'Unindexed · Singularity' : 'Restricted · EN edition'}
+        {character.anomaly === 'singularity'
+          ? (locale === 'pt-br' ? 'Sem registro · Singularidade' : 'Unindexed · Singularity')
+          : (locale === 'pt-br' ? 'Restrito · Em inglês' : 'Restricted · EN edition')}
       </span>
     </div>}
   </div>;

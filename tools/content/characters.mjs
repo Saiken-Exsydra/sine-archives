@@ -35,7 +35,7 @@ export async function readCharacterPublication() {
         if (!value.trim()) throw new Error(`${file}: Dossier is empty`);
         dossiers[file] = async () => value;
       } else {
-        throw new Error(`${file}: Unexpected publication filename. See CHARACTER_PUBLICATION.md.`);
+        throw new Error(`${file}: Unexpected publication filename. See docs/CHARACTER_PUBLICATION.md.`);
       }
     }
   }

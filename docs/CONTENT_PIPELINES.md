@@ -9,8 +9,8 @@ Single quick-reference hub for adding, updating, previewing, and retiring conten
 | **History Timeline** | [src/content/history/eras.json](../src/content/history/eras.json) · [events.json](../src/content/history/events.json) | [src/history/timeline.ts](../src/history/timeline.ts) · [history-publication.ts](../src/content/history-publication.ts) | `published` · `draft` · `retired` | `tools/content/history.mjs` |
 | **Apocachynthion Library** | `src/content/library/<id>/record.json` + `en.md` (+ optional `pt-br.md`) | [src/content/library.ts](../src/content/library.ts) · [library-publication.ts](../src/content/library-publication.ts) | `published` · `draft` · `retired` | `tools/content/library.mjs` |
 | **Soundtracks** | [src/content/soundtracks/catalog.json](../src/content/soundtracks/catalog.json) + `public/music/tracks/<id>.mp3` | [src/soundtracks/catalog.ts](../src/soundtracks/catalog.ts) · [soundtracks-publication.ts](../src/content/soundtracks-publication.ts) | `published` · `draft` · `retired` | `tools/content/soundtracks.mjs` |
-| **Characters** | `src/content/characters/<id>/` + [institutions.json](../src/content/institutions.json) + [classifications.json](../src/content/classifications.json) | [src/content/characters.ts](../src/content/characters.ts) · [character-publication.ts](../src/content/character-publication.ts) | Live `#/characters/<id>` ([CHARACTER_PUBLICATION.md](../CHARACTER_PUBLICATION.md)) | `tools/content/characters.mjs` |
-| **Imagery & Covers** | [tools/assets/approved.json](../tools/assets/approved.json) + `The Archive/Artworks/` | [src/images/manifest.json](../src/images/manifest.json) · [publication.tsx](../src/images/publication.tsx) | Approved manifest ([ASSET_PIPELINE.md](../ASSET_PIPELINE.md)) | `tools/assets/cli.mjs` |
+| **Characters** | `src/content/characters/<id>/` + [institutions.json](../src/content/institutions.json) + [classifications.json](../src/content/classifications.json) | [src/content/characters.ts](../src/content/characters.ts) · [character-publication.ts](../src/content/character-publication.ts) | Live `#/characters/<id>` ([CHARACTER_PUBLICATION.md](CHARACTER_PUBLICATION.md)) | `tools/content/characters.mjs` |
+| **Imagery & Covers** | [tools/assets/approved.json](../tools/assets/approved.json) + `The Archive/Artworks/` | [src/images/manifest.json](../src/images/manifest.json) · [publication.tsx](../src/images/publication.tsx) | Approved manifest ([ASSET_PIPELINE.md](ASSET_PIPELINE.md)) | `tools/assets/cli.mjs` |
 
 All four content validators run together via:
 
@@ -42,8 +42,8 @@ History events, Library publications, and Soundtracks share the `status` field d
 
 Per [AGENTS.md](../AGENTS.md), author all new entries in **English only** unless Portuguese translation is explicitly requested:
 
-- **Characters**: `record.json` accepts plain English strings (automatically mirrored to `pt-br`), while `biography.pt-BR.md`, `abilities.pt-BR.md`, and `relations.pt-BR.md` are still required on disk (copy the English prose as fallback until translation is requested) alongside `dossier.en.md`. See [CHARACTER_PUBLICATION.md](../CHARACTER_PUBLICATION.md).
-- **History**: English fields in `events.json` / `eras.json`.
+- **Characters**: `record.json` accepts plain English strings (automatically mirrored to `pt-br`), while `biography.pt-BR.md`, `abilities.pt-BR.md`, and `relations.pt-BR.md` are still required on disk (copy the English prose as fallback until translation is requested) alongside `dossier.en.md`. See [CHARACTER_PUBLICATION.md](CHARACTER_PUBLICATION.md).
+- **History**: English fields in `events.json` / `eras.json`, with optional `"pt-BR"` localization objects supported by the schema.
 - **Library**: `en.md` + `editions.en` in `record.json` are required. Omit `pt-br.md` and `editions["pt-br"]` for new entries; the loader automatically falls back to English on `?lang=pt-br` routes.
 - **Soundtracks**: `subtitle`, `mood`, and `summary` accept either a plain English string (automatically mirrored to `pt-br`) or `{ "en": "...", "pt-br": "..." }`.
 
@@ -113,7 +113,7 @@ Per [AGENTS.md](../AGENTS.md), author all new entries in **English only** unless
 
 ### 4. Add or Retire a Soundtrack
 
-1. Register its cover artwork through the [Asset Pipeline](../ASSET_PIPELINE.md) so its ID exists in [src/images/manifest.json](../src/images/manifest.json).
+1. Register its cover artwork through the [Asset Pipeline](ASSET_PIPELINE.md) so its ID exists in [src/images/manifest.json](../src/images/manifest.json).
 2. Place the audio file at `public/music/tracks/<id>.mp3` matching the track's `id`.
 3. Add the track entry to [src/content/soundtracks/catalog.json](../src/content/soundtracks/catalog.json) (plain English strings are allowed for `subtitle`, `mood`, and `summary`).
 4. Run `npm.cmd run content:check` and preview at `http://localhost:5174/#/soundtracks`.

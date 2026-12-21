@@ -1,3 +1,4 @@
+import { useLocale } from '../../site';
 import { useId } from 'react';
 import { useMotionPreference } from '../../motion/system';
 import type { ScriptModeId } from './instruments-data';
@@ -10,6 +11,7 @@ export function ScriptComparisonSvg({
   gateOpen: boolean;
 }) {
   const uid = useId();
+  const pt = useLocale() === 'pt-br';
   const reduced = useMotionPreference();
   const isPrescriptive = mode === 'prescriptive';
 
@@ -23,13 +25,15 @@ export function ScriptComparisonSvg({
       >
         <title id={`${uid}-title`}>
           {isPrescriptive
-            ? 'Prescriptive Script route with Opaline Lilac Opening Gate'
-            : 'Broad Script route shaped by practitioner Anchor'}
+            ? (pt ? 'Rota de Script prescritivo com Opening Gate em lilás opalino' : 'Prescriptive Script route with Opaline Lilac Opening Gate')
+            : (pt ? 'Rota de Script aberto moldada pela Anchor do Redactor' : 'Broad Script route shaped by practitioner Anchor')}
         </title>
         <desc id={`${uid}-desc`}>
           {isPrescriptive
-            ? 'A precise route with an Opening Gate that checks whether the authorization matches the inscription.'
-            : 'Flexible dashed routing envelope allowing the practitioner Anchor to supply material texture and local form.'}
+            ? (pt ? 'Rota precisa. O Opening Gate confere se a autorização corresponde à inscrição.'
+              : 'A precise route with an Opening Gate that checks whether the authorization matches the inscription.')
+            : (pt ? 'O contorno tracejado mostra a parte da rota em que a Anchor determina a textura do material e a forma final.'
+              : 'Flexible dashed routing envelope allowing the practitioner Anchor to supply material texture and local form.')}
         </desc>
 
         <defs>
@@ -53,7 +57,7 @@ export function ScriptComparisonSvg({
         <g transform="translate(384, 66)">
           <rect x="-11" y="-11" width="22" height="22" className="ins-route-target" />
           <circle r="3.2" className="ins-route-node" />
-          <text y="28" textAnchor="middle" className="ins-svg-micro">PAGE</text>
+          <text y="28" textAnchor="middle" className="ins-svg-micro">{pt ? 'PÁGINA' : 'PAGE'}</text>
         </g>
 
         {/* Broad Route Layer */}
@@ -78,7 +82,7 @@ export function ScriptComparisonSvg({
           <circle cx="238" cy="56" r="3" className="ins-route-dot" />
           <circle cx="308" cy="51" r="2.6" className="ins-route-dot" />
           <text x="210" y="22" textAnchor="middle" className="ins-svg-micro ins-svg-micro--aqua">
-            MATERIAL LEFT OPEN
+            {pt ? 'MATERIAL EM ABERTO' : 'MATERIAL LEFT OPEN'}
           </text>
         </g>
 
@@ -115,7 +119,8 @@ export function ScriptComparisonSvg({
           </g>
 
           <text x="210" y="22" textAnchor="middle" className="ins-svg-micro ins-svg-micro--lilac">
-            {gateOpen ? 'OPENING GATE · MATCH' : 'OPENING GATE · MISMATCH'}
+            {gateOpen ? (pt ? 'OPENING GATE · CONFERE' : 'OPENING GATE · MATCH')
+              : (pt ? 'OPENING GATE · DIVERGÊNCIA' : 'OPENING GATE · MISMATCH')}
           </text>
         </g>
       </svg>

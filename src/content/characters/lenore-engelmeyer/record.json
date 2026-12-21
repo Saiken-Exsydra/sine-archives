@@ -46,7 +46,10 @@
       "institution": "house-engelmeyer",
       "kind": "office",
       "primary": true,
-      "role": "Engelmeyer Seat"
+      "role": {
+        "en": "Engelmeyer Seat",
+        "pt-BR": "Assento da Casa Engelmeyer"
+      }
     },
     {
       "institution": "house-engelmeyer",

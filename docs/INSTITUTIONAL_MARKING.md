@@ -1,6 +1,6 @@
 # Institutional Marking
 
-[Imperial Obsidian](../DESIGN_PHILOSOPHY.md#institutional-marking) governs the relationship between a record and its frame. The frame only describes the current route, source record, collection or reading position.
+[Imperial Obsidian](DESIGN_PHILOSOPHY.md#institutional-marking) governs the relationship between a record and its frame. The frame only describes the current route, source record, collection or reading position.
 
 ## Shared chrome
 
@@ -38,7 +38,7 @@ Keep the primary text and controls operable while imagery loads. The Grand Index
 
 ## Approved symbols
 
-The [asset pipeline](../ASSET_PIPELINE.md) verifies the exact approved originals. Use the manifest IDs below. Origin paths remain private. Symbols in a classification are independent of the localized wording beside them.
+The [asset pipeline](ASSET_PIPELINE.md) verifies the exact approved originals. Use the manifest IDs below. Origin paths remain private. Symbols in a classification are independent of the localized wording beside them.
 
 Use `PublicationImage` for artwork and institutional insignia. The companion `PublicationSymbol` in the same module shares each requested classification SVG across tabs and Registry plates. It reads the approved URL from the manifest, retains an encoded copy in page memory and permits a retry on a later mount after a failed request. Symbols never block navigation.
 

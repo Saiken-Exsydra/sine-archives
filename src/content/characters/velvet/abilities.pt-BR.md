@@ -1,5 +1,5 @@
-The antennae, wings and silver hair that Cascavelle recognizes are features Vel'vet chooses to wear. Her authority over metamorphosis extends to her own anatomy and to the butterflies, moths and caterpillars of her domain. She can pass a season in butterfly form or reshape a limb in the space of a conversation.
+As antenas, as asas e o cabelo prateado que o povo de Cascavelle conhece tão bem são escolhas de Vel'vet. Seu poder sobre a metamorfose se estende ao próprio corpo e às borboletas, mariposas e lagartas de seu domínio. Ela pode passar uma estação inteira como borboleta ou mudar a forma de um dos membros no tempo de uma conversa.
 
-In close quarters she can climb sheer walls, cross short distances in a blink and form cutting limbs like those of a mantis. Sustained exertion gradually fatigues her recursive singularity, though she can keep fighting for hours.
+Em combate de perto, consegue escalar paredes verticais, percorrer distâncias curtas num piscar de olhos e formar membros cortantes como os de um louva-a-deus. O esforço contínuo desgasta aos poucos sua singularidade recursiva, mas ela aguenta lutar por horas.
 
-Recursive Sovereignty protects her body against direct Redaction. An Archtype can meet her as a peer. A prepared practitioner with a compatible Anchor, or an artifact that interferes with her connection to the world, presents a different kind of danger.
+A Soberania Recursiva protege seu corpo de alterações diretas pela Redactory. Um Archtype pode enfrentá-la de igual para igual. Alguém bem preparado com uma Anchor compatível ou um artefato que interfira na ligação dela com o mundo representa outro tipo de perigo.

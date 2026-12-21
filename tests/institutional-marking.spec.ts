@@ -1,5 +1,30 @@
 import { test, expect } from './browser';
 
+test('Portuguese frame labels follow language and route without changing reference codes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?lang=en#/');
+  const top = page.locator('.sine-vf-top');
+  await expect(top).toContainText('INSTITUTIONAL ENTRY');
+  await page.getByRole('link', { name: 'Português (BR)', exact: true }).click();
+  await expect(top).toContainText('ENTRADA INSTITUCIONAL');
+  const status = page.locator('.sine-vf-status');
+  await page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.play());
+  await expect(status).toHaveText('ÁUDIO // EM REPRODUÇÃO');
+  await page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.pause());
+  await expect(status).toHaveText('SISTEMAS // OPERAÇÃO NORMAL');
+  await page.goto('/?lang=pt-br#/systems/divination/constellations');
+  await expect(top).toContainText('SINE-DIV-001');
+  await expect(top).toContainText('DIVINATION // CONSTELAÇÕES');
+  await page.goto('/?lang=pt-br#/systems/bloom/garden');
+  await expect(top).toContainText('SINE-BLM-GAR');
+  await expect(top).toContainText('BLOOM // O JARDIM');
+  await page.goto('/?lang=pt-br#/characters/lenore-engelmeyer');
+  await expect(top).toContainText('REGISTRO INDIVIDUAL');
+  await expect(page.locator('.sine-focal > span')).toHaveText(['X 42,0', 'Y 28,0']);
+  await expect(page.locator('.examination-seal textPath')).toContainText('CÓPIA DE ARQUIVO');
+});
+
 test('the viewport follows the open file and releases its folio on exit', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });

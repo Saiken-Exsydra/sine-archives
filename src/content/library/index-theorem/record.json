@@ -18,6 +18,21 @@
         "brightcrystal",
         "dive"
       ]
+    },
+    "pt-br": {
+      "title": "Você vive numa Página",
+      "description": "O Teorema do Índice, a Redactory e por que quem mexe com a realidade fala como se trabalhasse numa biblioteca.",
+      "attribution": "Professor Cor'ven Hale · The Civic Almanac",
+      "type": "Divulgação científica",
+      "keywords": [
+        "teorema do índice",
+        "redactory",
+        "garthesia",
+        "sintaxe",
+        "página",
+        "brightcrystal",
+        "dive"
+      ]
     }
   }
 }

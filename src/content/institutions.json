@@ -93,11 +93,17 @@
     "parent": "house-wonderwall"
   },
   "house-rousseau": {
-    "name": "House Rousseau",
+    "name": {
+      "en": "House Rousseau",
+      "pt-BR": "Casa Rousseau"
+    },
     "category": "house"
   },
   "the-eleven": {
-    "name": "The Eleven",
+    "name": {
+      "en": "The Eleven",
+      "pt-BR": "Os Onze"
+    },
     "category": "other"
   },
   "house-drauker": {

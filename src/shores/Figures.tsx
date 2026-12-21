@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useLocale } from '../site';
 import { AcademyFigure, DiagramSvg } from '../apocachynthion/illustrations/AcademyFigure';
 import { academyPath, bloomPath, divinationPath } from '../navigation';
 
@@ -28,10 +29,11 @@ export function ShoreDetail({ luminant = false }: { luminant?: boolean }) {
 
 export function CrossSection() {
   const id = useId();
-  return <AcademyFigure title="A section through the Page" indicator={<small>Fig. 01</small>}
-    caption="The dots run right through the sheet. The Page and its margin are both part of the Archive. Nothing ever leaves it.">
-    <DiagramSvg viewBox="0 0 480 344" label="The Archive, the Page and Terra’s margin"
-      description="A connected sheet sits within a field of dots that continues in all directions. Only a short stretch at Terra lights up along its edge.">
+  const pt = useLocale() === 'pt-br';
+  return <AcademyFigure title={pt ? 'A Página em corte' : 'A section through the Page'} indicator={<small>Fig. 01</small>}
+    caption={pt ? 'Os pontos atravessam a folha. Tanto a Página quanto a borda fazem parte do Archive. Nada sai dele.' : 'The dots run right through the sheet. The Page and its margin are both part of the Archive. Nothing ever leaves it.'}>
+    <DiagramSvg viewBox="0 0 480 344" label={pt ? 'O Archive, a Página e a borda de Terra' : 'The Archive, the Page and Terra’s margin'}
+      description={pt ? 'Uma folha em meio a pontos que se estendem em todas as direções. Só um pequeno trecho da borda se ilumina, onde fica Terra.' : 'A connected sheet sits within a field of dots that continues in all directions. Only a short stretch at Terra lights up along its edge.'}>
       <defs>
         <pattern id={id} width="12" height="12" patternUnits="userSpaceOnUse">
           <circle fill="currentColor" opacity=".36" cx="6" cy="6" r=".9" />
@@ -59,10 +61,10 @@ export function CrossSection() {
         <path d="M350 199l7 7-7 7-7-7Z" fill="var(--sine-pearl)" />
       </g>
       <g className="sh-type">
-        <text x="16" y="40">The Archive</text>
-        <text x="240" y="166" textAnchor="middle">The Page</text>
-        <text x="350" y="299" textAnchor="middle">The Shores</text>
-        <text x="350" y="324" className="sh-legend" textAnchor="middle">Terra’s margin</text>
+        <text x="16" y="40">{pt ? 'O Archive' : 'The Archive'}</text>
+        <text x="240" y="166" textAnchor="middle">{pt ? 'A Página' : 'The Page'}</text>
+        <text x="350" y="299" textAnchor="middle">{pt ? 'As Margens' : 'The Shores'}</text>
+        <text x="350" y="324" className="sh-legend" textAnchor="middle">{pt ? 'Borda de Terra' : 'Terra’s margin'}</text>
       </g>
     </DiagramSvg>
   </AcademyFigure>;
@@ -70,9 +72,12 @@ export function CrossSection() {
 
 export function Outcomes({ fall = false }: { fall?: boolean }) {
   const id = useId();
-  const title = fall ? 'Losing your grip' : 'Holding the doorway';
+  const pt = useLocale() === 'pt-br';
+  const title = pt ? (fall ? 'A perda do eu' : 'A passagem aberta') : fall ? 'Losing your grip' : 'Holding the doorway';
   return <AcademyFigure title={title} indicator={<small>Fig. 02{fall ? 'a' : 'b'}</small>}>
-    <DiagramSvg viewBox="0 0 460 204" label={title} description={fall
+    <DiagramSvg viewBox="0 0 460 204" label={title} description={pt
+      ? (fall ? 'A linha do eu se rompe e afunda na água, arrastando outras duas.' : 'O eu permanece na Página. A maré se volta para dentro por uma passagem estreita e fica contida.')
+      : fall
       ? 'The path of the self breaks and falls through the waterline, pulling two others along.'
       : 'The self remains on the Page. The tide turns inward at a narrow opening and stays contained.'}>
       <defs>
@@ -103,15 +108,15 @@ export function Outcomes({ fall = false }: { fall?: boolean }) {
         </g>}
       </g>
       <g className="sh-type sh-legend">
-        <text x="10" y="36">Page</text>
-        <text x="10" y="176">Shore</text>
-        <text x="450" y="78" textAnchor="end">{fall ? 'Self lost' : 'Self held'}</text>
+        <text x="10" y="36">{pt ? 'Página' : 'Page'}</text>
+        <text x="10" y="176">{pt ? 'Margem' : 'Shore'}</text>
+        <text x="450" y="78" textAnchor="end">{pt ? (fall ? 'Eu perdido' : 'Eu intacto') : fall ? 'Self lost' : 'Self held'}</text>
       </g>
     </DiagramSvg>
   </AcademyFigure>;
 }
 
-const routes = [
+const english = [
   { name: 'Redactory', href: academyPath, end: 'Palimpsest',
     copy: <>A Redactor makes a mental descent called the <strong>Dive</strong>, using a familiar concept as a handhold, their <strong>Anchor</strong>. The Dive stops short of the Shore. At the crossing, the writer becomes part of the text and keeps hold of the pen.</> },
   { name: 'Divination', href: divinationPath, end: 'Theophany',
@@ -120,11 +125,22 @@ const routes = [
     copy: <>A bearer who reaches the Shores can ask the Gardener to let them into the <strong>Garden</strong>, where their Flower takes root. The <strong>Rootline</strong>, their living connection to it, can help them hold steady. Their Flower still sets the limits.</> },
 ];
 
+const portuguese = [
+  { name: 'Redactory', href: academyPath, end: 'Palimpsesto',
+    copy: <>Um Redactor faz um mergulho mental, o <strong>Dive</strong>. Para se orientar, usa um conceito familiar como ponto de apoio, sua <strong>Anchor</strong>. O Dive termina antes da Margem. Na travessia, quem escreve passa a fazer parte do texto e continua com a caneta na mão.</> },
+  { name: 'Divination', href: divinationPath, end: 'Teofania',
+    copy: <>Uma pessoa, o <strong>receptáculo</strong>, se funde com um ser celestial, a <strong>Presença</strong>. A Presença entra por inteiro no mundo através dela. A pessoa ainda pode escolher. Se a Presença toma o lugar dela, é <strong>Possessão</strong>.</> },
+  { name: 'Bloom', href: bloomPath, end: 'Walking Root',
+    copy: <>Ao chegar às Margens, o portador de uma Flower pode pedir ao Jardineiro que o deixe entrar no <strong>Jardim</strong>, onde ela cria raízes. A <strong>Rootline</strong>, o vínculo vivo com o Jardim, pode ajudá-lo a se manter firme. A Flower continua definindo os limites.</> },
+];
+
 export function Paths() {
+  const pt = useLocale() === 'pt-br';
+  const routes = pt ? portuguese : english;
   return <section className="sh-chapter" data-chapter="paths" aria-labelledby="sh-paths">
-    <small>03 &nbsp; / &nbsp; Three paths</small>
-    <h2 id="sh-paths" tabIndex={-1}>One coastline</h2>
-    <p>A Redactor and a Bloom-bearer might barely recognize each other’s story. Listen for the moment they reach the waterline and hold on. All three traditions have a name for that same act of Shorewalking.</p>
+    <small>03 &nbsp; / &nbsp; {pt ? 'Três caminhos' : 'Three paths'}</small>
+    <h2 id="sh-paths" tabIndex={-1}>{pt ? 'Uma só costa' : 'One coastline'}</h2>
+    <p>{pt ? 'Quem pratica Redactory e quem carrega uma Flower talvez conte histórias bem diferentes. Preste atenção ao momento em que chegam à beira da água e conseguem se segurar. Cada tradição dá um nome a esse mesmo ato de Shorewalking.' : 'A Redactor and a Bloom-bearer might barely recognize each other’s story. Listen for the moment they reach the waterline and hold on. All three traditions have a name for that same act of Shorewalking.'}</p>
     <div className="sh-routes">
       {routes.map(({ name, href, end, copy }) => <div key={name}>
         <a href={'#' + href} className="pearl-interaction"><span className="pearl-text">{name}</span> <span aria-hidden="true">↗</span></a>
@@ -134,7 +150,7 @@ export function Paths() {
     </div>
     <div className="sh-keys" aria-hidden="true">{routes.map(route => <span key={route.name}>{route.name}</span>)}</div>
     <DiagramSvg viewBox="0 0 960 144" className="sh-confluence" preserveAspectRatio="none"
-      label="Three paths to Shorewalking" description="Palimpsest, Theophany and the Walking Root meet at a single point along the same margin.">
+      label={pt ? 'Três caminhos para o Shorewalking' : 'Three paths to Shorewalking'} description={pt ? 'Palimpsesto, Teofania e Walking Root se encontram no mesmo ponto da borda.' : 'Palimpsest, Theophany and the Walking Root meet at a single point along the same margin.'}>
       <g stroke="currentColor" fill="none">
         <path d="M160 0V34H398L480 103" />
         <path d="M469 0Q469 48 480 103Q491 48 491 0" stroke="#eed193" />

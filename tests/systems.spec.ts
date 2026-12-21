@@ -144,8 +144,8 @@ test('archive index supports both locales, keyboard entry and direct record link
     await page.keyboard.press('ArrowLeft');
     await expect(page.locator('.ef-folio[data-embedded] .ef-shores')).toBeVisible();
     await expect(page.locator('.ef-stage a')).toHaveCount(5);
-    await page.getByRole('link', { name: 'The Shores' }).press('Enter');
-    await expect(page.getByRole('heading', { name: 'The Shores' })).toBeFocused();
+    await page.getByRole('link', { name: locale === 'en' ? 'The Shores' : 'As Margens' }).press('Enter');
+    await expect(page.getByRole('heading', { name: locale === 'en' ? 'The Shores' : 'As Margens' })).toBeFocused();
     await page.goBack();
     await expect(page.locator('#archive-index .ef-shores')).toBeFocused();
     await page.getByRole('link', { name: 'Redactory', exact: true }).focus();
@@ -213,7 +213,7 @@ test('The Shores uses inline diagrams and returns to the Grand Index, including 
   await page.setViewportSize({ width: 320, height: 568 });
   for (const locale of ['en', 'pt-br']) {
     const index = '/?lang=' + locale + '#/systems';
-    const shores = page.getByRole('link', { name: 'The Shores', exact: true });
+    const shores = page.getByRole('link', { name: locale === 'en' ? 'The Shores' : 'As Margens', exact: true });
     await page.goto(index);
     await expect(page.locator('.ef-stage a')).toHaveCount(5);
     await expect(page.locator('.ef-stage img')).toHaveCount(3);
@@ -221,20 +221,20 @@ test('The Shores uses inline diagrams and returns to the Grand Index, including 
     await expect(shores).toHaveAttribute('href', '#/systems/shores');
     await shores.click();
     await expect(page).toHaveURL(index + '/shores');
-    await expect(page.getByRole('heading', { name: 'The Shores' })).toBeFocused();
+    await expect(page.getByRole('heading', { name: locale === 'en' ? 'The Shores' : 'As Margens' })).toBeFocused();
     await expect(page.locator('.ef-salt')).toHaveCount(0);
     await page.goBack();
     await expect(shores).toBeFocused();
     await expect(shores).toBeInViewport();
     await page.goForward();
     await page.reload();
-    await expect(page).toHaveTitle('The Shores · SiNE Archives');
-    await expect(page.getByRole('heading', { name: 'The Shores' })).toBeFocused();
-    await expect(page.getByRole('main')).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveTitle(locale === 'en' ? 'The Shores · SiNE Archives' : 'As Margens · SiNE Archives');
+    await expect(page.getByRole('heading', { name: locale === 'en' ? 'The Shores' : 'As Margens' })).toBeFocused();
+    await expect(page.locator('.sh')).toHaveAttribute('lang', locale);
     await expect(page.getByRole('main')).toContainText('Shorewalking');
     await expect(page.locator('main .sh-break')).toBeVisible();
     await expect(page.locator('main :is(img, canvas, picture)')).toHaveCount(0);
-    const back = page.getByRole('link', { name: 'Return to the Grand Index', exact: true });
+    const back = page.getByRole('link', { name: locale === 'en' ? 'Return to the Grand Index' : 'Voltar ao grande índice', exact: true });
     await expect(back).toHaveAttribute('href', '#archive-index');
     await expect(page.locator('.sh footer a[href="#archive-index"]')).toBeVisible();
     await back.focus();
@@ -253,7 +253,7 @@ test('the resting Index keeps its route and paused motion when toggling motion',
   await page.goto('/?lang=en#/systems');
   const room = page.locator('.ef-folio');
   await expect(room).toHaveAttribute('data-playing', 'true');
-  await page.getByRole('button', { name: /Pause motion/ }).click();
+  await page.getByRole('button', { name: /Pause motion|Pausar movimento/ }).click();
   await expect(page.locator('.locale-selector')).toHaveCount(0);
   await page.getByRole('button', { name: /Resume motion/ }).click();
   await expect(room).toHaveAttribute('data-playing', 'true');
@@ -277,7 +277,7 @@ test('the Archive spine illuminates the stack and returns focus after navigation
   await page.goBack();
   await expect(page.locator('#archive-index')).toHaveAttribute('data-domain', 'systems');
   await expect(link).toBeFocused();
-  await page.getByRole('button', { name: /Pause motion/ }).click();
+  await page.getByRole('button', { name: /Pause motion|Pausar movimento/ }).click();
   await link.hover();
   await expect(sheet).toHaveCSS('opacity', '0.8');
 });
@@ -296,7 +296,7 @@ test('the stack tilts independently and all three filaments meet the shoreline a
   const grains = () => page.locator('.ef-salt').evaluate(el => (el as HTMLCanvasElement).toDataURL());
   const first = await grains();
   await expect.poll(async () => await grains() !== first).toBe(true);
-  await page.getByRole('button', { name: /Pause motion/ }).click();
+  await page.getByRole('button', { name: /Pause motion|Pausar movimento/ }).click();
   await expect(stack).not.toHaveAttribute('style', /--mx:/);
   await expect(page.locator('.ef-salt')).toHaveCount(0);
   for (const [width, height] of [[390, 844], [1440, 900]]) {
@@ -333,7 +333,7 @@ test('systems remain navigable if the Church image and canvas rendering are unav
   await expect(page.locator('#dv-constellations')).toBeFocused();
 });
 
-test('the Archive keeps its Grand Index return in both locales and reads in English', async ({ page }) => {
+test('the Archive keeps its Grand Index return in both locales and localizes its introduction', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 568 });
 
@@ -342,9 +342,9 @@ test('the Archive keeps its Grand Index return in both locales and reads in Engl
     ['pt-br', 'Voltar'],
   ]) {
     await page.goto(`/?lang=${locale}#/systems/archive`);
-    await expect(page.getByRole('heading', { level: 1, name: 'The Archive' })).toBeFocused();
-    await expect(page.locator('.arc-sky')).toHaveAttribute('lang', 'en');
-    await expect(page.getByRole('button', { name: /Pause motion/ })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: locale === 'en' ? 'The Archive' : 'O Archive' })).toBeFocused();
+    await expect(page.locator('.arc-sky')).toHaveAttribute('lang', locale);
+    await expect(page.getByRole('button', { name: /Pause motion|Pausar movimento/ })).toHaveCount(0);
     const link = page.getByRole('link', { name: back, exact: true });
     await expect(link).toHaveAttribute('href', '#archive-index');
     await link.focus();

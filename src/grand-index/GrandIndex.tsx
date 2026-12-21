@@ -37,7 +37,7 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
   const [preview, setPreview] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const examining = Boolean(character);
-  const domainCode = 'DOM-' + String(active + 1).padStart(2, '0') + ' · ' + domains[active].id.toUpperCase();
+  const domainCode = 'DOM-' + String(active + 1).padStart(2, '0') + ' · ' + domains[active].label[locale].toUpperCase();
   const [inView, setInView] = useState(false);
   useEffect(() => {
     if (!section.current) return;

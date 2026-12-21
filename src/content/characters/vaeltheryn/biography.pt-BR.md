@@ -1,5 +1,5 @@
-## Unknown
+## Sem registro
 
-You are looking for a date of birth, aren't you? People always start there. A town, a mother's name, the year the rain was particularly bad. I am afraid you will not find one. Before your first clerk dipped a pen, I was already sitting in the quiet part of the room, waiting to see what they would write down.
+Você está procurando uma data de nascimento, não é? Todo mundo começa por aí. Uma cidade, o nome da mãe, o ano em que choveu mais do que devia. Receio que não vá encontrar nada disso. Antes que o primeiro escrivão de vocês molhasse a pena na tinta, eu já estava sentado no canto mais sossegado da sala, esperando para ver o que ele ia anotar.
 
-Every now and then someone remembers meeting me, though never quite the same way twice. One swears it was in a damp parlor over cold tea; another insists we spoke in a hallway that wasn't there the next morning. Pay no mind to the details. What matters is simple enough: when a story gets careless, someone has to mind the margins. I have been doing it for a very long time, and I still find it rather interesting.
+De vez em quando alguém se lembra de ter me encontrado, embora a história nunca seja bem a mesma. Uma pessoa jura que foi numa sala úmida, com o chá já frio. Outra insiste que conversamos num corredor que, na manhã seguinte, já não estava lá. Não se preocupe com os detalhes. O que importa é simples. Quando uma história se descuida, alguém precisa tomar conta das margens. Faço isso há muito tempo e ainda acho a tarefa bastante interessante.

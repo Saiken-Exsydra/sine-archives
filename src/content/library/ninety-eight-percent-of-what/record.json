@@ -13,6 +13,20 @@
         "industry",
         "leaf"
       ]
+    },
+    "pt-br": {
+      "title": "Noventa e oito por cento de quê?",
+      "description": "Como uma ótima regra pode virar uma péssima lista de compras.",
+      "attribution": "Elian Sorn · The Industrial Reader",
+      "type": "Reportagem sobre a indústria",
+      "keywords": [
+        "brightcrystal",
+        "pureza",
+        "análise de materiais",
+        "indústria",
+        "folha",
+        "leaf"
+      ]
     }
   }
 }

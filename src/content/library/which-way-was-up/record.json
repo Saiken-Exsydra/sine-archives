@@ -13,6 +13,20 @@
         "anchor line",
         "ascent"
       ]
+    },
+    "pt-br": {
+      "title": "Pra que lado era pra cima?",
+      "description": "Três relatos de subida e um problema que surge ao ouvir pacientes sobre o Dive.",
+      "attribution": "Dr. Ilyen Marr · Journal of Dive Medicine",
+      "type": "Ensaio clínico",
+      "keywords": [
+        "dive",
+        "medicina do dive",
+        "sinking",
+        "anchor line",
+        "linha da anchor",
+        "subida"
+      ]
     }
   }
 }

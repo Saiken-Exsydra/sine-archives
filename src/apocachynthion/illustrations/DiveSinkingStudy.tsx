@@ -31,18 +31,18 @@ const copy = {
     },
   },
   'pt-br': {
-    label: 'Sinking: deslizando além da Anchor',
-    description: 'Correntes puxam o Redactor além da parada Shallow prevista. Subir de volta até o anel da Anchor recupera a subida à superfície.',
+    label: 'Sinking · A corrente leva você além da Anchor',
+    description: 'A corrente puxa o Redactor além do ponto em que ele queria parar, na faixa rasa. Quando ele consegue subir até o anel da Anchor, o caminho pra superfície se abre de novo.',
     surface: 'SUPERFÍCIE',
     anchorStop: 'PARADA DA ANCHOR · SHALLOW',
-    synchronizer: 'LINHA DE SYNCHRONIZER',
-    syncHeading: 'Synchronization',
-    syncGroupLabel: 'Compare Anchor Line relationships',
+    synchronizer: 'LINHA DO SYNCHRONIZER',
+    syncHeading: 'Sincronização',
+    syncGroupLabel: 'Compare as conexões entre as linhas das Anchors',
     holdButton: 'Segure ou arraste para subir',
     resetButton: 'Deslizar de novo',
-    hint: 'Arraste para cima ou segure o botão — soltar cedo faz a corrente puxar de volta.',
+    hint: 'Arraste o ponto pra cima ou segure o botão. Se soltar cedo demais, a corrente puxa você de volta.',
     states: {
-      drifting: 'Corrente puxando para baixo · o retorno segue aberto',
+      drifting: 'A corrente puxa pra baixo · ainda dá pra voltar',
       climbing: 'Subindo contra a corrente · alcance o anel da Anchor',
       recovered: 'De volta à Anchor · você conseguiu subir',
     },
@@ -55,7 +55,9 @@ const ANCHOR_Y = 114;
 const DEEP_Y = 278;
 
 export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: { interactive?: boolean }) {
-  const text = copy[useLocale()];
+  const locale = useLocale();
+  const text = copy[locale];
+  const relations = syncRelations[locale];
   const reduced = useMotionPreference();
   const maskId = useId();
   const stageRef = useRef<HTMLDivElement>(null);
@@ -206,7 +208,7 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
   const nodeY = recovered ? SURFACE_Y : DEEP_Y - (DEEP_Y - SURFACE_Y) * (progress * 0.84);
   const driftOffset = Math.sin(phase) * (recovered ? 1.5 : 4.5);
   const stateKey = recovered ? 'recovered' : holding || dragging || progress > 0.04 ? 'climbing' : 'drifting';
-  const activeSync = syncRelations.find(stage => stage.id === relation) ?? syncRelations[0];
+  const activeSync = relations.find(stage => stage.id === relation) ?? relations[0];
 
   // Build smooth animated current ribbons
   const ribbonOffsets = [-115, -52, 58, 128];
@@ -370,7 +372,7 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
         <span className="sync-notation-step">{activeSync.code} // {activeSync.name}</span>
       </div>
       <div className="sync-notation-grid" role="group" aria-label={text.syncGroupLabel}>
-        {syncRelations.map(stage => {
+        {relations.map(stage => {
           const selected = stage.id === relation;
           return (
             <button

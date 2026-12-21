@@ -29,9 +29,18 @@
     "album": "Companion Audio Archive",
     "duration": 178.58,
     "cover": "cover-open-ledger-protocol",
-    "subtitle": "Cat. OLP-02 · First Open Ledger (1049)",
-    "mood": "Audited cadence",
-    "summary": "Indexed under Ref. S-049 for the First Open Ledger of IY 1049, when public inspection first entered Compact service records under divided custody—piano, restrained strings, and a measured pulse built for open verification.",
+    "subtitle": {
+      "en": "Cat. OLP-02 · First Open Ledger (1049)",
+      "pt-br": "Cat. OLP-02 · Primeiro Livro Aberto (1049)"
+    },
+    "mood": {
+      "en": "Audited cadence",
+      "pt-br": "Compasso preciso"
+    },
+    "summary": {
+      "en": "Indexed under Ref. S-049 for the First Open Ledger of IY 1049, when public inspection first entered Compact service records under divided custody—piano, restrained strings, and a measured pulse built for open verification.",
+      "pt-br": "A faixa S-049 lembra o Primeiro Livro Aberto de AI 1049, quando o público pôde conferir pela primeira vez os registros de serviço do Pacto, guardados por mais de uma parte. Piano, cordas discretas e um pulso regular dão ritmo à conferência."
+    },
     "year": "1127"
   },
   {

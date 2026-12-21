@@ -26,12 +26,12 @@ const copy = {
     explore: 'Explore a profundidade',
     descent: 'Maior profundidade',
     bands: [
-      ['Shallow Dive', 'Prática cotidiana'],
-      ['Deep Dive', 'Pressão maior'],
-      ['Abyssal Dive', 'Relações fundamentais'],
+      ['Shallow Dive', 'Faixa rasa · dia a dia'],
+      ['Deep Dive', 'Faixa profunda · mais pressão'],
+      ['Abyssal Dive', 'Faixa abissal · regras básicas'],
     ] as const,
-    description: 'Três faixas conceituais ficam abaixo da superfície. O marcador de John começa na faixa Shallow. O controle permite descer por faixas de pressão cada vez maior.',
-    caption: 'John cria o martelo num Shallow Dive. Mova o marcador para comparar o que muda com a profundidade.',
+    description: 'Abaixo da superfície há três faixas. O marcador de John começa na rasa. Use o controle pra descer. A pressão aumenta a cada faixa.',
+    caption: 'John cria o martelo perto da superfície, num Shallow Dive. Mova o marcador pra ver o que muda conforme ele desce.',
   },
 };
 

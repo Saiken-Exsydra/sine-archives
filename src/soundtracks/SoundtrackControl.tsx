@@ -14,7 +14,7 @@ export function SoundIcon({ name }: { name: Icon }) {
   const { src } = imageProps(`audio-${name}`, '20px', '');
   return <span className="sound-icon" aria-hidden="true" style={{ maskImage: `url("${src}")` }} />;
 }
-export function SoundButton({ icon, label, action, primary }: { icon: Icon; label: string; action: () => void; primary?: boolean }) {
+function SoundButton({ icon, label, action, primary }: { icon: Icon; label: string; action: () => void; primary?: boolean }) {
   return <button className={'sound-key' + (primary ? ' primary' : '')} type="button" aria-label={label} title={label} onClick={action}>
     <SoundIcon name={icon} />
   </button>;

@@ -1,3 +1,5 @@
+import type { Locale } from '../content';
+import { localize } from '../content/character-model';
 import { institutions, type Character } from '../content/characters';
 
 type RegistryFilter = {
@@ -25,7 +27,12 @@ const groups: RegistryFilter[] = [
   { id: 'singularity', label: 'Singularity', match: person => person.anomaly === 'singularity' },
 ];
 
-export function buildRegistryFilters(collection: readonly Character[]) {
-  return groups.map(group => ({ ...group, count: collection.filter(group.match).length }))
+export function buildRegistryFilters(collection: readonly Character[], locale: Locale) {
+  return groups.map(group => {
+    const institution = institutions.get(group.id);
+    const label = institution ? localize(institution.name)[locale]
+      : locale === 'pt-br' && group.id === 'singularity' ? 'Singularidade' : group.label;
+    return { ...group, label, count: collection.filter(group.match).length };
+  })
     .filter(group => group.id === 'all' || group.count > 0);
 }

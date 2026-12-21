@@ -1,26 +1,61 @@
 {
   "name": "The Haberdasher",
   "shortName": "The Haberdasher",
-  "designation": "The Measure of a Stranger",
-  "summary": "Over a cup of tea, the headless hatmaker of Horaveil figures out your hat size, what you did with the money, and why you always take the long way home.",
+  "designation": {
+    "en": "The Measure of a Stranger",
+    "pt-BR": "A medida de um estranho"
+  },
+  "summary": {
+    "en": "Over a cup of tea, the headless hatmaker of Horaveil figures out your hat size, what you did with the money, and why you always take the long way home.",
+    "pt-BR": "Durante uma xícara de chá, o chapeleiro sem cabeça de Horaveil descobre o número do seu chapéu, o que você fez com o dinheiro e por que sempre pega o caminho mais longo para casa."
+  },
   "hero": "the-haberdasher-hero",
   "portrait": "the-haberdasher-portrait",
   "focal": "49% 14%",
   "mobileFocal": "49% 12%",
   "portraitFocal": "46% 18%",
   "overview": {
-    "origin": "Horaveil, as far as anyone knows",
-    "height": { "cm": 180, "approximate": true, "context": "With hat" },
-    "occupation": "Hatmaker",
-    "state": "Independent"
+    "origin": {
+      "en": "Horaveil, as far as anyone knows",
+      "pt-BR": "Horaveil, até onde se sabe"
+    },
+    "height": {
+      "cm": 180,
+      "approximate": true,
+      "context": {
+        "en": "With hat",
+        "pt-BR": "com chapéu"
+      }
+    },
+    "occupation": {
+      "en": "Hatmaker",
+      "pt-BR": "Chapeleiro"
+    },
+    "state": {
+      "en": "Independent",
+      "pt-BR": "Independente"
+    }
   },
   "classifications": {
-    "profiles": [{
-      "kind": "exceptional",
-      "classification": "Stasis Observed Entity · SOE-019",
-      "expression": "Bespoke BrightCrystal millinery",
-      "state": "Open Civic Containment"
-    }]
+    "profiles": [
+      {
+        "kind": "exceptional",
+        "classification": {
+          "en": "Stasis Observed Entity · SOE-019",
+          "pt-BR": "Entidade observada pela Stasis · SOE-019"
+        },
+        "expression": {
+          "en": "Bespoke BrightCrystal millinery",
+          "pt-BR": "Chapéus sob medida com BrightCrystal"
+        },
+        "state": {
+          "en": "Open Civic Containment",
+          "pt-BR": "Contenção Civil Aberta"
+        }
+      }
+    ]
   },
-  "dossier": ["en"]
+  "dossier": [
+    "en"
+  ]
 }

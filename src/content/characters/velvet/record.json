@@ -1,18 +1,33 @@
 {
   "name": "Vel'vet",
   "shortName": "Vel'vet",
-  "designation": "Silk in Hunger",
-  "summary": "When Vel'vet returns from her travels, she brings gifts for the Rousseau household. Seven centuries after she first crossed their threshold, the family still has no say in whom she welcomes through the door.",
+  "designation": {
+    "en": "Silk in Hunger",
+    "pt-BR": "Seda na fome"
+  },
+  "summary": {
+    "en": "When Vel'vet returns from her travels, she brings gifts for the Rousseau household. Seven centuries after she first crossed their threshold, the family still has no say in whom she welcomes through the door.",
+    "pt-BR": "Quando volta de viagem, Vel'vet traz presentes para a família Rousseau. Já se passaram sete séculos desde que ela cruzou a porta da casa pela primeira vez, e a família ainda não tem voz na escolha de quem ela deixa entrar."
+  },
   "hero": "velvet-hero",
   "portrait": "velvet-portrait",
   "focal": "49% 35%",
   "mobileFocal": "49% 35%",
   "overview": {
-    "birthplace": "Pre-Fracture Terra",
-    "apparentAge": "Early twenties",
+    "birthplace": {
+      "en": "Pre-Fracture Terra",
+      "pt-BR": "Terra antes da Fratura"
+    },
+    "apparentAge": {
+      "en": "Early twenties",
+      "pt-BR": "Vinte e poucos anos"
+    },
     "height": {
       "cm": 170,
-      "context": "Preferred social form"
+      "context": {
+        "en": "Preferred social form",
+        "pt-BR": "forma que prefere usar em público"
+      }
     },
     "residence": "Cascavelle"
   },
@@ -20,7 +35,10 @@
     {
       "institution": "house-rousseau",
       "kind": "association",
-      "role": "Unofficial patron",
+      "role": {
+        "en": "Unofficial patron",
+        "pt-BR": "Protetora informal"
+      },
       "primary": true
     },
     {
@@ -33,7 +51,10 @@
       {
         "kind": "elemental",
         "classification": "Elderborn",
-        "domain": "Lepidoptera and metamorphosis"
+        "domain": {
+          "en": "Lepidoptera and metamorphosis",
+          "pt-BR": "Lepidópteros e metamorfose"
+        }
       }
     ]
   },

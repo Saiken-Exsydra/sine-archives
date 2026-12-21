@@ -29,7 +29,7 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
 }) {
   const pt = locale === 'pt-br';
   const present = useIsPresent();
-  usePublishFrameState(present ? { statusOverride: 'ANOMALY // SINGULARITY' } : undefined);
+  usePublishFrameState(present ? { statusOverride: pt ? 'ANOMALIA // SINGULARIDADE' : 'ANOMALY // SINGULARITY' } : undefined);
   const reduced = useMotionPreference();
   const patternId = useId().replace(/:/g, '');
   const surfaceRef = useRef<HTMLElement>(null);
@@ -169,7 +169,7 @@ export function SingularityDossier({ character, section, locale, closeRef }: Cha
             ref={coreRef}
             type="button"
             className="singularity-core-button"
-            aria-label={stage === 0
+            aria-label={pt ? (stage === 0 ? 'Examinar a singularidade nas entrelinhas' : `Explorar a margem mais a fundo (${stage} de 4)`) : stage === 0
               ? 'Inspect the singularity between the lines'
               : `Inspect deeper into the margin (${stage} of 4)`}
             aria-describedby="singularity-whisper"

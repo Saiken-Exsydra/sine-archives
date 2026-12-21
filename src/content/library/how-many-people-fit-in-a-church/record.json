@@ -13,6 +13,19 @@
         "capacity",
         "civil life"
       ]
+    },
+    "pt-br": {
+      "title": "Quantas pessoas cabem numa igreja?",
+      "description": "Uma carta a quem cuida dos abrigos.",
+      "attribution": "Iven Tal · Parish Correspondence",
+      "type": "Carta de um responsável por abrigo",
+      "keywords": [
+        "chamados",
+        "refúgio",
+        "abrigo",
+        "capacidade",
+        "vida civil"
+      ]
     }
   }
 }

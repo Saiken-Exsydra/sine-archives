@@ -246,7 +246,7 @@ test('direct rooms support both languages, narrow screens and reduced motion', a
   });
   for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900], [2560, 1080]]) {
     await page.setViewportSize({ width, height });
-    for (const [route, label] of [['', 'Redactory'], ['/instruments', 'The Point'], ['/book', 'The Book'], ['/library', 'A Biblioteca']]) {
+    for (const [route, label] of [['', 'Redactory'], ['/instruments', 'O Point'], ['/book', 'O Livro'], ['/library', 'A Biblioteca']]) {
       await page.goto(`/?lang=pt-br${threshold}${route}`);
       const heading = page.getByRole('heading', { name: label, exact: true });
       await expect(heading).toBeFocused();
@@ -272,6 +272,35 @@ test('direct rooms support both languages, narrow screens and reduced motion', a
   await expect(page).toHaveURL(/#archive-index$/);
   await expect(page.locator('#archive-index')).toHaveAttribute('data-domain', 'systems');
   await expect(page.locator('html')).not.toHaveAttribute('data-academy-passage');
+});
+
+test('Portuguese reference plates and Point controls stay readable on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`/?lang=pt-br${threshold}/instruments`);
+  const room = page.locator('#reading');
+  const fits = async () => expect(await room.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+  await room.getByRole('tab', { name: /Núcleo/ }).click();
+  await room.getByRole('button', { name: /Por que esse limite/i }).click();
+  await expect(room.locator('.ins-purity-drawer')).toContainText('98,0%');
+  await fits();
+  await room.getByRole('tab', { name: /Encaixe/ }).click();
+  await room.getByRole('button', { name: 'PRESCRITIVO', exact: true }).click();
+  await room.getByRole('button', { name: /Mostrar divergência/i }).click();
+  await expect(room.locator('.ins-script-diagram')).toContainText('DIVERGÊNCIA');
+  await room.getByRole('button', { name: 'Refração', exact: true }).click();
+  await expect(room.locator('.ins-lens-manifest')).toContainText('placas facetadas');
+  await fits();
+  await room.getByRole('tab', { name: /Registro/ }).click();
+  await expect(room.locator('.ins-telemetry-table')).toContainText('19/04/1568');
+  await fits();
+  await page.getByRole('link', { name: 'O Livro', exact: true }).click();
+  for (const label of ['Graus', 'Marks', 'Profundidade', 'Alcance', 'Sincronização', 'Divisões']) {
+    await room.getByRole('tab', { name: new RegExp(label) }).click();
+    await expect(room.getByRole('tabpanel')).toBeVisible();
+    await fits();
+  }
+  await expect(room.getByRole('tabpanel')).toContainText('Canetas Vermelhas');
 });
 
 test('the embedded Infinite Index and the Grand Index return share reversed emblem endpoints', async ({ page }) => {

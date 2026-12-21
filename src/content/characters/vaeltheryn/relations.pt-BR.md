@@ -1,5 +1,5 @@
-## Unknown
+## Sem registro
 
-No family, no employer, no crown, and certainly no church. A few sharp people have tried to draw me into their bargains over the centuries. Charming folk, some of them. They leave the table thinking we reached an arrangement, when all I really did was sit still and listen to make sure they didn't set the curtains on fire.
+Nem família, nem patrão, nem coroa. Igreja, muito menos. Ao longo dos séculos, algumas pessoas bem espertas tentaram me envolver em seus acordos. Algumas eram até encantadoras. Saem da mesa achando que chegamos a um trato. Eu só fiquei ali quieto, ouvindo e cuidando para que não pusessem fogo nas cortinas.
 
-There is only one other fellow I bother keeping an eye on, and he keeps an eye on me in return. He minds the clock; I mind the room. Neither of us takes orders from the other, and neither of us is foolish enough to step on the other's coat. As for everyone else—kings, scholars, monsters, and you, reading this with your brow slightly furrowed—we are all sharing the same page. Do try to take care of it.
+Só tem mais um sujeito em quem faço questão de ficar de olho, e ele retribui a gentileza. Ele cuida do relógio. Eu cuido da sala. Nenhum de nós recebe ordens do outro e nenhum é tolo a ponto de pisar na barra do casaco alheio. Quanto aos demais — reis, estudiosos, monstros e você aí, lendo isto com a testa um pouco franzida —, estamos todos na mesma página. Faça o favor de cuidar bem dela.

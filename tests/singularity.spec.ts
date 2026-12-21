@@ -68,19 +68,21 @@ test('search, direct reading links and all six mobile targets work without a can
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/?lang=pt-br#/systems/archive');
-  await page.getByRole('button', { name: 'Unfold the Archive' }).click();
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByRole('button', { name: 'Abrir o Archive' }).click();
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   const search = page.getByRole('searchbox');
   await expect(search).toBeFocused();
   await search.fill('no matching words');
-  await page.getByRole('button', { name: 'Clear search' }).click();
+  await page.getByRole('button', { name: 'Limpar busca' }).click();
+  await search.fill('civilizacao');
+  await expect(page.getByRole('dialog').getByRole('link', { name: /Os Precursores/ })).toBeVisible();
   await search.fill('Archtype');
   await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(1);
   await search.press('Enter');
   await expect(page).toHaveURL('/?lang=pt-br#/systems/archive/read/precursors');
   await page.reload();
-  await expect(page.getByRole('dialog', { name: 'The Precursors' })).toBeVisible();
-  await page.getByRole('link', { name: 'Back to map' }).click();
+  await expect(page.getByRole('dialog', { name: 'Os Precursores' })).toBeVisible();
+  await page.getByRole('link', { name: 'Voltar ao mapa' }).click();
   await expect(page.locator('[data-topic="precursors"]')).toBeFocused();
   for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
     await page.setViewportSize({ width, height });

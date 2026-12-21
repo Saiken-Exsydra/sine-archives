@@ -5,10 +5,7 @@
       "insignia": "apocachynthion-emblem"
     },
     "divination": {
-      "name": {
-        "en": "Divination",
-        "pt-BR": "Divinação"
-      },
+      "name": "Divination",
       "insignia": "church-emblem"
     },
     "bloom": {
@@ -70,21 +67,21 @@
     "shallow": {
       "name": {
         "en": "Shallow Anchor",
-        "pt-BR": "Âncora rasa"
+        "pt-BR": "Anchor rasa"
       },
       "insignia": "apocachynthion-depth-shallow"
     },
     "deep": {
       "name": {
         "en": "Deep Anchor",
-        "pt-BR": "Âncora profunda"
+        "pt-BR": "Anchor profunda"
       },
       "insignia": "apocachynthion-depth-deep"
     },
     "abyssal": {
       "name": {
         "en": "Abyssal Anchor",
-        "pt-BR": "Âncora abissal"
+        "pt-BR": "Anchor abissal"
       },
       "insignia": "apocachynthion-depth-abyssal"
     },
@@ -118,21 +115,21 @@
     "shallow": {
       "name": {
         "en": "Shallow Anchor",
-        "pt-BR": "Âncora rasa"
+        "pt-BR": "Anchor rasa"
       },
       "insignia": "apocachynthion-anchor-shallow"
     },
     "deep": {
       "name": {
         "en": "Deep Anchor",
-        "pt-BR": "Âncora profunda"
+        "pt-BR": "Anchor profunda"
       },
       "insignia": "apocachynthion-anchor-deep"
     },
     "abyssal": {
       "name": {
         "en": "Abyssal Anchor",
-        "pt-BR": "Âncora abissal"
+        "pt-BR": "Anchor abissal"
       },
       "insignia": "apocachynthion-anchor-abyssal"
     },

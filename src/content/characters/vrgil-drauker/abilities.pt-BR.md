@@ -1,7 +1,7 @@
-V’rgil makes no effort to conceal the marks of his indwelling. Even among those who have never seen him act in earnest, his long endurance, sheer physical strength and indifference to Crownlight are treated as settled fact rather than rumor.
+V’rgil não faz questão de esconder as marcas da Presença que habita nele. Mesmo quem nunca o viu agir a sério dá como certas a resistência fora do comum, a força física impressionante e a indiferença à luz da Coroa, a Crownlight.
 
-In sealed Church records he is classed as Unconsumed, bound to Usvael under the domain known as the Inverted Crown. Accounts from the northern frontier speak of blood shaped into weapons, lineages read from a single wound, and dead soldiers pulled upright where claimed blood has soaked the ground. Inside consecrated precincts, where Church ground visibly scorches demonic saturation, witnesses report that he simply walks through the burn without slowing down.
+Nos registros sigilosos da Igreja, ele aparece classificado como Unconsumed, ligado a Usvael pelo domínio conhecido como Coroa Invertida. Relatos da fronteira norte falam de sangue que toma a forma de armas, de linhagens que ele consegue ler em um único ferimento e de soldados mortos que voltam a ficar de pé onde o sangue sob seu domínio encharcou o chão. Em locais consagrados, o solo da Igreja queima de forma visível quem está saturado de energia demoníaca. Segundo testemunhas, V’rgil atravessa a área sem nem diminuir o passo.
 
 [Divination](#/systems/divination)
 
-What happens when he actually opens his Theophany is less documented than feared. Observers agree only that the display is rare, that borrowed wards and hierarchies seem to buckle under it, and that he keeps it in reserve for reasons closer to statecraft than restraint.
+Há muito medo e poucos registros do que acontece quando V’rgil manifesta sua Teofania. Os observadores só concordam em alguns pontos. Raramente ele recorre a ela. As proteções e hierarquias tomadas de empréstimo parecem ceder diante dela. E, quando V’rgil decide guardá-la para outra ocasião, pesa mais o cálculo político do que a moderação.

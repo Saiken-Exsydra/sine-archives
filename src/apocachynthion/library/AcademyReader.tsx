@@ -4,15 +4,16 @@ import { sectionFolio, usePublishFrameState } from '../../chrome/frameState';
 import { SiNECalibratedRule, SiNERecordSeal } from '../../chrome/markers';
 import { SiNEWindow } from '../../chrome/SiNEWindow';
 import { useLocale } from '../../site';
-import { type LibraryEdition, libraryPath } from '../../content/library';
+import { type LibraryEdition, libraryPath, publications } from '../../content/library';
 import { parseDossier } from '../../grand-index/dossierDocument';
 import { PublicationImage, isAssetId } from '../../images/publication';
 import { academyDiagrams } from './diagrams';
-import { libraryEntryHref, resolvePeriodicalMeta } from './periodicals';
+import { libraryEntryHref, periodicalTopics, resolvePeriodicalMeta } from './periodicals';
 import './reader.css';
 
 export function AcademyReader({ documentId, edition }: { documentId: string; edition: LibraryEdition }) {
-  const pt = useLocale() === 'pt-br';
+  const locale = useLocale();
+  const pt = locale === 'pt-br';
   const present = useIsPresent();
   const readerId = useId();
   const headingPrefix = readerId + '-heading-';
@@ -37,7 +38,10 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
   const route = '#' + libraryPath + '/' + documentId;
   usePublishFrameState(present ? { folio: sectionFolio(headings, active) } : undefined);
   const minimumDepth = Math.min(...headings.map(h => h.depth));
-  const periodical = resolvePeriodicalMeta(documentId);
+  const periodical = resolvePeriodicalMeta(documentId, locale);
+  const relatedEdition = pt && periodical.thread
+    ? publications.find(entry => entry.id === periodical.thread?.targetId)?.editions[locale]
+    : undefined;
 
   useEffect(() => {
     const surface = manuscript.current?.closest('.academy-room');
@@ -47,7 +51,15 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
       const [path, search] = location.hash.split('?');
       if (path !== route) return;
       const target = new URLSearchParams(search).get('heading');
-      const index = headings.findIndex((h, i) => h.id === target || target === 'section-' + (i + 1));
+      if (!target) return;
+      let index = headings.findIndex((h, i) => h.id === target || target === 'section-' + (i + 1));
+      // Contents links are numbered. Also honor bookmarks made with the other edition’s heading slug.
+      if (index < 0) {
+        const alternate = publications.find(entry => entry.id === documentId)?.editions[pt ? 'en' : 'pt-br'];
+        if (alternate && alternate !== edition) {
+          index = parseDossier(alternate.markdown).headings.findIndex(heading => heading.id === target);
+        }
+      }
       if (index < 0) return;
       sections[index]?.focus({ preventScroll: true });
       sections[index]?.scrollIntoView({ block: 'start' });
@@ -74,7 +86,7 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
       window.removeEventListener('resize', update);
       window.removeEventListener('hashchange', followLink);
     };
-  }, [headingPrefix, headings, present, route]);
+  }, [documentId, edition, headingPrefix, headings, present, pt, route]);
 
   const refSlug = documentId.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 6);
 
@@ -88,14 +100,14 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
         className="manuscript-front"
         surface="smoked"
         refCode={`SINE-LIB-${refSlug}`}
-        cat={edition.type ? edition.type.toUpperCase() : 'MANUSCRIPT'}
-        status={pt ? 'EDIÇÃO DE ARQUIVO' : 'OPEN PERIODICAL · 1568 IC'}
+        cat={edition.type ? edition.type.toUpperCase() : pt ? 'MANUSCRITO' : 'MANUSCRIPT'}
+        status={pt ? 'PERIÓDICO ABERTO · 1568 CI' : 'OPEN PERIODICAL · 1568 IC'}
         watermark
         ticks
       >
         <div className="manuscript-outlet-rule" aria-hidden="true">
           <span className="manuscript-outlet-stamp">{periodical.deskStamp}</span>
-          <span className="manuscript-outlet-topic">{periodical.topicLabel}</span>
+          <span className="manuscript-outlet-topic">{periodicalTopics[periodical.topic][locale]}</span>
         </div>
 
         <div className="manuscript-front-inner">
@@ -106,7 +118,7 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
             <p className="manuscript-subtitle">{edition.description}</p>
           </div>
           <SiNECalibratedRule diamond />
-          <SiNERecordSeal ring="APOCACHYNTHION LIBRARY" />
+          <SiNERecordSeal ring={pt ? 'BIBLIOTECA DO APOCACHYNTHION' : 'APOCACHYNTHION LIBRARY'} />
           <PublicationImage
             className="manuscript-seal academy-monochrome-mark"
             asset="apocachynthion-emblem-monochrome"
@@ -161,21 +173,23 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
             >
               <div className="manuscript-thread-kicker">
                 <span>{periodical.thread.heading}</span>
-                <span>THREADED CORRESPONDENCE // 1568 IC</span>
+                <span>{pt ? 'TROCA DE CARTAS // 1568 CI' : 'THREADED CORRESPONDENCE // 1568 IC'}</span>
               </div>
               <a
                 className="manuscript-thread-link pearl-interaction"
                 href={libraryEntryHref(periodical.thread.targetId)}
               >
                 <span className="manuscript-thread-title pearl-text">
-                  {periodical.thread.targetTitle}
+                  {relatedEdition?.title ?? periodical.thread.targetTitle}
                 </span>
                 <span className="manuscript-thread-byline">
-                  {periodical.thread.targetAttribution}
+                  {relatedEdition?.attribution ?? periodical.thread.targetAttribution}
                 </span>
                 <span className="manuscript-thread-note">{periodical.thread.note}</span>
                 <span className="manuscript-thread-cta">
-                  Read correspondence <span aria-hidden="true">→</span>
+                  {pt
+                    ? periodical.thread.relation === 'preceding' ? 'Ler a reportagem' : 'Ler a correspondência'
+                    : 'Read correspondence'} <span aria-hidden="true">→</span>
                 </span>
               </a>
             </aside>
@@ -184,7 +198,9 @@ export function AcademyReader({ documentId, edition }: { documentId: string; edi
           <footer>
             <a className="manuscript-back" href={'#' + libraryPath}>← {back}</a>
             <span className="manuscript-provenance-foot">
-              Open Periodicals Desk · Reflects author perspective at 1568 IC publication
+              {pt
+                ? 'Redação de periódicos abertos · O texto reflete a opinião de quem o escreveu na época da publicação, em 1568 CI.'
+                : 'Open Periodicals Desk · Reflects author perspective at 1568 IC publication'}
             </span>
           </footer>
         </div>

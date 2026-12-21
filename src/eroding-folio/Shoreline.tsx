@@ -1,4 +1,5 @@
 import { memo, useId } from 'react';
+import { useLocale } from '../site';
 import { shoresPath } from '../navigation';
 import { Filaments } from './Filaments';
 import { SaltLight } from './SaltLight';
@@ -29,6 +30,8 @@ function waterline(x: number, width: number, height: number) {
 export const Shoreline = memo(function Shoreline({ active, playing }: {
   active: boolean; playing: boolean;
 }) {
+  const pt = useLocale() === 'pt-br';
+  const title = pt ? 'As Margens' : 'The Shores';
   const id = useId();
   const line = '#' + id + '-edge';
   return <>
@@ -74,9 +77,9 @@ export const Shoreline = memo(function Shoreline({ active, playing }: {
       </g>
     </svg>
     {active && <Filaments waterline={waterline} />}
-    <a lang="en" data-destination="shores" href={'#' + shoresPath} className="ef-shores pearl-interaction" aria-label="The Shores">
-      <span className="ef-shores-title pearl-text">The Shores</span>
-      <span className="ef-concept">Threshold · Exposed Syntax</span>
+    <a data-destination="shores" href={'#' + shoresPath} className="ef-shores pearl-interaction" aria-label={title}>
+      <span className="ef-shores-title pearl-text">{title}</span>
+      <span className="ef-concept">{pt ? 'Limiar · Sintaxe à vista' : 'Threshold · Exposed Syntax'}</span>
     </a>
   </>;
 });

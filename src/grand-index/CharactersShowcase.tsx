@@ -58,7 +58,7 @@ function FeaturedCaption({ character, hidden = false, outgoing = false, unavaila
 }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
-  const affiliation = primaryAffiliationSummary(character);
+  const affiliation = primaryAffiliationSummary(character, locale);
   const { paddedIndex, paddedTotal } = characterPosition(character, characters);
   return <div className={outgoing ? "featured-panel outgoing-caption" : "featured-panel featured-caption"} inert={hidden || outgoing} aria-hidden={hidden || outgoing}
       tabIndex={outgoing ? undefined : 0} role={outgoing ? undefined : "region"} aria-labelledby={outgoing ? undefined : "featured-individual"}>
@@ -203,8 +203,10 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
   const year = filedImperialYear(examined);
   usePublishFrameState(expanded && !dossier ? {
     focal: parseFocalPoint(examined.focal),
-    sideLabel: singularity ? 'INDEX DISCREPANCY — UNINDEXED' : 'REGISTRY OF INDIVIDUALS — FILE ' + number,
-    statusOverride: singularity ? 'ANOMALY // SINGULARITY' : undefined,
+    sideLabel: singularity
+      ? (pt ? 'DIVERGÊNCIA NO ÍNDICE — SEM REGISTRO' : 'INDEX DISCREPANCY — UNINDEXED')
+      : (pt ? 'REGISTRO DE INDIVÍDUOS — FICHA ' : 'REGISTRY OF INDIVIDUALS — FILE ') + number,
+    statusOverride: singularity ? (pt ? 'ANOMALIA // SINGULARIDADE' : 'ANOMALY // SINGULARITY') : undefined,
   } : active && !expanded ? { focal: parseFocalPoint(character.focal) } : undefined);
   const unavailable = pt ? 'Ilustração indisponível.' : 'Artwork unavailable.';
   const layers: Character[] = [];
@@ -263,16 +265,16 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
     <div className="character-caption" ref={caption} inert={!expanded || dossier} aria-hidden={!expanded || dossier}>
       <div className="examination-ghost-file examination-chrome" aria-hidden="true">
         <SiNERegistrationMark variant="crop" />
-        <span className="examination-plate-caption mark-note">Plate {number}-A · Archive illustration</span>
-        <SiNERecordSeal ring="REGISTRY OF INDIVIDUALS" className="examination-seal" />
+        <span className="examination-plate-caption mark-note">{pt ? 'Prancha' : 'Plate'} {number}-A · {pt ? 'Ilustração do Archive' : 'Archive illustration'}</span>
+        <SiNERecordSeal ring={pt ? 'REGISTRO DE INDIVÍDUOS' : 'REGISTRY OF INDIVIDUALS'} className="examination-seal" />
       </div>
       <div className="character-identity" ref={identity}>
         <div className="examination-file-strip examination-chrome mark-meta" aria-hidden="true">
-          {singularity ? <><s>IND-{number}</s><SiNEDiamond />Anomaly · Singularity</> : <>
+          {singularity ? <><s>IND-{number}</s><SiNEDiamond />{pt ? 'Anomalia · Singularidade' : 'Anomaly · Singularity'}</> : <>
             <span>{characterRefCode(examined)}</span><SiNEDiamond />
             <span>Nº {number} · {paddedIndex} / {paddedTotal}</span><SiNEDiamond />
             <span>{pt ? 'PT-BR' : 'EN'} ed.</span>
-            {year !== undefined && <span className="file-year">Filed IY {year}</span>}
+            {year !== undefined && <span className="file-year">{pt ? 'Registro em AI' : 'Filed IY'} {year}</span>}
           </>}
         </div>
         <CharacterName name={examined.name} titleRef={title}/>
@@ -290,7 +292,7 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
           <span className="pearl-text">{domain}</span>
           <span aria-hidden="true">↗</span>
         </a>
-        <span className="file-tab-meta mark-meta" aria-hidden="true">SINE-REG-001 · Open registry</span>
+        <span className="file-tab-meta mark-meta" aria-hidden="true">SINE-REG-001 · {pt ? 'Abrir registro' : 'Open registry'}</span>
       </SiNEFileTab>
     </h2>
     <AnimatePresence initial={false}>
@@ -303,7 +305,7 @@ export function CharactersShowcase({ active, route, featured }: { active: boolea
       onClick={openRegistry}>
       <span className="registry-threshold-mark">
         <i aria-hidden="true"/><span className="pearl-text">{domain}</span>
-        <small className="registry-count mark-meta" aria-hidden="true">{characters.length} records</small>
+        <small className="registry-count mark-meta" aria-hidden="true">{characters.length} {pt ? 'registros' : 'records'}</small>
       </span>
     </button>
     <AnimatePresence custom={registryReveal.current} onExitComplete={() => {

@@ -1,5 +1,5 @@
-Saik’en spent his first afternoon on duty waiting on a bench outside the academy gate. Ec’lesia knew at once who had sent him. She welcomed the company and started fishing for clues about Al’uxxios Wonderwall. It hasn’t occurred to her how little her new guard knows.
+Saik’en passou a primeira tarde de serviço sentado num banco, esperando do lado de fora do portão da academia. Ec’lesia soube na hora quem o tinha enviado. Gostou da companhia e logo começou a sondá-lo em busca de pistas sobre Al’uxxios Wonderwall. Ela nem imagina como o novo guarda sabe pouco.
 
-Al’uxxios had a hand in Saik’en’s admission to the Cloister years before his transfer request landed on the Seat’s desk. Saik’en asked for a quiet job. Al’uxxios saw a chance to learn what Ec’lesia’s Stilllight might reveal when Saik’en steps between moments.
+Al’uxxios já tinha ajudado Saik’en a entrar no Cloister anos antes de o pedido de transferência chegar à mesa do Assento Wonderwall. Saik’en pediu um trabalho tranquilo. Al’uxxios viu uma oportunidade de descobrir o que a Stilllight de Ec’lesia poderia revelar quando Saik’en entrasse no intervalo entre dois instantes.
 
-The last time Saik’en’s squad tried to bring in Rouxinol Kaise, both sides came away bruised and impressed. Now he’s working in her home territory.
+Na última vez em que o esquadrão de Saik’en tentou capturar Rouxinol Kaise, os dois lados saíram machucados e impressionados. Agora ele trabalha no território dela.

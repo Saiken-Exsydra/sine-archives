@@ -115,16 +115,16 @@ function DossierReader({ load, locale, character }: ReaderProps & Pick<Character
   return <>
     <div className="dossier-telemetry-bar" aria-hidden="true">
       <span>REF: SINE-DOS-{shortSlug(character.id)}</span>
-      <span>CAT. COMPLETE DOSSIER</span>
+      <span>CAT. {pt ? 'DOSSIÊ COMPLETO' : 'COMPLETE DOSSIER'}</span>
       {folio && <span className="dossier-folio">{folio}</span>}
-      <span>EN EDITION</span>
+      <span>{pt ? 'EDIÇÃO EM INGLÊS' : 'EN EDITION'}</span>
     </div>
     <header className="dossier-mast">
       <div className="dossier-letterhead mark-meta" aria-hidden="true">
         <SiNEPrincipalLogo decorative className="dossier-letterhead-logo" />
-        Clearance · Archive copy
+        {pt ? 'Acesso · Cópia do Archive' : 'Clearance · Archive copy'}
       </div>
-      <SiNERecordSeal ring="COMPLETE DOSSIER" />
+      <SiNERecordSeal ring={pt ? 'DOSSIÊ COMPLETO' : 'COMPLETE DOSSIER'} />
       <span className="exam-label">{pt ? 'Dossiê completo · Texto em inglês' : 'Complete Dossier'}</span>
       <h1 id="dossier-name">{character.name}</h1>
       <SiNECalibratedRule diamond />
@@ -162,12 +162,12 @@ export function DossierSurface({ character, section, locale, load, closeRef }: C
   const present = useIsPresent();
   const reduced = useMotionPreference();
   const retracted = { '--dossier-cut': '100%' };
-  const emblem = primaryAffiliationSummary(character)?.emblem;
+  const emblem = primaryAffiliationSummary(character, locale)?.emblem;
   return <>
     <m.div className="dossier-plate" aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
       exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : motionTokens.settle }}>
       <SiNERegistrationMark variant="crop" />
-      <span className="mark-note">Plate I · Filed portrait</span>
+      <span className="mark-note">{pt ? 'Prancha I · Retrato do registro' : 'Plate I · Filed portrait'}</span>
       {emblem && emblem !== 'sine' && emblem.endsWith('-quill') &&
         <PublicationImage asset={emblem} alt="" sizes="72px" fit="contain" />}
     </m.div>

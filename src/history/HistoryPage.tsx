@@ -16,7 +16,7 @@ import { motionTokens, useMotionPreference } from '../motion/system';
 import { ArchiveUtilities, SkipLink, useLocale } from '../site';
 import {
   HISTORY_ERAS,
-  getEra,
+  historyErasFor,
   historyEventsFor,
   type EraId,
   type HistoryEvent,
@@ -54,11 +54,15 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
   const didInitialFocus = useRef(false);
 
   const locale = useLocale();
+  const pt = locale === 'pt-br';
+  const title = pt ? 'História' : 'History';
+  const eras = historyErasFor(locale);
+  const getEra = (id: EraId) => eras.find(era => era.id === id) ?? eras[0];
   const events = useMemo(() => historyEventsFor(locale), [locale]);
   const selectedEvent = events.find(event => event.id === eventId);
   const initialEra = useMemo(
-    () => (eraId ? HISTORY_ERAS.find(era => era.id === eraId) : undefined),
-    [eraId],
+    () => (eraId ? eras.find(era => era.id === eraId) : undefined),
+    [eraId, eras],
   );
   const selectedIndex = useMemo(
     () => (selectedEvent ? events.findIndex(e => e.id === selectedEvent.id) : -1),
@@ -70,13 +74,13 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
   );
   const [dragging, setDragging] = useState(false);
 
-  const activeEra = useMemo(() => getEra(activeEraId), [activeEraId]);
+  const activeEra = getEra(activeEraId);
 
   usePublishFrameState({ sideLabel: 'Era ' + activeEra.roman + ' · ' + activeEra.label });
 
   const eventsByEra = useMemo(() => {
     let runningIndex = 0;
-    return HISTORY_ERAS.map(era => ({
+    return eras.map(era => ({
       era,
       events: events.filter(ev => ev.era === era.id).map(ev => ({
         event: ev,
@@ -84,7 +88,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
         position: runningIndex++ % 2 === 0 ? ('top' as const) : ('bottom' as const),
       })),
     }));
-  }, [events]);
+  }, [events, eras]);
 
   // Apply interpolated atmosphere CSS custom properties directly on the shell for 60fps transitions
   const applyAtmosphere = useCallback((progress: number) => {
@@ -112,9 +116,9 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
   // Sync document title
   useLayoutEffect(() => {
     document.title = selectedEvent
-      ? `${selectedEvent.title} · History · SiNE Archives`
-      : 'History · SiNE Archives';
-  }, [selectedEvent]);
+      ? `${selectedEvent.title} · ${title} · SiNE Archives`
+      : title + ' · SiNE Archives';
+  }, [selectedEvent, title]);
 
   // Focus heading on initial entry to #/history (preserves Grand Index keyboard return & tests)
   useLayoutEffect(() => {
@@ -124,7 +128,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
     if (!selectedEvent) {
       headingRef.current?.focus({ preventScroll: true });
     }
-  }, [selectedEvent]);
+  }, [selectedEvent, title]);
 
   // Position timeline at deep-linked era before first paint / view-transition snapshot
   useLayoutEffect(() => {
@@ -304,7 +308,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
     if (returnId) {
       requestAnimationFrame(() => nodeRefs.current[returnId]?.focus());
     }
-  }, [selectedEvent]);
+  }, [selectedEvent, title]);
 
   const stepEvent = useCallback(
     (delta: -1 | 1) => {
@@ -381,11 +385,11 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
         <header className="history-topbar">
           <div className="history-identity">
             <a className="character-return catalog-label pearl-interaction history-return" href="#archive-index">
-              <span className="pearl-text">← Grand Index</span>
+              <span className="pearl-text">← {pt ? 'Grande índice' : 'Grand Index'}</span>
             </a>
             <div className="history-title-row">
               <h1 ref={headingRef} tabIndex={-1} className="history-heading">
-                <span className="pearl-text history-heading-mark" data-history-title="">History</span>
+                <span className="pearl-text history-heading-mark" data-history-title="">{title}</span>
               </h1>
               <div className="history-era-readout" aria-live="polite">
                 <span className="history-era-pill">
@@ -398,7 +402,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
 
           <div className="history-topbar-right">
             <span className="history-hint" aria-hidden="true">
-              Scroll · Drag · ← →
+              {pt ? 'Role · Arraste' : 'Scroll · Drag'} · ← →
             </span>
             <ArchiveUtilities />
           </div>
@@ -409,7 +413,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
         <div
           ref={trackRef}
           className={`history-track${dragging ? ' is-dragging' : ''}${selectedEvent ? ' has-inspector' : ''}`}
-          aria-label="Imperial Chronology timeline"
+          aria-label={pt ? 'Linha do tempo da cronologia imperial' : 'Imperial Chronology timeline'}
         >
           <div className="history-rail-canvas">
             <div className="history-meridian-line" aria-hidden="true" />
@@ -477,7 +481,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                         )}
 
                         <span className="history-card-cta">
-                          {isSelected ? 'Reading entry' : 'Read summary'} <span aria-hidden="true">→</span>
+                          {isSelected ? (pt ? 'Em leitura' : 'Reading entry') : (pt ? 'Ler resumo' : 'Read summary')} <span aria-hidden="true">→</span>
                           <span className="mark-meta history-serial" aria-hidden="true">{serial}</span>
                         </span>
                       </button>
@@ -494,7 +498,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
             <m.aside
               key="history-inspector"
               className="history-inspector"
-              aria-label={`Event summary: ${selectedEvent.title}`}
+              aria-label={`${pt ? 'Resumo do evento' : 'Event summary'}: ${selectedEvent.title}`}
               initial={reducedMotion ? false : { x: 36, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={reducedMotion ? undefined : { x: 24, opacity: 0 }}
@@ -512,7 +516,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                     className="history-inspector-close"
                     onClick={closeInspector}
                   >
-                    Close · Esc
+                    {pt ? 'Fechar' : 'Close'} · Esc
                   </button>
                 }
                 footerSlot={
@@ -523,7 +527,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                       disabled={selectedIndex <= 0}
                       onClick={() => stepEvent(-1)}
                     >
-                      <span aria-hidden="true">←</span> Previous
+                      <span aria-hidden="true">←</span> {pt ? 'Anterior' : 'Previous'}
                     </button>
                     <button
                       type="button"
@@ -531,7 +535,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                       disabled={selectedIndex < 0 || selectedIndex >= events.length - 1}
                       onClick={() => stepEvent(1)}
                     >
-                      Next <span aria-hidden="true">→</span>
+                      {pt ? 'Próximo' : 'Next'} <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 }
@@ -545,7 +549,7 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
                   </p>
                   <h2 className="history-inspector-title">{selectedEvent.title}</h2>
                   <SiNECalibratedRule diamond />
-                  <SiNERecordSeal ring="IMPERIAL CHRONOLOGY" />
+                  <SiNERecordSeal ring={pt ? 'CRONOLOGIA IMPERIAL' : 'IMPERIAL CHRONOLOGY'} />
 
                   {selectedEvent.image && (
                     <figure className="history-inspector-figure">
@@ -597,9 +601,9 @@ export function HistoryPage({ eventId, eraId }: { eventId?: string; eraId?: stri
 
       <footer className="history-scrubber">
         <div className="history-scrubber-progress" aria-hidden="true" />
-        <nav aria-label="Chronology eras">
+        <nav aria-label={pt ? 'Eras da cronologia' : 'Chronology eras'}>
           <ol className="history-scrubber-list">
-            {HISTORY_ERAS.map(era => (
+            {eras.map(era => (
               <li key={era.id}>
                 <button
                   type="button"

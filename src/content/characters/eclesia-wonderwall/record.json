@@ -2,7 +2,10 @@
   "name": "Ec’lesia Yalara Wonderwall",
   "shortName": "Ec’lesia",
   "designation": "Stilllight",
-  "summary": "Warm, verbally fearless, and allergic to dignified silence, Ec'lesia pulls at loose threads others agree to ignore—and accepts dangerous bargains if they bring her closer to an answer.",
+  "summary": {
+    "en": "Warm, verbally fearless, and allergic to dignified silence, Ec'lesia pulls at loose threads others agree to ignore—and accepts dangerous bargains if they bring her closer to an answer.",
+    "pt-BR": "Ec’lesia é afetuosa, fala sem medo e tem alergia ao silêncio solene. Vai atrás das pontas soltas que todo mundo prefere ignorar e aceita acordos perigosos se isso a deixar mais perto de uma resposta."
+  },
   "hero": "eclesia-wonderwall-hero",
   "portrait": "eclesia-wonderwall-portrait",
   "order": 60,
@@ -40,12 +43,18 @@
     {
       "institution": "academy-londrina",
       "kind": "association",
-      "role": "Seat-Sponsored Quill in training"
+      "role": {
+        "en": "Seat-Sponsored Quill in training",
+        "pt-BR": "Quill em formação com patrocínio do Assento"
+      }
     },
     {
       "institution": "sine",
       "kind": "association",
-      "role": "Meridian Council nominee — Hand of the Seat"
+      "role": {
+        "en": "Meridian Council nominee — Hand of the Seat",
+        "pt-BR": "Indicada ao Conselho Meridian como Hand of the Seat"
+      }
     }
   ],
   "classifications": {

@@ -1,16 +1,16 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { LayoutGroup } from 'motion/react';
-import { SiNEReticle } from './chrome/SiNEReticle';
-import { Footer, HeaderContents, SkipLink, useLocale } from './site';
-import { useMotionPreference } from './motion/system';
+import { SiNEReticle } from '../chrome/SiNEReticle';
+import { Footer, HeaderContents, SkipLink, useLocale } from '../site';
+import { useMotionPreference } from '../motion/system';
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
-import { getSystems, getAnchor } from './content';
-import { useLocation } from './navigation';
+import { getSystems, getAnchor } from '../content';
+import { useLocation } from '../navigation';
 
 gsap.registerPlugin(Flip);
 
-export default function Systems({ fromHome }: { fromHome: boolean }) {
+export default function SystemsFallback({ fromHome }: { fromHome: boolean }) {
   const locale = useLocale();
   const pt = locale === 'pt-br';
   const { systems, anchor } = useMemo(() => ({

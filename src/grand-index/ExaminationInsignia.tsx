@@ -52,7 +52,7 @@ function symbol(group: ClassificationGroup, id: string | undefined, label: strin
 
 const profileNames = {
   redactory: 'Redactory',
-  divination: { en: 'Divination', 'pt-BR': 'Divinação' },
+  divination: 'Divination',
   bloom: 'Bloom',
   elemental: 'Elemental',
   continuity: { en: 'Continuity', 'pt-BR': 'Continuidade' },

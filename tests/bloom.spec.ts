@@ -26,42 +26,55 @@ test('Spring explains inheritance and rerooting with keyboard controls', async (
   await expect.poll(() => page.locator('#reading').evaluate(el => el.scrollTop)).toBe(0);
 });
 
-test('Garden distinguishes a bond from a crossing and catalogue stays text only', async ({ page }) => {
+test('Portuguese Garden distinguishes a bond from a crossing and catalogue stays text only', async ({ page }) => {
   await page.goto('/?lang=pt-br#/systems/bloom/threshold');
   const nav = page.locator('.bl-nav');
-  await nav.getByRole('link', { name: /Garden/ }).press('Enter');
+  await expect(page.locator('.bloom-stage')).toHaveAttribute('lang', 'pt-br');
+  await expect(page.locator('.bloom-identity')).toContainText('All-Mother, a consciência viva do planeta');
+  await page.getByRole('slider', { name: 'Etapa da Longa Inspiração' }).press('End');
+  await expect(page.getByRole('slider')).toHaveAttribute('aria-valuetext', 'Até AI 117');
+  await page.getByRole('button', { name: 'Encerrar a linhagem' }).press('Enter');
+  await expect(page.getByText(/A linhagem chegou ao fim/)).toBeVisible();
+  await nav.getByRole('link', { name: /Jardim/ }).press('Enter');
+  await expect(page).toHaveTitle('O Jardim · Bloom');
   await expect(page.locator('#reading h1')).toBeFocused();
   await expect(page.locator('.locale-selector')).toHaveCount(0);
-  await expect(page.getByText(/metaphysical link/)).toBeVisible();
-  const plate = page.getByRole('img', { name: 'The Garden beside the Shores' });
-  await expect(plate).toHaveAccessibleDescription(/can’t travel along it/);
+  await expect(page.getByText(/vínculo metafísico/)).toBeVisible();
+  const plate = page.getByRole('img', { name: 'O Jardim ao lado das Margens' });
+  await expect(plate).toHaveAccessibleDescription(/Não dá para viajar por ela/);
   await page.getByRole('button', { name: 'Flower Zero' }).press('Enter');
-  await expect(plate).toHaveAccessibleDescription(/marks Flower Zero/);
-  await page.getByRole('button', { name: 'The Gardener' }).press('Space');
-  await expect(plate).toHaveAccessibleDescription(/point of admission/);
-  await expect(page.getByText(/He decides who enters/)).toBeVisible();
+  await expect(plate).toHaveAccessibleDescription(/marca a Flower Zero/);
+  await page.getByRole('button', { name: 'O Jardineiro' }).press('Space');
+  await expect(plate).toHaveAccessibleDescription(/marca a entrada/);
+  await expect(page.getByText(/Ele decide quem entra/)).toBeVisible();
   await page.getByRole('button', { name: 'Walking Root' }).click();
-  await expect(plate).toHaveAccessibleDescription(/The arrow begins at the Shores/);
+  await expect(plate).toHaveAccessibleDescription(/A seta parte das Margens/);
   await expect(page.getByRole('button', { pressed: true, name: 'Walking Root' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'When does he intervene?' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Hold on to yourself' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Quando ele intervém?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lembre quem você é' })).toBeVisible();
   await nav.getByRole('link', { name: /Flowers/ }).click();
   await expect(page.locator('.locale-selector')).toHaveCount(0);
   await expect(page.locator('#reading article')).toHaveCount(2);
   await expect(page.locator('#reading :is(img,svg,figure)')).toHaveCount(0);
-  await page.getByRole('searchbox').fill('hisui');
+  const search = page.getByRole('searchbox', { name: 'Buscar uma Flower ou um portador' });
+  await search.fill('fundacao');
+  await expect(page.locator('#reading h2')).toHaveText('Flower Zero');
+  await search.fill('hisui');
   await expect(page.locator('#reading article')).toHaveCount(1);
-  await expect(page.locator('#reading h2')).toHaveText('The Abyssal Flower');
+  await expect(page.locator('#reading h2')).toHaveText('A Abyssal Flower');
+  await expect(page.locator('#reading [role=status]')).toHaveText('1 de 2 registros');
+  await search.fill('xyz');
+  await expect(page.locator('#reading [role=status]')).toContainText('Nada encontrado');
   await page.goto(bloom + '?section=flowers');
   await expect(page.locator('#reading h1')).toHaveText('The Flowers');
 });
 
-test('all exhibition pages fit small and large screens under reduced motion', async ({ page }) => {
+for (const lang of ['en', 'pt-br']) test(`all Bloom pages fit small and large screens under reduced motion (${lang})`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [320, 390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ['', '/garden', '/flowers']) {
-      await page.goto(bloom + path);
+      await page.goto('/?lang=' + lang + '#/systems/bloom' + path);
       await expect(page.locator('#reading h1')).toBeFocused();
       if (!path) await expect.poll(() => page.locator('.bloom-crest img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       for (const selector of ['html', '#reading', '.bloom-utilities']) {

@@ -1,11 +1,13 @@
-Visitors are welcomed with a bow. The Haberdasher lifts his top hat, the gold embroidery glints in the firelight, and through the space where his head should be you can see the bookcase behind him quite clearly.
+Quando você entra, The Haberdasher tira a cartola e faz uma reverência. Não tem cabeça debaixo dela. Dá para ver a estante de livros pelo vão. Ninguém acha nada de mais.
 
-“The Haberdasher hopes the journey was agreeable.”
+“The Haberdasher espera que a viagem tenha sido boa.”
 
-No one in Horaveil remembers the shop opening. One of the oldest stories about it follows a single brown felt hat through three generations. A young merchant had a pocket sewn into the crown to hold the key to her counting room. Her daughter had it taken out. Her grandson wanted it put back.
+Ninguém em Horaveil se lembra de quando a loja abriu. Ela sempre esteve ali. A história mais famosa envolve um chapéu de feltro marrom e três gerações da mesma família.
 
-The Haberdasher asked the boy how business was going. The boy blushed scarlet and pulled out a tiny photograph of his sweetheart.
+Uma jovem comerciante pediu que costurassem um bolso na copa do chapéu para guardar a chave do escritório onde fazia as contas. A filha detestou o bolso e mandou tirar. O neto quis colocar de volta.
 
-So they made the pocket big enough for two, and gave him the alteration early as a wedding present. Word spread. Now half the young couples in Horaveil seem to believe a photograph will earn them a free hat.
+The Haberdasher perguntou ao rapaz como iam os negócios. Ele ficou vermelho feito um tomate e tirou do bolso uma foto pequenininha da namorada.
 
-The Haberdasher has seen some lovely photographs.
+Então The Haberdasher fez um bolso com espaço para duas fotos e deu o serviço de presente de casamento adiantado. A notícia correu. Hoje, metade dos casais jovens de Horaveil acha que basta levar uma foto para ganhar um chapéu.
+
+The Haberdasher não se incomoda. The Haberdasher gosta de ver as fotos.

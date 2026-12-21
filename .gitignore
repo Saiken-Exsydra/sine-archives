@@ -1,15 +1,22 @@
+# Private canonical sources & local backups
 /The Archive/
 /backups/
+.soundtrack-sources/
+
+# Local environment & private source maps
+.env
+.env.*
+!.env.example
+.asset-sources.local.json
+.character-sources.local.json
+
+# Local tooling caches, agent drops & logs
+.asset-pipeline/
+.codex-attachments/
+*.log
+
+# Dependencies, build & test outputs
 node_modules/
 dist/
 test-results/
 playwright-report/
-*.log
-.env
-.env.*
-
-!.env.example
-.asset-pipeline/
-.asset-sources.local.json
-.soundtrack-sources/
-.character-sources.local.json

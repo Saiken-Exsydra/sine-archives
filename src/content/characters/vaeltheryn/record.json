@@ -1,8 +1,14 @@
 {
   "name": "Vael’Theryn",
   "shortName": "Vael’Theryn",
-  "designation": "The Man Between the Lines",
-  "summary": "An unaccounted-for index entry. The page does not remember opening it, yet every margin in the Archive bends around its absence.",
+  "designation": {
+    "en": "The Man Between the Lines",
+    "pt-BR": "O homem nas entrelinhas"
+  },
+  "summary": {
+    "en": "An unaccounted-for index entry. The page does not remember opening it, yet every margin in the Archive bends around its absence.",
+    "pt-BR": "Ninguém sabe como esse registro foi parar no índice. A página não se lembra de tê-lo aberto, mas todas as margens do Archive se curvam ao redor dessa ausência."
+  },
   "hero": "vaeltheryn-hero",
   "portrait": "vaeltheryn-portrait",
   "focal": "41% 25%",

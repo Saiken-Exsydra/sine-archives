@@ -7,7 +7,7 @@ import { ErodingFolioIndex } from '../eroding-folio/ErodingFolioIndex';
 import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
 import { LoadedDivination, loadDivination } from '../divination/loadDivination';
 import type { AcademyView, BloomView, DivinationView, ShoresView } from '../navigation';
-import { LoadedAcademy, loadAcademy } from './loadAcademy';
+import { LoadedAcademy, loadAcademy } from '../apocachynthion/loadAcademy';
 import './SystemsEntrance.css';
 
 // Cold visits suspend. A preloaded room must render synchronously for the view-transition snapshot.

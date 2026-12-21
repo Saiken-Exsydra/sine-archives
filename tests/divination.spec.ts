@@ -2,11 +2,13 @@ import { expect, test } from './browser';
 
 const base = '/#/systems/divination';
 
-test('Divination keeps a single reading surface, chapter history and English fallback', async ({ page }) => {
+test('Divination keeps a single reading surface, Portuguese terms and chapter history', async ({ page }) => {
   await page.goto('/?lang=pt-br#/systems/divination/threshold');
   const reading = page.getByRole('main');
   const rail = page.getByRole('navigation', { name: 'Divination', exact: true });
-  await expect(reading).toHaveAttribute('lang', 'en');
+  await expect(reading).toHaveAttribute('lang', 'pt-br');
+  await expect(reading).toContainText('Divination é uma fusão divina');
+  await expect(reading).toContainText('canal chamado Pathway');
   await expect(reading.getByRole('heading', { level: 1 })).toBeFocused();
   await expect(page.getByRole('link', { name: 'Grande índice', exact: true })).toHaveAttribute('href', '#archive-index');
   await page.getByRole('link', { name: 'Ir para o conteúdo' }).press('Enter');
@@ -14,10 +16,11 @@ test('Divination keeps a single reading surface, chapter history and English fal
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await expect(page.locator('#dv-vessel')).toBeFocused();
-  await expect(rail.getByRole('link', { name: 'The Vessel' })).toHaveAttribute('aria-current', 'location');
-  await rail.getByText('Constellations').click();
+  await expect(rail.getByRole('link', { name: 'O receptáculo' })).toHaveAttribute('aria-current', 'location');
+  await rail.getByText('Constelações').click();
   await expect(page.locator('#dv-constellations')).toBeFocused();
   await expect(page).toHaveURL(/divination\/constellations$/);
+  await expect(page).toHaveTitle('Constelações · Divination');
   await page.reload();
   await expect(page.locator('#dv-constellations')).toBeFocused();
   await expect(page.locator('#dv-constellations')).toBeInViewport();
@@ -26,13 +29,28 @@ test('Divination keeps a single reading surface, chapter history and English fal
   await expect(page.locator('#dv-vessel')).toBeInViewport();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await reading.evaluate(el => { el.scrollTop = el.scrollHeight; });
-  await expect(rail.getByRole('link', { name: 'Covenant' })).toHaveAttribute('aria-current', 'location');
+  await expect(rail.getByRole('link', { name: 'Pacto' })).toHaveAttribute('aria-current', 'location');
   await expect(page).toHaveURL(/divination\/vessel$/);
-  await rail.getByRole('link', { name: 'The Vessel' }).press('Enter');
+  await rail.getByRole('link', { name: 'O receptáculo' }).press('Enter');
   await expect(page.locator('#dv-vessel')).toBeInViewport();
-  await page.getByRole('link', { name: /Return to Divination/ }).press('Enter');
+  await page.getByRole('link', { name: /Voltar para Divination/ }).press('Enter');
   await expect(reading.locator('h1')).toBeFocused();
   await expect.poll(() => reading.evaluate(el => el.scrollTop)).toBe(0);
+});
+
+test('Portuguese figures explain the selected act and constellation tier', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=pt-br#/systems/divination/vessel');
+  const practice = page.getByRole('figure', { name: 'Do contato à chama' });
+  await practice.getByRole('button', { name: 'Intenção' }).press('Space');
+  await expect(practice.getByRole('img')).toHaveAccessibleDescription(/decide fechar a ferida/);
+  const atlas = page.getByRole('figure', { name: 'Constelações de fragmentos por nível' });
+  await atlas.getByRole('button', { name: /Vestígios/ }).press('Enter');
+  await expect(atlas.locator('[aria-live]')).toContainText('não há vontade própria');
+  const aperture = page.getByRole('figure', { name: 'A Abertura' });
+  await aperture.getByRole('button', { name: 'Pacto' }).press('Enter');
+  await expect(aperture.getByRole('img')).toHaveAccessibleDescription(/ampliar a Abertura/);
+  await expect(page.getByRole('img', { name: 'Teofania e Possessão' })).toHaveAccessibleDescription(/ocupa o lugar dele/);
 });
 
 test('the vessel and aperture have independent controls, captions and accessible drawings', async ({ page }) => {
@@ -79,9 +97,9 @@ test('both lines share one parent and a hard sentience boundary', async ({ page 
   await expect(page.getByRole('img', { name: 'Predatory consolidation' })).toBeVisible();
 });
 
-test('figures and tier labels stay inside their bounds from phones to wide screens', async ({ page }) => {
+for (const lang of ['en', 'pt-br']) test(`figures and tier labels stay inside their bounds from phones to wide screens (${lang})`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(base);
+  await page.goto('/?lang=' + lang + '#/systems/divination');
   await expect(page.locator('#dv-title')).toBeFocused();
   for (const width of [320, 390, 540, 768, 820, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 390 ? 568 : 900 });

@@ -128,7 +128,7 @@ function browseCards(event: KeyboardEvent<HTMLUListElement>, scroller: HTMLDivEl
 }
 
 function PlateMarks({ person, serial }: { person: Character; serial: string }) {
-  const affiliation = primaryAffiliationSummary(person);
+  const affiliation = primaryAffiliationSummary(person, useLocale());
   const systems = capabilitySystemEmblems(person);
   return <span className="registry-marks" aria-hidden="true">
     <span className="registry-serial mark-meta">{person.anomaly ? <s>{serial}</s> : serial}</span>
@@ -143,6 +143,7 @@ function PlateMarks({ person, serial }: { person: Character; serial: string }) {
 
 // Track the actual row offsets as fonts, column count and results change.
 function RegistryMargins({ track, results }: { track: RefObject<HTMLDivElement | null>; results: readonly Character[] }) {
+  const pt = useLocale() === 'pt-br';
   const ruler = useRef<HTMLDivElement>(null);
   const [rows, setRows] = useState<number[]>([]);
   useLayoutEffect(() => {
@@ -162,7 +163,7 @@ function RegistryMargins({ track, results }: { track: RefObject<HTMLDivElement |
   return <div className="registry-margins mark-note" aria-hidden="true">
     <SiNEPlusColumn />
     <div ref={ruler}>{rows.map((top, index) => <span key={top} style={{ top }}>{String.fromCharCode(65 + index)}</span>)}</div>
-    <span>Sort · Registry order — View · Plates</span>
+    <span>{pt ? 'Ordem do registro · Pranchas' : 'Sort · Registry order — View · Plates'}</span>
   </div>;
 }
 
@@ -179,12 +180,14 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
   const present = useIsPresent();
   const id = useId();
   const [selectionId, setSelectionId] = useState('all');
-  const filters = useMemo(() => buildRegistryFilters(collection), [collection]);
+  const filters = useMemo(() => buildRegistryFilters(collection, locale), [collection, locale]);
   const filter = filters.find(entry => entry.id === selectionId) ?? filters[0];
   const all = filter.id === 'all';
   const results = useMemo(() => collection.filter(filter.match), [collection, filter]);
   const filed = collection.filter(person => person.dossier).length;
-  const counter = all ? collection.length + ' records' : 'Showing ' + results.length + ' / ' + collection.length;
+  const counter = pt
+    ? (all ? collection.length + ' registros' : 'Exibindo ' + results.length + ' de ' + collection.length)
+    : all ? collection.length + ' records' : 'Showing ' + results.length + ' / ' + collection.length;
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -255,11 +258,12 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
               </span>
             </div>
             <span className="registry-counters">
-              <span>Dossiers filed {filed} / {collection.length}</span><SiNEDiamond /><span>{counter}</span>
+              <span>{pt ? 'Dossiês arquivados' : 'Dossiers filed'} {filed} / {collection.length}</span><SiNEDiamond /><span>{counter}</span>
             </span>
           </div>
-          <div className="registry-filters" role="group" aria-label="Filter individuals">
-            {filters.map(entry => <button key={entry.id} type="button" aria-pressed={filter === entry}
+          <div className="registry-filters" role="group" aria-label={pt ? 'Filtrar pessoas' : 'Filter individuals'}>
+            {filters.map(entry => <button key={entry.id} type="button"
+              title={pt && entry.id === 'all' ? 'Mostrar todos os registros' : undefined} aria-pressed={filter === entry}
               onClick={() => {
                 onFilterChange();
                 setSelectionId(entry.id);
@@ -311,7 +315,7 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
         <RegistryMargins track={track} results={results} />
         <footer className="registry-footer">
           <span className="registry-status" role="status" data-pending={Boolean(pending)}>
-            {pending ? (pt ? 'Abrindo ' : 'Opening ') + pending.name + '.' : filter.label + ' · ' + counter}
+            {pending ? (pt ? 'Abrindo ' : 'Opening ') + pending.name + '.' : (pt && all ? 'Todos' : filter.label) + ' · ' + counter}
           </span>
           <button ref={close} type="button" className="registry-threshold pearl-interaction" onClick={dismissRegistry}>
             <span className="pearl-text">{pt ? 'Voltar ao registro' : 'Return to record'}</span><i aria-hidden="true"/>

@@ -26,29 +26,37 @@ const hrefs: Record<Room | 'dive', string> = {
   book: `#${academyPath}/book`,
 };
 
-const common = {
-  fileRef: 'REF: SINE-RED-001 · OPEN DOSSIER',
-  orientation: 'Redactors call reality the Page. During a mental descent called the Dive, a Redactor can bring an object into being. John makes a hammer and drives a nail. When he stops sustaining the hammer, it vanishes. The nail stays in the wood.',
-  diveMeta: 'Follow John through his first lesson.',
-  instruments: 'The Point',
-  instrumentsMeta: 'Explore a Redactor’s instrument.',
-  libraryMeta: (count: number) => 'Read ' + count + ' publications from 1568 IC.',
-  book: 'The Book',
-  bookMeta: 'Look up a symbol or rank.',
-  descendCue: 'Enter the Dive',
-  navigation: 'Redactory wings',
-  wingNav: 'Redactory wing switcher',
-  emblemCaption: 'FIG. 00 // APOCACHYNTHION MARK',
-};
 const copy = {
   en: {
-    ...common,
+    fileRef: 'REF: SINE-RED-001 · OPEN DOSSIER',
+    orientation: 'Redactors call reality the Page. During a mental descent called the Dive, a Redactor can bring an object into being. John makes a hammer and drives a nail. When he stops sustaining the hammer, it vanishes. The nail stays in the wood.',
+    diveMeta: 'Follow John through his first lesson.',
+    instruments: 'The Point',
+    instrumentsMeta: 'Explore a Redactor’s instrument.',
+    libraryMeta: (count: number) => 'Read ' + count + ' publications from 1568 IC.',
+    book: 'The Book',
+    bookMeta: 'Look up a symbol or rank.',
+    descendCue: 'Enter the Dive',
+    navigation: 'Redactory wings',
+    wingNav: 'Redactory wing switcher',
+    emblemCaption: 'FIG. 00 // APOCACHYNTHION MARK',
     name: 'The Apocachynthion', grandIndex: 'Grand Index', back: 'Return to the Threshold',
     dive: 'The Dive', library: 'The Library', libraryShort: 'Library',
     roomBack: 'Back', scrollCue: 'Scroll to descend',
   },
   'pt-br': {
-    ...common,
+    fileRef: 'REF: SINE-RED-001 · DOSSIÊ ABERTO',
+    orientation: 'Os Redactors chamam a realidade de Página. Com a Redactory, eles podem dar forma a um objeto durante um mergulho mental, o Dive. John cria um martelo e bate num prego. Quando ele para de sustentar o martelo, a ferramenta some. O prego fica na madeira.',
+    diveMeta: 'Acompanhe a primeira aula de John.',
+    instruments: 'O Point',
+    instrumentsMeta: 'Conheça o instrumento de um Redactor.',
+    libraryMeta: (count: number) => count === 1 ? 'Leia uma publicação de 1568 CI.' : 'Leia ' + count + ' publicações de 1568 CI.',
+    book: 'O Livro',
+    bookMeta: 'Consulte um símbolo ou grau de formação.',
+    descendCue: 'Entre no Dive',
+    navigation: 'Alas de Redactory',
+    wingNav: 'Mudar de ala de Redactory',
+    emblemCaption: 'FIG. 00 // EMBLEMA DO APOCACHYNTHION',
     name: 'O Apocachynthion', grandIndex: 'Grande índice', back: 'Voltar ao Limiar',
     dive: 'O Dive', library: 'A Biblioteca', libraryShort: 'Biblioteca',
     roomBack: 'Voltar', scrollCue: 'Role para descer',
@@ -419,7 +427,7 @@ export function Apocachynthion({ view, publicationId }: { view: AcademyView; pub
   };
 
   const sideLabel = 'SYS-01 · ' + (room === 'threshold' ? 'REDACTORY'
-    : room === 'library' ? 'LIBRARY' : text[room].toUpperCase());
+    : room === 'library' ? text.libraryShort.toUpperCase() : text[room].toUpperCase());
   usePublishFrameState({ sideLabel: publicationId ? undefined : sideLabel });
 
   useLayoutEffect(() => {

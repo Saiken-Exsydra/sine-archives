@@ -7,7 +7,7 @@ description: >-
 
 # Character Publication Workflow
 
-Follow [CHARACTER_PUBLICATION.md](../../../CHARACTER_PUBLICATION.md) as the authoritative reference, and use [asset-pipeline](../asset-pipeline/SKILL.md) alongside [tools/upscale/README.md](../../../tools/upscale/README.md) for character imagery.
+Follow [docs/CHARACTER_PUBLICATION.md](../../../docs/CHARACTER_PUBLICATION.md) as the authoritative reference, and use [asset-pipeline](../asset-pipeline/SKILL.md) alongside [tools/upscale/README.md](../../../tools/upscale/README.md) for character imagery.
 
 ## Key Conventions
 
@@ -32,7 +32,7 @@ Follow [CHARACTER_PUBLICATION.md](../../../CHARACTER_PUBLICATION.md) as the auth
    - Read the Archive's `CANON_AUTHORING_STANDARD.md`, `Characters/Individual Registry Guide.md`, authoritative dossier, and governing sources. Never edit canonical Archive files without separate explicit authorization.
 2. **Prepare character artwork & portrait crop (if adding or replacing art):**
    - Never upscale or import an Antigravity `.user_uploaded/` chat preview (downscaled and recompressed)—always use the untouched original local file path or `Upscale.bat`. Upscale raw/low-res art via `tools/upscale/cli.mjs`, inspect the staged PNG master, and obtain explicit authorization before writing/replacing masters in `The Archive/Artworks/Characters/<Folder>/`.
-   - Map `<slug>-hero` and `<slug>-portrait` in `.asset-sources.local.json` and register SHA-256 hashes in `tools/assets/approved.json`. If a single 16:9 hero master supplies both slots, add an integer 2:3 `"crop": { "left", "top", "width", "height" }` on `<slug>-portrait` (see `ASSET_PIPELINE.md`).
+   - Map `<slug>-hero` and `<slug>-portrait` in `.asset-sources.local.json` and register SHA-256 hashes in `tools/assets/approved.json`. If a single 16:9 hero master supplies both slots, add an integer 2:3 `"crop": { "left", "top", "width", "height" }` on `<slug>-portrait` (see `docs/ASSET_PIPELINE.md`).
    - Run `npm.cmd run assets:dry-run` and `npm.cmd run assets:sync`, inspect the generated portrait WebP, delete obsolete `public/media/<slug>-*` files reported by `npm.cmd run assets:report`, and run `npm.cmd run assets:check`.
 3. **Edit the working tree directly**
    - Create or update `src/content/characters/<id>/record.json` and all six prose files. Map the source in `.character-sources.local.json`. After checking disclosure scope, run `npm.cmd run archive:dossier -- --sync <id>` for the English dossier. This replaces the selected website dossier with the Archive bytes.

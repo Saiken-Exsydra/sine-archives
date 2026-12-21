@@ -1,6 +1,7 @@
+import { useLocale } from '../../site';
 import { useId } from 'react';
 import {
-  instrumentLayers,
+  instruments,
   type FormFactorId,
   type InstrumentLayerId,
 } from './instruments-data';
@@ -25,6 +26,9 @@ export function PointWireframe({
   openingGateActive,
 }: PointWireframeProps) {
   const uid = useId();
+  const locale = useLocale();
+  const pt = locale === 'pt-br';
+  const { instrumentLayers } = instruments[locale];
   const hatchId = `${uid}-hatch`;
   const crystalHatchId = `${uid}-crystal-hatch`;
 
@@ -76,10 +80,10 @@ export function PointWireframe({
     >
       {/* Top-left / top-right calibration micro-readout */}
       <div className="ins-stage-telemetry" aria-hidden="true">
-        <span>FIG. 01 // SECTION</span>
+        <span>{pt ? 'FIG. 01 // CORTE' : 'FIG. 01 // SECTION'}</span>
         <span>
-          {formFactor === 'pin' ? 'ACADEMY PIN' : formFactor === 'lapel-ring' ? 'LAPEL / RING' : 'SUBDERMAL IMPLANT'}
-          {exploded ? ' · EXPLODED' : ' · ASSEMBLED'}
+          {formFactor === 'pin' ? (pt ? 'ALFINETE DA ACADEMIA' : 'ACADEMY PIN') : formFactor === 'lapel-ring' ? (pt ? 'LAPELA / ANEL' : 'LAPEL / RING') : (pt ? 'IMPLANTE SUBCUTÂNEO' : 'SUBDERMAL IMPLANT')}
+          {exploded ? (pt ? ' · DESMONTADO' : ' · EXPLODED') : (pt ? ' · MONTADO' : ' · ASSEMBLED')}
         </span>
       </div>
 
@@ -91,10 +95,14 @@ export function PointWireframe({
           aria-labelledby={`${uid}-svg-title ${uid}-svg-desc`}
         >
           <title id={`${uid}-svg-title`}>
-            Parts of an Academy Point
+            {pt
+              ? 'Partes de um Point da Academia'
+              : 'Parts of an Academy Point'}
           </title>
           <desc id={`${uid}-svg-desc`}>
-            Technical wireframe cross-section of a Redactory Point showing its interchangeable outer casing, locked BrightCrystal routing lattice core, 1 centimeter Leaf Bay, and Protected Register collar.
+            {pt
+              ? 'Desenho técnico em corte do Point, com carcaça intercambiável, núcleo fixo de BrightCrystal, encaixe de um centímetro para a Folha e anel do registro protegido.'
+              : 'Technical wireframe cross-section of a Redactory Point showing its interchangeable outer casing, locked BrightCrystal routing lattice core, 1 centimeter Leaf Bay, and Protected Register collar.'}
           </desc>
 
           <defs>
@@ -268,7 +276,7 @@ export function PointWireframe({
               <line x1="261" y1="250" x2="290" y2="250" className="ins-purity-tick" />
               <rect x="290" y="240" width="96" height="20" className="ins-purity-badge-bg" />
               <text x="338" y="253" textAnchor="middle" className="ins-purity-label">
-                LEAF ≤ 98.0%
+                {pt ? 'FOLHA ≤ 98,0%' : 'LEAF ≤ 98.0%'}
               </text>
             </g>
 
@@ -328,7 +336,7 @@ export function PointWireframe({
                 <line x1="214" y1="358" x2="214" y2="365" className="ins-dim-line-aqua" />
                 <line x1="244" y1="358" x2="244" y2="365" className="ins-dim-line-aqua" />
                 <text x="229" y="376" textAnchor="middle" className="ins-leaf-dim-text">
-                  ~1 CM LEAF
+                  {pt ? 'FOLHA ~1 CM' : '~1 CM LEAF'}
                 </text>
               </g>
             </g>

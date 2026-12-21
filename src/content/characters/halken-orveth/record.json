@@ -1,8 +1,14 @@
 {
   "name": "Halk’en Orveth",
   "shortName": "Halk’en",
-  "designation": "Cold Live Order",
-  "summary": "Thirty Lunar Years after a Covenant cost Father Orveth his mortal selfhood, a frail young man in a pale cardigan still walks Obsidian’s halls under his name. He keeps his hands in his pockets and his voice low so the people around him remain free.",
+  "designation": {
+    "en": "Cold Live Order",
+    "pt-BR": "A ordem fria e viva"
+  },
+  "summary": {
+    "en": "Thirty Lunar Years after a Covenant cost Father Orveth his mortal selfhood, a frail young man in a pale cardigan still walks Obsidian’s halls under his name. He keeps his hands in his pockets and his voice low so the people around him remain free.",
+    "pt-BR": "Trinta anos lunares depois que o padre Orveth abriu mão de sua identidade mortal num Pacto, um rapaz franzino de cardigã claro ainda percorre os corredores da Obsidian com o nome dele. Fala baixo e mantém as mãos nos bolsos para que as pessoas à sua volta continuem livres."
+  },
   "hero": "halken-orveth-hero",
   "portrait": "halken-orveth-portrait",
   "order": 100,
@@ -38,7 +44,10 @@
     "profiles": [
       {
         "kind": "divination",
-        "classification": "Successor Composite",
+        "classification": {
+          "en": "Successor Composite",
+          "pt-BR": "Composto Sucessor"
+        },
         "alignment": "Auctoriel",
         "domain": {
           "en": "Dominion",

@@ -12,6 +12,18 @@
         "civil life",
         "municipal records"
       ]
+    },
+    "pt-br": {
+      "title": "A guerra na coluna das datas de devolução",
+      "description": "A Guerra do Limiar vista pelo livro de empréstimos de uma prefeitura.",
+      "attribution": "Essan Dorr · The Civic Almanac",
+      "type": "Ensaio sobre a vida civil no norte",
+      "keywords": [
+        "guerra do limiar",
+        "frente norte",
+        "vida civil",
+        "registros municipais"
+      ]
     }
   }
 }

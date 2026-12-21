@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { useLocale } from '../../site';
 import { DiveAtmosphereProvider, useDiveAtmosphere } from '../illustrations/dive-atmosphere';
 import { createOcean } from './ocean';
 import { JohnDive } from './JohnDive';
@@ -11,6 +12,7 @@ type DiveProps = {
 };
 
 function DivePassage({ title, scrollCue, returnLink, active, reduced, surface }: DiveProps) {
+  const pt = useLocale() === 'pt-br';
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -331,8 +333,8 @@ function DivePassage({ title, scrollCue, returnLink, active, reduced, surface }:
         <div className="dive-seam" />
         <div className="dive-shores-breach">
           <div className="dive-shores-breach-inner">
-            <span className="dive-shores-breach-tag">THE SHORES</span>
-            <span className="dive-shores-breach-whisper">BEYOND THE STRATA · NOT PART OF THE DIVE</span>
+            <span className="dive-shores-breach-tag">{pt ? 'AS MARGENS' : 'THE SHORES'}</span>
+            <span className="dive-shores-breach-whisper">{pt ? 'ALÉM DOS ESTRATOS · FORA DO DIVE' : 'BEYOND THE STRATA · NOT PART OF THE DIVE'}</span>
           </div>
         </div>
       </div>

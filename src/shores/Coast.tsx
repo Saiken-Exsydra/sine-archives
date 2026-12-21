@@ -1,9 +1,19 @@
 import { memo, useEffect, useId, useRef, useState } from 'react';
 import { useMotionPreference } from '../motion/system';
+import { useLocale } from '../site';
 import { tide } from './tide';
 import './coast.css';
 
-const zones = [
+const zonas = [
+  { id: 'archive', feature: 'Oceano', name: 'O Archive',
+    detail: 'Imagine um oceano que contém todas as formas possíveis de organizar a informação. Até o chão que você pisa faz parte dele.' },
+  { id: 'shores', feature: 'Beira da água', name: 'As Margens',
+    detail: 'Viu onde a água molha a areia? É nessa faixa estreita que a mente consegue sentir as regras que mantêm a realidade de pé.' },
+  { id: 'page', feature: 'Terra firme', name: 'A Página',
+    detail: 'Este é o nosso universo. Seus padrões são tão estáveis que dá para deixar uma pegada, ir embora e encontrar a mesma marca na volta.' },
+] as const;
+
+const englishZones = [
   { id: 'archive', feature: 'Ocean', name: 'The Archive',
     detail: 'Imagine an ocean that holds every possible pattern of information. Even the ground under your feet belongs to it.' },
   { id: 'shores', feature: 'Waterline', name: 'The Shores',
@@ -102,11 +112,13 @@ const Landscape = memo(function Landscape() {
 });
 
 export function Coast() {
+  const pt = useLocale() === 'pt-br';
+  const zones = pt ? zonas : englishZones;
   const reduced = useMotionPreference();
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const [luminant, setLuminant] = useState(false);
-  const [selected, select] = useState<typeof zones[number]>(zones[1]);
+  const [selected, select] = useState<typeof zones[number]['id']>('shores');
   const scene = useRef<HTMLElement>(null);
   const gloss = useRef<HTMLDivElement>(null);
 
@@ -130,18 +142,18 @@ export function Coast() {
     data-playing={!reduced && !paused && visible} data-paused={paused} data-chapter="coast" aria-labelledby="sh-title">
     <header className="sh-sky">
       <div className="sh-planes" aria-hidden="true"><i /><i /><i /></div>
-      <small>Folio Terra <span>·</span> The margin</small>
-      <h1 tabIndex={-1} id="sh-title">The <em>Shores</em></h1>
-      <p>Picture a beach you can only reach with your mind. On Terra, we call that edge of everyday reality a Shore.</p>
+      <small>{pt ? 'Fólio Terra' : 'Folio Terra'} <span>·</span> {pt ? 'A borda' : 'The margin'}</small>
+      <h1 tabIndex={-1} id="sh-title">{pt ? 'As' : 'The'} <em>{pt ? 'Margens' : 'Shores'}</em></h1>
+      <p>{pt ? 'Imagine uma praia onde só a mente consegue chegar. Em Terra, a gente chama esse limite da realidade do dia a dia de Margem.' : 'Picture a beach you can only reach with your mind. On Terra, we call that edge of everyday reality a Shore.'}</p>
     </header>
-    <figure aria-label="A model of the coastline">
+    <figure aria-label={pt ? 'Modelo da costa' : 'A model of the coastline'}>
       <div className="sh-scene">
         <Landscape />
         {zones.map(zone => <button key={zone.id} type="button" className={'sh-pin sh-pin-' + zone.id}
           onClick={() => {
-            select(zone);
+            select(zone.id);
             gloss.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'instant' : 'smooth' });
-          }} aria-pressed={selected === zone} aria-controls="sh-gloss">
+          }} aria-pressed={selected === zone.id} aria-controls="sh-gloss">
           <small>{zone.feature}</small>
           <span>{zone.name}</span>
           <i aria-hidden="true" />
@@ -149,17 +161,17 @@ export function Coast() {
       </div>
       <figcaption>
         <div className="sh-gloss" id="sh-gloss" role="status" ref={gloss}>
-          {zones.map(zone => <p key={zone.id} aria-hidden={selected !== zone}>{zone.detail}</p>)}
+          {zones.map(zone => <p key={zone.id} aria-hidden={selected !== zone.id}>{zone.detail}</p>)}
         </div>
         <div className="sh-controls">
-          <div role="group" aria-label="Compare known Shores">
-            {['Abyssal', 'Luminant'].map((label, i) => <button type="button" key={label}
+          <div role="group" aria-label={pt ? 'Comparar as Margens conhecidas' : 'Compare known Shores'}>
+            {(pt ? ['Abissal', 'Luminosa'] : ['Abyssal', 'Luminant']).map((label, i) => <button type="button" key={label}
               onClick={() => setLuminant(i === 1)} aria-pressed={luminant === (i === 1)}>
               <i aria-hidden="true" />{label}
             </button>)}
           </div>
           {!reduced && <button type="button" className="sh-pause" onClick={() => setPaused(!paused)}>
-            <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>{paused ? 'Resume tide' : 'Pause tide'}
+            <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>{pt ? (paused ? 'Retomar maré' : 'Pausar maré') : paused ? 'Resume tide' : 'Pause tide'}
           </button>}
         </div>
       </figcaption>

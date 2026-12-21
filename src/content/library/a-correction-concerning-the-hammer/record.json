@@ -17,6 +17,20 @@
         "causal closure",
         "correspondence"
       ]
+    },
+    "pt-br": {
+      "title": "Uma correção sobre o martelo",
+      "description": "Uma marceneira corrige um professor e, de quebra, dá um exemplo melhor que o dele.",
+      "attribution": "Professor Cor'ven Hale e Odile Fenn · The Civic Almanac",
+      "type": "Correspondência pública",
+      "keywords": [
+        "redactory",
+        "martelo",
+        "instanciação",
+        "reconfiguração estável",
+        "fechamento causal",
+        "correspondência"
+      ]
     }
   }
 }

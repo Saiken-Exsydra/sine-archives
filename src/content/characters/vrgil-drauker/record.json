@@ -1,8 +1,14 @@
 {
   "name": "V’rgil Maine Drauker",
   "shortName": "V’rgil",
-  "designation": "The Inverted Crown",
-  "summary": "House Drauker’s Senate seat belongs to a steward, while the northern March still answers to its founder. Few in Kaltsen know what V’rgil wants from the Church’s vaults, only that consecrated stone does not keep him out.",
+  "designation": {
+    "en": "The Inverted Crown",
+    "pt-BR": "A Coroa Invertida"
+  },
+  "summary": {
+    "en": "House Drauker’s Senate seat belongs to a steward, while the northern March still answers to its founder. Few in Kaltsen know what V’rgil wants from the Church’s vaults, only that consecrated stone does not keep him out.",
+    "pt-BR": "Um administrador ocupa a cadeira da Casa Drauker no Senado, mas a Marca do Norte ainda responde ao fundador. Pouca gente em Kaltsen sabe o que V’rgil busca nos cofres da Igreja. O que se sabe é que nem a pedra consagrada barra sua entrada."
+  },
   "hero": "vrgil-drauker-hero",
   "portrait": "vrgil-drauker-portrait",
   "focal": "53% 20%",
@@ -21,7 +27,10 @@
     "height": {
       "cm": 190
     },
-    "residence": "Northern March",
+    "residence": {
+      "en": "Northern March",
+      "pt-BR": "Marca do Norte"
+    },
     "nationality": [
       {
         "en": "Synesian",
@@ -34,8 +43,14 @@
     {
       "institution": "house-drauker",
       "kind": "membership",
-      "branch": "Maine line",
-      "role": "Founder & Shadow Patriarch",
+      "branch": {
+        "en": "Maine line",
+        "pt-BR": "Linhagem Maine"
+      },
+      "role": {
+        "en": "Founder & Shadow Patriarch",
+        "pt-BR": "Fundador e patriarca das sombras"
+      },
       "primary": true
     }
   ],
@@ -45,7 +60,10 @@
         "kind": "divination",
         "classification": "Unconsumed",
         "alignment": "Usvael",
-        "domain": "Inverted Crown"
+        "domain": {
+          "en": "Inverted Crown",
+          "pt-BR": "Coroa Invertida"
+        }
       }
     ]
   },

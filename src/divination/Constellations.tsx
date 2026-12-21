@@ -1,38 +1,9 @@
+import { constellationCopy } from './constellationCopy';
+import { useLocale } from '../site';
 import { useRef, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { AcademyFigure, DiagramSvg } from '../apocachynthion/illustrations/AcademyFigure';
 import { Nexus } from './Figures';
-
-const tiers = [
-  {
-    name: 'Parent identity',
-    text: 'Both lines begin with the Sovereign. The Abyssal Inverse is an expression of that same identity. A demon shares this ancestry with an angel without ever having been one.',
-  },
-  {
-    name: 'Progenitors',
-    radiant: 'Seraphim', abyssal: 'Abyssarchs',
-    text: 'A Seraphim is the Cynosure, or Nexus Star, of many Seraphic Constellations. An Abyssarch is the Black Nexus, or Maw-Star, of many Abyssal Constellations. Each line has ten progenitors.',
-  },
-  {
-    name: 'Full celestial persons',
-    radiant: 'Cardinal Stars', abyssal: 'Black Stars',
-    text: 'A Cardinal Star is a full angel. A Black Star is a full demon. Each has a will of their own and can disagree with the very being they descend from.',
-  },
-  {
-    name: 'Greater Lesser Fragments',
-    radiant: 'Stellates', abyssal: 'Cinders',
-    text: 'A Stellate descends from a Cardinal Star, a Cinder from a Black Star. Each carries a narrower part of the family domain. Each can still choose a vessel and make a Covenant.',
-  },
-  {
-    name: 'Minor Lesser Fragments',
-    radiant: 'Sparks', abyssal: 'Ashes',
-    text: 'A Spark or an Ash is the smallest fragment that can answer you. Even here, a vessel asking for more can be refused. This is the last tier with an independent will.',
-  },
-  {
-    name: 'Vestiges',
-    text: 'Radiant and abyssal Vestiges are residue. Without a recursive singularity, there is no independent will to choose a vessel, sustain Communion or make a Covenant. A trace can still change a person or a place passively.',
-  },
-];
 
 const points = [[-23,1],[-18,-7],[-12,8],[-9,-2],[-3,-9],[2,4],[6,-4],[14,7],[17,-6],[24,1]];
 
@@ -77,9 +48,10 @@ function SymbolPair({ tier }: { tier: number }) {
 // Nodes occupy 36% and 64% of each row. Only connective lines stretch.
 // Small offshoots show families of descent, not a fixed population per tier.
 function Branches() {
+  const text = constellationCopy[useLocale()];
   return <DiagramSvg className="dv-branches" viewBox="0 0 500 400" preserveAspectRatio="none"
-    label="Seraphic and Abyssal lines of descent"
-    description="From a Seraphim descend Cardinal Stars, Stellates and Sparks. From an Abyssarch descend Black Stars, Cinders and Ashes. Both lines end at the sentience boundary.">
+    label={text.branches}
+    description={text.branchesDescription}>
     {[-1,1].map(s => <g key={s} transform={`translate(${250+s*70} 50) scale(${s*.68} 1)`}
       stroke="currentColor" strokeWidth=".85" fill="none">
       <path d="M0-50V300" />
@@ -94,6 +66,7 @@ function Branches() {
 }
 
 function Atlas() {
+  const text = constellationCopy[useLocale()];
   const [selected, setSelected] = useState(1);
   const detail = useRef<HTMLDivElement>(null);
   function select(event: MouseEvent<HTMLButtonElement>, index: number) {
@@ -102,39 +75,39 @@ function Atlas() {
     detail.current?.scrollIntoView({ block: 'nearest' });
     if (event.currentTarget.matches(':focus-visible')) event.currentTarget.scrollIntoView({ block: 'nearest' });
   }
-  const tier = tiers[selected];
-  return <AcademyFigure className="dv-atlas" title="Ordered Fragment Constellations" indicator={<small>Fig. 03</small>}
-    caption="At each step down, the domain narrows and coherence density falls. The branches trace a few examples. The number of descendants varies by family.">
+  const tier = text.tiers[selected];
+  return <AcademyFigure className="dv-atlas" title={text.chart} indicator={<small>Fig. 03</small>}
+    caption={text.chartDescription}>
     <div className="dv-study">
-      <div className="dv-chart" role="group" aria-label="Inspect a tier">
+      <div className="dv-chart" role="group" aria-label={text.inspect}>
         <button className="dv-root" aria-controls="dv-tier-reading" aria-pressed={selected === 0} onClick={event => select(event, 0)}>
-          <small>Tier 0 &nbsp; / &nbsp; Parent identity</small>The Sovereign
+          <small>{text.level} 0 &nbsp; / &nbsp; {text.tiers[0].name}</small>{text.sovereign}
         </button>
         <svg className="dv-split" viewBox="0 0 500 44" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
           <path d="M250 4C250 25 180 11 180 44M250 4C250 25 320 11 320 44M250 4Q180 4 160 40M250 4Q320 4 340 40" />
           <path d="M250 1 255 6 250 11 245 6Z" fill="var(--dv-ivory)" />
         </svg>
-        <div className="dv-lines"><span>Seraphic Constellations</span><span>Abyssal Constellations</span></div>
+        <div className="dv-lines"><span>{text.seraphic}</span><span>{text.abyssal}</span></div>
         <div className="dv-tree">
           <Branches />
-          {tiers.map(({ radiant, abyssal, name }, i) => radiant && <button key={name} className="dv-tier"
+          {text.tiers.map(({ radiant, abyssal, name }, i) => radiant && <button key={name} className="dv-tier"
             aria-controls="dv-tier-reading" aria-pressed={selected === i} onClick={event => select(event, i)}>
             <span>{radiant}</span>
             <svg viewBox="-36 -36 72 72" aria-hidden="true"><Star tier={i} /></svg>
-            <small>Tier <span>{i}</span></small>
+            <small>{text.level} <span>{i}</span></small>
             <svg viewBox="-36 -36 72 72" aria-hidden="true"><Star tier={i} dark /></svg>
             <span>{abyssal}</span>
           </button>)}
         </div>
-        <div className="dv-boundary">Sentience boundary</div>
+        <div className="dv-boundary">{text.boundary}</div>
         <button className="dv-floor" aria-controls="dv-tier-reading" aria-pressed={selected === 5} onClick={event => select(event, 5)}>
           <svg viewBox="-30 -14 60 28" aria-hidden="true"><Star tier={5} /></svg>
-          <span>Vestiges<small>Non-sentient residue</small></span>
+          <span>{text.tiers[5].name}<small>{text.residue}</small></span>
           <svg viewBox="-30 -14 60 28" aria-hidden="true"><Star tier={5} dark /></svg>
         </button>
       </div>
       <div ref={detail} id="dv-tier-reading" className="dv-detail" aria-live="polite" aria-atomic="true">
-        <small>{selected === 5 ? 'Below the boundary' : 'Tier ' + selected}</small>
+        <small>{selected === 5 ? text.below : text.level + ' ' + selected}</small>
         <h3>{tier.name}</h3>
         <SymbolPair tier={selected} />
         <p>{tier.text}</p>
@@ -144,8 +117,9 @@ function Atlas() {
 }
 
 function Descent({ dark = false }: { dark?: boolean }) {
-  return <DiagramSvg viewBox="0 0 400 128" label={dark ? 'Predatory consolidation' : 'Ordered reintegration'}
-    description={dark ? 'Larger fragments draw smaller ones into the Maw-Star.' : 'Separate fragments return in an ordered arc toward the Nexus Star.'}>
+  const text = constellationCopy[useLocale()];
+  return <DiagramSvg viewBox="0 0 400 128" label={dark ? text.predation : text.order}
+    description={dark ? text.predationDetails : text.orderDetails}>
     <g transform="translate(200 64)" stroke="currentColor" fill="none">
       <circle r="41" strokeDasharray="1 4"/>
       <circle r="46" opacity=".44" />
@@ -172,50 +146,51 @@ function Descent({ dark = false }: { dark?: boolean }) {
 }
 
 export function Constellations() {
+  const text = constellationCopy[useLocale()];
   return <section className="dv-chapter" data-chapter="constellations" aria-labelledby="dv-constellations">
     <div className="dv-heading">
-      <div><small>02 &nbsp; / &nbsp; Celestial descent</small>
-        <h2 tabIndex={-1} id="dv-constellations">Constellations</h2>
+      <div><small>{text.descent}</small>
+        <h2 tabIndex={-1} id="dv-constellations">{text.title}</h2>
       </div>
-      <p>Angels descend from <strong>the Sovereign</strong>. Demons descend from that same Sovereign’s <strong>Abyssal Inverse</strong>. Both lines branch into families of fragments. Select a tier to compare their descendants.</p>
+      <p>{text.introduction}</p>
     </div>
     <Atlas />
     <div className="dv-columns dv-notes">
       <div>
-        <h3>Does every angel have a double?</h3>
-        <p>No. A tier measures the scale of fragmentation. It tells you nothing about a matching soul on the other side. The two lines share one parent, and there is no second, rival god.</p>
-        <p><strong>Fallen Angels</strong> are a rare historical exception. Demons have their own line of descent.</p>
+        <h3>{text.double}</h3>
+        <p>{text.scale}</p>
+        <p>{text.fallen}</p>
       </div>
       <div>
-        <h3>Can a trace choose you?</h3>
-        <p>Even a Spark or an Ash has a will. Below that boundary, a <strong>Vestige</strong> has no self, or recursive singularity, to answer you. It cannot choose a vessel or make a Covenant.</p>
-        <p>Radiant or abyssal residue can still passively change a place or a person. Rare cases of feral-cycle (werewolf) or ghoul saturation can begin this way.</p>
+        <h3>{text.choose}</h3>
+        <p>{text.trace}</p>
+        <p>{text.saturation}</p>
       </div>
     </div>
     <div className="dv-columns dv-lineages">
       <div>
-        <small>10 &nbsp; / &nbsp; Cynosure · Nexus Star</small>
+        <small>{text.nexus}</small>
         <h3>Seraphim</h3>
         <Descent />
-        <p>The ten Seraphim form the <strong>Tenfold Firmament</strong>. Each anchors many Seraphic Constellations. Their fragments tend toward <strong>ordered reintegration</strong>. One may willingly give up its strength to another.</p>
-        <h4>Angelic saturation</h4>
-        <p>In a vessel, <strong>coherent integration</strong> can feel like calm certainty. A person given wholly to mercy might lose the ability to restrain someone who is hurting others. What looks like holiness can cost a person their balance.</p>
+        <p>{text.radiantFamily}</p>
+        <h4>{text.angelic}</h4>
+        <p>{text.mercy}</p>
       </div>
       <div>
-        <small>10 &nbsp; / &nbsp; Black Nexus · Maw-Star</small>
+        <small>{text.maw}</small>
         <h3>Abyssarchs</h3>
         <Descent dark />
-        <p>Each of the ten Abyssarchs anchors many Abyssal Constellations. Their fragments tend toward <strong>predatory consolidation</strong>. A stronger fragment may hunt and absorb a weaker one.</p>
-        <h4>Demonic saturation</h4>
-        <p>In a vessel, <strong>aggressive integration</strong> can make hunger feel like a command. Repeated contact can reshape the body. Someone you barely recognize may still be able to resist, choose and remain themselves.</p>
+        <p>{text.abyssalFamily}</p>
+        <h4>{text.demonic}</h4>
+        <p>{text.hunger}</p>
       </div>
     </div>
     <div className="dv-firmament">
       <div>
-        <small>The Tenfold Firmament</small>
-        <h3>Seven answers, three silences</h3>
-        <p>The Church can still reach seven Seraphim. Their living vessels are the <strong>Seven Answers</strong>. The other three Seraphim form the <strong>Missing Firmament</strong>. Silence alone gives no reason to call them fallen or evil.</p>
-        <p>Two names appear in the record. <strong>Aequoriel</strong> is the Seraphim of Just Measure. <strong>Auctoriel</strong> is the Seraphim of Dominion.</p>
+        <small>{text.firmament}</small>
+        <h3>{text.silence}</h3>
+        <p>{text.missing}</p>
+        <p>{text.names}</p>
       </div>
       <div className="dv-count" aria-hidden="true">
         <svg viewBox="0 0 328 44" fill="none" stroke="currentColor">
@@ -224,7 +199,7 @@ export function Constellations() {
             <circle r="8" fill={i < 7 ? 'var(--dv-light)' : 'none'} />
           </g>)}
         </svg>
-        <small>07 in contact</small><small>03 missing</small>
+        <small>{text.contact}</small><small>{text.absent}</small>
       </div>
     </div>
   </section>;

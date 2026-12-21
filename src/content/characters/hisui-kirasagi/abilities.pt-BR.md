@@ -4,4 +4,4 @@ Hisui carrega um simbionte vivo herdado da linhagem Kirasagi. Ao reagir à resso
 [Bloom](#/systems/bloom)
 
 ## Serviço e proteção
-Sua formação reúne administração doméstica, observação e proteção pessoal. Ela não possui Âncora e não pode entrar no Dive.
+Sua formação reúne administração doméstica, observação e proteção pessoal. Ela não possui Anchor e não pode entrar no Dive.

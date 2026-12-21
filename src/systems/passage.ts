@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom';
 import { prefersReducedMotion, subscribeToMotionPreference } from '../motion/system';
 import { parseLocation, type Location } from '../navigation';
-import { LoadedAcademy, loadAcademy } from './loadAcademy';
+import { LoadedAcademy, loadAcademy } from '../apocachynthion/loadAcademy';
 import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
 import { LoadedDivination, loadDivination } from '../divination/loadDivination';
 import { beginArchivePassage, beginArchiveReturn } from '../infinite-index/archivePassage';

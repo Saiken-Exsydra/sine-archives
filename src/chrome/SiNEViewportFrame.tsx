@@ -1,7 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { m, useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from 'motion/react';
-import { getAppHash, subscribeToAppHash } from '../apocachynthion/passage';
+import { getAppHash, subscribeToAppHash } from '../systems/passage';
 import { useMotionPreference } from '../motion/system';
+import { useLocale } from '../site';
 import { usePlayer } from '../soundtracks/Playback';
 import { SiNECircularEmblem } from './SiNECircularEmblem';
 import { resolveArchiveTelemetry } from './telemetry';
@@ -18,6 +19,7 @@ function ScrollPercentage({ progress }: { progress: MotionValue<number> }) {
 
 export function SiNEViewportFrame() {
   const hash = useSyncExternalStore(subscribeToAppHash, getAppHash);
+  const locale = useLocale();
   const { sideLabel, focal, folio, statusOverride } = useFrameOverrides();
   const player = usePlayer();
   const reduced = useMotionPreference();
@@ -25,7 +27,7 @@ export function SiNEViewportFrame() {
   const localProgress = useMotionValue(0);
 
   const telemetry = resolveArchiveTelemetry(hash, {
-    hash,
+    locale,
     playing: Boolean(player?.playing),
   });
 
@@ -95,7 +97,7 @@ export function SiNEViewportFrame() {
       <span className="sine-vf-edge-ticks sine-vf-edge-ticks--left sine-ticks-v" />
       <span className="sine-vf-edge-ticks sine-vf-edge-ticks--right sine-ticks-v" />
       {sideLabel && <span className="sine-vf-side mark-note">{sideLabel}</span>}
-      {focal && <SiNEFocalTicks {...focal} />}
+      {focal && <SiNEFocalTicks {...focal} locale={locale} />}
       <div className="sine-vf-bottom">
         <span className="sine-vf-status">
           <SiNECircularEmblem mode="seal" size={12} decorative />

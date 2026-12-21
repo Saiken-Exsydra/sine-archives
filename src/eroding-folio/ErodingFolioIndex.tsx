@@ -112,7 +112,7 @@ export function ErodingFolioIndex({ embedded = false, active }: {
         </div>
         <section className="ef-sheet" aria-labelledby="ef-title">
           <div className="ef-title">
-            <p lang="en"><span>Book of Humanity<span className="ef-dot"> · </span><span className="ef-terra">Folio Terra · Coherent Surface</span></span></p>
+            <p><span>{pt ? 'Livro da Humanidade' : 'Book of Humanity'}<span className="ef-dot"> · </span><span className="ef-terra">{pt ? 'Fólio Terra · Superfície coesa' : 'Folio Terra · Coherent Surface'}</span></span></p>
             <Heading id="ef-title" tabIndex={embedded ? undefined : -1}>
               {pt ? 'O Índice' : 'The Infinite'} <em>{pt ? 'Infinito' : 'Index'}</em>
             </Heading>
@@ -131,7 +131,7 @@ export function ErodingFolioIndex({ embedded = false, active }: {
           </svg>
           <span className="ef-inscription">
             <span className="ef-name pearl-text">{archiveName}</span>
-            <span className="ef-description" lang="en">Totality · Informational Substrate</span>
+            <span className="ef-description">{pt ? 'Toda informação possível' : 'Totality · Informational Substrate'}</span>
           </span>
         </a>
       </div>

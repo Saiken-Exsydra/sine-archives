@@ -99,7 +99,7 @@ test('the quill writes once per Library visit and rests through a language chang
 test('the featured in-world article opens in both locales and retains its contents links', async ({ page }) => {
   for (const [locale, title, readLabel, ending] of [
     ['en', 'You Are Living on a Page', 'Read publication', "We're still discovering the language in which it's written."],
-    ['pt-br', 'You Are Living on a Page', 'Ler a publicação', "We're still discovering the language in which it's written."],
+    ['pt-br', 'Você vive numa Página', 'Ler a publicação', 'Ainda estamos descobrindo em que língua ela foi escrita.'],
   ]) {
     await page.goto('/?lang=' + locale + '#/systems/redactory/library');
     const feature = page.locator('.lib-feature');
@@ -110,13 +110,15 @@ test('the featured in-world article opens in both locales and retains its conten
     const reader = page.locator('.lib-reader');
     await expect(reader.getByRole('heading', { name: title, exact: true })).toBeVisible();
     await expect(reader.locator('.manuscript-body')).toContainText("Professor Cor'ven Hale");
-    await expect(reader.locator('.manuscript-body')).toContainText('17 Marten 1568 IC');
+    await expect(reader.locator('.manuscript-body')).toContainText(locale === 'en' ? '17 Marten 1568 IC' : '17 de Marten de 1568 CI');
     await expect(reader.locator('p').last()).toContainText(ending);
     await expect(reader.locator('nav a')).toHaveCount(5);
     await reader.locator('nav a').nth(3).click();
     await expect(reader.locator('h3').nth(3)).toBeFocused();
     await expect(page.locator('.locale-selector')).toHaveCount(0);
-    await expect(reader.locator('h3').nth(3)).toContainText('Why everyone sounds like a librarian');
+    await expect(reader.locator('h3').nth(3)).toContainText(locale === 'en'
+      ? 'Why everyone sounds like a librarian'
+      : 'Por que todo mundo fala como se trabalhasse numa biblioteca');
     const home = page.locator('#reading').getByRole('link', {
       name: locale === 'en' ? 'The Library' : 'A Biblioteca', exact: true,
     });
@@ -130,24 +132,25 @@ test('all approved 1568 IC periodicals are searchable, readable, and support thr
   test.setTimeout(90_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const entries = [
-    ['A Correction Concerning the Hammer', 'a-correction-concerning-the-hammer', 'Odile Fenn'],
-    ['Which Way Was Up?', 'which-way-was-up', 'Ilyen Marr'],
-    ['The Fifth-Class Nib Who Had to Start Again', 'the-fifth-class-nib-who-had-to-start-again', 'Teren Oss'],
-    ['The Space Beneath the Signature', 'the-space-beneath-the-signature', 'Sera Dain'],
-    ['What the Crystal Saw', 'what-the-crystal-saw', 'Neral Vos'],
-    ['An Eight in the Morning Edition', 'an-eight-in-the-morning-edition', 'Dema Rill'],
-    ['Ninety-Eight Percent of What?', 'ninety-eight-percent-of-what', 'Elian Sorn'],
-    ['The Street Above My Window', 'the-street-above-my-window', 'Mera Sov'],
-    ['The Bell Rang. Who Paid for the Bread?', 'the-bell-rang-who-paid-for-the-bread', 'Oren Vel'],
-    ['How Many People Fit in a Church?', 'how-many-people-fit-in-a-church', 'Iven Tal'],
-    ['The War in a Column of Return Dates', 'the-war-in-a-column-of-return-dates', 'Essan Dorr'],
+    ['A Correction Concerning the Hammer', 'Uma correção sobre o martelo', 'a-correction-concerning-the-hammer', 'Odile Fenn'],
+    ['Which Way Was Up?', 'Pra que lado era pra cima?', 'which-way-was-up', 'Ilyen Marr'],
+    ['The Fifth-Class Nib Who Had to Start Again', 'A Nib de quinta classe que precisou recomeçar', 'the-fifth-class-nib-who-had-to-start-again', 'Teren Oss'],
+    ['The Space Beneath the Signature', 'O espaço abaixo da assinatura', 'the-space-beneath-the-signature', 'Sera Dain'],
+    ['What the Crystal Saw', 'O que o cristal viu', 'what-the-crystal-saw', 'Neral Vos'],
+    ['An Eight in the Morning Edition', 'Um oito na edição da manhã', 'an-eight-in-the-morning-edition', 'Dema Rill'],
+    ['Ninety-Eight Percent of What?', 'Noventa e oito por cento de quê?', 'ninety-eight-percent-of-what', 'Elian Sorn'],
+    ['The Street Above My Window', 'A rua acima da minha janela', 'the-street-above-my-window', 'Mera Sov'],
+    ['The Bell Rang. Who Paid for the Bread?', 'O sino tocou. Quem pagou pelo pão?', 'the-bell-rang-who-paid-for-the-bread', 'Oren Vel'],
+    ['How Many People Fit in a Church?', 'Quantas pessoas cabem numa igreja?', 'how-many-people-fit-in-a-church', 'Iven Tal'],
+    ['The War in a Column of Return Dates', 'A guerra na coluna das datas de devolução', 'the-war-in-a-column-of-return-dates', 'Essan Dorr'],
   ];
   for (const locale of ['en', 'pt-br']) {
     await page.goto('/?lang=' + locale + '#/systems/redactory/library');
     const catalog = page.locator('.lib-catalog');
     const search = catalog.getByRole('searchbox');
     await expect(catalog.locator('li')).toHaveCount(12);
-    for (const [title, id, author] of entries) {
+    for (const [english, portuguese, id, author] of entries) {
+      const title = locale === 'en' ? english : portuguese;
       await search.fill(author);
       const link = catalog.getByRole('link', { name: title, exact: true });
       await expect(link).toHaveAttribute('href', '#/systems/redactory/library/' + id);
@@ -155,7 +158,7 @@ test('all approved 1568 IC periodicals are searchable, readable, and support thr
       const reader = page.locator('.lib-reader');
       await expect(reader.getByRole('heading', { name: title, exact: true })).toBeVisible();
       await expect(reader.locator('.manuscript-body')).toContainText(author);
-      await expect(reader.locator('.manuscript-body')).toContainText('1568 IC');
+      await expect(reader.locator('.manuscript-body')).toContainText(locale === 'en' ? '1568 IC' : '1568 CI');
       await expect(reader.locator('.manuscript-body h1')).toHaveCount(0);
       await expect(reader.getByRole('navigation').locator('a').first()).toBeVisible();
       await page.goBack();
@@ -170,6 +173,24 @@ test('all approved 1568 IC periodicals are searchable, readable, and support thr
   await expect(page).toHaveURL(/library\/a-correction-concerning-the-hammer$/);
   await expect(page.getByRole('heading', { name: 'A Correction Concerning the Hammer', exact: true })).toBeVisible();
   await expect(page.locator('.manuscript-thread')).toContainText('Original Feature in Correspondence');
+});
+
+test('Portuguese search, article bookmarks and correspondence use the same editions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const library = '/?lang=pt-br#/systems/redactory/library';
+  await page.goto(library);
+  await page.getByRole('button', { name: /CIÊNCIA E SOCIEDADE/ }).click();
+  await page.getByRole('searchbox', { name: 'Pesquisar publicações' }).fill('correcao');
+  await expect(page.locator('.lib-catalog li')).toHaveCount(1);
+  await expect(page.locator('.lib-catalog li')).toContainText('Uma correção sobre o martelo');
+  await page.goto(library + '/index-theorem?heading=iv-why-everyone-sounds-like-a-librarian');
+  await expect(page.locator('.manuscript-body h3').nth(3)).toBeFocused();
+  const thread = page.locator('.manuscript-thread');
+  await expect(thread).toContainText('Cartas em resposta à reportagem');
+  await thread.getByRole('link', { name: /Uma correção sobre o martelo/ }).click();
+  await expect(page).toHaveURL(/library\/a-correction-concerning-the-hammer$/);
+  await expect(thread).toContainText('Reportagem que deu origem à carta');
+  await expect(thread).toContainText('Você vive numa Página');
 });
 
 test('phone reader opens contents by keyboard and restores the linked section on reload', async ({ page }) => {

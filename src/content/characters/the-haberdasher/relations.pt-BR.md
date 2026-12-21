@@ -1,7 +1,7 @@
-Horaveil knows three things about The Haberdasher. They pay their taxes, they sometimes give away a hat worth a fortune and asking how to qualify for a gift is a splendid way to receive an invoice.
+Em Horaveil, todo mundo sabe três coisas sobre The Haberdasher. Paga os impostos em dia. De vez em quando, dá de presente um chapéu que vale uma fortuna. E, se você perguntar como faz para ganhar um de graça, vai receber uma fatura.
 
-Stasis calls the arrangement Open Civic Containment. The Haberdasher has a full appointment book and would sooner keep a roomful of investigators waiting than disappoint a widow who needs her mourning hat by morning. In all the time Stasis has watched them, there has been no recorded violence.
+A Stasis chama isso de Contenção Civil Aberta. Na prática, fica de olho na loja. A agenda de The Haberdasher vive lotada. Uma sala cheia de investigadores pode muito bem esperar se uma viúva precisa de um chapéu de luto para a manhã seguinte. A Stasis acompanha a loja há muito tempo e nunca registrou um episódio de violência.
 
-SiNE can follow a finished hat home to one of the richest households in the Southern Region. Following the BrightCrystal back to a supplier has proved impossible. Every sample is genuine. Every search for a delivery comes up empty.
+A SiNE consegue seguir o caminho de um chapéu pronto até algumas das casas mais ricas da Região Sul. Já o do BrightCrystal é um mistério. Todas as amostras são autênticas, mas ninguém descobre de onde vêm.
 
-The Apocachynthion would dearly like to see a piece made. Its researchers have as much access to the workshop as anybody else. They know the street quite well.
+O pessoal do Apocachynthion adoraria ver um chapéu sendo feito. Os pesquisadores têm o mesmo acesso à oficina que todo mundo. Nenhum. Conhecem a rua como a palma da mão.

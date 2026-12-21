@@ -13,6 +13,19 @@
         "transport",
         "civil life"
       ]
+    },
+    "pt-br": {
+      "title": "A rua acima da minha janela",
+      "description": "Uma inquilina escreve sobre o acesso à rede de transporte aéreo Civic Skyline.",
+      "attribution": "Mera Sov · The District Window",
+      "type": "Coluna de opinião do bairro",
+      "keywords": [
+        "skyline",
+        "skyhook",
+        "acesso público",
+        "transporte",
+        "vida civil"
+      ]
     }
   }
 }

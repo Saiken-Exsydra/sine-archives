@@ -4,7 +4,15 @@ import divinationEn from './content/en/divinationSystem.md?raw';
 import divinationPt from './content/pt-br/divinationSystem.md?raw';
 import bloomEn from './content/en/bloom.md?raw';
 import bloomPt from './content/pt-br/bloom.md?raw';
-import { directory } from './directory';
+import redactory from './art/redactory.webp';
+import divination from './art/divination.webp';
+import bloom from './art/bloom.webp';
+
+const directory = [
+  { id: 'redactory', name: 'Redactory', art: redactory },
+  { id: 'divination', name: 'Divination', art: divination },
+  { id: 'bloom', name: 'Bloom', art: bloom },
+] as const;
 
 export type Locale = 'en' | 'pt-br';
 export type SystemId = 'redactory' | 'divination' | 'bloom';

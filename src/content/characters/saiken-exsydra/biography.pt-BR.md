@@ -1,5 +1,5 @@
-Saiken Lasgall grew up with Taven, a structural engineer, and Carine, a teacher who kept an archive in her spare time. When their son began to slip between moments, they took him to the Apocachynthion. His assessment earned him an Inkless registration and a place at SiNE’s Cloister of Applied Structure.
+Saiken Lasgall cresceu com Taven, engenheiro de estruturas, e Carine, professora que cuidava de um arquivo nas horas vagas. Quando o filho começou a deslizar pelos intervalos entre um instante e outro, eles o levaram ao Apocachynthion. Depois da avaliação, Saiken foi registrado como Inkless, um Redactor sem tinta, e ganhou uma vaga no Cloister of Applied Structure, a academia da SiNE.
 
-In five Lunar Years with HourGlass Special Operations, he rose to lead a squad and earned Imperial permission to write his name Saik’en. Then the calls slowed. For the first time in years he had days to himself and no idea what to do with them.
+Em cinco anos lunares nas Operações Especiais da HourGlass, chegou a liderar um esquadrão e ganhou permissão do Império para escrever o próprio nome como Saik’en. Aí as convocações foram ficando mais raras. Pela primeira vez em anos, tinha dias inteiros só para ele e nenhuma ideia do que fazer com eles.
 
-He left HourGlass and applied for civilian security work. His new post took him to Horaveil to guard Ec’lesia Yalara Wonderwall at the Academy of Londrina.
+Saiu da HourGlass e se candidatou a um trabalho na segurança civil. O novo posto o levou a Horaveil, onde passou a proteger Ec’lesia Yalara Wonderwall na Academia de Londrina.

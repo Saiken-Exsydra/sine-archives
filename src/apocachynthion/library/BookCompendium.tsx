@@ -3,7 +3,8 @@ import { SiNERegistrationMark } from '../../chrome/markers';
 import { PublicationImage } from '../../images/publication';
 import { useMotionPreference } from '../../motion/system';
 import { navigateTabs } from '../referenceTabs';
-import { bookPlatesData } from './book-plates';
+import { useLocale } from '../../site';
+import { bookPlates } from './book-plates';
 import { InscriptionPlate } from './InscriptionPlate';
 import './book.css';
 
@@ -14,6 +15,9 @@ export function BookCompendium({
   title: string;
   backLink: ReactNode;
 }) {
+  const locale = useLocale();
+  const pt = locale === 'pt-br';
+  const bookPlatesData = bookPlates[locale];
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const tabs = useRef<HTMLDivElement>(null);
@@ -33,18 +37,18 @@ export function BookCompendium({
     <section className="redactory-wing-room book-room" aria-labelledby="academy-book-title">
       <div className="book-inner">
         <div className="redactory-wing-top">
-          <p className="redactory-file-strip mark-meta">SINE-RED-BOK · REFERENCE PLATES</p>
+          <p className="redactory-file-strip mark-meta">SINE-RED-BOK · {pt ? 'GUIA DE SÍMBOLOS' : 'REFERENCE PLATES'}</p>
           {backLink}
         </div>
         <header className="book-hero">
           <h1 id="academy-book-title" className="redactory-wing-title" tabIndex={-1} data-academy-heading>
             {title}
           </h1>
-          <p className="book-lead">A guide to the symbols on a Redactor’s record.</p>
+          <p className="book-lead">{pt ? 'O que significa cada símbolo na ficha de um Redactor.' : 'A guide to the symbols on a Redactor’s record.'}</p>
           <InscriptionPlate />
         </header>
 
-        <div className="book-tab-bar" ref={tabs} onKeyDown={navigateTabs} role="tablist" aria-label="The Book reference plates">
+        <div className="book-tab-bar" ref={tabs} onKeyDown={navigateTabs} role="tablist" aria-label={pt ? 'Pranchas de referência do Livro' : 'The Book reference plates'}>
           {bookPlatesData.map((item, index) => {
             const selected = item.id === plate.id;
             return (
@@ -64,7 +68,7 @@ export function BookCompendium({
                   setActiveIndex(index);
                 }}
               >
-                <span className="book-tab-num"><span>PLATE </span>{item.numeral}</span>
+                <span className="book-tab-num"><span>{pt ? 'PRANCHA ' : 'PLATE '}</span>{item.numeral}</span>
                 <span className="book-tab-label pearl-text">{item.shortTitle}</span>
               </button>
             );
@@ -96,7 +100,7 @@ export function BookCompendium({
                     <div className="book-card-glyph">
                       <PublicationImage
                         asset={card.asset}
-                        alt={`${card.name} symbol`}
+                        alt={pt ? `Símbolo de ${card.name}` : `${card.name} symbol`}
                         sizes="168px"
                         className={card.preserveColor ? undefined : 'academy-monochrome-mark'}
                         loading="eager"
@@ -131,9 +135,9 @@ export function BookCompendium({
           {plate.depthRows && (
             <div className="book-depth-matrix">
               <div className="book-depth-header" aria-hidden="true">
-                <span>DEPTH BAND</span>
-                <span>ANCHOR DEPTH</span>
-                <span>DIVE DEPTH</span>
+                <span>{pt ? 'FAIXA' : 'DEPTH BAND'}</span>
+                <span>{pt ? 'PROFUNDIDADE DA ANCHOR' : 'ANCHOR DEPTH'}</span>
+                <span>{pt ? 'PROFUNDIDADE DO DIVE' : 'DIVE DEPTH'}</span>
               </div>
               {plate.depthRows.map((row) => (
                 <div key={row.band} className="book-depth-row" data-accent={row.accent}>
@@ -145,7 +149,7 @@ export function BookCompendium({
                     <div className="book-card-glyph">
                       <PublicationImage
                         asset={row.anchorAsset}
-                        alt={`${row.anchorTitle} symbol`}
+                        alt={pt ? `Símbolo de ${row.anchorTitle}` : `${row.anchorTitle} symbol`}
                         sizes="84px"
                         className="academy-monochrome-mark"
                         loading="eager"
@@ -160,7 +164,7 @@ export function BookCompendium({
                     <div className="book-card-glyph">
                       <PublicationImage
                         asset={row.diveAsset}
-                        alt={`${row.diveTitle} symbol`}
+                        alt={pt ? `Símbolo de ${row.diveTitle}` : `${row.diveTitle} symbol`}
                         sizes="84px"
                         className="academy-monochrome-mark"
                         loading="eager"
@@ -177,15 +181,15 @@ export function BookCompendium({
           )}
 
           <footer className="book-folio-footer">
-            <div className="book-pager" role="group" aria-label="Flip between reference plates">
+            <div className="book-pager" role="group" aria-label={pt ? 'Folhear as pranchas de referência' : 'Flip between reference plates'}>
               <button type="button" className="book-page-btn" onClick={() => stepPlate(-1)}>
-                ← PREVIOUS
+                ← {pt ? 'ANTERIOR' : 'PREVIOUS'}
               </button>
               <span className="book-page-status" aria-live="polite">
                 {plate.index} / {String(bookPlatesData.length).padStart(2, '0')}
               </span>
               <button type="button" className="book-page-btn" onClick={() => stepPlate(1)}>
-                NEXT PLATE →
+                {pt ? 'PRÓXIMA' : 'NEXT PLATE'} →
               </button>
             </div>
           </footer>

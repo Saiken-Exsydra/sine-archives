@@ -12,6 +12,11 @@
       "accent": "#E2CBEF",
       "anchorX": 28,
       "anchorY": 30
+    },
+    "pt-BR": {
+      "label": "Antes da Fratura",
+      "span": "Sem data · Passado remoto",
+      "summary": "Os Skyphons tomam seus lugares na Coroa Lunar. Na Terra antiga, uma estranha noite de silêncio antecede o Calendário Imperial."
     }
   },
   {
@@ -27,6 +32,11 @@
       "accent": "#CDD2DE",
       "anchorX": 46,
       "anchorY": 22
+    },
+    "pt-BR": {
+      "label": "A Fratura e as primeiras Margens",
+      "span": "AI 0–564",
+      "summary": "A Lua se rompe ao longo de suas doze divisões. Os Precursores se retiram e começa a contagem dos anos."
     }
   },
   {
@@ -42,6 +52,11 @@
       "accent": "#F5E9D0",
       "anchorX": 62,
       "anchorY": 36
+    },
+    "pt-BR": {
+      "label": "Coalizão e crise dos registros",
+      "span": "AI 742–1024",
+      "summary": "Falhas em cadeia nos cristais e uma ameaça à mente de quem consulta os arquivos levam Synus a dividir a guarda dos registros e a evitar redes únicas."
     }
   },
   {
@@ -57,6 +72,11 @@
       "accent": "#E8B88A",
       "anchorX": 38,
       "anchorY": 42
+    },
+    "pt-BR": {
+      "label": "Fundação do Império e Cisma",
+      "span": "AI 1025–1248",
+      "summary": "Selia cai. A Casa Faldryn assume o novo Império de Synus, Ardeatus se separa e a frente norte se fortalece."
     }
   },
   {
@@ -72,6 +92,11 @@
       "accent": "#CDD2DE",
       "anchorX": 54,
       "anchorY": 28
+    },
+    "pt-BR": {
+      "label": "Indústria e continuidade",
+      "span": "AI 1249–1403",
+      "summary": "A SiNE ganha sua carta oficial. O Chamado do Veio Branco põe o comando imperial à prova e os operadores conquistam o direito de isolar sistemas em risco."
     }
   },
   {
@@ -87,6 +112,11 @@
       "accent": "#BDEEF0",
       "anchorX": 68,
       "anchorY": 26
+    },
+    "pt-BR": {
+      "label": "A rede Glass Lattice",
+      "span": "AI 1404–1495",
+      "summary": "Os GlassThreaders dos Precursores chegam à órbita. Clepsydra controla o acesso à rede e o Império luta em duas frentes."
     }
   },
   {
@@ -102,6 +132,11 @@
       "accent": "#BDEEF0",
       "anchorX": 50,
       "anchorY": 32
+    },
+    "pt-BR": {
+      "label": "Do Longo Verde ao presente",
+      "span": "AI 1496–1568",
+      "summary": "Depois de meio século de estabilidade, começa o reinado contestado da imperatriz Art’vice. É aqui que a história começa."
     }
   }
 ]
