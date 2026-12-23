@@ -509,6 +509,7 @@
       "Under Al’uxxios’s direct authorization, the first two GlassThreaders reached orbit in 1415. Twelve years later, in 1427, the first successful Thread opened between orbit and the underground Sink — ushering in the age of the Glass Lattice."
     ],
     "significance": "Restores orbital Precursor architecture and transforms imperial communications and observation.",
+    "links": [{ "label": "Clepsydra · Orbital & Lattice Telemetry", "href": "#/history/clepsydra" }],
     "pt-BR": {
       "year": "AI 1404–1427",
       "title": "Os GlassThreaders e o primeiro Thread orbital",
@@ -535,6 +536,7 @@
       "In 1441, Clepsydra proved its independence under the First Refusal Accord by declining a Crown-requested Thread activation — permanently separating sovereign request from technical refusal."
     ],
     "significance": "Establishes independent technical custody and the right of refusal over Glass assets.",
+    "links": [{ "label": "Clepsydra · Orbital & Lattice Telemetry", "href": "#/history/clepsydra" }],
     "image": {
       "asset": "history-clepsydra",
       "alt": "Visual study representing Clepsydra, custodian of the Glass Lattice.",
@@ -765,6 +767,10 @@
     ],
     "significance": "The present moment of the SiNE Archives.",
     "links": [
+      {
+        "label": "WVS Fleet & the Victorian Rite",
+        "href": "#/history/wvs-fleet"
+      },
       {
         "label": "Browse Characters",
         "href": "#/characters",

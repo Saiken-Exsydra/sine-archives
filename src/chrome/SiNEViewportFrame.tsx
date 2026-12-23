@@ -20,7 +20,7 @@ function ScrollPercentage({ progress }: { progress: MotionValue<number> }) {
 export function SiNEViewportFrame() {
   const hash = useSyncExternalStore(subscribeToAppHash, getAppHash);
   const locale = useLocale();
-  const { sideLabel, focal, folio, statusOverride } = useFrameOverrides();
+  const { sideLabel, focal, folio, statusOverride, refOverride, catOverride } = useFrameOverrides();
   const player = usePlayer();
   const reduced = useMotionPreference();
   const { scrollYProgress } = useScroll();
@@ -90,9 +90,9 @@ export function SiNEViewportFrame() {
     <div className="sine-viewport-frame" aria-hidden="true">
       <div className="sine-vf-corners sine-brackets" />
       <div className="sine-vf-top">
-        <span>REF: {telemetry.ref}</span>
+        <span>REF: {refOverride ?? telemetry.ref}</span>
         <span className="sine-vf-sep">//</span>
-        <span>CAT. {telemetry.cat}</span>
+        <span>{catOverride ?? `CAT. ${telemetry.cat}`}</span>
       </div>
       <span className="sine-vf-edge-ticks sine-vf-edge-ticks--left sine-ticks-v" />
       <span className="sine-vf-edge-ticks sine-vf-edge-ticks--right sine-ticks-v" />

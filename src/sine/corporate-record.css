@@ -1,0 +1,389 @@
+/* SiNE Corporate Record & Branch Dossier Views
+ * Strictly Imperial Obsidian (#101115), Wonderwall Pearl Spectrum, zero border-radius.
+ */
+
+.sine-record-shell {
+  background:
+    radial-gradient(ellipse 68% 42% at 72% 18%, rgba(205, 210, 222, 0.05) 0%, transparent 65%),
+    var(--bg);
+}
+
+.sine-record-breadcrumbs {
+  position: relative;
+  z-index: 2;
+}
+
+.sine-record-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(16px, 3vh, 36px) 0 clamp(56px, 8vh, 96px);
+}
+
+.sine-record-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vh, 68px);
+}
+
+.sine-record-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 4vh, 44px) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sine-record-hero-text {
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.sine-record-eyebrow {
+  margin: 0 0 14px;
+  font: 500 10.5px/1.5 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sine-platinum);
+}
+
+.sine-record-title {
+  margin: 0;
+  font: 400 clamp(44px, 6vw, 84px)/0.98 var(--font-serif);
+  letter-spacing: -0.03em;
+  color: var(--sine-pearl);
+}
+
+.sine-record-title span {
+  font-size: 0.46em;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--sine-platinum) 82%, transparent);
+}
+
+.sine-record-rule {
+  display: block;
+  width: clamp(72px, 12vw, 136px);
+  margin: 22px 0;
+  opacity: 0.78;
+}
+
+.sine-record-quote {
+  margin: 0 0 16px;
+  font: 400 clamp(17px, 1.45vw, 22px)/1.5 var(--font-serif);
+  color: var(--sine-ivory);
+}
+
+.sine-record-lead {
+  margin: 0;
+  max-width: 62ch;
+  font: 400 clamp(15px, 1.15vw, 17px)/1.75 var(--font-sans);
+  color: color-mix(in srgb, var(--sine-pearl) 84%, var(--sine-platinum));
+}
+
+.sine-record-status {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--sine-platinum) 24%, transparent);
+  font: 500 9.5px/1.2 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sine-platinum);
+}
+
+.sine-record-emblem-wrap {
+  width: clamp(180px, 18vw, 260px);
+  justify-self: end;
+  pointer-events: none;
+}
+
+.sine-record-shell .sine-record-emblem {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 24px rgba(248, 247, 244, 0.14));
+}
+
+.sine-record-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sine-record-section-title {
+  margin: 0;
+  font: 500 10.5px/1.4 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sine-platinum);
+}
+
+.sine-charter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.sine-charter-card {
+  padding: 20px 22px;
+  border: 1px solid var(--glass-border-subtle);
+  background: color-mix(in srgb, var(--sine-platinum) 2.5%, var(--bg));
+}
+
+.sine-charter-card dt {
+  font: 400 20px/1.2 var(--font-serif);
+  color: var(--sine-pearl);
+  margin-bottom: 10px;
+}
+
+.sine-charter-card dd {
+  margin: 0;
+  font: 400 13.5px/1.7 var(--font-sans);
+  color: color-mix(in srgb, var(--sine-platinum) 90%, transparent);
+}
+
+.sine-record-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sine-record-branch {
+  display: grid;
+  grid-template-columns: clamp(92px, 10vw, 132px) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--sine-platinum) 18%, transparent);
+  background: linear-gradient(180deg, rgba(205, 210, 222, 0.025) 0%, rgba(13, 14, 18, 0.92) 100%);
+  transition: border-color var(--control) var(--ease), background-color var(--control) var(--ease), box-shadow var(--control) var(--ease);
+}
+
+.sine-record-branch:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--sine-pearl) 44%, transparent);
+  background: linear-gradient(180deg, rgba(248, 247, 244, 0.05) 0%, rgba(18, 20, 26, 0.96) 100%);
+}
+
+.sine-record-branch:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.sine-record-branch--restricted {
+  border: 1px solid transparent;
+  border-image: linear-gradient(
+    180deg,
+    rgba(245, 233, 208, 0.56) 0%,
+    rgba(210, 140, 118, 0.42) 48%,
+    rgba(183, 27, 40, 0.72) 100%
+  ) 1;
+  box-shadow: inset 0 0 24px rgba(183, 27, 40, 0.10);
+}
+
+.sine-record-branch--restricted:is(:hover, :focus-visible) {
+  border-image: linear-gradient(
+    180deg,
+    rgba(245, 233, 208, 0.86) 0%,
+    rgba(220, 128, 108, 0.68) 48%,
+    rgba(183, 27, 40, 0.96) 100%
+  ) 1;
+  box-shadow: inset 0 0 34px rgba(183, 27, 40, 0.20);
+}
+
+.sine-record-branch-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.sine-record-branch-mark .sine-branch-emblem {
+  width: 100%;
+  transform: scale(var(--mark-scale, 1));
+}
+
+.sine-record-branch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sine-record-branch-code {
+  font: 500 9.5px/1.3 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--sine-platinum) 76%, transparent);
+}
+
+.sine-record-branch--restricted .sine-record-branch-code {
+  color: color-mix(in srgb, var(--sine-ivory) 82%, #d9a098);
+}
+
+.sine-record-branch-name {
+  font: 400 26px/1.1 var(--font-serif);
+  color: var(--sine-pearl);
+}
+
+.sine-record-branch-summary {
+  font: 400 13.5px/1.6 var(--font-sans);
+  color: color-mix(in srgb, var(--sine-platinum) 90%, transparent);
+}
+
+.sine-record-branch-cta {
+  margin-top: 6px;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sine-pearl);
+}
+
+/* Individual Branch Dossier */
+.sine-branch-article {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vh, 52px);
+}
+
+.sine-branch-dossier {
+  display: grid;
+  grid-template-columns: clamp(200px, 24vw, 320px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 60px);
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--glass-border-subtle);
+  background: color-mix(in srgb, var(--sine-platinum) 2%, var(--bg));
+}
+
+.sine-branch-dossier--restricted {
+  border: 1px solid transparent;
+  border-image: linear-gradient(
+    180deg,
+    rgba(245, 233, 208, 0.56) 0%,
+    rgba(210, 140, 118, 0.42) 48%,
+    rgba(183, 27, 40, 0.72) 100%
+  ) 1;
+  box-shadow: inset 0 0 36px rgba(183, 27, 40, 0.12);
+}
+
+.sine-branch-dossier-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 12px;
+}
+
+.sine-branch-dossier-mark .sine-branch-emblem {
+  width: 100%;
+  transform: scale(var(--mark-scale, 1));
+}
+
+.sine-branch-dossier-copy {
+  min-width: 0;
+}
+
+.sine-branch-dossier-copy .sine-record-status {
+  margin: 0 0 22px;
+}
+
+.sine-branch-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+  max-width: 64ch;
+  font: 400 14.5px/1.8 var(--font-sans);
+  color: color-mix(in srgb, var(--sine-platinum) 92%, transparent);
+}
+
+.sine-branch-paragraphs p {
+  margin: 0;
+}
+
+.sine-related-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sine-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--sine-platinum) 22%, transparent);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  font: 500 10.5px/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sine-pearl);
+}
+
+.sine-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 960px) {
+  .sine-record-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sine-record-emblem-wrap {
+    display: none;
+  }
+  .sine-charter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sine-record-branches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sine-branch-dossier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sine-branch-dossier-mark {
+    max-width: 240px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .sine-record-branch {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+  .sine-record-title span {
+    display: block;
+    margin-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sine-record-branch {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sine-record-branch--restricted,
+  .sine-branch-dossier--restricted {
+    border: 1px solid Highlight;
+    border-image: none;
+  }
+}

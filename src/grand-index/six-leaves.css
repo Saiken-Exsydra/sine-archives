@@ -1,0 +1,100 @@
+/* The live page is the reverse of the middle leaf. Keep the ordinary
+   document scroll and layout outside the brief turn. */
+html[data-sine-passage] { overflow: hidden; scroll-behavior: auto !important; }
+html[data-sine-passage] .sine-page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  opacity: 0;
+  transform-origin: center;
+}
+html[data-sine-passage] .sine-calibration-fallback { visibility: hidden; }
+html[data-sine-passage] .sine-viewport-frame { opacity: var(--leaves-frame, 0); transition: none; }
+html[data-sine-passage] .sine-record-content { transform: none !important; opacity: 1 !important; }
+html[data-sine-passage] .sine-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  translate: 0 var(--leaf-scroll, 0px);
+  background: linear-gradient(120deg, transparent 15%, #f5e9d07a 38%, #cdd2de14 39%, transparent 86%);
+  opacity: var(--turn-shine, 0);
+}
+
+.sine-leaves {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: clip;
+  pointer-events: none;
+  isolation: isolate;
+  --specular: 32%;
+  --angle: 116deg;
+  --tint: var(--sine-aqua);
+}
+.sine-leaves[data-branch=entropy] { --tint: var(--sine-lilac); }
+.sine-leaves:is([data-branch=clepsydra], [data-branch=advita]) { --tint: var(--sine-ivory); }
+.sine-leaves[data-branch=hourglass] { --tint: var(--sine-pearl); }
+.sine-leaf, .leaf-halo, .leaf-glint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center;
+}
+.sine-leaf { transform-style: preserve-3d; }
+.sine-leaf .vitrine-glass { transform-style: flat; overflow: hidden; }
+.sine-leaf .vitrine-glass::before, .sine-leaf .vitrine-glass::after { display:none; }
+.sine-leaf .leaf-wash {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at var(--specular) 0%, color-mix(in srgb,var(--tint) 17%,transparent),transparent 63%),
+    linear-gradient(116deg,transparent calc(var(--specular) - 9%),#fff1 var(--specular),transparent calc(var(--specular) + 1%));
+}
+.leaf-seal {
+  position:absolute; width:100%; aspect-ratio:1; left:50%; top:50%;
+  transform:translate3d(-50%,-50%,2px); pointer-events:none;
+  filter:drop-shadow(0 0 4px #bdeef025);
+}
+.leaf-seal > .sine-circular-emblem[data-mode=seal] { position:absolute; width:77%; height:77%; top:11.5%; left:11.5%; opacity:1; }
+.sine-leaf .leaf-label {
+  display:flex; flex-direction:column; position:absolute; inset:11% 4%; align-items:center;
+  justify-content:space-between; color:var(--sine-pearl); font:400 var(--type,20px)/1 var(--font-serif);
+  letter-spacing:-.025em;
+}
+.leaf-label small {
+  display:flex; align-items:center; gap:1em; color:var(--tint);
+  font:400 clamp(9px,.54em,15px)/1 var(--font-mono); letter-spacing:.14em;
+}
+.leaf-label small::before, .leaf-label small::after {
+  content:''; width:2em; height:1px; background:linear-gradient(90deg, transparent, currentColor);
+}
+.leaf-label small::after { transform:rotate(180deg); }
+.leaf-spine {
+  position:absolute; inset:0 auto 0 100%; width:2.6%; transform-origin:left; transform:rotateY(90deg);
+  background:linear-gradient(90deg,#f8f7f4a1,#303844 22%,#cdd2de9c 65%,#8991a1 95%,white);
+  box-shadow:inset 0 0 10px #f5e9d055;
+}
+.leaf-halo {
+  z-index:-1; width:100%; height:100%;
+  background:radial-gradient(ellipse closest-side at 50% 49%,color-mix(in srgb,var(--tint) 16%,transparent),transparent 95%);
+}
+
+.sine-leaf[data-slot="0"] .leaf-label { inset:12% 4%; }
+.sine-leaf .vitrine-etch::before, .sine-leaf .vitrine-etch::after { height:1.55%; }
+.sine-leaf[data-slot="0"] { z-index:4; }
+.sine-leaf:not([data-slot="0"]) .vitrine-glass {
+  background:linear-gradient(147deg,#515360,#141720 22%,#101115 61%,#20242e);
+  box-shadow:inset 0 0 12px #cdd2de38,0 12px 38px #000b;
+}
+@media(max-aspect-ratio: 1/1) {
+  .sine-leaf:not([data-slot="0"]) .leaf-label { display:none; }
+}
+.leaf-glint { z-index:7; width:100vmax; height:100vmax; }
+.leaf-glint i, .leaf-glint::after {
+  position:absolute; content:''; inset:0;
+  background:radial-gradient(ellipse closest-side,#fff 0%,var(--tint) 4%,color-mix(in srgb,var(--tint) 36%,transparent) 27%,transparent 98%);
+  transform:scale(1,.0024);
+}
+.leaf-glint i+i { transform:scale(.28,.009); opacity:.76; }
+.leaf-glint::after { transform:scale(.19,.12); opacity:.28; }

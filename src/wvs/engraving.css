@@ -1,0 +1,369 @@
+.w-board {
+  --bracket-size: 16px;
+  --bracket-color: var(--church-gold);
+  height: clamp(306px, min(46vh, 31vw), 536px);
+  scroll-margin-block: 32px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-subtle);
+  background-color: var(--w-shadow);
+  transition: height var(--settle) var(--ease);
+}
+.w-board::before,
+.w-board::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 1px;
+}
+.w-board::before {
+  background-image:
+    linear-gradient(var(--mark-ghost) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mark-ghost) 1px, transparent 1px);
+  background-position: center;
+  background-size: clamp(32px, 4.4vw, 84px) clamp(32px, 4.4vw, 84px);
+}
+.w-board::after {
+  background:
+    repeating-linear-gradient(var(--mark-registration) 0 1px, transparent 1px 16px) left center / 5px 85% no-repeat,
+    repeating-linear-gradient(var(--mark-registration) 0 1px, transparent 1px 16px) right center / 5px 85% no-repeat;
+}
+.w-board[data-sub="true"] {
+  background-color: color-mix(in srgb, var(--sine-aqua) 4%, var(--w-shadow));
+}
+.w-plot {
+  container-type: size;
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  animation: w-arrival var(--settle) var(--ease);
+}
+.w-camera {
+  width: min(100cqw, 300cqh);
+  aspect-ratio: 3;
+  min-height: 0;
+  transform: translate(var(--w-x), var(--w-y)) scale(var(--w-zoom));
+  transition: transform var(--settle) var(--ease);
+}
+.w-board:has(.w-pan) .w-plot {
+  touch-action: none;
+  cursor: grab;
+}
+.w-plot[data-dragging] .w-camera {
+  transition: none;
+  cursor: grabbing;
+}
+.w-blueprint {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  color: var(--sine-platinum);
+  stroke: currentColor;
+  stroke-width: 1.05;
+  stroke-linejoin: round;
+}
+.w-blueprint .w-metal {
+  fill: var(--w-steel-paint);
+}
+.w-blueprint .w-plate {
+  fill: var(--w-plate-paint);
+}
+.w-blueprint .w-hatch {
+  fill: var(--w-hatch-paint);
+}
+.w-blueprint .w-dark {
+  fill: var(--bg);
+}
+.w-blueprint .w-sanctum {
+  fill: color-mix(in srgb, var(--church-deep) 37%, var(--church-field));
+  stroke: var(--church-gold);
+}
+.w-blueprint :is(.w-gilt, .w-armillary, .w-lock),
+#layer-victorian-rite {
+  color: var(--church-gold);
+  stroke: currentColor;
+}
+.w-blueprint .w-crystal {
+  fill: var(--church-light);
+  stroke: var(--church-ivory);
+}
+.w-blueprint .w-fine {
+  stroke-width: 0.84;
+  stroke: currentColor;
+  opacity: 0.65;
+}
+.w-blueprint .w-keel {
+  stroke-width: 1.65;
+  stroke: var(--sine-pearl);
+}
+.w-blueprint :is(g[id], .w-inside, .w-outer) {
+  transition: opacity var(--settle) var(--ease);
+}
+.w-blueprint .w-ice {
+  color: var(--sine-aqua);
+  stroke: currentColor;
+  opacity: 0.56;
+  animation: w-descend calc(var(--settle) * 2) var(--ease);
+}
+.w-blueprint .w-resonator {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-open="true"] .w-resonator {
+  animation: w-tune 12s ease-in-out infinite alternate;
+}
+[data-open="true"] .w-resonator:nth-child(even) {
+  animation-direction: alternate-reverse;
+}
+.w-blueprint .w-target {
+  color: var(--sine-aqua);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.w-blueprint :is(.w-keel, .w-strike),
+.w-map .w-strike {
+  stroke-dasharray: 1;
+  animation: w-draw calc(var(--settle) * 2) var(--ease);
+}
+.w-blueprint .w-inside,
+[data-mode="Section"] .w-outer,
+#layer-domain-fx {
+  opacity: 0;
+}
+[data-mode="Section"] .w-inside {
+  opacity: 1;
+}
+#layer-domain-fx {
+  color: var(--church-light);
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+[data-open="true"] #layer-domain-fx {
+  opacity: 1;
+}
+[data-open="false"] #layer-domain-fx .w-strike {
+  animation: none;
+}
+[data-open="true"] .w-lock .w-sanctum {
+  stroke: var(--church-ivory);
+  fill: var(--church-deep);
+}
+[data-open="true"] #layer-victorian-rite {
+  color: var(--church-light);
+}
+[data-authority="rite"] :is(#layer-sine-hull, #layer-weapons-systems),
+[data-authority="engineering"] :is(#layer-victorian-rite, #layer-black-core),
+[data-open="true"][data-authority="engineering"] #layer-domain-fx {
+  opacity: 0.18;
+}
+[data-authority="engineering"] :is(#layer-sine-hull, #layer-weapons-systems) {
+  color: var(--sine-aqua);
+  stroke: currentColor;
+}
+[data-authority="rite"] #layer-victorian-rite {
+  color: var(--church-light);
+}
+.w-datum,
+.w-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: var(--glass-obsidian);
+}
+.w-datum {
+  inset: 10px 14px auto;
+  justify-content: space-between;
+  background: transparent;
+  pointer-events: none;
+}
+.w-datum small,
+.w-pin {
+  background: var(--glass-obsidian);
+  padding: 5px;
+}
+.w-datum small {
+  color: var(--w-muted);
+}
+.w-lens {
+  pointer-events: auto;
+  background: var(--bg);
+}
+.w-atlas main .w-lens button {
+  min-height: 32px;
+  min-width: 34px;
+  padding: 5px 8px;
+  font: 0.78rem var(--font-mono);
+}
+.w-pin {
+  left: 14px;
+  bottom: 10px;
+  border-left: 2px solid var(--sine-aqua);
+  padding-inline: 12px;
+}
+.w-reticle {
+  pointer-events: none;
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  border: 1px solid var(--chrome-reticle);
+  border-radius: 50%;
+  transition: opacity var(--selection) var(--ease);
+}
+.w-reticle::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed var(--church-light);
+  border-radius: 50%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .w-board:hover .w-reticle[style] {
+    opacity: 1;
+  }
+}
+.w-parting {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.w-parting svg {
+  position: absolute;
+  bottom: 8%;
+  width: 23%;
+  animation: w-part 1.6s var(--ease) both;
+}
+.w-parting svg + svg {
+  right: 0;
+  --w-bearing: 110%;
+}
+@keyframes w-tune {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes w-part {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--w-bearing, -110%));
+  }
+}
+@keyframes w-arrival {
+  from {
+    opacity: 0.15;
+    transform: scale(0.945);
+  }
+}
+@keyframes w-descend {
+  from {
+    opacity: 0.16;
+    transform: translateY(-64px);
+  }
+}
+@keyframes w-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 940px) {
+  .w-blueprint {
+    stroke-width: 1.4;
+  }
+  .w-blueprint .w-fine {
+    stroke-width: 1.15;
+  }
+}
+@media (max-width: 760px) {
+  .w-board {
+    height: clamp(204px, 43vw, 300px);
+  }
+  .w-board[data-verifying="true"] {
+    height: 300px;
+  }
+  .w-datum {
+    inset: 5px 8px auto;
+  }
+  .w-datum small span {
+    display: none;
+  }
+  .w-board:has(.w-pan) .w-datum small {
+    font-size: 0.57rem;
+  }
+  .w-atlas main .w-lens button {
+    min-width: 30px;
+    padding-inline: 6px;
+  }
+  .w-pin {
+    bottom: 2px;
+    left: 5px;
+    padding: 2px 8px;
+  }
+  .w-blueprint {
+    stroke-width: 1.85;
+  }
+  .w-blueprint .w-fine {
+    stroke-width: 1.5;
+  }
+  .w-blueprint .w-keel {
+    stroke-width: 2.2;
+  }
+  .w-blueprint #layer-domain-fx {
+    stroke-width: 2;
+  }
+}
+@media (max-width: 540px) {
+  .w-board[data-verifying="true"] {
+    height: 364px;
+  }
+  .w-board:has(.w-pan) .w-datum small {
+    max-width: 40%;
+  }
+  .w-board:has(.w-pan) .w-reticle {
+    display: none;
+  }
+  .w-blueprint {
+    stroke-width: 2.25;
+  }
+  .w-blueprint .w-fine {
+    stroke-width: 1.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-atlas :is(#reading, .w-rail) * {
+    transition: none;
+    animation: none;
+  }
+  .w-atlas :is(#reading, .w-rail) *::after,
+  .w-atlas :is(#reading, .w-rail) *::before {
+    transition: none;
+    animation: none;
+  }
+  .w-parting,
+  .w-reticle {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .w-atlas .pearl-text {
+    -webkit-text-fill-color: currentColor;
+  }
+  .w-atlas :is([aria-pressed="true"], [aria-current]) {
+    outline: 2px solid Highlight;
+  }
+}

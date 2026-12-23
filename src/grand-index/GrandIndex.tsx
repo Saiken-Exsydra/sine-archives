@@ -37,7 +37,12 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
   const [preview, setPreview] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const examining = Boolean(character);
-  const domainCode = 'DOM-' + String(active + 1).padStart(2, '0') + ' · ' + domains[active].label[locale].toUpperCase();
+  const wrap = (index: number) => (index + domains.length) % domains.length;
+  const activeDomain = domains[active];
+  const displayName = activeDomain.id === 'sine' ? 'SiNE' : activeDomain.label[locale].toUpperCase();
+  const domainCode = 'DOM-' + String(active + 1).padStart(2, '0') + ' · ' + displayName;
+  const folioCode = '00' + (active + 1) + '-0' + domains.length + ' · ' + displayName;
+  const showRoomFolio = activeDomain.id === 'sine' || activeDomain.id === 'history';
   const [inView, setInView] = useState(false);
   useEffect(() => {
     if (!section.current) return;
@@ -45,18 +50,25 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
     observer.observe(section.current);
     return () => observer.disconnect();
   }, [section]);
-  usePublishFrameState(ready && inView && !examining ? { sideLabel: domainCode } : undefined);
+  usePublishFrameState(ready && inView && !examining ? {
+    sideLabel: domainCode,
+    ...(showRoomFolio ? {
+      refOverride: 'SINE-IDX-' + String(active + 1).padStart(3, '0'),
+      catOverride: pt ? 'O GRANDE ÍNDICE' : 'THE GRAND INDEX',
+    } : {}),
+  } : undefined);
   useLayoutEffect(() => {
     if (!examining) return;
     setPreview(0);
     touch.current = null;
   }, [examining]);
   const select = (index: number) => {
-    if (!domains[index]) return;
+    const next = wrap(index);
+    if (!domains[next]) return;
     section.current?.focus({ preventScroll: true });
     setPreview(0);
-    setActive(index);
-    history.replaceState({ ...history.state, grandDomain: domains[index].id }, '');
+    setActive(next);
+    history.replaceState({ ...history.state, grandDomain: domains[next].id }, '');
   };
   const offset = -100 * active - (reduced || character ? 0 : preview * 8);
   return <section id="archive-index" className="grand-index" ref={section} tabIndex={-1} data-examining={examining}
@@ -82,22 +94,24 @@ export function GrandIndex({ section, ready, returnDomain, character, featured }
       if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) select(active - Math.sign(dx));
     }}>
     <p className="index-folio catalog-label index-chrome" aria-hidden={examining}>{pt ? 'Arquivos' : 'Archives'} <span>/</span> {pt ? 'Índice de domínios' : 'Domain index'}
-      <span aria-hidden="true" className="mark-meta domain-code">{domainCode}</span>
+      <span aria-hidden="true" className="mark-meta domain-code">{folioCode}</span>
     </p>
     {!examining && <div className="sound-index-access"><ArchiveUtilities/></div>}
     <AnimatePresence initial={false}>{examining && <ExaminationTools/>}</AnimatePresence>
     <div className="domain-track" style={{ transform: 'translate3d(' + offset + '%,0,0)' }}>{domains.map(({id, Showcase, href}, i) =>
       <div className="domain-room" key={id} inert={i !== active} aria-hidden={i !== active}>
-        <Showcase active={ready && i === active && (id !== 'characters' || inView)} href={href} route={character} featured={featured}/>
+        <Showcase active={ready && i === active && (inView || id === 'systems')} href={href} route={character} featured={featured} slideIndex={i + 1} slideCount={domains.length}/>
       </div>
     )}</div>
     {[-1, 1].map(step => {
-      const neighbor = domains[active + step];
+      const target = active + step;
+      const adjacent = target >= 0 && target < domains.length;
+      const neighbor = domains[wrap(target)];
       return neighbor && <button type="button" key={step} inert={examining} aria-hidden={examining}
         className={'domain-edge pearl-interaction index-chrome ' + (step < 0 ? 'west' : 'east')}
         aria-label={(pt ? 'Mostrar ' : 'Show ') + neighbor.label[locale]}
-        onPointerMove={event => { if (event.pointerType === 'mouse') setPreview(step); }}
-        onPointerLeave={() => setPreview(0)} onClick={() => select(active + step)}>
+        onPointerMove={event => { if (event.pointerType === 'mouse' && adjacent) setPreview(step); }}
+        onPointerLeave={() => setPreview(0)} onClick={() => select(target)}>
         <SiNEDiamond /><span aria-hidden="true">{step < 0 ? '←' : '→'}</span><b className="pearl-text">{neighbor.label[locale]}</b>
       </button>;
     })}

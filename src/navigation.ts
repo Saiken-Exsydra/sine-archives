@@ -2,6 +2,9 @@ import { resolveDiveLesson, type DiveLessonId } from './apocachynthion/dive/curr
 import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import type { SystemId } from './content';
 import { archiveView, type ArchiveView } from './infinite-index/archiveRoutes';
+import { fleetRoute, type FleetView } from './wvs/routes';
+import { terminalRoute, type TerminalView } from './clepsydra/routes';
+import { sineRoute, type SineView } from './sine/routes';
 
 export const academyPath = '/systems/redactory';
 export const divinationPath = '/systems/divination';
@@ -20,7 +23,7 @@ export { diveLessonIds, type DiveLessonId } from './apocachynthion/dive/curricul
 export type AcademyView = 'threshold' | 'dive' | 'instruments' | 'library' | 'book' | DiveLessonId;
 export type BloomView = 'threshold' | 'garden' | 'flowers' | 'elementals' | 'lineages';
 
-export type Location = { publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; divination?: DivinationView; bloom?: BloomView; systemsArchive?: ArchiveView; shores?: ShoresView };
+export type Location = { terminal?: TerminalView; fleet?: FleetView; sine?: SineView; publicationId?: string; characterId?: string; historyEventId?: string; historyEraId?: string; section?: string; domain?: 'characters' | 'history' | 'sine'; home: boolean; system: SystemId | null; anchor: boolean; valid: boolean; academy?: AcademyView; divination?: DivinationView; bloom?: BloomView; systemsArchive?: ArchiveView; shores?: ShoresView };
 export function parseLocation(hash: string): Location {
   // A dossier can carry one document-local heading inside its hash route.
   const routeHash = hash.replace(/(\/dossier)\?heading=[^#]*$/, '$1');
@@ -28,6 +31,13 @@ export function parseLocation(hash: string): Location {
   if (path === '/' || path === 'archive-index' || path === '/soundtracks') return { home: true, system: null, anchor: false, valid: true };
   const character = path.match(/^\/characters(?:\/([a-z0-9-]+)(?:\/([a-z]+))?)?$/);
   if (character) return { domain: 'characters', characterId: character[1], section: character[2], home: false, system: null, anchor: false, valid: true };
+  const terminal = terminalRoute(path);
+  // Keep published Clepsydra URLs while returning to its SiNE branch in the Grand Index.
+  if (terminal) return { domain: 'sine', terminal, home: false, system: null, anchor: false, valid: true };
+  const fleet = fleetRoute(path);
+  if (fleet) return { domain: 'history', fleet, home: false, system: null, anchor: false, valid: true };
+  const sine = sineRoute(path);
+  if (sine) return { domain: 'sine', sine, home: false, system: null, anchor: false, valid: true };
   const history = path.match(/^\/history(?:\/([a-z0-9-]+))?(?:\?era=([a-z0-9-]+))?$/);
   if (history) return { domain: 'history', historyEventId: history[1], historyEraId: history[2], home: false, system: null, anchor: false, valid: true };
   if (path === '/systems') return { home: false, system: null, anchor: false, valid: true };

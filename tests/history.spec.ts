@@ -87,33 +87,50 @@ test('History timeline adapts cleanly to phone layout and reduced motion', async
   await page.screenshot({ path: path.join(shotDir, 'phone-inspector-sheet.png') });
 });
 
-test('Grand Index History room renders centered title, interactive era ledger, and deep-links into eras', async ({ page }) => {
+test('Grand Index hourglass previews the eras and preserves chronology entrances and returns', async ({ page }) => {
   mkdirSync(shotDir, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#archive-index');
 
   const index = page.locator('#archive-index');
+  await page.getByRole('button', { name: 'Show SiNE' }).click();
   await page.getByRole('button', { name: 'Show History' }).click();
   await expect(index).toHaveAttribute('data-domain', 'history');
   await page.waitForTimeout(700);
 
-  // Verify big centered History title rests in Pearl White and reveals Pearl Spectrum on hover
+  // Domain titles hold the full spectrum at rest.
   const titleLink = page.locator('.history-title-link');
   const titleMark = titleLink.locator('.pearl-text');
   await expect(titleLink).toBeVisible();
-  await expect(titleMark).toHaveCSS('background-size', '100% 100%, 100% 100%');
-  await titleLink.hover();
   await expect(titleMark).toHaveCSS('background-size', '0% 100%, 100% 100%');
-  await page.mouse.move(720, 120);
-  await expect(titleMark).toHaveCSS('background-size', '100% 100%, 100% 100%');
+  await expect(index.locator('.history-exhibit img')).toHaveCount(0);
+  const glass = index.locator('.history-hourglass');
+  await expect(glass).toBeInViewport({ ratio: 1 });
+  await expect(glass.locator('.history-stream')).not.toHaveAttribute('width', '0');
   await expect(page.locator('.history-subtext')).toBeVisible();
   await expect(page.locator('.history-era-stop')).toHaveCount(7);
   await page.screenshot({ path: path.join(shotDir, 'grand-index-history-desktop.png') });
 
-  // Hover Era IV (IY 1025) to reveal its era name above the axis
+  // Only the stream moves at rest. Direct selection adjusts the level even while paused.
+  const stream = () => glass.locator('.history-stream').evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  const start = await stream();
+  await expect.poll(async () => await stream() !== start).toBe(true);
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  const paused = await stream();
+  await page.waitForTimeout(120);
+  expect(await stream() === paused).toBe(true);
+  const surface = () => glass.locator('.history-sand').evaluate(el =>
+    (el as HTMLCanvasElement).getContext('2d')!.getImageData(240, 300, 1, 1).data[3]);
+  await page.getByRole('link', { name: /Era I: Before the Fracture/ }).hover();
+  await expect.poll(surface).toBeGreaterThan(0);
+  await page.getByRole('link', { name: /Era VII: The Long Green/ }).hover();
+  await expect.poll(surface).toBe(0);
+  await page.getByRole('button', { name: 'Resume motion' }).click();
   const era4Stop = page.getByRole('link', { name: /Era IV: Imperial Founding & Cisma/i });
+  await expect(era4Stop.locator('.history-era-name')).toBeVisible();
   await era4Stop.hover();
-  await page.waitForTimeout(350);
+  await expect(era4Stop).toHaveAttribute('data-preview', 'true');
+  await page.waitForTimeout(700);
   await page.screenshot({ path: path.join(shotDir, 'grand-index-history-desktop-era-hover.png') });
 
   // Click Era VI (IY 1404) and verify History page opens directly at Era VI
@@ -122,7 +139,7 @@ test('Grand Index History room renders centered title, interactive era ledger, a
   await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeFocused();
   await expect(page.locator('.history-era-pill')).toContainText('Era VI · The Glass Lattice');
 
-  // Return to Grand Index and capture mid-return transition (top-left -> center)
+  // Return through the shared History title.
   await page.getByRole('link', { name: /Grand Index/i }).click();
   await page.waitForTimeout(240);
   await page.screenshot({ path: path.join(shotDir, 'grand-index-history-return-mid.png') });
@@ -142,7 +159,38 @@ test('Grand Index History room renders centered title, interactive era ledger, a
   await expect(index).toHaveAttribute('data-domain', 'history');
   await page.waitForTimeout(700);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await expect(index.locator('.history-era-stop').last()).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: path.join(shotDir, 'grand-index-history-phone.png') });
+});
+
+test('History keeps keyboard previews and all era links on a short Portuguese phone with reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?lang=pt-br#archive-index');
+  const index = page.locator('#archive-index');
+  await expect(index).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(index).toHaveAttribute('data-domain', 'history');
+  await expect(index.locator('.history-motion')).toBeDisabled();
+  const stream = index.locator('.history-stream');
+  await expect(stream).not.toHaveAttribute('width', '0');
+  const frozen = await stream.evaluate(el => (el as HTMLCanvasElement).toDataURL());
+  await page.waitForTimeout(120);
+  expect(await stream.evaluate(el => (el as HTMLCanvasElement).toDataURL()) === frozen).toBe(true);
+  await index.getByRole('link', { name: 'WVS Fleet' }).focus();
+  await page.keyboard.press('Tab');
+  const stops = index.locator('.history-era-stop');
+  await expect(stops.first()).toBeFocused();
+  await expect(stops.first()).toHaveAttribute('data-preview', 'true');
+  for (let i = 1; i < 7; i++) await page.keyboard.press('Tab');
+  await expect(stops.last()).toBeFocused();
+  await expect(stops.last()).toBeInViewport({ ratio: 1 });
+  await expect(stops.last()).toContainText('Do Longo Verde ao presente');
+  await expect(stream).toHaveAttribute('width', '0');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/history\?era=long-green$/);
+  await expect(page.getByRole('heading', { name: 'História', exact: true })).toBeFocused();
 });
 
 test('Portuguese chronology keeps the same links across eras and events', async ({ page }) => {

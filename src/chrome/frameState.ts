@@ -5,6 +5,8 @@ export type FrameOverrides = {
   folio?: string;
   focal?: { x: number; y: number };
   statusOverride?: string;
+  refOverride?: string;
+  catOverride?: string;
 };
 
 const sources = new Map<symbol, FrameOverrides>();
@@ -26,7 +28,7 @@ export function useFrameOverrides() {
 }
 
 // A room may stay mounted offscreen. Only the active room contributes to the frame.
-export function usePublishFrameState({ sideLabel, folio, focal, statusOverride }: FrameOverrides = {}) {
+export function usePublishFrameState({ sideLabel, folio, focal, statusOverride, refOverride, catOverride }: FrameOverrides = {}) {
   const x = focal?.x;
   const y = focal?.y;
   useLayoutEffect(() => {
@@ -34,6 +36,8 @@ export function usePublishFrameState({ sideLabel, folio, focal, statusOverride }
     if (sideLabel) value.sideLabel = sideLabel;
     if (folio) value.folio = folio;
     if (statusOverride) value.statusOverride = statusOverride;
+    if (refOverride) value.refOverride = refOverride;
+    if (catOverride) value.catOverride = catOverride;
     if (x !== undefined && y !== undefined) value.focal = { x, y };
     if (!Object.keys(value).length) return;
     const key = Symbol();
@@ -43,7 +47,7 @@ export function usePublishFrameState({ sideLabel, folio, focal, statusOverride }
       sources.delete(key);
       publish();
     };
-  }, [sideLabel, folio, x, y, statusOverride]);
+  }, [sideLabel, folio, x, y, statusOverride, refOverride, catOverride]);
 }
 
 // A single document title sits above its sections. Multiple headings at

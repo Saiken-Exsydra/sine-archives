@@ -1,0 +1,668 @@
+@import "./chapters.css";
+
+.w-atlas {
+  --church-field: #0c0b0a;
+  --church-deep: #49351c;
+  --church-ancient: #95703b;
+  --church-gold: #c4a05d;
+  --church-light: #ebd39c;
+  --church-ivory: #fff6df;
+  --w-steel: color-mix(in srgb, var(--sine-platinum) 21%, var(--bg));
+  --w-gunmetal: color-mix(in srgb, var(--sine-platinum) 9%, var(--bg));
+  --w-silver: color-mix(in srgb, var(--sine-platinum) 38%, var(--bg));
+  --w-shadow: color-mix(in srgb, var(--bg) 44%, var(--church-field));
+  --w-muted: color-mix(in srgb, var(--sine-platinum) 81%, var(--bg));
+  --w-gold-wash: color-mix(in srgb, var(--church-gold) 10%, transparent);
+  --control-height: 36px;
+  --control-transition: var(--control) var(--ease);
+  --control-surface: var(--bg);
+  width: min(90vw, 1600px);
+  margin-inline: auto;
+  padding-block: max(28px, env(safe-area-inset-top)) max(48px, env(safe-area-inset-bottom));
+  color: var(--sine-platinum);
+  font: 400 1rem / 1.6 var(--font-sans);
+}
+.w-atlas :where(h1, h2, p, ol) {
+  margin: 0;
+  padding: 0;
+}
+.w-atlas main:focus {
+  outline: none;
+}
+.w-atlas .skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+.w-atlas :is(a, button) {
+  scroll-margin-block: 32px;
+}
+.w-atlas h1 {
+  max-width: none;
+}
+.w-views {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 941px) {
+  .w-atlas::before,
+  .w-atlas::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 28px;
+    pointer-events: none;
+    background: linear-gradient(var(--bg) 75%, transparent);
+    z-index: 19;
+  }
+  .w-atlas::after {
+    inset: auto 0 0;
+    height: 38px;
+    transform: rotate(180deg);
+  }
+}
+.w-atlas :is(a, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.w-atlas :where(small, .w-rail nav, .w-brand, .w-foot, .w-tier, .w-chapter footer, dt) {
+  font: 500 0.71rem / 1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.w-atlas small {
+  color: var(--church-light);
+}
+.w-atlas h1,
+.w-atlas h2 {
+  font: 400 clamp(2rem, 3.25vw, 3.8rem) / 1.1 var(--font-serif);
+  color: var(--sine-pearl);
+  letter-spacing: -0.025em;
+}
+.w-atlas h1 em {
+  font-style: normal;
+  color: var(--church-light);
+}
+.w-atlas h2 {
+  font-size: clamp(1.45rem, 2vw, 2.25rem);
+  margin-block: 0.45em 0.6em;
+}
+.w-atlas p {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.w-atlas :where(p) + p {
+  margin-top: 0.7em;
+}
+.w-atlas :where(main) button {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 0;
+  color: var(--sine-platinum);
+  font: 500 0.81rem / 1.35 var(--font-sans);
+  min-height: 40px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition:
+    color var(--control-transition),
+    border-color var(--control-transition),
+    background-color var(--control-transition);
+}
+.w-atlas main button[aria-pressed="true"] {
+  background: var(--w-gold-wash);
+  color: var(--church-ivory);
+  border-color: var(--church-ancient);
+}
+.w-atlas :where(main) button:where(:disabled) {
+  opacity: 0.42;
+  cursor: default;
+}
+.w-atlas :where(p, footer, .w-copy, .w-dossier, .w-foot) a {
+  color: var(--sine-ivory);
+}
+@media (hover: hover) {
+  .w-atlas main button:enabled:hover {
+    color: var(--sine-pearl);
+    background-color: var(--wash-hover);
+  }
+  .w-atlas main a:hover {
+    color: var(--sine-aqua);
+  }
+}
+.w-rail {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border: 1px solid var(--mark-registration);
+  box-shadow: inset 0 1px var(--mark-ghost);
+  background: linear-gradient(color-mix(in srgb, var(--sine-platinum) 3%, transparent), transparent);
+}
+.w-rail :is(.w-brand, nav, a),
+.w-row,
+.w-tier,
+.w-controls,
+.w-views,
+.w-switches,
+.w-core-switch,
+.w-lens {
+  display: flex;
+  align-items: center;
+}
+.w-brand {
+  gap: 18px;
+  margin-left: 14px;
+}
+.w-brand svg {
+  width: 72px;
+  height: auto;
+  display: block;
+}
+.w-rail .sound-utilities {
+  justify-self: end;
+  margin-right: 10px;
+}
+.w-rail nav {
+  gap: clamp(12px, 2.45vw, 48px);
+}
+.w-rail :where(nav) a {
+  min-height: 54px;
+  gap: 8px;
+  position: relative;
+  --pearl-ink: var(--w-muted);
+}
+.w-rail :where(nav a) > span:where(:first-child) {
+  color: var(--mark-meta);
+}
+.w-rail nav [aria-current] {
+  --pearl-ink: var(--sine-pearl);
+}
+.w-rail nav [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--sine-pearl-spectrum);
+}
+.w-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 44px);
+  padding: clamp(16px, 2.6vh, 36px) 0;
+}
+.w-identity h1 {
+  margin-top: 3px;
+}
+.w-identity small {
+  display: block;
+}
+.w-identity > :where(div:first-child) small {
+  color: var(--w-muted);
+}
+.w-designation {
+  text-align: right;
+  margin-left: auto;
+}
+.w-designation small {
+  margin-top: 5px;
+}
+.w-controls,
+.w-summary,
+.w-foot,
+.w-chapter footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.w-controls {
+  margin-top: 14px;
+  gap: 12px;
+}
+.w-switches,
+.w-core-switch,
+.w-row {
+  gap: 8px;
+}
+.w-row {
+  flex-wrap: wrap;
+}
+.w-summary button {
+  border: 0;
+  padding-inline: 4px;
+  white-space: nowrap;
+  color: var(--church-light);
+}
+.w-views button {
+  min-width: 90px;
+}
+.w-views button + button,
+.w-lens button + button {
+  margin-left: -1px;
+}
+.w-views [aria-pressed="true"],
+.w-lens button:focus-visible {
+  z-index: 1;
+}
+.w-atlas main .w-core-switch {
+  border-color: var(--church-ancient);
+  color: var(--church-light);
+}
+.w-core-switch strong {
+  font: 500 0.74rem var(--font-mono);
+  text-transform: uppercase;
+  color: var(--church-ivory);
+}
+.w-core-switch[aria-pressed="true"] strong::before {
+  content: "● ";
+}
+.w-authority span {
+  color: var(--church-light);
+  margin-right: 6px;
+}
+.w-summary {
+  min-height: 65px;
+  padding: 12px 0;
+  gap: 32px;
+  font-size: 0.93rem;
+}
+.w-summary span {
+  max-width: 96ch;
+}
+.w-register {
+  display: grid;
+  grid-template-columns: 1fr 1.85fr;
+  gap: 3%;
+  margin-top: 8px;
+}
+.w-tier {
+  gap: 14px;
+  color: var(--w-muted);
+  margin-bottom: 6px;
+}
+.w-tier .sine-calibrated {
+  flex: 1;
+  width: auto;
+}
+.w-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.w-list a {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  font-size: clamp(0.73rem, 0.9vw, 0.95rem);
+  padding: 7px 0 8px;
+  color: var(--w-muted);
+  --pearl-ink: var(--sine-platinum);
+  border-bottom: 1px solid var(--mark-registration);
+  transition:
+    background var(--control-transition),
+    color var(--control-transition);
+}
+.w-list a[aria-current] {
+  --pearl-ink: var(--church-ivory);
+  color: var(--church-light);
+  background: linear-gradient(transparent, var(--w-gold-wash));
+  border-color: var(--church-gold);
+}
+.w-mini {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 5;
+}
+.w-mini :is(.w-fine, .w-gilt, .w-armillary) {
+  fill: none;
+  stroke-width: 3;
+}
+.w-list a .w-mini {
+  width: 100%;
+  padding: 0 7% 4px;
+  align-self: end;
+}
+.w-mini .w-fine {
+  opacity: 0.64;
+}
+.w-mini .w-hatch {
+  fill: var(--w-steel);
+}
+.w-mini .w-armillary {
+  stroke-width: 6;
+}
+.w-list :where(a) small {
+  font-size: 0.66rem;
+  letter-spacing: 0;
+  color: var(--w-muted);
+}
+.w-foot {
+  margin-top: 36px;
+  color: var(--mark-meta);
+}
+.w-authorities,
+.w-stations {
+  margin: 20px 0 30px;
+  padding: 20px 0;
+  border-block: 1px solid var(--border);
+}
+.w-authorities p,
+.w-stations > p {
+  margin-top: 12px;
+  max-width: 108ch;
+  font-size: 0.95rem;
+}
+.w-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5%;
+  padding: 12px 2%;
+  border-block: 1px solid var(--border);
+}
+.w-comparison > div {
+  display: grid;
+  align-items: center;
+}
+.w-comparison a {
+  display: grid;
+  grid-template-columns: 9em 1fr 2em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  min-height: 44px;
+  border-bottom: 1px solid var(--mark-ghost);
+}
+.w-comparison > div:first-child {
+  color: var(--church-light);
+}
+.w-comparison a:hover .w-mini {
+  color: var(--sine-aqua);
+}
+.w-stations {
+  scroll-margin-block: 38px;
+}
+.w-comparison :where(a) small {
+  text-align: right;
+}
+.w-comparison > small {
+  margin-top: 12px;
+  color: var(--w-muted);
+}
+.w-dossier {
+  width: min(100%, 540px);
+  height: 100dvh;
+  max-height: none;
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  background: var(--bg);
+  color: var(--sine-platinum);
+  padding: 0;
+  border: none;
+  border-left: 1px solid var(--church-ancient);
+  overscroll-behavior: contain;
+}
+.w-dossier[open] {
+  animation: w-slide var(--settle) var(--ease);
+}
+.w-dossier::backdrop {
+  background: color-mix(in srgb, var(--church-field) 74%, transparent);
+}
+.w-dossier article {
+  padding: clamp(24px, 3vw, 48px);
+}
+.w-dismiss {
+  float: right;
+}
+.w-dossier h2 {
+  clear: both;
+  padding-top: 14px;
+}
+.w-dossier dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 26px 0;
+}
+.w-dossier :is(dt, dd) {
+  border-block-start: 1px solid var(--border);
+  padding: 10px 0;
+  margin: 0;
+}
+.w-dossier dt {
+  color: var(--w-muted);
+  padding-right: 15px;
+}
+.w-dossier dd {
+  font-size: 0.88rem;
+}
+.w-dossier p {
+  margin: 4px 0 14px;
+}
+@keyframes w-slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 1220px) {
+  .w-rail {
+    grid-template-columns: 1fr auto auto;
+    gap: 16px;
+  }
+  .w-rail :where(nav a) > span:where(:first-child) {
+    display: none;
+  }
+  .w-register {
+    grid-template-columns: 0.9fr 1fr;
+  }
+  .w-register > div:where(:first-child) .w-list {
+    margin-top: 20px;
+  }
+  .w-register > div + div .w-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 940px) {
+  .w-rail {
+    grid-template-columns: 1fr auto;
+    gap: 0;
+  }
+  .w-rail nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-around;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  .w-rail :where(nav) a {
+    min-height: 44px;
+  }
+  .w-brand {
+    min-height: 50px;
+  }
+  .w-views button {
+    min-width: 0;
+  }
+  .w-atlas :where(main) button {
+    padding-inline: 10px;
+  }
+  .w-register {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .w-register > div:where(:first-child) .w-list {
+    margin: 0;
+  }
+  .w-register > div + div .w-list {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .w-register > div:first-child .w-mini {
+    height: 42px;
+  }
+  .w-comparison {
+    grid-template-columns: 1fr;
+  }
+  .w-designation {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 760px) {
+  .w-total {
+    display: none;
+  }
+  .w-atlas {
+    padding-block: 18px 34px;
+  }
+  .w-rail nav {
+    font: 500 0.75rem / 1.25 var(--font-sans);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .w-identity {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .w-designation {
+    display: flex;
+    text-align: left;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+  }
+  .w-designation small {
+    margin: 0;
+  }
+  .w-designation small::before {
+    content: "/ ";
+  }
+  .w-dossier-link {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .w-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .w-views button,
+  .w-switches button {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .w-summary {
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    padding-bottom: 0;
+  }
+  .w-summary button {
+    padding-inline: 0;
+  }
+  .w-register > div + div .w-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .w-foot {
+    margin-top: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .w-register > div:first-child .w-mini {
+    height: auto;
+  }
+  .w-views button,
+  .w-switches button {
+    min-height: 42px;
+  }
+  .w-identity h1 {
+    font-size: clamp(1.4rem, 6.45vw, 2rem);
+  }
+  .w-atlas small,
+  .w-tier,
+  .w-foot {
+    font-size: 0.64rem;
+    letter-spacing: 0.055em;
+  }
+  .w-stations .w-row,
+  .w-authorities .w-row {
+    gap: 4px;
+  }
+  .w-atlas .w-row button {
+    font-size: 0.75rem;
+    padding-inline: 8px;
+  }
+  .w-comparison a {
+    font-size: 0.76rem;
+    grid-template-columns: 7.8em 1fr 2em;
+  }
+  .w-comparison a span:has(svg) {
+    min-width: 0;
+  }
+  .w-comparison small {
+    white-space: normal;
+  }
+}
+@media (max-width: 480px) {
+  .w-atlas :where(main) button {
+    padding-inline: 7px;
+    font-size: 0.76rem;
+  }
+  .w-rail nav {
+    font-size: min(3.2vw, 0.75rem);
+  }
+  .w-core-switch {
+    gap: 5px;
+  }
+  .w-core-switch strong {
+    font-size: 0.67rem;
+  }
+  .w-core-switch svg {
+    width: 17px;
+  }
+  .w-brand svg {
+    width: 60px;
+  }
+  .w-brand {
+    margin-left: 9px;
+    gap: 10px;
+  }
+  .w-list a {
+    font-size: 0.69rem;
+    gap: 1px;
+  }
+  .w-list :where(a) small {
+    font-size: 0.62rem;
+  }
+  .w-designation {
+    font-size: 0.78rem;
+  }
+  .w-identity {
+    padding: 14px 0;
+  }
+  .w-authority span {
+    margin-right: 2px;
+  }
+}
+@media (max-width: 365px) {
+  .w-core-switch svg,
+  .w-authority span {
+    display: none;
+  }
+  .w-dossier dl {
+    display: block;
+  }
+  .w-dossier dt {
+    padding-bottom: 0;
+  }
+  .w-dossier dd {
+    border: 0;
+  }
+}

@@ -6,8 +6,18 @@ import { LoadedBloom, loadBloom } from '../bloom/loadBloom';
 import { LoadedDivination, loadDivination } from '../divination/loadDivination';
 import { beginArchivePassage, beginArchiveReturn } from '../infinite-index/archivePassage';
 import { beginSaltfall } from '../shores/loadShores';
+import { beginSixLeaves } from '../grand-index/sixLeavesPassage';
+import { loadCorporateRecord, loadTerminal } from '../sine/loadBranch';
+import type { BranchId } from '../sine/routes';
 
 let displayedHash = window.location.hash;
+let turningBranch: BranchId | undefined;
+export const getTurningBranch = () => turningBranch;
+
+function branchOf(route: Location): BranchId | undefined {
+  if (route.terminal) return 'clepsydra';
+  if (route.sine !== 'overview') return route.sine;
+}
 const subscribers = new Set<() => void>();
 let teardown: (() => void) | null = null;
 
@@ -27,15 +37,21 @@ function attachSharedListener() {
   const root = document.documentElement;
   let passage: ViewTransition | undefined;
   let cancelArchive: (() => void) | undefined;
-  let salt: ReturnType<NonNullable<typeof beginSaltfall>>;
+  let reversible: { reverse(): void; dispose(): void; finish?(): void } | undefined;
   let opposite: string | undefined;
   let destination: string | undefined;
   let folioScroll = 0;
+  let registerScroll = 0;
+  let registerPaused = false;
   let focusFrame = 0;
 
   function cancelPassage() {
-    salt?.dispose();
-    salt = undefined;
+    reversible?.dispose();
+    reversible = undefined;
+    if (turningBranch) {
+      turningBranch = undefined;
+      notifySubscribers();
+    }
     opposite = undefined;
     cancelArchive?.();
     cancelArchive = undefined;
@@ -57,10 +73,10 @@ function attachSharedListener() {
   function changed() {
     const next = window.location.hash;
     if (next === destination) return;
-    if (salt && next === opposite) {
+    if (reversible && next === opposite) {
       opposite = destination;
       destination = next;
-      salt.reverse();
+      reversible.reverse();
       return;
     }
     if (cancelArchive && next === displayedHash && next === '#archive-index') {
@@ -81,12 +97,17 @@ function attachSharedListener() {
     const enteringShores = fromIndex && to.shores === 'coast';
     const returningShores = from.shores && (next === '#archive-index' || /^#\/systems\/?$/.test(next));
     const emblemKind = entering ? discipline(to) : next === '#archive-index' ? discipline(from) : undefined;
-    const enteringHistory = from.home && to.domain === 'history';
+    const enteringHistory = from.home && to.domain === 'history' && !to.fleet && !to.terminal;
     const returningHistory = from.domain === 'history' && (next === '#archive-index' || to.home);
     if (entering || enteringArchive || enteringShores) folioScroll = document.querySelector('#archive-index .ef-room')?.scrollTop ?? 0;
     const commit = () => {
       displayedHash = next;
       notifySubscribers();
+      if (from.fleet && next === '#archive-index') {
+        focusFrame = requestAnimationFrame(() => {
+          document.querySelector<HTMLElement>('[data-fleet-entry]:not([inert] *)')?.focus({ preventScroll: true });
+        });
+      }
     };
     const restorePlate = (returning: string) => {
       // A short landscape viewport can scroll the folio inside the Grand Index.
@@ -106,6 +127,60 @@ function attachSharedListener() {
       if (returning && !entering) restorePlate(returning);
     };
 
+    // Scrolling down from the landing page can reach SiNE without ever
+    // putting #archive-index in the address bar. Back must restore that entry too.
+    const returningToIndex = next === '#archive-index' || (to.home && history.state?.grandDomain === 'sine');
+    const branch = from.home ? branchOf(to) : returningToIndex ? branchOf(from) : undefined;
+    if (branch) {
+      const register = document.querySelector<HTMLElement>('#archive-index[data-domain="sine"] .sine-exhibit');
+      if (from.home) {
+        registerScroll = register?.querySelector('.sine-stage')?.scrollTop ?? 0;
+        registerPaused = register?.dataset.paused === 'true' && !prefersReducedMotion();
+      } else if (registerPaused && history.state?.sinePaused === undefined) {
+        // The Grand Index link creates a fresh entry, unlike the Back button.
+        try { history.replaceState({ ...history.state, sinePaused: true }, ''); }
+        catch { /* Native navigation still works without persisted state. */ }
+      }
+      const entry = `.vitrine-register [data-branch="${branch}"]`;
+      const atIndex = () => parseLocation(displayedHash).home;
+      const updateBranch = () => {
+        const target = window.location.hash;
+        if (target === displayedHash || target !== destination) return;
+        displayedHash = target;
+        flushSync(notifySubscribers);
+        if (atIndex()) {
+          const index = document.getElementById('archive-index');
+          index?.scrollIntoView({ block: 'start', behavior: 'instant' });
+          const stage = index?.querySelector('.sine-stage');
+          if (stage) stage.scrollTop = registerScroll;
+          index?.querySelector(entry)?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
+      };
+      const finishBranch = () => {
+        cancelPassage();
+        // The native fragment and the lazy route can both request focus.
+        // Wait until the moving surface has released the app.
+        focusFrame = requestAnimationFrame(() => {
+          const selector = atIndex() ? entry : '.sine-page :is(#sine-branch-heading, .cp-terminal main)';
+          document.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+        });
+      };
+      destination = next;
+      opposite = displayedHash;
+      const paused = from.home ? register?.dataset.playing !== 'true'
+        : registerPaused || history.state?.sinePaused || document.querySelector('.cp-terminal[data-still="true"]');
+      if (!document.hidden && !prefersReducedMotion() && !paused) {
+        if (from.home) void (to.terminal ? loadTerminal() : loadCorporateRecord()).catch(() => {});
+        turningBranch = branch;
+        flushSync(notifySubscribers);
+        reversible = beginSixLeaves(branch, from.home, updateBranch, finishBranch);
+        if (reversible) return;
+      }
+      updateBranch();
+      finishBranch();
+      return;
+    }
+
     if (enteringShores || returningShores) {
       const updateShores = () => {
         const target = window.location.hash;
@@ -115,8 +190,8 @@ function attachSharedListener() {
         if (target === '#archive-index') restorePlate('shores');
       };
       if (!document.hidden && !prefersReducedMotion()) {
-        salt = beginSaltfall?.(enteringShores, updateShores, cancelPassage);
-        if (salt) {
+        reversible = beginSaltfall?.(enteringShores, updateShores, cancelPassage);
+        if (reversible) {
           opposite = enteringShores ? '#archive-index' : displayedHash;
           destination = next;
           return;
@@ -192,7 +267,8 @@ function attachSharedListener() {
   window.addEventListener('popstate', changed);
   const unsubscribeMotion = subscribeToMotionPreference(() => {
     if (!prefersReducedMotion()) return;
-    const crossing = !!cancelArchive || !!salt;
+    if (reversible?.finish) return reversible.finish();
+    const crossing = !!cancelArchive || !!reversible;
     cancelPassage();
     if (crossing) changed();
   });

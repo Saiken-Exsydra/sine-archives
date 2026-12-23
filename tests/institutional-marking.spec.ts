@@ -54,7 +54,11 @@ test('the viewport follows the open file and releases its folio on exit', async 
   await page.locator('.character-return').click();
   await expect(side).toHaveText('DOM-02 · CHARACTERS');
   await page.locator('.domain-edge.east').click();
-  await expect(side).toHaveText('DOM-03 · HISTORY');
+  await expect(side).toHaveText('DOM-03 · SiNE');
+  await page.getByRole('button', { name: 'Show History' }).click();
+  await expect(side).toHaveText('DOM-04 · HISTORY');
+  await expect(page.locator('.sine-vf-top')).toContainText('SINE-IDX-004');
+  await expect(page.locator('.sine-vf-bottom')).toBeHidden();
   await expect(page.locator('.sine-focal')).toHaveCount(0);
 });
 

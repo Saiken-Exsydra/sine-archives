@@ -156,6 +156,8 @@ const erasListSchema = z.array(eraSchema).check(z.minLength(1));
 const eventsListSchema = z.array(eventSchema).check(z.minLength(1));
 
 const staticHashRoutes = new Set([
+  '#/history/clepsydra',
+  '#/history/wvs-fleet',
   '#/',
   '#archive-index',
   '#/soundtracks',

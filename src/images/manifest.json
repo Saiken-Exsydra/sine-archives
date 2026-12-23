@@ -2774,5 +2774,124 @@
         "sha256": "ec8693c342d268dafb9eee42b0f43da62bc644d994fade14d3b2f9c2a890b095"
       }
     ]
+  },
+  "hourglass-emblem-monochrome": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "6681a69eb8d6d6dbf57b33dec4dff42df6f28532d8376526e4adb4e35f757d5c",
+    "sourceBytes": 28072,
+    "sourceWidth": 1000,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "hourglass-emblem-monochrome-1000-6ea008abf07d0946.svg",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 28072,
+        "sha256": "6ea008abf07d09460fe1ef60b0174fb2aa8fcfe1b84a0dc570986728db988b66"
+      }
+    ]
+  },
+  "glasswatchers-emblem": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "5ac16f2fe4d55103a188788ee3bf424fba280c9f7092bf33ccf383250b989ce4",
+    "sourceBytes": 39633,
+    "sourceWidth": 1000,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "glasswatchers-emblem-1000-7f13c9880527b1e8.svg",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 39633,
+        "sha256": "7f13c9880527b1e86897a786cf1aba5f9408717b627d9edfe5750f25e41d59a7"
+      }
+    ]
+  },
+  "glasswatchers-emblem-monochrome": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "b5c16691b29e6dfa8b4c5730cbee02a57dfba3b1af8601034a7f68489ff2054a",
+    "sourceBytes": 39499,
+    "sourceWidth": 1000,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "glasswatchers-emblem-monochrome-1000-08802dda161999a3.svg",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 39499,
+        "sha256": "08802dda161999a32570421a70279ba45774567c14988933c67b6afe5b70f76a"
+      }
+    ]
+  },
+  "glassthreaders-emblem": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "0fdf2487ad8de70445f4cc20d4c9a6ae375038f03fbea06fad8eda8808d4e07c",
+    "sourceBytes": 33952,
+    "sourceWidth": 1000,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "glassthreaders-emblem-1000-dad46ef09395285b.svg",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 33952,
+        "sha256": "dad46ef09395285b958b112fffe8d5dda5c6b8ee9bb7687eedd46da4775d0776"
+      }
+    ]
+  },
+  "glassthreaders-emblem-monochrome": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "e35259f90c9dbc8442b09bee73e00238f9a6474ec6e8c7512bbb0d1c67e1549b",
+    "sourceBytes": 33866,
+    "sourceWidth": 1000,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "glassthreaders-emblem-monochrome-1000-b6563189d4fe1778.svg",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 33866,
+        "sha256": "b6563189d4fe1778e5e42b565e9dba6bf33ba91d03d7265f3c96b4cb279ced9e"
+      }
+    ]
+  },
+  "glass-sinks-emblem": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "94bac7ce8c2b9a8505cee78481806a161d06b106055fd51394443d3b089fa433",
+    "sourceBytes": 36914,
+    "sourceWidth": 1000,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "glass-sinks-emblem-1000-7fe619fc6502b18b.svg",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 36914,
+        "sha256": "7fe619fc6502b18b9f014d6b83f1033120f30b83dfc35377d46c4def51a603cb"
+      }
+    ]
+  },
+  "glass-sinks-emblem-monochrome": {
+    "category": "institution",
+    "profile": "symbol",
+    "approval": "220c77ff5d5630dbcd8acde13674cb2a7b38e48b4cfb50edd30256048a2895cd",
+    "sourceBytes": 36804,
+    "sourceWidth": 1000,
+    "format": "svg",
+    "variants": [
+      {
+        "file": "glass-sinks-emblem-monochrome-1000-2ee009e92749a540.svg",
+        "width": 1000,
+        "height": 1000,
+        "bytes": 36804,
+        "sha256": "2ee009e92749a540a6a641808beb43c43ff67676fa1ee79516b7a0c0518bd9d9"
+      }
+    ]
   }
 }

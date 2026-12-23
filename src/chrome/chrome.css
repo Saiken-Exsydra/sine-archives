@@ -269,7 +269,8 @@
 }
 
 /* Keep bottom-left status clear of full-height scrolling prose and bottom docks */
-:root:has(.history-scrubber) .sine-vf-bottom {
+:root:has(.history-scrubber) .sine-vf-bottom,
+:root:has(.grand-index:is([data-domain='sine'], [data-domain='history'])[data-examining='false']) .sine-vf-bottom {
   display: none;
 }
 :root:has(.library, .academy-dive, .redactory-wing-room) .sine-vf-status {

@@ -60,7 +60,7 @@ test('the home viewport snaps in both directions and ends at the Grand Index', a
     await page.setViewportSize({ width, height });
     await expect.poll(alignment).toEqual([0, 0, 0]);
     await index.focus();
-    for (const [key, domain] of [['ArrowLeft', 'systems'], ['ArrowRight', 'characters'], ['ArrowRight', 'history']]) {
+    for (const [key, domain] of [['ArrowLeft', 'systems'], ['ArrowRight', 'characters'], ['ArrowRight', 'sine']]) {
       await page.keyboard.press(key);
       await expect(index).toHaveAttribute('data-domain', domain);
       await expect.poll(alignment).toEqual([0, 0, 0]);
@@ -80,7 +80,7 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#archive-index');
   const index = page.locator('#archive-index');
-  const history = page.locator('.history-exhibit');
+  const sine = page.locator('.sine-exhibit');
   await expect(index).toBeFocused();
   await expect(index).toBeInViewport({ ratio: .99 });
   await expect.poll(() => index.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
@@ -92,9 +92,9 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await page.mouse.move(720, 460);
   await expect(inscription).toHaveCSS('background-size', '100% 100%, 100% 100%');
   const y = await page.evaluate(() => scrollY);
-  const left = () => history.evaluate(el => el.getBoundingClientRect().left);
+  const left = () => sine.evaluate(el => el.getBoundingClientRect().left);
   const systems = page.getByRole('button', { name: 'Show Systems' });
-  const edge = page.getByRole('button', { name: 'Show History' });
+  const edge = page.getByRole('button', { name: 'Show SiNE' });
   for (const button of [systems, edge]) {
     const bounds = (await button.boundingBox())!;
     for (const offTargetY of [75, 825]) {
@@ -117,7 +117,7 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await page.keyboard.press('ArrowRight');
   await expect.poll(left).toBeCloseTo(1440, 0);
 
-  await edge.getByText('History', { exact: true }).hover();
+  await edge.getByText('SiNE', { exact: true }).hover();
   await expect.poll(left).toBeLessThan(1360);
   await expect(index).toHaveAttribute('data-domain', 'characters');
   await page.mouse.move(720, 460);
@@ -127,6 +127,8 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await expect.poll(left).toBeCloseTo(0, 0);
   expect(await page.evaluate(() => scrollY)).toBe(y);
   await expect(page.getByRole('link', { name: 'Characters', exact: true })).toHaveCount(0);
+  await expect(index).toHaveAttribute('data-domain', 'sine');
+  await page.getByRole('button', { name: 'Show History' }).click();
   await page.getByRole('link', { name: 'Enter Chronology' }).click();
   await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeFocused();
   await expect(page.locator('footer')).toBeVisible();
@@ -162,7 +164,7 @@ test('phone swipe, reduced motion and direct domain entries', async ({ page }) =
   await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 320, y: 560 }] });
   await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 130, y: 570 }] });
   await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await expect(index).toHaveAttribute('data-domain', 'history');
+  await expect(index).toHaveAttribute('data-domain', 'sine');
   await expect(index).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.domain-track')).toHaveCSS('transition-duration', '0s');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);

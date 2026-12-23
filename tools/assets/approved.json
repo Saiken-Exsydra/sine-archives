@@ -731,5 +731,54 @@
       "width": 2040,
       "height": 3060
     }
+  },
+  {
+    "id": "hourglass-emblem-monochrome",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "6ea008abf07d09460fe1ef60b0174fb2aa8fcfe1b84a0dc570986728db988b66",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "glasswatchers-emblem",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "7f13c9880527b1e86897a786cf1aba5f9408717b627d9edfe5750f25e41d59a7",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "glasswatchers-emblem-monochrome",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "08802dda161999a32570421a70279ba45774567c14988933c67b6afe5b70f76a",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "glassthreaders-emblem",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "dad46ef09395285b958b112fffe8d5dda5c6b8ee9bb7687eedd46da4775d0776",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "glassthreaders-emblem-monochrome",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "b6563189d4fe1778e5e42b565e9dba6bf33ba91d03d7265f3c96b4cb279ced9e",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "glass-sinks-emblem",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "7fe619fc6502b18b9f014d6b83f1033120f30b83dfc35377d46c4def51a603cb",
+    "publishOriginalSvg": true
+  },
+  {
+    "id": "glass-sinks-emblem-monochrome",
+    "category": "institution",
+    "profile": "symbol",
+    "approvedSha256": "2ee009e92749a540a6a641808beb43c43ff67676fa1ee79516b7a0c0518bd9d9",
+    "publishOriginalSvg": true
   }
 ]

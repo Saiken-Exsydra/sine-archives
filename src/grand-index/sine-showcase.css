@@ -1,0 +1,393 @@
+/* SiNE · Vitrine. The same register serves the glass and the six direct links. */
+.exhibition.sine-exhibit {
+  --vitrine-soft: rgb(205 210 222 / .77);
+  --vitrine-faint: rgb(205 210 222 / .54);
+  --vitrine-inset: max(var(--margin), (100vw - 2180px) / 2);
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 48% 4%, #282b35, transparent 43%),
+    radial-gradient(ellipse at 48% 53%, #222633, #0b0c11 58%, var(--bg) 90%);
+}
+.sine-exhibit::after { display: none; }
+.sine-exhibit :is(button, a) { border-radius: 0; color: inherit; touch-action: manipulation; }
+.sine-exhibit button { background: none; border: 0; padding: 0; cursor: pointer; }
+.sine-exhibit :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.sine-exhibit p { margin: 0; }
+.sine-stage { height: 100%; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.sine-gallery {
+  --plate: min(24.7vw, 44svh, 620px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 28% 43% 29%;
+  align-items: center;
+  min-height: 100%;
+  padding: max(82px, 11svh) var(--vitrine-inset) max(62px, 9svh);
+  overflow: clip;
+}
+
+/* The founding inscription, quill and wordmark share the leading edge of the quotation. */
+.vitrine-title { position: relative; z-index: 1; }
+.vitrine-title .vitrine-issue {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  margin-bottom: clamp(20px, 3.8svh, 52px);
+  font: clamp(10px, .82vw, 14px)/1.3 var(--font-mono);
+  letter-spacing: .2em;
+  color: var(--vitrine-soft);
+}
+.vitrine-issue::before {
+  content: '';
+  width: 3.5em;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sine-ivory), var(--border));
+}
+.vitrine-title .sine-hero-title { width: min(21.6vw, 42svh, 500px); margin-left: -.25vw; line-height: 0; }
+.sine-signature { display: block; width: 100%; filter: drop-shadow(0 1px 1px #08090c) drop-shadow(0 7px 18px #0007); }
+.vitrine-inscription, .sine-cta, .sine-motion-toggle {
+  font: 500 clamp(10px, .81vw, 14px)/1.45 var(--font-sans);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.vitrine-title .vitrine-inscription {
+  max-width: 33ch;
+  margin-top: clamp(16px, 2.85svh, 36px);
+  font-size: clamp(10px, .88vw, 17px);
+  line-height: 1.88;
+  letter-spacing: .235em;
+  text-wrap: balance;
+  color: var(--sine-platinum);
+}
+.vitrine-rule {
+  display: block;
+  position: relative;
+  height: 1px;
+  margin: clamp(20px, 3.7svh, 50px) 0;
+  background: linear-gradient(to right, var(--vitrine-faint), transparent 85%);
+}
+.vitrine-rule::before {
+  position: absolute;
+  top: -3px;
+  left: 1px;
+  content: '';
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--sine-ivory);
+}
+.sine-hero-quote {
+  font: 400 clamp(19px, min(1.74vw, 3.4svh), 38px)/1.46 var(--font-serif);
+  letter-spacing: -.02em;
+  max-width: 27ch;
+  text-wrap: pretty;
+}
+.sine-hero-quote em { display: block; max-width: 23ch; color: var(--sine-platinum); }
+.sine-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  width: min(95%, 25em);
+  min-height: clamp(46px, 6svh, 66px);
+  margin-top: clamp(24px, 5svh, 58px);
+  padding: 0 1.6em;
+  border: 1px solid var(--border);
+  border-image: linear-gradient(120deg, #cdd2de94, #cdd2de30 47%, #bdeef074) 1;
+  background: linear-gradient(135deg, #cdd2de0d, #10111599 55%, #e2cbef0a);
+  box-shadow: inset 0 1px #cdd2de0f, 0 9px 40px -15px #040508;
+}
+.sine-cta::before, .sine-branch-card::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--sine-pearl-spectrum);
+  clip-path: inset(0 var(--pearl-cover) 0 0);
+  transition: clip-path var(--selection) var(--ease);
+}
+.vitrine-arrow {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--sine-platinum);
+  transition: transform var(--selection) var(--ease), color var(--selection) var(--ease);
+}
+:is(.sine-cta, .sine-branch-card):is(:hover, :focus-visible) .vitrine-arrow { transform: translate(2px, -2px); color: var(--sine-aqua); }
+:is(.sine-cta, .sine-branch-card):active { filter: brightness(.85); }
+
+/* Branch register */
+.vitrine-register { display: grid; padding-left: 5%; }
+.vitrine-register .vitrine-inscription {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  margin-bottom: clamp(16px, 3svh, 42px);
+  font-size: clamp(10px, .77vw, 14px);
+  letter-spacing: .22em;
+  color: var(--vitrine-soft);
+}
+.vitrine-register .vitrine-inscription::after {
+  content: '';
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  flex: 1;
+}
+.sine-branch-card {
+  --tint: var(--sine-aqua);
+  --size: min(5.2vw, 8.65svh, 110px);
+  display: flex;
+  align-items: center;
+  gap: min(1.37vw, 33px);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: clamp(71px, 11.4svh, 165px);
+  padding: 0 .6vw;
+  border-top: 1px solid var(--glass-border-subtle);
+}
+.sine-branch-card[data-branch="entropy"] { --tint: var(--sine-lilac); }
+.sine-branch-card[data-branch="hourglass"] { --tint: var(--sine-pearl); }
+.sine-branch-card:is([data-branch="advita"], .sine-branch-card--restricted) { --tint: var(--sine-ivory); }
+.sine-branch-card:last-child { border-bottom: 1px solid var(--glass-border-subtle); }
+.sine-branch-card::before { inset: -1px 0 auto; transition-duration: var(--settle); }
+.sine-branch-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(99deg, color-mix(in srgb, var(--tint) 11%, transparent), transparent 85%);
+  opacity: 0;
+  transition: opacity var(--selection) var(--ease);
+}
+.vitrine-serial { font: clamp(9px, .74vw, 13px) var(--font-mono); letter-spacing: .14em; color: var(--vitrine-faint); }
+.sine-branch-meta { display: flex; flex-direction: column; gap: clamp(4px, .71svh, 9px); }
+.sine-branch-name { font: 400 clamp(23px, min(2vw, 3.65svh), 50px)/1.13 var(--font-serif); letter-spacing: -.042em; }
+.sine-branch-sub {
+  font: clamp(9px, .71vw, 14px)/1.3 var(--font-mono);
+  color: var(--vitrine-soft);
+  letter-spacing: .128em;
+  white-space: nowrap;
+}
+.sine-branch-card--restricted .sine-branch-sub { color: var(--sine-ivory); letter-spacing: .09em; }
+.sine-branch-card .vitrine-arrow { margin-left: auto; width: 12px; opacity: .52; }
+.sine-branch-emblem { display: block; aspect-ratio: 1; }
+.sine-branch-emblem svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sine-branch-card .sine-branch-emblem {
+  flex: none;
+  width: var(--size);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tint) 7%, transparent), transparent);
+  transform: scale(var(--mark-scale));
+  transition: transform var(--settle) var(--ease), filter var(--selection) var(--ease);
+}
+.sine-branch-card[data-preview=true] { --pearl-cover: 0%; }
+.sine-branch-card[data-preview=true]::after, .sine-branch-card[data-preview=true] .vitrine-arrow { opacity: 1; }
+.sine-branch-card[data-preview=true] .sine-branch-emblem { transform: scale(calc(var(--mark-scale) * 1.035)); filter: brightness(1.13); }
+
+/* Suspended glass. The mount is oversampled to keep the finest rays legible at an angle. */
+.vitrine-display {
+  --specular: 33%;
+  --angle: 116deg;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--plate) * 1.74);
+}
+.vitrine-light {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: calc(var(--plate) * 3);
+  height: 146%;
+  left: 44.6%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
+}
+.vitrine-plate {
+  perspective: calc(var(--plate) * 3.9);
+  width: var(--plate);
+  aspect-ratio: .735;
+  position: relative;
+  bottom: 2%;
+  left: -5.4%;
+}
+.vitrine-plate > span { pointer-events: none; }
+.vitrine-stack { position: absolute; inset: 0; transform: rotateX(6deg) rotateY(-21deg); transform-style: preserve-3d; }
+.vitrine-sheet, .vitrine-glass {
+  position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d;
+  border: 1px solid transparent;
+  border-image: linear-gradient(var(--angle),#f5e9d046,#f8f7f4a6 11%,#1e222b57 26%,#bdeef0c2 60%,#e2cbef25 75%,#f5e9d082) 1;
+  background: linear-gradient(130deg,#cdd2de16,#0e101962 45%,#e2cbef10);
+  box-shadow: inset 0 0 0 3px #f8f7f405,inset 0 0 30px #bdeef00d,0 4px 32px #0004;
+}
+.vitrine-sheet::before { content:''; position: absolute; inset: 2%; border: 1px solid #e2cbef38; background: linear-gradient(var(--angle),transparent 10%,#cdd2de10 var(--specular),transparent 65%); }
+.vitrine-sheet::after, .vitrine-glass::after {
+  position: absolute; content:''; left: 100%; top: -1px; bottom: -1px; width: 2.8%; transform-origin: 0 50%; transform: rotateY(90deg);
+  background: linear-gradient(#cdd2de88,#70838d22 42%,#f8f7f488 63%,#282c3877 81%,#fff9);
+  box-shadow: inset 1px 0 #fff5,inset -1px 0 #101115aa;
+}
+.vitrine-sheet:nth-child(1) { transform: translate3d(3%,0%,calc(var(--plate) * -.58)); opacity: .42; }
+.vitrine-sheet:nth-child(2) { transform: translate3d(2%,0%,calc(var(--plate) * -.39)); opacity: .65; }
+.vitrine-sheet:nth-child(3) { transform: translate3d(1%,0%,calc(var(--plate) * -.2)); opacity: .81; }
+.vitrine-glass {
+  transform: translateZ(0);
+  background: radial-gradient(ellipse at 28% 0%,#f5e9d030,transparent 47%),radial-gradient(ellipse at 87% 98%,#bdeef026,transparent 49%),
+    linear-gradient(144deg,#272e3bf5,#0d101af2 30%,#0e1119f9 65%,#1b1e29f9);
+  box-shadow: inset 0 0 24px #cdd2de3d,inset 2px 0 4px #e2cbef78,inset 0 2px 1px #f8f7f454,inset -1px -3px 6px #bdeef066,0 20px 94px #030407ab;
+  border-image: linear-gradient(var(--angle),#f8f7f4,#e2cbef9e 18%,#a9b3bc8f 31%,#f8f7f4 52%,#84b2baaf 81%,#bdeef0) 1;
+}
+.vitrine-glass::before {
+  position: absolute; content:''; left: -1px; right: -1px; bottom: 100%; height: 2.05%; transform-origin: 50% 100%; transform: rotateX(90deg);
+  background: linear-gradient(102deg,#fff9,#bdeef011 55%,#e2cbef8a); box-shadow: inset 0 0 2px #fff9;
+}
+.vitrine-glass::after {
+  background: linear-gradient(90deg,#353847, #f5e9d090 16%,#cdd2de33 24% 51%,#bdeef088 75%,#232835),
+    linear-gradient(#e2cbefcc, #4d5c71 17%,#25272d 39%, #f8f7f4 72%, #66818a 77%, #20252e 90%, #e2cbef);
+}
+.vitrine-rim { position: absolute; inset: 1.5% 2%; border: 1px solid #f5e9d046; box-shadow: 0 0 2px #101115, inset 1px 1px 2px #101115,inset 0 0 0 3px #cdd2de09; }
+.vitrine-rim::before, .vitrine-rim::after { content:''; position: absolute; inset: 3.5%; background:
+  linear-gradient(90deg,currentColor 0 5%,transparent 5% 95%,currentColor 95%) 0 0/100% 1px repeat-x,
+  linear-gradient(currentColor 0 3.7%,transparent 3.7% 96.3%,currentColor 96.3%) 0 0/1px 100% repeat-y;
+  opacity: .69;
+}
+.vitrine-rim::after { transform: rotate(180deg); }
+.vitrine-etch { position: absolute; inset: 7% 10%; border-block: 1px solid #cdd2de30; }
+.vitrine-etch::before, .vitrine-etch::after { content:''; height: 8px; position: absolute; left: 0; right: 0; top: 0; background: repeating-linear-gradient(90deg,#cdd2de66 0 1px, transparent 1px 5%),repeating-linear-gradient(90deg,#cdd2de55 0 1px,transparent 1px 1%); background-size: 100% 100%,100% 35%; background-repeat: no-repeat; }
+.vitrine-etch::after { top: auto; bottom: 0; transform: rotate(180deg); }
+.vitrine-mount { position: absolute; inset: -50%; display: grid; place-items: center; transform: translateZ(2px) scale(.5); }
+.vitrine-shine { position: absolute; inset: 0; background: linear-gradient(var(--angle), transparent 0%,#f8f7f412 calc(var(--specular) - 15%),#cdd2de06 calc(var(--specular) - 14.7%),#cdd2de19 var(--specular),transparent calc(var(--specular) + 13%),transparent 68%,#bdeef00a 69%,#e2cbef12 82%, transparent 84%); transform: translateZ(3px); pointer-events: none; }
+.vitrine-legend { position: absolute; inset: auto auto -4%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--vitrine-soft); font: clamp(10px,.71vw,14px) var(--font-mono); text-transform: uppercase; letter-spacing: .18em; text-align: center; }
+.vitrine-steps { display: flex; gap: 4px; }
+.vitrine-steps i { width: 12px; height: 2px; background: var(--border); transition: background-color var(--selection) var(--ease); }
+.vitrine-steps [data-selected=true] { background: var(--sine-aqua); }
+
+.vitrine-engraving {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  filter: drop-shadow(0 1px 1px black) drop-shadow(0 0 7px #bdeef031);
+}
+.vitrine-engraving .sine-circular-emblem[data-mode=seal] { width: 67%; height: auto; opacity: 1; }
+.vitrine-engraving .sine-branch-emblem { width: 88%; }
+.vitrine-engraving .sine-emblem-ring-rotor { animation: sine-ring-orbit 100s linear infinite; }
+
+/* Internal highlights follow the geometry of each master. */
+@keyframes vitrine-light { 44% { opacity: .42; } 69% { opacity: 1; filter: brightness(1.85); } }
+@keyframes vitrine-water { 0% { opacity: .6; } 90% { opacity: 1; transform: translateY(32px); } 100% { opacity: 0; transform: translateY(37px); } }
+@keyframes vitrine-facet { 50% { filter: brightness(1.9); transform: scale(1.14); } }
+@keyframes vitrine-signal { from { stroke-dashoffset: 1320; } to { stroke-dashoffset: 0; } }
+:is(.sine-branch-card[data-preview=true], .vitrine-engraving) [id$="-spectral-beams"] {
+  transform-origin: 500px 471px;
+  animation: vitrine-facet 3s ease-in-out infinite;
+}
+:is(.sine-branch-card[data-preview=true], .vitrine-engraving) :is(
+  [id*="-resonance-ring-"], [id$="-central-spine"] circle, [id*="-transit-grid"] circle,
+  [id*="-cradling-arc"] path, [id*="-upper-ray-"], [id*="-lower-ray-"], [id$="-clepsydra-lower-basin"] ellipse
+) {
+  animation: vitrine-light 2.3s ease-in-out infinite;
+  animation-delay: calc((sibling-index() - 1) * 85ms);
+}
+:is(.sine-branch-card[data-preview=true], .vitrine-engraving) [id$="-clepsydra-droplets"] { animation: vitrine-water 1.8s linear infinite; }
+:is(.sine-branch-card[data-preview=true], .vitrine-engraving) [id$="-oscillation-trace"] path {
+  stroke-dasharray: 1210 110;
+  animation: vitrine-signal 3.2s linear infinite;
+}
+
+.sine-footer-bar {
+  position: absolute;
+  inset: auto var(--margin) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: max(62px, 9svh);
+  pointer-events: none;
+}
+.sine-exhibit .sine-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: clamp(10px, .69vw, 12px);
+  letter-spacing: .15em;
+  color: var(--vitrine-soft);
+  pointer-events: auto;
+}
+.sine-motion-toggle:disabled { cursor: default; }
+.sine-motion-toggle:not(:disabled):hover { color: var(--sine-pearl); }
+.sine-slide-counter { font: clamp(10px, .69vw, 12px) var(--font-mono); letter-spacing: .15em; color: var(--vitrine-faint); }
+
+@media (min-width: 901px) and (max-width: 1170px) {
+  .sine-gallery { grid-template-columns: 28% 42% 30%; }
+  .sine-branch-card { gap: 1.1vw; }
+  .vitrine-serial { display: none; }
+  .sine-cta { font-size: 9px; padding: 0 1em; letter-spacing: .14em; gap: 12px; width: 100%; }
+  .sine-hero-quote { font-size: 1.88vw; }
+}
+
+/* Keep the fixed folio and domain arrows outside the scrolling register. */
+@media (max-width: 900px), (max-height: 660px) {
+  .exhibition.sine-exhibit { padding-top: calc(var(--folio-top) + 40px); }
+  .sine-stage {
+    scroll-padding-block: 16px;
+    mask-image: linear-gradient(transparent, black 16px, black calc(100% - 12px), transparent);
+  }
+  .sine-gallery { padding-block: 16px 30px; min-height: calc(100% - 50px); }
+  .sine-footer-bar { position: static; height: 50px; margin-inline: var(--margin); }
+}
+@media (max-width: 900px) {
+  .sine-gallery { --plate: min(30vw, 258px); grid-template-columns: 49% 51%; row-gap: 32px; padding-bottom: 10px; }
+  .vitrine-title .sine-hero-title { width: min(36vw, 275px); }
+  .sine-hero-quote { font-size: clamp(16px, 2.7vw, 22px); max-width: none; }
+  .vitrine-title .vitrine-inscription { font-size: 10px; }
+  .vitrine-title .vitrine-issue { margin-bottom: 15px; }
+  .vitrine-rule { margin: 20px 0; }
+  .sine-cta { margin-top: 25px; }
+  .vitrine-register { grid-column: 1/-1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; column-gap: 4vw; }
+  .vitrine-register .vitrine-inscription { grid-column: 1/-1; margin-bottom: 16px; }
+  .sine-branch-card { --size: min(9vw, 88px); gap: 1.8vw; min-height: clamp(75px, 12vw, 109px); }
+  .vitrine-serial { display: none; }
+  .sine-branch-card:nth-last-child(2) { border-bottom: 1px solid var(--glass-border-subtle); }
+  .sine-branch-name { font-size: clamp(20px, 3.4vw, 28px); }
+}
+@media (max-width: 700px) {
+  .exhibition.sine-exhibit { padding-bottom: 64px; }
+  .sine-gallery { --plate: clamp(132px, 31vw, 181px); grid-template-columns: 100%; row-gap: 36px; }
+  .vitrine-title { display: grid; grid-template-columns: 50% 50%; text-align: center; justify-items: center; align-items: center; }
+  .vitrine-title > * { grid-column: 1; }
+  .vitrine-title .vitrine-issue { font-size: 9px; }
+  .vitrine-issue::before, .vitrine-rule, .vitrine-legend { display: none; }
+  .vitrine-title .sine-hero-title { margin: 0; width: 41vw; }
+  .vitrine-title .vitrine-inscription { font-size: 8.8px; letter-spacing: .155em; max-width: 25ch; margin: 18px 0 0; line-height: 1.75; }
+  .vitrine-title .sine-hero-quote, .vitrine-title .sine-cta { grid-column: 1/-1; }
+  .vitrine-title .sine-hero-quote { margin-top: calc(var(--plate) * .53); font-size: clamp(15px, 4.2vw, 19px); }
+  .sine-hero-quote em { max-width: none; }
+  .sine-cta { width: auto; gap: 1.8em; padding: 0 2.1em; margin-top: 22px; letter-spacing: .14em; }
+  .vitrine-display { position: absolute; width: 44%; top: 0; right: var(--margin); z-index: 2; }
+  .vitrine-light { left: 47%; }
+  .vitrine-plate { left: -3%; bottom: 3%; }
+  .vitrine-mount { inset: -100%; transform: translateZ(2px) scale(.333333); }
+  .vitrine-register { grid-template-columns: 1fr; padding-inline: 1.5vw; }
+  .sine-branch-card { gap: 4vw; --size: clamp(55px, 15vw, 74px); min-height: clamp(74px, 19vw, 102px); padding: 0 .8em 0 0; }
+  .vitrine-register .vitrine-inscription { font-size: 9px; letter-spacing: .18em; }
+  .vitrine-serial { display: inline-block; }
+  .sine-branch-name { font-size: 24px; }
+  .sine-branch-card:nth-last-child(2) { border-bottom: none; }
+}
+/* A single motion control also governs the individual paths inside each SVG. */
+.sine-exhibit[data-playing=false] * { animation-play-state: paused !important; }
+.sine-exhibit[data-paused=true] *,
+.sine-exhibit[data-paused=true] *::before,
+.sine-exhibit[data-paused=true] *::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sine-exhibit * { animation: none !important; }
+  .sine-branch-card[data-preview=true] .sine-branch-emblem { transform: scale(var(--mark-scale)); }
+  .sine-exhibit :is(.sine-cta, .sine-branch-card):is(:hover, :focus-visible) .vitrine-arrow { transform: none; }
+}
+@media (forced-colors: active) {
+  .vitrine-light, .vitrine-sheet, .vitrine-shine { display: none; }
+  .sine-signature, .sine-branch-emblem, .vitrine-glass { forced-color-adjust: none; background: var(--bg); }
+  .sine-exhibit :focus-visible { outline-color: Highlight; }
+}

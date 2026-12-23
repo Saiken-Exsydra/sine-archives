@@ -73,6 +73,28 @@ export function resolveArchiveTelemetry(
     return { ref: 'SINE-REG-001', cat: pt ? 'REGISTRO DE INDIVÍDUOS' : 'REGISTRY OF INDIVIDUALS', status, indexCode: 'RG' };
   }
 
+  if (loc.terminal) {
+    return { ref: 'CLEPSYDRA · 1568', cat: 'ORBITAL & LATTICE TELEMETRY', status, indexCode: 'GL' };
+  }
+  if (loc.domain === 'sine' && loc.sine) {
+    if (loc.sine === 'overview') {
+      return {
+        ref: 'SINE-CRP-000',
+        cat: pt ? 'REGISTRO CORPORATIVO' : 'CORPORATE RECORD',
+        status,
+        indexCode: 'SN',
+      };
+    }
+    return {
+      ref: `SINE-BRN-${shortSlug(loc.sine)}`,
+      cat: pt ? 'REGISTRO DE RAMO' : 'BRANCH RECORD',
+      status,
+      indexCode: 'BR',
+    };
+  }
+  if (loc.fleet) {
+    return { ref: 'WVS · 1568', cat: 'AELRATH // ' + loc.fleet.replaceAll('-', ' ').toUpperCase(), status, indexCode: 'WVS' };
+  }
   if (loc.domain === 'history') {
     if (loc.historyEventId) {
       return {

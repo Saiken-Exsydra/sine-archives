@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101115">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:,">
+<title>History · The Hourglass · Grand Index study 03</title>
+<style>
+/* Standalone study. Imperial Obsidian, shared motion tokens and Grand Index pearl treatment. */
+:root {
+  color-scheme: dark;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  --sine-pearl: #F8F7F4;
+  --sine-platinum: #CDD2DE;
+  --sine-ivory: #F5E9D0;
+  --sine-lilac: #E2CBEF;
+  --sine-aqua: #BDEEF0;
+  --bg: #101115;
+  --text-muted: var(--sine-platinum);
+  --border: color-mix(in srgb, var(--sine-platinum) 25%, transparent);
+  --focus: var(--sine-aqua);
+  --accent-hover: var(--sine-lilac);
+  --accent-selected: var(--sine-pearl);
+  --wash-hover: color-mix(in srgb, var(--accent-hover) 16%, transparent);
+  --wash-selected: color-mix(in srgb, var(--sine-platinum) 19%, transparent);
+  --wash-pressed: color-mix(in srgb, var(--sine-aqua) 22%, transparent);
+  --pearl-edge: linear-gradient(90deg, var(--sine-platinum), var(--sine-pearl) 42%, var(--sine-aqua) 73%, var(--sine-lilac));
+  --sine-pearl-stops: var(--sine-pearl) 0% 27%, var(--sine-ivory) 43%,
+    var(--sine-platinum) 60%, var(--sine-aqua) 78%, var(--sine-lilac) 100%;
+  --sine-pearl-spectrum: linear-gradient(90deg, var(--sine-pearl-stops));
+  --scroll-thumb: color-mix(in srgb, var(--sine-platinum) 50%, var(--bg));
+  background: var(--bg);
+  color: var(--sine-pearl);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+:root {
+  --control:0.18s;
+  --selection:0.3s;
+  --settle:0.65s;
+  --ease:cubic-bezier(0.22, 0.68, 0.22, 1);
+}
+/* Opt-in character controls share a stationary spectrum. Only its cover moves. */
+.pearl-interaction {
+  --pearl-cover: 100%;
+  --pearl-time: var(--control);
+}
+@media (hover: hover) {
+  .pearl-interaction:hover {
+    --pearl-cover: 0%;
+    --pearl-time: var(--selection);
+  }
+}
+.pearl-interaction:is(:focus-visible, :active) {
+  --pearl-cover: 0%;
+  --pearl-time: var(--selection);
+}
+/* Cover the fixed spectral lettering with its resting ink, withdrawing from the left. */
+@supports (background-clip: text) {
+  .pearl-text {
+    background-image: linear-gradient(var(--pearl-ink, var(--sine-pearl)) 0 0), var(--sine-pearl-spectrum);
+    background-size: var(--pearl-cover) 100%, 100% 100%;
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    transition: background-size var(--pearl-time) var(--ease);
+  }
+}
+
+:root {
+  --mono:Consolas, 'Courier New', monospace;
+  --pearl:var(--sine-pearl); --plat:var(--sine-platinum); --aqua:var(--sine-aqua);
+  --ivory:var(--sine-ivory); --lilac:var(--sine-lilac);
+  --soft:rgb(205 210 222 / .78); --meta:rgb(205 210 222 / .62);
+  --side:max(9vw, (100vw - 2100px) / 2);
+  --cap:clamp(10px,.78vw,14px);
+}
+h1, p, figure { margin:0 }
+button { border:0; cursor:pointer; padding:0; background:none; color:inherit; font:inherit }
+a, button { border-radius:0; touch-action:manipulation }
+:focus-visible { outline:2px solid var(--focus); outline-offset:4px }
+svg { display:block; overflow:visible }
+.room {
+  position:relative; isolation:isolate; overflow:clip;
+  min-height:max(630px,100svh); display:grid;
+  grid-template-rows:max(76px,11svh) 1fr max(62px,9svh);
+  grid-template-columns:minmax(0,1fr);
+}
+main, header, footer { position:relative; margin-inline:var(--side); min-width:0 }
+header, footer { display:flex; justify-content:space-between; align-items:center; z-index:2 }
+header { padding-top:1.6svh }
+.frame { position:absolute; z-index:3; pointer-events:none; inset:10px; text-align:center; font:10px/1.5 var(--mono); color:rgb(205 210 222 / .42); letter-spacing:.16em }
+.frame i { position:absolute; width:13px; height:13px; border:solid }
+.frame i:first-child { top:0; left:0; border-width:1px 0 0 1px }
+.frame i:nth-child(2) { right:0; top:0; border-width:1px 1px 0 0 }
+.frame i:nth-child(3) { left:0; bottom:0; border-width:0 0 1px 1px }
+.frame i:nth-child(4) { right:0; bottom:0; border-width:0 1px 1px 0 }
+.frame span { position:absolute; writing-mode:vertical-rl; top:50%; left:0; transform:translateY(-50%) rotate(180deg) }
+.frame span::after { content:''; display:inline-block; margin-top:16px; height:92px; width:5px; background:repeating-linear-gradient(currentColor 0 1px, transparent 1px 7px); opacity:.48 }
+.folio, .studies, .edges, .pause, .caption, .entry, .label {
+  font:500 var(--cap)/1.5 var(--font-sans); text-transform:uppercase; letter-spacing:.17em
+}
+.folio { color:var(--plat); white-space:nowrap; padding-block:12px }
+.folio span { margin:0 .67em; opacity:.5 }
+.folio small, .studies span, .folio-no, .year { color:var(--meta); font:clamp(10px,.74vw,13px)/1.5 var(--mono); letter-spacing:.14em }
+.folio small { margin-left:1.85em; white-space:nowrap }
+.folio:hover { color:var(--pearl) }
+.studies { display:flex; align-items:center; gap:3px }
+.studies span { margin-right:1.25em }
+.studies a { display:grid; place-items:center; font:16px/1 var(--font-serif); min-width:42px; min-height:40px; letter-spacing:.04em; color:var(--soft); border-bottom:1px solid transparent; transition:background-color var(--control) }
+.studies a:hover { background-color:rgb(205 210 222 / .07) }
+.studies [aria-current] { color:var(--pearl); border-bottom-color:var(--aqua); background:linear-gradient(transparent,rgb(189 238 240 / .09)) }
+.edges { position:absolute; inset:0; pointer-events:none; z-index:2 }
+.edges a { position:absolute; top:50%; left:4%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:23px 12px; pointer-events:auto }
+.edges a+a { left:96% }
+.edges span { writing-mode:vertical-rl; --sine-pearl-spectrum:linear-gradient(180deg,var(--sine-pearl-stops)) }
+.edges svg { width:24px; stroke:currentColor; fill:none; stroke-width:1.35; transition:transform var(--selection) var(--ease) }
+.edges a:is(:hover,:focus-visible) svg { transform:translateX(-4px) }
+.edges a+a:is(:hover,:focus-visible) svg { transform:translateX(4px) }
+.edges a+a::before { content:''; width:7px; height:7px; background:var(--aqua); transform:rotate(45deg) }
+.pause, .folio-no { display:flex; align-items:center; gap:10px; min-height:44px; font-size:clamp(10px,.7vw,12px) }
+.pause { color:var(--soft) }
+.pause svg { width:11px; fill:currentColor }
+.pause:hover { color:var(--pearl) }
+.pause:disabled { cursor:default; color:var(--meta) }
+.pause:disabled svg { display:none }
+.folio-no i { width:40px; height:1px; background:linear-gradient(90deg,var(--border),var(--soft)) }
+h1 { font:400 clamp(78px,min(8.6vw,15svh),208px)/1 var(--font-serif); letter-spacing:-.041em }
+h1 a { display:inline-block; padding:.04em .076em .19em .02em; margin:-.04em -.076em -.19em -.02em; --pearl-cover:0%; transition:filter var(--selection) }
+h1 a:hover { filter:drop-shadow(0 0 18px rgb(205 210 222 / .2)) }
+.caption { color:var(--plat); letter-spacing:.23em; display:flex; align-items:center; gap:1.6em }
+.caption::before { content:''; width:3.65em; height:1px; background:linear-gradient(90deg,var(--ivory),var(--border)) }
+.copy { color:var(--plat); font:400 clamp(17px,1.42vw,29px)/1.55 var(--font-serif); text-wrap:pretty }
+.copy em { color:var(--ivory) }
+.entries { display:flex; gap:clamp(20px,2vw,48px); align-items:center }
+.entry { display:inline-flex; min-height:clamp(48px,6svh,66px); gap:1.55em; justify-content:center; align-items:center; position:relative; border:1px solid transparent; letter-spacing:.155em; white-space:nowrap }
+.entry:first-child { padding:0 1.65em; border-color:rgb(205 210 222 / .42); background:linear-gradient(116deg,rgb(205 210 222 / .11),rgb(205 210 222 / .017) 52%,rgb(189 238 240 / .06)); box-shadow:inset 0 1px rgb(248 247 244 / .04),0 10px 24px #0003 }
+.entry:last-child { border-bottom-color:var(--border); color:var(--plat); --pearl-ink:var(--plat) }
+.entry::after { content:''; position:absolute; height:1px; inset:auto -1px -1px; background:var(--sine-pearl-spectrum); clip-path:inset(0 var(--pearl-cover) 0 0); transition:clip-path var(--pearl-time) var(--ease) }
+.entry:active { box-shadow:inset 0 0 16px var(--wash-pressed) }
+.out { width:1.06em; height:1.06em; stroke:currentColor; fill:none; stroke-width:1.35; color:var(--plat); transition:transform var(--selection) var(--ease),color var(--selection) }
+:is(.entry,.era):is(:hover,:focus-visible) .out { transform:translate(2px,-2px); color:var(--aqua) }
+.era { position:relative; min-width:0 }
+.era:active { background:rgb(189 238 240 / .09) }
+.era[data-lit] { --pearl-cover:0%; --pearl-time:var(--selection) }
+.year { text-transform:uppercase; white-space:nowrap; color:var(--soft) }
+.name { font:400 clamp(15px,1.2vw,26px)/1.25 var(--font-serif); letter-spacing:-.015em; text-wrap:balance }
+.diamond { width:6px; height:6px; display:inline-block; background:var(--ivory); transform:rotate(45deg) }
+@keyframes settle { from { opacity:0; transform:translateY(8px) } }
+@keyframes turn { to { transform:rotate(360deg) } }
+@keyframes rule { from { transform:scaleX(0) } }
+.intro, .entries, .copy, .era { animation:settle var(--settle) var(--ease) backwards }
+.era { animation-delay:calc(var(--i) * 40ms) }
+[data-still] *, [data-still] *::before, [data-still] *::after { animation-play-state:paused!important }
+[data-settled] :is(.intro,.entries,.copy,.era,.calibration),
+[data-settled] .track::before, [data-settled] .period span::before, [data-settled] .period span::after { animation:none }
+@media (max-width:1100px) {
+  :root { --side:8vw }
+  .entry { gap:1em; letter-spacing:.12em }
+  .entry:first-child { padding:0 1.25em }
+}
+@media (max-width:1023px) {
+  .frame span, .folio small { display:none }
+  .studies a { min-width:44px; min-height:44px }
+}
+@media (max-width:760px) {
+  :root { --side:6vw }
+  .room { grid-template-rows:64px 1fr auto; min-height:100svh }
+  header { padding-top:6px }
+  .frame { inset:6px }
+  .frame i { width:8px; height:8px }
+  .frame div, .studies span { display:none }
+  .folio { font-size:10px; letter-spacing:.12em }
+  .folio span { margin:0 .4em }
+  .studies { gap:0 }
+  .edges,footer { position:sticky; grid-area:3/1; bottom:0; padding:4px var(--side) max(4px,env(safe-area-inset-bottom)) }
+  .edges { display:flex; justify-content:space-between; align-items:center; background:linear-gradient(transparent,#0b0c10 15%); z-index:3 }
+  footer { margin:0; justify-content:center; z-index:4; pointer-events:none }
+  .pause { pointer-events:auto; font-size:9px; gap:6px; letter-spacing:.12em }
+  .folio-no { display:none }
+  html { scroll-padding-bottom:60px }
+  .edges a, .edges a+a { position:static; flex-direction:row; transform:none; height:44px; gap:10px; padding:0 }
+  .edges a+a { flex-direction:row-reverse }
+  .edges a+a::before { display:none }
+  .edges span { writing-mode:horizontal-tb; --sine-pearl-spectrum:linear-gradient(90deg,var(--sine-pearl-stops)) }
+  h1 { font-size:clamp(56px,16vw,83px) }
+  .copy { font-size:clamp(15px,3.95vw,19px); line-height:1.4 }
+  .caption { font-size:10px; letter-spacing:.18em }
+  .entries { justify-content:center; gap:4.25vw }
+  .entry { min-height:44px; font-size:10px }
+}
+@media (max-width:365px) {
+  .folio { max-width:10em; white-space:normal }
+  .pause { font-size:8px; letter-spacing:.05em }
+  .edges a, .edges a+a { gap:6px }
+  .edges svg { width:18px }
+  .folio span { display:none }
+  .entry { gap:.65em; letter-spacing:.09em }
+}
+@media (min-width:761px) and (max-height:830px) {
+  .room { grid-template-rows:max(68px,10.75svh) 1fr max(50px,8svh) }
+}
+@media (max-width:760px) and (max-height:759px) {
+  .room { height:100svh; min-height:0; grid-template-rows:60px minmax(0,1fr) auto }
+  main { overflow:auto; margin:0; padding:0 var(--side) 14px; scroll-padding:8px; scrollbar-width:thin; scrollbar-color:var(--border) transparent }
+  .room main { align-content:start; justify-content:flex-start; width:100%; max-width:100%; margin:0 }
+  .edges,footer { position:static }
+}
+@media (max-width:760px) and (min-height:760px) { main { padding-block:3px } }
+
+/* The Hourglass */
+.room {
+  background:radial-gradient(ellipse 24% 54% at 48% 44%,rgb(205 210 222 / .095),transparent 99%),
+    radial-gradient(ellipse 56% 87% at 48% 0%,#21232d,transparent 69%),
+    linear-gradient(120deg,#101115,#090a0e 60%,#0e0f13)
+}
+main { display:grid; grid-template-columns:28% 39% 33%; align-items:center }
+.lead { display:flex; flex-direction:column; align-items:flex-start; position:relative; z-index:1; gap:clamp(18px,4.3svh,64px) }
+h1 { font-size:clamp(64px,min(7.85vw,13.8svh),180px); margin:.2em 0 0 -.04em }
+.period { display:flex; align-items:center; color:var(--plat); width:100%; gap:1.4em; font:clamp(11px,.9vw,16px)/1.4 var(--mono); letter-spacing:.19em; white-space:nowrap }
+.period span { display:flex; flex:1; gap:inherit; align-items:center }
+.period span::after, .period span+ i+span::before { content:''; height:1px; width:100%; background:linear-gradient(90deg,transparent,var(--meta)); animation:rule var(--settle) var(--ease) }
+.period span+ i+span::before { transform:rotate(180deg) }
+.period span+ i+span::after { display:none }
+.copy { width:100%; font-size:clamp(17px,1.61vw,36px); line-height:1.53; text-wrap:pretty }
+.copy em:last-child { white-space:nowrap }
+.entries { flex-wrap:wrap; gap:0 1.8vw }
+.entry { letter-spacing:.14em; gap:1.15em }
+.entry:first-child { padding-inline:1.34em }
+.glass { position:relative; width:min(100%,49svh,840px); aspect-ratio:5/8; justify-self:center; pointer-events:none }
+.glass::before {
+  content:''; position:absolute; inset:-40% -12% -12%;
+  background:conic-gradient(from 150deg at 50% 0%,transparent,rgb(248 247 244 / .036) 23deg, transparent 27deg, rgb(248 247 244 / .042) 32deg, transparent 49deg);
+  filter:blur(10px); mask-image:linear-gradient(#000,transparent)
+}
+.glass canvas { width:100%; height:100%; position:absolute; inset:0 }
+.ledger { padding-left:5%; position:relative }
+.heading { display:flex; align-items:baseline; gap:1.45em; color:var(--plat); margin-bottom:clamp(12px,2.3svh,32px); letter-spacing:.23em }
+.heading::before { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent); order:1; align-self:center }
+.heading .year { order:2; color:var(--meta) }
+.era {
+  display:grid; grid-template-columns:1.7em 1fr 1em; gap:clamp(10px,1vw,18px);
+  align-items:center; min-height:clamp(66px,9.35svh,132px); padding:.6em .38em .6em 0;
+  border-top:1px solid rgb(205 210 222 / .2)
+}
+.era:last-child { border-bottom:1px solid rgb(205 210 222 / .2) }
+.era::before { content:''; inset:-1px 0 auto; position:absolute; height:1px; background:var(--sine-pearl-spectrum); transform:scaleX(0); transform-origin:left; transition:transform var(--selection) var(--ease) }
+.era::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,#bdeef00d,transparent); opacity:0; transition:opacity var(--selection) }
+.era[data-lit]::before { transform:scaleX(1) }
+.era[data-lit]::after { opacity:1 }
+.leaf { display:grid; justify-items:start; gap:clamp(4px,.7svh,10px); transition:transform var(--selection) var(--ease) }
+.era[data-lit] .leaf { transform:translateX(4px) }
+.name { font-size:clamp(17px,1.59vw,36px); letter-spacing:-.032em }
+.roman { color:var(--meta); font:400 clamp(14px,1.15vw,22px)/1 var(--font-serif); text-align:center }
+.era[data-lit] .roman { color:var(--aqua) }
+.out { width:13px; height:13px }
+.era .out { color:var(--meta); justify-self:end }
+@media (min-width:981px) and (max-width:1190px) {
+  main { grid-template-columns:29% 36% 35% }
+  .caption { letter-spacing:.13em; gap:1.2em }
+  .entries { gap:10px }
+  .entry { letter-spacing:.08em }
+  .entry:first-child { padding-inline:1em }
+  .era { gap:8px; grid-template-columns:1.4em 1fr 1em }
+  .heading { gap:.7em }
+}
+@media (max-width:980px) {
+  main { display:grid; align-content:center; grid-template-columns:1fr 1fr; row-gap:clamp(10px,calc(5svh - 27px),26px); max-width:640px; justify-self:center }
+  .lead { display:contents }
+  .intro { align-self:center; grid-area:1/1; text-align:center }
+  .caption { line-height:1.7; display:block; letter-spacing:.18em; text-wrap:balance }
+  .caption::before { content:none }
+  h1 { font-size:clamp(42px,12vw,80px) }
+  .period { grid-area:1/1; align-self:center; transform:translateY(min(11vw,74px)); font-size:10px; gap:6px; justify-self:center; width:88% }
+  .intro { padding-bottom:28px }
+  .glass { grid-area:1/2; width:min(100%,max(95px,calc(24svh - 82px)),158px) }
+  .copy, .entries, .ledger { grid-column:1/-1 }
+  .copy { text-align:center; text-wrap:balance; max-width:42ch; justify-self:center }
+  .entries { justify-content:center; gap:4vw }
+  .ledger { padding:0; margin-top:8px }
+  .heading { margin-bottom:10px }
+  .era { min-height:44px; grid-template-columns:22px 1fr 14px; gap:11px }
+  .leaf { display:flex; justify-content:space-between; align-items:center }
+  .year { letter-spacing:.02em }
+  .name { letter-spacing:-.02em; font-size:clamp(15px,3.96vw,20px) }
+  .period { max-width:210px }
+  .out { width:11px }
+}
+@media (max-width:370px) {
+  .era { gap:7px; grid-template-columns:20px 1fr 12px }
+  .name { font-size:14px }
+  .leaf .year { font-size:9px }
+  .caption { font-size:9px }
+}
+@media (forced-colors:active) and (min-width:981px) { main { grid-template-columns:43% 50%; gap:7% } }
+@media (min-width:981px) and (max-height:780px) {
+  .lead { gap:3.7svh }
+  .copy { font-size:clamp(17px,min(1.61vw,2.88svh),28px) }
+  .entries { row-gap:3px }
+}
+@media (max-width:980px) and (forced-colors:active) {
+  .intro, .period { grid-column:1/-1 }
+  .intro { padding-block:16px 44px }
+}
+@media (min-width:761px) and (max-width:980px) and (max-height:950px) {
+  main { width:min(660px,100% - 2 * var(--side)); row-gap:13px }
+  h1 { font-size:68px }
+  .copy { max-width:100%; font-size:17px }
+  .intro { padding-bottom:35px }
+  .period { transform:translateY(60px) }
+  .glass { width:13.2svh }
+}
+@media (max-width:760px) and (max-height:759px) {
+  .period { transform:translateY(min(10vw,51px)) }
+  h1 { font-size:min(12vw,60px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+@media (forced-colors:active) {
+  *,*::before,*::after { animation:none!important; transition:none!important }
+  .frame, .decor, .diamond { display:none!important }
+  .pearl-text { background:none; -webkit-text-fill-color:LinkText }
+  .entry, .era { border:1px solid LinkText }
+  .studies [aria-current] { border:2px solid Highlight }
+  :focus-visible { outline-color:Highlight }
+}
+</style>
+</head>
+<body>
+<div class="room">
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><div>REF. SINE-IDX-004 &nbsp; // &nbsp; THE GRAND INDEX</div><span>DOM-04 · HISTORY</span></div>
+  <header>
+    <a class="folio" href="http://localhost:5174/?lang=en#archive-index">Archives <span>/</span> Domain index<small>004–04 · History</small></a>
+    <nav class="studies" aria-label="Compare History studies">
+      <span>Study</span>
+      <a href="fracture.html" title="Lunar Fracture" aria-label="Study 01, Lunar Fracture" aria-keyshortcuts="1">01</a>
+      <a href="seals.html" title="Seven Seals" aria-label="Study 02, Seven Seals" aria-keyshortcuts="2">02</a>
+      <a href="hourglass.html" title="The Hourglass" aria-label="Study 03, The Hourglass" aria-keyshortcuts="3" aria-current="page">03</a>
+    </nav>
+  </header>
+  <main>
+    <div class="lead">
+      <div class="intro">
+        <p class="caption">Imperial chronology</p>
+        <h1><a class="pearl-text" href="http://localhost:5174/?lang=en#/history">History</a></h1>
+      </div>
+      <div class="period label"><span>IY 0</span><i class="diamond"></i><span>1568</span></div>
+      <p class="copy">From the <em>Twelvefold Fracture</em> of the Moon to the <em>Long Green</em> of 1568 — seven eras of crowns, compacts, and surviving records.</p>
+      <div class="entries"><a class="entry pearl-interaction" href="http://localhost:5174/?lang=en#/history"><span class="pearl-text">Enter Chronology</span><svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg></a>
+  <a class="entry pearl-interaction" href="http://localhost:5174/?lang=en#/history/wvs-fleet"><span class="pearl-text">WVS Fleet</span><svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg></a></div>
+    </div>
+    <figure class="glass decor" aria-hidden="true">
+      <canvas width="900" height="1440" class="instrument"></canvas>
+      <canvas width="900" height="1440" class="sand"></canvas>
+      <canvas width="900" height="1440" class="lens"></canvas>
+    </figure>
+    <nav class="ledger" aria-label="Imperial chronology eras">
+      <div class="heading label">Seven eras <span class="year">24 records</span></div>
+      <a class="era pearl-interaction" href="http://localhost:5174/?lang=en#/history?era=before-fracture" aria-label="Era I, Before the Fracture, Undated · Deep History" style="--i:0">
+        <span class="roman">I</span>
+        <span class="leaf">
+          <span class="name pearl-text">Before the Fracture</span>
+          <span class="year">Pre-0</span>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg>
+      </a>
+    <a class="era pearl-interaction" href="http://localhost:5174/?lang=en#/history?era=fracture-shore" aria-label="Era II, The Fracture &amp; Early Shore, IY 0–564" style="--i:1">
+        <span class="roman">II</span>
+        <span class="leaf">
+          <span class="name pearl-text">The Fracture &amp; Early Shore</span>
+          <span class="year">IY 0–564</span>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg>
+      </a>
+    <a class="era pearl-interaction" href="http://localhost:5174/?lang=en#/history?era=coalition-famine" aria-label="Era III, Coalition &amp; Ledger Famine, IY 742–1024" style="--i:2">
+        <span class="roman">III</span>
+        <span class="leaf">
+          <span class="name pearl-text">Coalition &amp; Ledger Famine</span>
+          <span class="year">IY 742–1024</span>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg>
+      </a>
+    <a class="era pearl-interaction" href="http://localhost:5174/?lang=en#/history?era=imperial-founding" aria-label="Era IV, Imperial Founding &amp; Cisma, IY 1025–1248" style="--i:3">
+        <span class="roman">IV</span>
+        <span class="leaf">
+          <span class="name pearl-text">Imperial Founding &amp; Cisma</span>
+          <span class="year">IY 1025–1248</span>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg>
+      </a>
+    <a class="era pearl-interaction" href="http://localhost:5174/?lang=en#/history?era=industry-continuance" aria-label="Era V, Industry &amp; Continuance, IY 1249–1403" style="--i:4">
+        <span class="roman">V</span>
+        <span class="leaf">
+          <span class="name pearl-text">Industry &amp; Continuance</span>
+          <span class="year">IY 1249–1403</span>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg>
+      </a>
+    <a class="era pearl-interaction" href="http://localhost:5174/?lang=en#/history?era=glass-lattice" aria-label="Era VI, The Glass Lattice, IY 1404–1495" style="--i:5">
+        <span class="roman">VI</span>
+        <span class="leaf">
+          <span class="name pearl-text">The Glass Lattice</span>
+          <span class="year">IY 1404–1495</span>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg>
+      </a>
+    <a class="era pearl-interaction" href="http://localhost:5174/?lang=en#/history?era=long-green" aria-label="Era VII, The Long Green &amp; Present, IY 1496–1568" style="--i:6">
+        <span class="roman">VII</span>
+        <span class="leaf">
+          <span class="name pearl-text">The Long Green &amp; Present</span>
+          <span class="year">IY 1496–1568</span>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="out"><path d="M2 14 14 2M3 2H14V13"/></svg>
+      </a>
+    </nav>
+  </main>
+  <footer>
+    <button class="pause" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h2v10H2zM8 1h2v10H8z"/></svg><span>Pause motion</span></button>
+    <span class="folio-no" aria-hidden="true">04 <i></i> 04</span>
+  </footer>
+<nav class="edges" aria-label="Adjacent domains">
+  <a class="pearl-interaction" href="http://localhost:5174/?lang=en#/sine"><svg viewBox="0 0 32 14" aria-hidden="true"><path d="M31 7H1L8 1M1 7L8 13"/></svg><span class="pearl-text">SiNE</span></a>
+  <a class="pearl-interaction" href="http://localhost:5174/?lang=en#/systems"><svg viewBox="0 0 32 14" aria-hidden="true"><path d="M1 7H31L24 1M31 7L24 13"/></svg><span class="pearl-text">Systems</span></a>
+</nav>
+</div>
+<script>
+'use strict'
+// The same control, selection and settle intervals as src/motion/system.tsx.
+const $ = selector => document.querySelector(selector)
+const eras = [...document.querySelectorAll('.era')]
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const forced = matchMedia('(forced-colors: active)')
+const pause = $('.pause')
+let paused = false, still = false, hovered = -1, focused = -1, active = -1
+let renderState = () => {}, preview = () => {}
+try { paused = sessionStorage.getItem('sine.history.pause') === '1' } catch {}
+function refresh() {
+  const reduced = motion.matches || forced.matches
+  still = reduced || paused || document.hidden
+  document.documentElement.toggleAttribute('data-still', still)
+  if (still) document.documentElement.setAttribute('data-settled','')
+  pause.disabled = reduced
+  pause.setAttribute('aria-pressed', String(paused || reduced))
+  pause.querySelector('span').textContent = reduced ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion'
+  pause.querySelector('path').setAttribute('d', paused ? 'M2 1L11 6 2 11Z' : 'M2 1h2v10H2zM8 1h2v10H8z')
+  renderState()
+}
+pause.addEventListener('click', () => {
+  paused = !paused
+  try { sessionStorage.setItem('sine.history.pause', paused ? '1' : '0') } catch {}
+  refresh()
+})
+motion.addEventListener('change',refresh)
+forced.addEventListener('change',refresh)
+document.addEventListener('visibilitychange',refresh)
+window.addEventListener('pageshow',refresh)
+function show() {
+  const index = hovered < 0 ? focused : hovered
+  if (index === active) return
+  active = index
+  eras.forEach((a,i) => a.toggleAttribute('data-lit',index === i))
+  preview(index)
+}
+eras.forEach((a,i) => {
+  a.addEventListener('pointerenter',e => { if(e.pointerType !== 'touch') { hovered=i; show() } })
+  a.addEventListener('pointerleave',() => { hovered=-1; show() })
+  a.addEventListener('pointercancel',() => { hovered=-1; show() })
+  a.addEventListener('focus',() => { if(a.matches(':focus-visible')) { hovered=-1; focused=i; show() } })
+  a.addEventListener('blur',() => { focused=-1; show() })
+})
+document.addEventListener('keydown',e => {
+  if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return
+  if(/^[123]$/.test(e.key)) document.querySelectorAll('.studies a')[Number(e.key)-1].click()
+  if(e.key === 'ArrowLeft') $('.edges a').click()
+  if(e.key === 'ArrowRight') $('.edges a+a').click()
+  if(e.key === 'Escape') { hovered=focused=-1; show() }
+})
+refresh()
+
+// Static backplate and optical faces surround the moving sand layer.
+function assemble(back, sand, front) {
+  const tau=Math.PI*2
+  let seed=1568
+  const random=()=> (seed= Math.imul(1664525,seed)+1013904223>>>0)/4294967296
+  const cold='189,238,240', warm='245,233,208', white='248,247,244'
+  const ivory='#f5e9d0', pearl='#f8f7f4', aqua='#bdeef0'
+  let c=back
+  for(const layer of [back,sand,front]) layer.translate(450,720)
+  function gradient(x1,y1,x2,y2,colors){
+    const g=c.createLinearGradient(x1,y1,x2,y2)
+    for(const [k,color] of Object.entries(colors))g.addColorStop(+k,color)
+    return g
+  }
+  function metal(r){
+    return gradient(-r,0,r,0,{0:'#8f9299',.015:'#d4d1c2',.025:'#34363d',.044:'#191b22',.103:'#50515b',.16:'#f5e9d0',.177:'#fff',.205:'#76747a',.29:'#292b33',.41:'#111217',.46:'#34363e',.56:'#15151d',.67:'#0e0f15',.8:'#31353f',.89:'#b7ced9',.91:'#f8f7f4',.93:'#696e7a',.969:'#21222e',.992:'#a2a3af',1:'#e2cbef'})
+  }
+  function glow(x,y,w,h,rgb,alpha) {
+    c.save()
+    c.translate(x,y)
+    c.scale(w,h)
+    const g=c.createRadialGradient(0,0,0,0,0,1)
+    for(const [stop,strength] of [[0,1],[.22,.55],[.63,.13],[1,0]])
+      g.addColorStop(stop,'rgba('+rgb+','+alpha*strength+')')
+    c.fillStyle=g
+    c.fillRect(-1,-1,2,2)
+    c.restore()
+  }
+  function oval(x,y,rx,ry,fill,stroke,width=1) {
+    c.beginPath()
+    c.ellipse(x,y,rx,ry,0,0,tau)
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+  }
+  function line(x1,y1,x2,y2,stroke,w=1) {
+    c.beginPath()
+    c.moveTo(x1,y1)
+    c.lineTo(x2,y2)
+    c.strokeStyle=stroke
+    c.lineWidth=w
+    c.stroke()
+  }
+  function band(y,r,h,depth,fill) {
+    oval(0,y+h,r,depth,fill,metal(r),1.5)
+    c.fillStyle=fill
+    c.fillRect(-r,y,r*2,h)
+    oval(0,y,r,depth,'#11131a',metal(r),2)
+  }
+  // The cap has a fluted outer bezel, a polished lip and an inset dark disk.
+  function cap(y) {
+    band(y+29,293,9,52,metal(293))
+    band(y+8,286,21,51,metal(286))
+    c.fillStyle='#08090c8f'
+    for(let i=0;i<160;i++){
+      const t=i*Math.PI/160
+      c.fillRect(Math.cos(t)*285,y+11+Math.sin(t)*51,i%5?1.8:3,14)
+    }
+    band(y-2,302,12,53,metal(302))
+    band(y-6,295,4,51,metal(295))
+    oval(0,y-7,287,50,gradient(-260,y-60,90,y+60,{0:'#62636e',.27:'#333540',.32:'#43454c',.53:'#1d2029',.87:'#101017',1:'#292d37'}),metal(290),2)
+    for(const r of [230,238,266])oval(0,y-7,r,r*.17,null,metal(r),1.3)
+    for(let i=0;i<144;i++){
+      const a=tau*i/144,r=i%6?274:268
+      line(r*Math.cos(a),y-7+r*.17*Math.sin(a),282*Math.cos(a),y-7+48*Math.sin(a),'#f5e9d08c',i%6?1:2.6)
+    }
+  }
+  // Radius at each section of the blown glass.
+  function radius(y) {
+    const t=Math.min(1,Math.abs(y)/470)
+    return 12+224*(1-Math.cos(Math.PI*t**.79))*.5
+  }
+  function bowl(side) {
+    c.beginPath()
+    for(let y=0;y<=520;y+=2) c.lineTo(radius(y),y*side)
+    c.ellipse(0,side*520,radius(520),40,0,0,Math.PI*side,side<0)
+    for(let y=520;y>=0;y-=2) c.lineTo(-radius(y),y*side)
+    c.closePath()
+  }
+  glow(0,-440,425,480,warm,.10)
+  glow(0,365,402,434,cold,.11)
+  glow(0,664,435,31,cold,.14)
+  glow(0,664,298,4,white,.24)
+  for(let i=0;i<1350;i++){
+    const x=(random()-.5)*886,y=(random()-.5)*1250
+    c.fillStyle='rgba(223,224,239,'+random()*.49+')'
+    const s=random()**5*2.7+.52
+    c.fillRect(x,y,s,s)
+    if(i%38===0) glow(x,y,10,10,warm,.24)
+  }
+  // The suspended plates float between two calibrated uprights.
+  for(const side of [-1,1]) {
+    c.save()
+    c.scale(side,1)
+    line(304,-570,304,570,'#cdd2de68')
+    line(325,-384,325,384,'#cdd2de4d')
+    for(let i=-51;i<=51;i++) {
+      line(304,i*10,i%5?311:320,i*10,'#cdd2de75',i%5?1:1.7)
+    }
+    for(let i=-3;i<=3;i++){
+      const y=i*128
+      c.save()
+      c.translate(325,y)
+      c.rotate(Math.PI/4)
+      c.fillStyle=i===0?ivory:'#161820'
+      c.strokeStyle=i===0?ivory:'#cdd2de96'
+      c.fillRect(-5,-5,10,10)
+      c.strokeRect(-5,-5,10,10)
+      c.restore()
+    }
+    c.restore()
+    for(const a of [-1,1]){
+      c.save()
+      c.translate(272*a,0)
+      c.fillStyle=metal(4)
+      c.fillRect(-4,-532,8,1076)
+      for(let i=0;i<3;i++) {
+        const r=[9,7,5][i]
+        c.fillStyle=metal(r)
+        c.fillRect(-r,side>0?515-i*18:-538+i*18,r*2,24)
+      }
+      c.restore()
+    }
+  }
+  cap(550)
+  band(493,242,19,43,metal(243))
+  for(const side of [-1,1]){
+    bowl(side)
+    c.fillStyle=gradient(-235,0,235,0,{0:'#555760',.055:'#181b24',.22:'#262935',.55:'#14151b',.85:'#101117',.94:'#242732',1:'#777d87'})
+    c.fill()
+    c.save()
+    c.clip()
+    glow(0,side*50,140,234,side>0?cold:warm,.15)
+    for(let i=0;i<1500;i++){
+      const x=(random()-.5)*470,y=random()*525*side
+      c.fillStyle='rgba(246,231,211,'+random()*.5+')'
+      c.fillRect(x,y,1.5,1.5)
+    }
+    c.restore()
+  }
+  c=front
+  // Reflected vertical lights follow meridians of each bulb.
+  for(const side of [-1,1]){
+    bowl(side)
+    c.strokeStyle=gradient(0,0,0,side*524,{0:pearl,.14:'#c5dce7',.36:'#6f7584',.52:ivory,.8:'#757882',1:'#f5e9d0'})
+    c.lineWidth=2.7
+    c.stroke()
+    c.save()
+    c.clip()
+    for(let i=0;i<184;i++){
+      const k=i/184, a=(k-.5)*Math.PI
+      const shine=(v,w)=> Math.exp(-(((k-v)/w)**2))
+      const reflection=.42*shine(.07,.036)+.19*shine(.14,.07)+.16*shine(.27,.028)+.1*shine(.47,.04)+.32*shine(.87,.053)+.24*shine(.965,.02)
+      c.globalAlpha=Math.min(1,.025+reflection+(i%11===0?.18:0))
+      c.strokeStyle=gradient(0,0,0,side*555,{0:'#fff',.19:'#969aaa',.45:side<0?ivory:aqua,.77:'#f7f4ff',1:'#222531'})
+      c.lineWidth=i%11===0?1.05:3.65
+      c.beginPath()
+      for(let y=0;y<=521;y+=3)c.lineTo(Math.sin(a)*radius(y),side*y+Math.cos(a)*y*.08)
+      c.stroke()
+    }
+    c.globalAlpha=1
+    for(const [q,w,opacity] of [[-.966,3,.94],[-.73,11,.33],[-.66,2,.49],[-.62,1,.4],[.53,2,.2],[.81,6,.36],[.945,5,.72]]){
+      c.beginPath()
+      for(let y=15;y<534;y+=3)c.lineTo(q*radius(y),side*y)
+      c.strokeStyle=gradient(0,0,0,side*534,{0:'#f5e9d000',.17:pearl,.48:'#f5e9d019',.76:side<0?pearl:aqua,1:'#f5e9d044'})
+      c.globalAlpha=opacity
+      c.lineWidth=w
+      c.stroke()
+    }
+    c.restore()
+    // Soft rings traced in perspective.
+    for(let y=455;y<=498;y+=11) oval(0,y*side,radius(y),38,null,metal(236),y===477?3:1.1)
+  }
+  band(-539,243,23,42,metal(243))
+  cap(-576)
+  band(-9,22,14,5,metal(22))
+  oval(0,0,142,30,null,'#cdd2de59',1)
+  oval(0,0,155,35,null,'#cdd2de86',1)
+  for(const side of [-1,1]){
+    glow(-191,side*510,156,6,warm,.36)
+    glow(-195,side*509,31,29,warm,.38)
+    glow(221,side*528,76,3,cold,.5)
+  }
+  glow(0,0,122,107,warm,.27)
+  glow(0,0,294,3.4,warm,.64)
+  glow(0,0,48,30,warm,.6)
+  glow(0,0,12,12,white,1)
+
+  // Keep the grain field fixed while the two levels follow the seven eras.
+  const deposits=document.createElement('canvas')
+  deposits.width=900
+  deposits.height=1440
+  const bed=deposits.getContext('2d')
+  bed.translate(450,720)
+  const grit=Array.from({length:18650},()=>[random()*470-235,random()*534,random()**4,random()])
+  function fill(fraction) {
+    c=bed
+    c.clearRect(-450,-720,900,1440)
+    for(const side of [-1,1]) {
+      const upper=side<0
+      const surface=upper ? -448+fraction*253 : 511-210*fraction
+      const rim=radius(surface)
+      c.save()
+      bowl(side)
+      c.clip()
+      c.beginPath()
+      if(upper) {
+        c.moveTo(-rim,surface)
+        c.quadraticCurveTo(0,surface+16,rim,surface)
+        c.lineTo(rim,0)
+        c.lineTo(-rim,0)
+      } else {
+        c.moveTo(-236,548)
+        c.bezierCurveTo(-113,529,-22,surface,0,surface)
+        c.bezierCurveTo(22,surface,120,525,236,548)
+        c.lineTo(236,570)
+        c.lineTo(-236,570)
+      }
+      c.closePath()
+      c.clip()
+      c.fillStyle=gradient(-230,0,225,0,{0:'#34343e',.24:'#827971',.49:'#c9bea6',.52:'#ebe2cd',.68:'#74685f',.85:'#423e40',1:'#15161d'})
+      c.fillRect(-240,-545,480,1110)
+      c.fillStyle=gradient(0,surface,0,upper?0:550,{0:'#fff1cead',.12:'#fff0db6a',.36:'#231f240a',1:'#17171a97'})
+      c.fillRect(-240,-545,480,1110)
+      for(const [x,y,shine,rnd] of grit){
+        const s=shine*2.9+1.2
+        c.fillStyle=rnd>.58?'#251f2466':rnd>.18?'#fff4df8c':'#fff9e5'
+        c.fillRect(x,side*y,s,s)
+      }
+      c.restore()
+      if(upper) {
+        oval(0,surface+5,rim-3,rim*.136,gradient(-rim,0,rim,0,{0:'#e2cbaf',.28:'#fff7d9',.47:'#695854',.51:'#3a3135',.66:'#c3b29a',1:'#ebdec5'}),'#fff1d7b3',1.5)
+        for(const [x,y,k] of grit.slice(0,1000)){
+          if(x*x+(y-250)**2<235**2){
+            c.fillStyle=k>.2?'#fff8e2c4':'#44394133'
+            c.fillRect(x*rim/235,surface+5+(y-250)*rim*.136/235,2.2,1.6)
+          }
+        }
+        glow(-rim*.47,surface,111,17,warm,.46)
+      } else glow(0,surface,100,36,warm,.48)
+    }
+  }
+  const falling=Array.from({length:1150},()=>[random(),(random()-.5)*2,random(),random()**3])
+  function draw(t,position) {
+    c=sand
+    c.clearRect(-450,-720,900,1440)
+    c.drawImage(deposits,-450,-720)
+    const end=511-210*position
+    c.globalCompositeOperation='lighter'
+    glow(0,end*.47,15,end*.64,warm,.33)
+    glow(0,end,80,12,warm,.44)
+    for(const [phase,drift,rate,shine] of falling) {
+      const u=(phase+t*(.51+rate*.31))%1
+      const y=u*(.28+.72*u)*end
+      const x=drift*(4.2+u*(2+14*shine))
+      c.fillStyle=rate>.4?'#f5e9d056':'#f8f7f48a'
+      c.fillRect(x,y,1.2+shine*1.7,1+3*u)
+    }
+    c.globalCompositeOperation='source-over'
+  }
+  let frame=0, then=0, elapsed=0, position=.46, target=.46
+  function tick(now) {
+    frame=requestAnimationFrame(tick)
+    if(now-then<32) return
+    const dt=Math.min(.06,(now-then)/1000)
+    then=now
+    elapsed+=dt
+    if(Math.abs(position-target)>.001) {
+      position+=(target-position)*(1-Math.exp(-dt*9))
+      fill(position)
+    }
+    draw(elapsed,position)
+  }
+  renderState=()=>{
+    cancelAnimationFrame(frame)
+    if(still) position=target
+    fill(position)
+    draw(elapsed,position)
+    if(!still) frame=requestAnimationFrame(tick)
+  }
+  preview=i=>{
+    target=i < 0 ? .46 : .04+i*.156
+    if(still) renderState()
+  }
+  window.addEventListener('pagehide',()=>cancelAnimationFrame(frame))
+  renderState()
+}
+const layers=[...document.querySelectorAll('.glass canvas')].map(el=>el.getContext('2d'))
+if(layers.every(Boolean)) assemble(...layers)
+</script>
+</body>
+</html>

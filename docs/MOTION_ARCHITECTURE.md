@@ -10,6 +10,34 @@ For a new interaction, define its settled, keyboard-accessible state first. Reus
 
 ## Source map
 
+### SiNE Vitrine
+
+[Six Leaves](../src/grand-index/SixLeaves.tsx) opens each branch from the SiNE room of the [Grand Index](http://localhost:5174/?lang=en#archive-index). The chosen seal stays on the central plate while the other five branches and SiNE spread out on either side. On a phone, if the glass has scrolled out of sight, the plate rises from the selected row. The destination appears on the reverse of the plate as it turns. Clepsydra keeps its existing terminal URL.
+
+The [1.9-second animation](../src/grand-index/sixLeavesPassage.ts) uses two settles and two selections. The [route controller](../src/systems/passage.ts) changes the mounted page while the fan fills the view. The Grand Index link folds the plates back and restores the selected row. Back and Forward can reverse the same animation before or after the page changes. Escape, Tab, a resize or hiding the tab settles the current destination. Direct visits, paused motion, reduced motion and forced colors skip the animation. See the [branch navigation tests](../tests/sine-domain.spec.ts).
+
+### History hourglass
+
+The [History room](../src/grand-index/HistoryShowcase.tsx) pairs the seven era links with a [canvas hourglass](../src/grand-index/historyHourglass.ts). Hover or keyboard focus changes the sand level over one shared settle. Escape clears the preview. Each level represents an era's position in the register. The title and Enter Chronology open the full timeline, and each era links directly to its section.
+
+Only the falling grains animate at rest. The renderer caches the glass and grain texture, stops when the room or tab becomes inactive, and releases its canvases when the instrument leaves the viewport. Pause and reduced motion apply level changes immediately. All links remain available with forced colors or without canvas rendering. See the [History tests](../tests/history.spec.ts).
+
+### Clepsydra
+
+The [terminal](http://localhost:5174/?lang=en#/history/clepsydra) keeps one [scene](../src/clepsydra/Scene.tsx) mounted across five views. The [camera](../src/clepsydra/camera.ts) projects the selected orbital marker or surface endpoint into the next view. A new selection starts at the visible pose. The canvas and SVG share a 1000 × 680 plate, with the origin at its centre. [Terra](../src/clepsydra/terra.ts) turns the viewing longitude over an abstract relief field. The polar lighting stays fixed.
+
+Both [orbital planes](../src/clepsydra/orbits.ts) project their rails and platforms through the same perspective camera. The globe clips the far arcs and platforms at the limb. Selection retains the platform index across depth changes. A family link from the overview picks the nearest platform. Playback periods, inclinations and terrain contours are schematic.
+
+The approach samples the selected orbit continuously as the camera closes in. The same orbital phase drives the horizon, viewing longitude and [platform geometry](../src/clepsydra/hardware.ts). The Watcher projects the Lens and wings at separate depths around a cylindrical housing. The Threader's dark lilac edges outline two faceted black-glass solids. Back reverses the approach while the platform continues along its orbit.
+
+The descent holds the selected Sink rim under the camera until the surface survey resolves into terrain. The camera pitches down to the enclosed site and begins to orbit. Two moving section planes expose the cooling galleries, terminal routing and buried glass. [The drawing projection](../src/clepsydra/drafting.ts) and [the Sink model](../src/clepsydra/section.ts) share one coordinate system from the terrain to the foundation. Dimensions and architectural details are schematic.
+
+The ground camera keeps its bearing across pause, manual drag and CrystalLink handoff. Drag horizontally to inspect another angle, including while paused or under reduced motion. Back reverses the descent and the orbital clock resumes on arrival.
+
+To review, follow a platform behind Terra and select it on reappearance. Close and reopen a Watcher's Lens. Return to orbit, select a GlassThreader, open a Thread and enter either Sink. Toggle CrystalLink from orbit and from the section, then test Back during the dive. Pause or reduced motion settles each destination immediately.
+
+The [CrystalLink example](../src/clepsydra/Sink.tsx) shows a shared five-minute schedule. Both Sink rings light up at 09:05 and 09:10. Only the local lines between terminals and Sinks show traveling marks. Switching projections keeps the selected time. Playback advances one step every 5.5 seconds until paused or a time is selected. Reduced motion keeps manual selection available. [Browser tests](../tests/clepsydra.spec.ts) cover both projections.
+
 ### Eroding Folio
 
 The [Infinite Index](http://localhost:5174/#/systems) and the Grand Index Systems room share the [Folio](../src/eroding-folio/ErodingFolioIndex.tsx). Moving the pointer tilts only the planes behind the glass. Hover or keyboard-focus The Archive to illuminate them in sequence. Each discipline traces a path to the torn edge. The Shores lights the three points where the paths meet that edge.
