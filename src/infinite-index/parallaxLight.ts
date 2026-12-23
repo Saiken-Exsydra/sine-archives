@@ -53,10 +53,16 @@ export function core(c: Brush, x: number, y: number, k: number, span: number) {
 function makeDust() {
   let seed = 1761;
   const random = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
-  return Array.from({ length: 1800 }, (_, i) => ({
-    u: random(), v: random(), w: random(), z: random(), tint: ink[i % ink.length],
-    spread: random() + random() + random() - 1.5,
-  }));
+  return Array.from({ length: 1800 }, (_, i) => {
+    const u = random();
+    const v = random();
+    const angle = v * Math.PI * 2;
+    return {
+      u, v, cosA: Math.cos(angle), sinA: Math.sin(angle),
+      w: random(), z: random(), tint: ink[i % ink.length],
+      spread: random() + random() + random() - 1.5,
+    };
+  });
 }
 let grains: ReturnType<typeof makeDust> | undefined;
 export function dust() { return grains ??= makeDust(); }

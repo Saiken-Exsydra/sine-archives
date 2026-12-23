@@ -6,13 +6,13 @@ type Context = CanvasRenderingContext2D;
 function paintDust(fx: Context, motes: Mote[], width: number, height: number, clock: number, mx: number, my: number) {
   fx.clearRect(-width / 2, -height / 2, width + 1, height + 1);
   fx.globalCompositeOperation = 'lighter';
+  fx.fillStyle = '#fff9e3';
   for (const m of motes) {
     const phase = m.angle + clock * 0.025 * (1 - m.radius);
     const t = (m.radius + clock * 0.009) % 1;
     const x = Math.cos(phase) * t * width * 0.62 + mx * t * m.size,
       y = Math.sin(phase) * t * height * 0.34 + my * t * m.size;
     fx.globalAlpha = (0.51 + 0.48 * Math.sin(clock * 0.57 + m.phase)) * (1 - t ** 4);
-    fx.fillStyle = '#fff9e3';
     const size = m.size * 1.85 + 0.3;
     fx.fillRect(x, y, size, size);
     if (m.size > 0.89) glow(fx, x, y, 6, 6, '189,224,245', 0.55);

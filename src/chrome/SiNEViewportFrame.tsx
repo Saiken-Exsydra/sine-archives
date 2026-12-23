@@ -73,12 +73,23 @@ export function SiNEViewportFrame() {
       if (!activeScroller) updateProgress(v);
     });
 
+    let bindFrame = 0;
+    const scheduleBind = () => {
+      if (!bindFrame) {
+        bindFrame = requestAnimationFrame(() => {
+          bindFrame = 0;
+          bindScroller();
+        });
+      }
+    };
+
     bindScroller();
-    const observer = new MutationObserver(bindScroller);
+    const observer = new MutationObserver(scheduleBind);
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-active'] });
     window.addEventListener('resize', syncFromScroller, { passive: true });
 
     return () => {
+      if (bindFrame) cancelAnimationFrame(bindFrame);
       unsubscribeScroll();
       observer.disconnect();
       activeScroller?.removeEventListener('scroll', syncFromScroller);

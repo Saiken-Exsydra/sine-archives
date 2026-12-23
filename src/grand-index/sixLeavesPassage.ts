@@ -49,6 +49,10 @@ function fan(stage: HTMLElement) {
     seal: el.querySelector<HTMLElement>('.leaf-seal')!,
     edge: el.querySelector<HTMLElement>('.leaf-spine')!,
     label: el.querySelector<HTMLElement>('.leaf-label')!,
+    wash: el.querySelector<HTMLElement>('.leaf-wash')!,
+    shine: el.querySelector<HTMLElement>('.vitrine-shine')!,
+    lastSpecular: '',
+    hidden: false,
   }));
   const portrait = w < h*.94;
   const size = Math.min(w*(portrait ? .43 : .247),h*.384);
@@ -58,8 +62,10 @@ function fan(stage: HTMLElement) {
     item.el.style.width = px(size);
     item.el.style.height = px(size/.735);
     item.el.style.setProperty('--type',px(size*.074));
-    item.seal.style.width = '74%';
+    item.el.style.setProperty('--angle', (111 - item.slot*5) + 'deg');
+    item.seal.style.width = item.slot ? '74%' : '88%';
   }
+  let pageHidden = false;
   // While the register is unmounted the spread is already centred.
   const center = { x: w / 2, y: h / 2, width: size, a: 0, b: 0 };
   return (t: number, origin: ReturnType<typeof indexScene>, page: HTMLElement | null) => {
@@ -76,32 +82,69 @@ function fan(stage: HTMLElement) {
     const open = ramp(t,edge,.999);
     const release = ramp(t,.479,.845);
     const shine = peak(t,.528,edge,.824);
-    for (const {el,slot,seal,edge:spine,label} of leaves) {
+    for (const item of leaves) {
+      const {el,slot,seal,edge:spine,label,wash,shine:leafShine} = item;
       const depth = Math.abs(slot);
       const delay = depth*.032;
-      const align = ramp(t,0,.258);
-      const spread = ramp(t,delay,.313+delay);
-      const leave = ramp(t,.473+(3-depth)*.036,.826+(3-depth)*.033);
-      const theta = slot ? -slot*11*spread - Math.sign(slot)*leave*42 : -flip*180;
-      const curl = slot*(portrait ? 8.6 : 5.5)*spread;
-      const dx = slot*pitch*spread + Math.sign(slot)*(leave*w*.36 + spread*size*.115);
-      const depthY = portrait ? -depth*.255 : depth*depth*.02;
-      const dy = size*(depthY*spread - .16*Math.sin(Math.PI*spread) + .14*leave);
-      const cx = mix(x,w/2,align) + dx;
-      const cy = mix(y,h/2,align) + (slot ? dy : -size*.04*peak(t,.05,.35,.63)) + (portrait ? size*.32*peak(t,0,.34,.666) : 0);
-      const scaleAt = slot ? mix((width/size)*(1-.042*depth), 1-depth*.079,spread) * (1-leave*.22)
-        : mix(width/size,1,align)*(1+release*.245);
-      el.style.transform = `${place(cx,cy)} perspective(${px(focal)}) rotateZ(${curl}deg) rotateX(${b*(1-align)}deg) rotateY(${a*(1-align)+theta}deg) scale(${scaleAt})`;
-      el.style.setProperty('--specular', (mix(32,112,ramp(t,delay,.68+delay)) - 9*slot) + '%');
-      el.style.setProperty('--angle', (111 - slot*5) + 'deg');
-      opacity(label, ramp(t,.058,.247)*(1-ramp(t,.50,.65)));
       if (slot) {
-        opacity(el, (.94-.05*depth) * (1-ramp(t,.51,.79)));
+        const leafOpacity = (.94-.05*depth) * (1-ramp(t,.51,.79));
+        if (leafOpacity <= 0) {
+          if (!item.hidden) {
+            item.hidden = true;
+            opacity(el, 0);
+          }
+          continue;
+        }
+        item.hidden = false;
+        const align = ramp(t,0,.258);
+        const spread = ramp(t,delay,.313+delay);
+        const leave = ramp(t,.473+(3-depth)*.036,.826+(3-depth)*.033);
+        const theta = -slot*11*spread - Math.sign(slot)*leave*42;
+        const curl = slot*(portrait ? 8.6 : 5.5)*spread;
+        const dx = slot*pitch*spread + Math.sign(slot)*(leave*w*.36 + spread*size*.115);
+        const depthY = portrait ? -depth*.255 : depth*depth*.02;
+        const dy = size*(depthY*spread - .16*Math.sin(Math.PI*spread) + .14*leave);
+        const cx = mix(x,w/2,align) + dx;
+        const cy = mix(y,h/2,align) + dy + (portrait ? size*.32*peak(t,0,.34,.666) : 0);
+        const scaleAt = mix((width/size)*(1-.042*depth), 1-depth*.079,spread) * (1-leave*.22);
+        el.style.transform = `${place(cx,cy)} perspective(${px(focal)}) rotateZ(${curl}deg) rotateX(${b*(1-align)}deg) rotateY(${a*(1-align)+theta}deg) scale(${scaleAt})`;
+        const specular = (mix(32,112,ramp(t,delay,.68+delay)) - 9*slot).toFixed(1) + '%';
+        if (specular !== item.lastSpecular) {
+          item.lastSpecular = specular;
+          wash.style.setProperty('--specular', specular);
+          leafShine.style.setProperty('--specular', specular);
+        }
+        opacity(label, ramp(t,.058,.247)*(1-ramp(t,.50,.65)));
+        opacity(el, leafOpacity);
         opacity(seal,ramp(t,delay,.185+delay));
       } else {
-        seal.style.width = (88-10*align)+'%';
+        const centerOpacity = 1-ramp(t,edge-.012,edge);
+        if (centerOpacity <= 0) {
+          if (!item.hidden) {
+            item.hidden = true;
+            opacity(el, 0);
+          }
+          continue;
+        }
+        item.hidden = false;
+        const align = ramp(t,0,.258);
+        const theta = -flip*180;
+        const cx = mix(x,w/2,align);
+        const cy = mix(y,h/2,align) - size*.04*peak(t,.05,.35,.63) + (portrait ? size*.32*peak(t,0,.34,.666) : 0);
+        const scaleAt = mix(width/size,1,align)*(1+release*.245);
+        el.style.transform = `${place(cx,cy)} perspective(${px(focal)}) rotateZ(0deg) rotateX(${b*(1-align)}deg) rotateY(${a*(1-align)+theta}deg) scale(${scaleAt})`;
+        if (t < edge) {
+          const specular = mix(32,112,ramp(t,delay,.68+delay)).toFixed(1) + '%';
+          if (specular !== item.lastSpecular) {
+            item.lastSpecular = specular;
+            wash.style.setProperty('--specular', specular);
+            leafShine.style.setProperty('--specular', specular);
+          }
+        }
+        opacity(label, ramp(t,.058,.247)*(1-ramp(t,.50,.65)));
+        seal.style.transform = `translate3d(-50%,-50%,2px) scale(${((88-10*align)/88).toFixed(4)})`;
         opacity(spine, 1-ramp(t,.597,edge));
-        opacity(el,1-ramp(t,edge-.012,edge));
+        opacity(el, centerOpacity);
       }
     }
     // At the edge-on pose the reverse of the leaf is the live page, cropped
@@ -112,13 +155,21 @@ function fan(stage: HTMLElement) {
     light.style.transform = `${place(w/2,h/2)} rotate(90deg) scale(${startH*1.5/Math.max(w,h)},${.6+shine})`;
     opacity(light,shine);
     if (!page) return;
+    if (t < edge) {
+      if (!pageHidden) {
+        pageHidden = true;
+        opacity(page, 0);
+      }
+      return;
+    }
+    pageHidden = false;
     const z = mix(Math.max(startW/w,startH/h),1,open);
     page.style.transform = `perspective(${px(focal)}) rotateY(${tilt}deg) scale(${z})`;
     const cropX = Math.max(0,(w-startW/z)/2)*(1-open);
     const cropY = Math.max(0,(h-startH/z)/2)*(1-open);
     page.style.clipPath = `inset(${px(cropY)} ${px(cropX)})`;
     page.style.setProperty('--turn-shine',String(.9*(1-open)));
-    opacity(page,t < edge ? 0 : 1);
+    opacity(page, 1);
   };
 }
 
@@ -127,6 +178,7 @@ export function beginSixLeaves(branch: BranchId, enter: boolean, update: () => v
   const root = document.documentElement;
   const app = document.getElementById('root')!;
   const stage = document.querySelector<HTMLElement>('.sine-leaves');
+  const viewportFrame = document.querySelector<HTMLElement>('.sine-viewport-frame');
   const highContrast = matchMedia('(forced-colors: active)');
   if (!stage || highContrast.matches || app.inert) return;
   let origin = enter ? indexScene(branch) : undefined;
@@ -154,7 +206,7 @@ export function beginSixLeaves(branch: BranchId, enter: boolean, update: () => v
     finish();
   }
   function paint() {
-    root.style.setProperty('--leaves-frame', String(1 - ramp(t, 0, .22) + ramp(t, .88, 1)));
+    viewportFrame?.style.setProperty('--leaves-frame', String(1 - ramp(t, 0, .22) + ramp(t, .88, 1)));
     draw(t, origin, page);
   }
   function advance(now: number) {
@@ -205,7 +257,7 @@ export function beginSixLeaves(branch: BranchId, enter: boolean, update: () => v
       events.abort();
       app.inert = false;
       delete root.dataset.sinePassage;
-      root.style.removeProperty('--leaves-frame');
+      viewportFrame?.style.removeProperty('--leaves-frame');
       origin?.room.style.removeProperty('opacity');
       origin?.plate.style.removeProperty('opacity');
       if (page) {

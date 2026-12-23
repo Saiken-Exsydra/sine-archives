@@ -111,19 +111,31 @@ export function parallax({ c, g, t, hover, clock }: Frame) {
     c.restore();
   }
   if (lift > 0 && vanish > 0) {
-    for (const { u, v, w, spread, z, tint } of dust()) {
-      const d = (u + speed * .32 + 1) % 1;
+    const minX = -x - 4, maxX = width - x + 4;
+    const minY = -y - 4, maxY = height - y + 4;
+    const spanX = width * .85, spanY = height * .85;
+    const fade = vanish * lift;
+    const tailScale = 1 - arrival;
+    const shift = speed * .32 + 1;
+    for (const { u, cosA, sinA, w, spread, z, tint } of dust()) {
+      const d = (u + shift) % 1;
+      const alpha = fade * Math.sin(d * Math.PI) * (.09 + z ** 4 * .8);
+      if (alpha < .004) continue;
       const radius = .028 + d ** 2.25;
-      const angle = v * Math.PI * 2;
-      const dx = Math.cos(angle) * width * .85;
-      const dy = Math.sin(angle) * height * .85;
-      const tail = (.001 + d ** 4 * .054) * w * (1 - arrival);
-      c.globalAlpha = vanish * lift * Math.sin(d * Math.PI) * (.09 + z ** 4 * .8);
+      const dx = cosA * spanX;
+      const dy = sinA * spanY;
+      const tail = (.001 + d ** 4 * .054) * w * tailScale;
+      const r2 = radius + tail;
+      const x1 = dx * radius, y1 = dy * radius;
+      const x2 = dx * r2 + spread, y2 = dy * r2;
+      if ((x1 < minX && x2 < minX) || (x1 > maxX && x2 > maxX)
+        || (y1 < minY && y2 < minY) || (y1 > maxY && y2 > maxY)) continue;
+      c.globalAlpha = alpha;
       c.lineWidth = .38 + w;
       c.strokeStyle = tint;
       c.beginPath();
-      c.moveTo(dx * radius, dy * radius);
-      c.lineTo(dx * (radius + tail) + spread, dy * (radius + tail));
+      c.moveTo(x1, y1);
+      c.lineTo(x2, y2);
       c.stroke();
     }
   }

@@ -215,6 +215,7 @@
 }
 .vitrine-plate > span { pointer-events: none; }
 .vitrine-stack { position: absolute; inset: 0; transform: rotateX(6deg) rotateY(-21deg); transform-style: preserve-3d; }
+.sine-exhibit[data-playing=true] .vitrine-stack { will-change: transform; }
 .vitrine-sheet, .vitrine-glass {
   position: absolute; inset: 0; display: grid; place-items: center; transform-style: preserve-3d;
   border: 1px solid transparent;
@@ -256,7 +257,7 @@
 .vitrine-etch { position: absolute; inset: 7% 10%; border-block: 1px solid #cdd2de30; }
 .vitrine-etch::before, .vitrine-etch::after { content:''; height: 8px; position: absolute; left: 0; right: 0; top: 0; background: repeating-linear-gradient(90deg,#cdd2de66 0 1px, transparent 1px 5%),repeating-linear-gradient(90deg,#cdd2de55 0 1px,transparent 1px 1%); background-size: 100% 100%,100% 35%; background-repeat: no-repeat; }
 .vitrine-etch::after { top: auto; bottom: 0; transform: rotate(180deg); }
-.vitrine-mount { position: absolute; inset: -50%; display: grid; place-items: center; transform: translateZ(2px) scale(.5); }
+.vitrine-mount { position: absolute; inset: -50%; display: grid; place-items: center; transform: translateZ(2px) scale(.5); contain: layout style; }
 .vitrine-shine { position: absolute; inset: 0; background: linear-gradient(var(--angle), transparent 0%,#f8f7f412 calc(var(--specular) - 15%),#cdd2de06 calc(var(--specular) - 14.7%),#cdd2de19 var(--specular),transparent calc(var(--specular) + 13%),transparent 68%,#bdeef00a 69%,#e2cbef12 82%, transparent 84%); transform: translateZ(3px); pointer-events: none; }
 .vitrine-legend { position: absolute; inset: auto auto -4%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--vitrine-soft); font: clamp(10px,.71vw,14px) var(--font-mono); text-transform: uppercase; letter-spacing: .18em; text-align: center; }
 .vitrine-steps { display: flex; gap: 4px; }

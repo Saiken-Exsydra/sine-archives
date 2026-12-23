@@ -170,36 +170,83 @@ function bindPlate(plate: HTMLDivElement, picks: Picks, clock: OrbitClock, drawS
   });
   const nodes = layers.map(key => plate.querySelector<HTMLElement | SVGElement>(`[data-layer="${key}"]`)!);
   const surface = plate.querySelector<SVGCircleElement>('#cp-surface circle')!;
+  const orbitNoteTargets = [
+    plate.querySelector<HTMLElement | SVGElement>('[data-layer="pair"] .cp-caption'),
+    plate.querySelector<HTMLElement | SVGElement>('[data-layer="tracks"] .cp-caption'),
+  ].filter((el): el is HTMLElement | SVGElement => Boolean(el));
+  const surveyEl = plate.querySelector<SVGElement>('.cp-survey');
+  const previewEls = Array.from(plate.querySelectorAll<SVGElement>('.cp-preview'));
+  const exposeEl = plate.querySelector<SVGElement>('.cp-section-phase');
+  const groundNotesEl = plate.querySelector<SVGElement>('[data-layer="section"] .cp-caption');
+  const lastOpacity = new Float64Array(layers.length).fill(NaN);
+  const lastHidden: (boolean | undefined)[] = new Array(layers.length);
+  const lastAnchorOpacity: (string | undefined)[] = new Array(hardware.length);
+  let lastCaptions = NaN;
+  let lastSurvey = NaN;
+  let lastPreview = NaN;
+  let lastExpose = NaN;
+  let lastGroundNotes = NaN;
   return ({ layers: poses, detail, captions, speed, lock }: Frame, pursuit?: Pursuit) => {
     clock.speed = speed;
-    for (const { family, id, anchor, paint } of hardware) {
+    hardware.forEach(({ family, id, anchor, paint }, index) => {
       const following = pursuit?.family === family;
-      anchor.style.opacity = following ? String(1 - poses[family].opacity) : '';
-      if (!poses[family].opacity) continue;
+      const nextAnchorOpacity = following ? String(1 - poses[family].opacity) : '';
+      if (lastAnchorOpacity[index] !== nextAnchorOpacity) {
+        lastAnchorOpacity[index] = nextAnchorOpacity;
+        anchor.style.opacity = nextAnchorOpacity;
+      }
+      if (!poses[family].opacity) return;
       const p = sampleContact(id, clock.elapsed);
       const reference = following ? pursuit.bank : 0;
       // The bilateral wings have the same silhouette after half a turn.
       const bank = p.bank - Math.round((p.bank - reference) / 180) * 180;
       paint(p.phase, bank, p.aspect, lock, following ? ramp(pursuit.progress, .74, 1) : captions);
+    });
+    if (lastCaptions !== captions) {
+      lastCaptions = captions;
+      const value = String(captions);
+      for (const el of orbitNoteTargets) el.style.setProperty('--orbit-notes', value);
     }
-    plate.style.setProperty('--orbit-notes', String(captions));
     drawSection(poses.section, poses.groundLink, detail, clock.bearing);
     const survey = ramp(detail, .045, .15) * (1 - ramp(detail, .24, .39));
-    plate.style.setProperty('--survey', String(survey));
+    if (lastSurvey !== survey) {
+      lastSurvey = survey;
+      surveyEl?.style.setProperty('--survey', String(survey));
+    }
     if (survey) {
       const { world, section } = poses;
       surface.cx.baseVal.value = (world.x - section.x) / section.scale;
       surface.cy.baseVal.value = (world.y - section.y) / section.scale - rimHeight;
       surface.r.baseVal.value = radius * world.scale / section.scale;
     }
-    plate.style.setProperty('--preview', String(1 - ramp(detail, .18, .29)));
-    plate.style.setProperty('--expose', String(ramp(detail, .8, .96)));
-    plate.style.setProperty('--ground-notes', String(ramp(detail, .85, 1)));
+    const preview = 1 - ramp(detail, .18, .29);
+    if (lastPreview !== preview) {
+      lastPreview = preview;
+      const value = String(preview);
+      for (const el of previewEls) el.style.setProperty('--preview', value);
+    }
+    const expose = ramp(detail, .8, .96);
+    if (lastExpose !== expose) {
+      lastExpose = expose;
+      exposeEl?.style.setProperty('--expose', String(expose));
+    }
+    const groundNotes = ramp(detail, .85, 1);
+    if (lastGroundNotes !== groundNotes) {
+      lastGroundNotes = groundNotes;
+      groundNotesEl?.style.setProperty('--ground-notes', String(groundNotes));
+    }
     layers.forEach((key, index) => {
       const p = poses[key], node = nodes[index];
-      node.style.opacity = String(p.opacity);
-      node.toggleAttribute('data-hidden', p.opacity === 0);
-      if (p.opacity === 0) return;
+      if (lastOpacity[index] !== p.opacity) {
+        lastOpacity[index] = p.opacity;
+        node.style.opacity = String(p.opacity);
+      }
+      const hidden = p.opacity === 0;
+      if (lastHidden[index] !== hidden) {
+        lastHidden[index] = hidden;
+        node.toggleAttribute('data-hidden', hidden);
+      }
+      if (hidden) return;
       if (node instanceof SVGElement) node.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${p.scale})`);
       else node.style.transform = `translate(${p.x / 10}%, ${p.y / 6.8}%) scale(${p.scale}) rotate(${p.angle}deg)`;
     });

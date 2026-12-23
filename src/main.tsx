@@ -8,6 +8,7 @@ import { HistoryPage } from './history/HistoryPage';
 import { getAppHash, getTurningBranch, subscribeToAppHash } from './systems/passage';
 import { SixLeaves } from './grand-index/SixLeaves';
 import { loadCorporateRecord, loadTerminal } from './sine/loadBranch';
+import { loadNavalAtlas } from './wvs/loadAtlas';
 import { parseLocation } from './navigation';
 import { useLocale } from './site';
 import { SoundProvider } from './soundtracks/Playback';
@@ -20,7 +21,7 @@ import './grand-index/pearl-interaction.css';
 
 import SystemsEntrance from './systems/SystemsEntrance';
 const SystemsFallback = lazy(() => import('./systems/SystemsFallback'));
-const NavalAtlas = lazy(() => import('./wvs/NavalAtlas'));
+const NavalAtlas = lazy(loadNavalAtlas);
 const TelemetryTerminal = lazy(loadTerminal);
 const CorporateRecord = lazy(loadCorporateRecord);
 

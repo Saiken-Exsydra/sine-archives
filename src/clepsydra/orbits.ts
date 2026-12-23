@@ -80,7 +80,16 @@ export function bindOrbit(group: SVGGElement) {
     const node = group.querySelector<SVGGElement>(`[data-body="${id}"]`)!;
     const target = node.querySelector<SVGAElement>('a')!;
     const glyph = node.querySelector<SVGGElement>('.cp-attitude')!;
-    return { track, index, node, glyph, target, z: 0 };
+    return {
+      track,
+      index,
+      node,
+      glyph,
+      target,
+      z: 0,
+      hidden: undefined as boolean | undefined,
+      rear: undefined as boolean | undefined,
+    };
   });
 
   return (elapsed: number) => {
@@ -90,10 +99,16 @@ export function bindOrbit(group: SVGGElement) {
       body.z = z;
       const rear = z < 0;
       const hidden = rear && Math.hypot(x, y) < radius - 40;
-      node.toggleAttribute('data-occluded', hidden);
+      if (body.hidden !== hidden) {
+        body.hidden = hidden;
+        node.toggleAttribute('data-occluded', hidden);
+      }
       if (hidden) continue;
-      if (rear) node.setAttribute('clip-path', 'url(#cp-limb)');
-      else node.removeAttribute('clip-path');
+      if (body.rear !== rear) {
+        body.rear = rear;
+        if (rear) node.setAttribute('clip-path', 'url(#cp-limb)');
+        else node.removeAttribute('clip-path');
+      }
       target.setAttribute('transform', `translate(${x} ${y})`);
       const size = scale ** 1.45;
       glyph.setAttribute('transform', `rotate(${bank}) scale(${size} ${size * aspect})`);

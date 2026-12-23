@@ -5,7 +5,10 @@ import { useMotionPreference } from '../motion/system';
 import { SINE_COPY } from '../sine/copy';
 import { useLocale } from '../site';
 import { fleetHref } from '../wvs/routes';
+import { loadNavalAtlas } from '../wvs/loadAtlas';
+import { scheduleIdlePreloads } from '../idlePreload';
 import { createHourglass } from './historyHourglass';
+import { prepareHourglass } from './prepareHourglass';
 import './history-showcase.css';
 
 function EntryArrow() {
@@ -77,10 +80,16 @@ export function HistoryShowcase({ active, href, slideIndex, slideCount }: {
   const motionLabel = reduced ? SINE_COPY.reducedMotion : paused ? SINE_COPY.resumeMotion : SINE_COPY.pauseMotion;
 
   useEffect(() => {
+    return scheduleIdlePreloads([prepareHourglass], 900);
+  }, []);
+
+  useEffect(() => {
     if (!active) {
       setHover(null);
       setFocus(null);
+      return;
     }
+    return scheduleIdlePreloads([loadNavalAtlas], 700);
   }, [active]);
 
   function toggleMotion() {
@@ -121,7 +130,9 @@ export function HistoryShowcase({ active, href, slideIndex, slideCount }: {
             <a className="history-entry pearl-interaction" href={href}>
               <span className="pearl-text">{pt ? 'Explorar cronologia' : 'Enter Chronology'}</span><EntryArrow />
             </a>
-            <a className="history-entry pearl-interaction" href={fleetHref('fleet')} lang="en" data-fleet-entry="">
+            <a className="history-entry pearl-interaction" href={fleetHref('fleet')} lang="en" data-fleet-entry=""
+              onPointerEnter={() => { void loadNavalAtlas().catch(() => {}); }}
+              onFocus={() => { void loadNavalAtlas().catch(() => {}); }}>
               <span className="pearl-text">WVS Fleet</span><EntryArrow />
             </a>
           </div>

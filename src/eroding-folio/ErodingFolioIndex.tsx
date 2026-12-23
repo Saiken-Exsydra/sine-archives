@@ -5,6 +5,7 @@ import { loadAcademy } from '../apocachynthion/loadAcademy';
 import { loadBloom } from '../bloom/loadBloom';
 import { loadDivination } from '../divination/loadDivination';
 import { loadShores } from '../shores/loadShores';
+import { scheduleIdlePreloads } from '../idlePreload';
 import { motionTokens, useMotionPreference } from '../motion/system';
 import { systemsArchivePath } from '../navigation';
 import { HeaderContents, SkipLink, useLocale } from '../site';
@@ -17,6 +18,21 @@ const planes = Array.from({ length: 9 }, (_, i) =>
 
 function tilt(position: number, extent: number) {
   return Math.max(-2.5, Math.min(2.5, (position / extent - .5) * 5)) + 'deg';
+}
+
+const destinationLoaders: Record<string, () => Promise<unknown>> = {
+  redactory: loadAcademy,
+  divination: loadDivination,
+  bloom: loadBloom,
+  shores: loadShores,
+  archive: loadArchive,
+};
+
+function preloadDestination(target: EventTarget | null) {
+  if (!(target instanceof Element)) return;
+  const link = target.closest<HTMLAnchorElement>('a[data-destination]');
+  const loader = link?.dataset.destination ? destinationLoaders[link.dataset.destination] : undefined;
+  if (loader) void loader().catch(() => {});
 }
 
 export function ErodingFolioIndex({ embedded = false, active }: {
@@ -39,11 +55,8 @@ export function ErodingFolioIndex({ embedded = false, active }: {
   useEffect(() => {
     if (!active) return;
     void loadShores().catch(() => {});
-    void loadArchive().catch(() => {});
-    void loadAcademy().catch(() => {});
-    void loadDivination().catch(() => {});
-    void loadBloom().catch(() => {});
-  }, [active]);
+    return scheduleIdlePreloads([loadArchive, loadDivination, loadBloom, loadAcademy], embedded ? 700 : 0);
+  }, [active, embedded]);
 
   useLayoutEffect(() => {
     if (!playing) return;
@@ -100,7 +113,10 @@ export function ErodingFolioIndex({ embedded = false, active }: {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{pt ? 'Sistemas' : 'Systems'}</span>
       </nav>}
-      <div className="ef-stage" ref={stage} onClick={event => {
+      <div className="ef-stage" ref={stage}
+        onPointerOver={event => preloadDestination(event.target)}
+        onFocus={event => preloadDestination(event.target)}
+        onClick={event => {
         if (event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-destination]');
         if (!link) return;

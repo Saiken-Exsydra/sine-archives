@@ -8,6 +8,7 @@ html[data-sine-passage] .sine-page {
   background: var(--bg);
   opacity: 0;
   transform-origin: center;
+  will-change: transform, opacity, clip-path;
 }
 html[data-sine-passage] .sine-calibration-fallback { visibility: hidden; }
 html[data-sine-passage] .sine-viewport-frame { opacity: var(--leaves-frame, 0); transition: none; }
@@ -41,8 +42,9 @@ html[data-sine-passage] .sine-page::after {
   top: 0;
   left: 0;
   transform-origin: center;
+  will-change: transform, opacity;
 }
-.sine-leaf { transform-style: preserve-3d; }
+.sine-leaf { transform-style: preserve-3d; contain: layout style; }
 .sine-leaf .vitrine-glass { transform-style: flat; overflow: hidden; }
 .sine-leaf .vitrine-glass::before, .sine-leaf .vitrine-glass::after { display:none; }
 .sine-leaf .leaf-wash {
@@ -55,6 +57,7 @@ html[data-sine-passage] .sine-page::after {
   position:absolute; width:100%; aspect-ratio:1; left:50%; top:50%;
   transform:translate3d(-50%,-50%,2px); pointer-events:none;
   filter:drop-shadow(0 0 4px #bdeef025);
+  contain: layout style;
 }
 .leaf-seal > .sine-circular-emblem[data-mode=seal] { position:absolute; width:77%; height:77%; top:11.5%; left:11.5%; opacity:1; }
 .sine-leaf .leaf-label {

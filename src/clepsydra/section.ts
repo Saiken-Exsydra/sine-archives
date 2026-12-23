@@ -1,4 +1,4 @@
-import { along, blackGlass, crimson, glassRim, line, pale, Projection, ramp, steel, tau, voidInk, type XY } from './drafting';
+import { along, blackGlass, crimson, glassRim, line, pale, Projection, ramp, steel, tau, voidInk } from './drafting';
 
 // A survey illustration, without site coordinates or measured dimensions.
 const grade = 154;
@@ -24,19 +24,40 @@ function terrain(p: Projection) {
   const c = p.ctx;
   const last = relief.length - 1;
   const ground = p.shade([-450, -220], [320, 190], '#34404a', '#19222d', '#0e121b');
-  p.face(relief[last].map(point => p.world(...point)), ground);
+  c.beginPath();
+  const outer = relief[last];
+  for (let j = 0; j < outer.length; j++) {
+    const pt = outer[j];
+    p.worldLineTo(pt[0], pt[1], pt[2]);
+  }
+  c.closePath();
+  c.fillStyle = ground;
+  c.fill();
   const strength = c.globalAlpha;
   for (let i = last; i >= 0; i--) {
-    const ridge = relief[i].map(([x, z, h]) => p.world(x, z, h));
+    const ridge = relief[i];
+    c.beginPath();
+    for (let j = 0; j < ridge.length; j++) {
+      const pt = ridge[j];
+      p.worldLineTo(pt[0], pt[1], pt[2]);
+    }
     c.globalAlpha = strength * (1 - .75 * ramp(i, 29, last));
-    p.stroke(ridge, i % 5 ? '#91a2b072' : '#bfcedaa1', i % 5 ? .65 : 1.1);
+    c.strokeStyle = i % 5 ? '#91a2b072' : '#bfcedaa1';
+    c.lineWidth = i % 5 ? .65 : 1.1;
+    c.stroke();
   }
   c.globalAlpha = strength * .32;
+  c.beginPath();
   for (let j = 0; j < 120; j += 6) {
-    const row: XY[] = [];
-    for (let i = 2; i <= last - 4; i++) row.push(p.world(...relief[i][j]));
-    p.stroke(row, '#8fa3b1', .65);
+    for (let i = 2; i <= last - 4; i++) {
+      const pt = relief[i][j];
+      if (i === 2) p.worldMoveTo(pt[0], pt[1], pt[2]);
+      else p.worldLineTo(pt[0], pt[1], pt[2]);
+    }
   }
+  c.strokeStyle = '#8fa3b1';
+  c.lineWidth = .65;
+  c.stroke();
   c.globalAlpha = strength;
 }
 
@@ -72,9 +93,22 @@ function site(p: Projection) {
     p.block(x, z, w, d, h, height, 6);
     const [a, b, c, e] = p.block(x, z, w - 7, d - 7, h + 3, 3);
     const vents = Math.floor(Math.max(d, w) / 8);
-    for (let j = 1; j < vents; j++) {
-      const t = j / vents;
-      p.stroke(w > d ? [along(a, b, t), along(e, c, t)] : [along(a, e, t), along(b, c, t)], '#0e121c', 3.8);
+    if (vents > 1) {
+      const ctx = p.ctx;
+      ctx.beginPath();
+      for (let j = 1; j < vents; j++) {
+        const t = j / vents;
+        if (w > d) {
+          ctx.moveTo(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+          ctx.lineTo(e[0] + (c[0] - e[0]) * t, e[1] + (c[1] - e[1]) * t);
+        } else {
+          ctx.moveTo(a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t);
+          ctx.lineTo(b[0] + (c[0] - b[0]) * t, b[1] + (c[1] - b[1]) * t);
+        }
+      }
+      ctx.strokeStyle = '#0e121c';
+      ctx.lineWidth = 3.8;
+      ctx.stroke();
     }
   }
 }
@@ -86,7 +120,16 @@ function gallery(p: Projection, r: number, h: number, rows: number, height: numb
   const lip = r - 16;
   const bottom = h - height;
   const step = tau / rows;
-  p.face([...p.arc(r, h, start, end), ...p.arc(r, bottom, end, start)], voidInk, steel);
+  const c = p.ctx;
+  c.beginPath();
+  p.arcToPath(r, h, start, end);
+  p.arcToPath(r, bottom, end, start);
+  c.closePath();
+  c.fillStyle = voidInk;
+  c.fill();
+  c.strokeStyle = steel;
+  c.lineWidth = 1;
+  c.stroke();
   const first = Math.floor((start + p.yaw) / step);
   for (let i = first; i * step - p.yaw < end; i++) {
     const a = Math.max(start, i * step - p.yaw);
@@ -96,22 +139,55 @@ function gallery(p: Projection, r: number, h: number, rows: number, height: numb
     const bright = i % 4 === 0;
     p.face([u, v, w, x], bright ? '#313c4c' : '#191f2b', steel, .9);
     if (bright) {
+      c.beginPath();
       for (let k = 1; k <= 5; k++) {
-        p.stroke([along(u, v, k / 6), along(x, w, k / 6)], '#aebccc', .85);
+        const s = k / 6;
+        c.moveTo(u[0] + (v[0] - u[0]) * s, u[1] + (v[1] - u[1]) * s);
+        c.lineTo(x[0] + (w[0] - x[0]) * s, x[1] + (w[1] - x[1]) * s);
       }
+      c.strokeStyle = '#aebccc';
+      c.lineWidth = .85;
+      c.stroke();
     } else {
-      for (const k of [.32, .56, .8]) p.stroke([along(u, x, k), along(v, w, k)], '#5c6978', .85);
+      c.beginPath();
+      for (const k of [.32, .56, .8]) {
+        c.moveTo(u[0] + (x[0] - u[0]) * k, u[1] + (x[1] - u[1]) * k);
+        c.lineTo(v[0] + (w[0] - v[0]) * k, v[1] + (w[1] - v[1]) * k);
+      }
+      c.strokeStyle = '#5c6978';
+      c.lineWidth = .85;
+      c.stroke();
       if (i % 2) p.stroke([along(u, v, .16), along(u, v, .61)], ice, 1.5);
     }
   }
-  p.face([...p.arc(lip, h, start, end), ...p.arc(lip, h - 6, end, start)], '#090d15', line, .85);
-  p.face([...p.arc(lip, h, start, end), ...p.arc(r + 32, h, end, start)],
-    p.shade([-r, 0], [r, 0], '#515e6c', '#1e2837', '#404b5b'), line, 1.05);
+  c.beginPath();
+  p.arcToPath(lip, h, start, end);
+  p.arcToPath(lip, h - 6, end, start);
+  c.closePath();
+  c.fillStyle = '#090d15';
+  c.fill();
+  c.strokeStyle = line;
+  c.lineWidth = .85;
+  c.stroke();
+  c.beginPath();
+  p.arcToPath(lip, h, start, end);
+  p.arcToPath(r + 32, h, end, start);
+  c.closePath();
+  c.fillStyle = p.shade([-r, 0], [r, 0], '#515e6c', '#1e2837', '#404b5b');
+  c.fill();
+  c.strokeStyle = line;
+  c.lineWidth = 1.05;
+  c.stroke();
   p.stroke(p.arc(lip + 7, h, start, end), pale, .8);
+  c.beginPath();
   for (let i = first + 1; i * step - p.yaw < end; i++) {
     const a = i * step - p.yaw;
-    p.stroke([p.polar(lip + 7, a, h), p.polar(r + 30, a, h)], '#10141e', 1.6);
+    p.polarMoveTo(lip + 7, a, h);
+    p.polarLineTo(r + 30, a, h);
   }
+  c.strokeStyle = '#10141e';
+  c.lineWidth = 1.6;
+  c.stroke();
 }
 
 function strata(p: Projection) {
@@ -219,11 +295,22 @@ function excavate(p: Projection, open: number) {
     const end = side * aperture;
     for (let i = 1; i < shell.length; i++) {
       const [r, h] = shell[i - 1], [s, y] = shell[i];
-      const wall = [...p.arc(r, h, edge, end, 24), ...p.arc(s, y, end, edge, 24)];
-      p.face(wall, '#1a202c', steel);
+      c.beginPath();
+      p.arcToPath(r, h, edge, end, 24);
+      p.arcToPath(s, y, end, edge, 24);
+      c.closePath();
+      c.fillStyle = '#1a202c';
+      c.fill();
+      c.strokeStyle = steel;
+      c.lineWidth = 1;
+      c.stroke();
+      c.beginPath();
       for (let j = 1; j < 7; j++) {
-        p.stroke(p.arc(r + (s - r) * j / 7, h + (y - h) * j / 7, edge, end, 24), '#455061', .9);
+        p.arcToPath(r + (s - r) * j / 7, h + (y - h) * j / 7, edge, end, 24, true);
       }
+      c.strokeStyle = '#455061';
+      c.lineWidth = .9;
+      c.stroke();
     }
     const outer = shell.map(([r, h]) => p.polar(r, edge, h));
     const face = [...outer, p.polar(131, edge, -210), p.polar(142, edge, -154),
@@ -240,10 +327,18 @@ function excavate(p: Projection, open: number) {
     c.strokeStyle = '#8695a769';
     c.lineWidth = .8;
     c.stroke();
-    for (let i = 0; i < 31; i++) {
-      const h = grade - i * 12;
-      p.stroke([p.polar(128, edge, h), p.polar(304, edge, h + 12 * Math.sin(i / 5)),
-        p.polar(420, edge, h - 14)], i % 5 ? '#303743' : '#7d899c', 1);
+    for (const major of [false, true]) {
+      c.beginPath();
+      for (let i = 0; i < 31; i++) {
+        if ((i % 5 === 0) !== major) continue;
+        const h = grade - i * 12;
+        p.polarMoveTo(128, edge, h);
+        p.polarLineTo(304, edge, h + 12 * Math.sin(i / 5));
+        p.polarLineTo(420, edge, h - 14);
+      }
+      c.strokeStyle = major ? '#7d899c' : '#303743';
+      c.lineWidth = 1;
+      c.stroke();
     }
     c.restore();
     // Cut ends of the terraced galleries.
@@ -253,10 +348,24 @@ function excavate(p: Projection, open: number) {
         p.polar(r - 16, edge, h - 7)], '#536172', line, 1.05);
     }
   }
-  p.face([...p.arc(400, grade, cut, tau - cut), ...p.arc(inner, grade, tau - cut, cut)], '#222b37', line, 1.3);
-  for (let i = 0; i < 11; i++) {
-    const r = 299 + i * 9;
-    p.stroke(p.arc(r, grade, cut, tau - cut), i % 3 ? '#4f5a69' : '#8392a2', .9);
+  c.beginPath();
+  p.arcToPath(400, grade, cut, tau - cut);
+  p.arcToPath(inner, grade, tau - cut, cut);
+  c.closePath();
+  c.fillStyle = '#222b37';
+  c.fill();
+  c.strokeStyle = line;
+  c.lineWidth = 1.3;
+  c.stroke();
+  for (const major of [false, true]) {
+    c.beginPath();
+    for (let i = 0; i < 11; i++) {
+      if ((i % 3 === 0) !== major) continue;
+      p.arcToPath(299 + i * 9, grade, cut, tau - cut, undefined, true);
+    }
+    c.strokeStyle = major ? '#8392a2' : '#4f5a69';
+    c.lineWidth = .9;
+    c.stroke();
   }
 }
 

@@ -41,16 +41,25 @@ type Stream = ReturnType<typeof scatter>[number];
 
 // Sampling never gates navigation. A late or unreadable image still has a measured plate.
 // Separate seeds keep the free-falling grains identical in either direction.
+const maskSize = 144;
+let sharedMask: { canvas: HTMLCanvasElement; brush: CanvasRenderingContext2D | null } | undefined;
+function getMask() {
+  if (!sharedMask) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = maskSize;
+    sharedMask = { canvas, brush: canvas.getContext('2d', { willReadFrequently: true }) };
+  }
+  return sharedMask;
+}
+
 function imprint(stream: Stream, image: HTMLImageElement, box: DOMRect) {
-  const size = 144;
   let alpha: Uint8ClampedArray | undefined;
   if (image.complete && image.naturalWidth) {
-    const mask = document.createElement('canvas');
-    mask.width = mask.height = size;
-    const brush = mask.getContext('2d', { willReadFrequently: true });
+    const { brush } = getMask();
     try {
-      brush?.drawImage(image, 0, 0, size, size);
-      alpha = brush?.getImageData(0, 0, size, size).data;
+      brush?.clearRect(0, 0, maskSize, maskSize);
+      brush?.drawImage(image, 0, 0, maskSize, maskSize);
+      alpha = brush?.getImageData(0, 0, maskSize, maskSize).data;
     } catch { /* A restricted canvas can still draw the fall. */ }
   }
   const random = sequence(73 + stream.j);
@@ -59,7 +68,7 @@ function imprint(stream: Stream, image: HTMLImageElement, box: DOMRect) {
     for (let tryNo = 0; tryNo < 36; tryNo++) {
       u = random();
       v = random();
-      if (alpha ? alpha[(Math.floor(u * size) + size * Math.floor(v * size)) * 4 + 3] > 55
+      if (alpha ? alpha[(Math.floor(u * maskSize) + maskSize * Math.floor(v * maskSize)) * 4 + 3] > 55
         : (u - .5) ** 2 + (v - .5) ** 2 < .12) break;
     }
     grain.dx = (u - .5) * box.width;
@@ -77,7 +86,7 @@ function stroke(c: Brush, path: Path2D, color: string | CanvasGradient, width: n
 
 const star = new Path2D('M0 -1.4L.084 -.1 1 0 .084 .1 0 1.4 -.084 .1 -1 0 -.084 -.1Z');
 function glint(c: Brush, x: number, y: number, r: number, strength: number, color: string) {
-  if (strength <= 0) return;
+  if (strength <= 0.005) return;
   glow(c, x, y, r * 2.4, r * 1.6, color, strength * .44);
   c.save();
   c.translate(x, y);
@@ -108,18 +117,20 @@ function drawStream(c: Brush, stream: Stream, width: number, height: number, t: 
   if (first > 0) {
     const progress = (t - .113 - j * .024) / .425;
     const from = range(.66, 1.66, progress), to = range(-.066, .934, progress);
-    const trail = c.createLinearGradient(0, mix(b, dropY, step(0, 1, from)), 0, mix(b, dropY, step(0, 1, to)));
-    trail.addColorStop(0, colors[1] + '00');
-    trail.addColorStop(.62, colors[1]);
-    trail.addColorStop(1, colors[1] + '00');
-    for (let ribbon = 0; ribbon < 4; ribbon++) {
-      const curve = new Path2D();
-      for (let u = from; u < to; u += .009) {
-        const p = step(0, 1, u);
-        curve.lineTo(mix(a, dropX, p) + bend(u, ribbon), mix(b, dropY, p));
+    if (to > from) {
+      const trail = c.createLinearGradient(0, mix(b, dropY, step(0, 1, from)), 0, mix(b, dropY, step(0, 1, to)));
+      trail.addColorStop(0, colors[1] + '00');
+      trail.addColorStop(.62, colors[1]);
+      trail.addColorStop(1, colors[1] + '00');
+      for (let ribbon = 0; ribbon < 4; ribbon++) {
+        const curve = new Path2D();
+        for (let u = from; u < to; u += .009) {
+          const p = step(0, 1, u);
+          curve.lineTo(mix(a, dropX, p) + bend(u, ribbon), mix(b, dropY, p));
+        }
+        stroke(c, curve, trail, 8, .075 * first);
+        stroke(c, curve, trail, .83, .45 * first);
       }
-      stroke(c, curve, trail, 8, .075 * first);
-      stroke(c, curve, trail, .83, .45 * first);
     }
   }
 

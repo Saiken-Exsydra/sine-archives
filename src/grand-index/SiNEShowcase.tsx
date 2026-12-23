@@ -5,6 +5,9 @@ import { motionTokens, useMotionPreference } from '../motion/system';
 import { useLocale } from '../site';
 import { BranchEmblem } from '../sine/BranchEmblem';
 import { BRANCHES, SINE_COPY } from '../sine/copy';
+import { loadCorporateRecord, loadTerminal } from '../sine/loadBranch';
+import { prepareTerra } from '../clepsydra/prepareTerra';
+import { scheduleIdlePreloads } from '../idlePreload';
 import { getTurningBranch } from '../systems/passage';
 import { Vitrine } from './Vitrine';
 import './sine-showcase.css';
@@ -79,7 +82,9 @@ export function SiNEShowcase({ active, href, slideIndex, slideCount }: {
     if (!active) {
       setHover(null);
       setFocus(null);
+      return;
     }
+    return scheduleIdlePreloads([loadCorporateRecord, loadTerminal, prepareTerra], 700);
   }, [active]);
 
   function rememberReturn(sinePaused = paused) {
@@ -113,7 +118,10 @@ export function SiNEShowcase({ active, href, slideIndex, slideCount }: {
           <p className="vitrine-inscription" lang="en">{network}</p>
           <span className="vitrine-rule" aria-hidden="true" />
           <p className="sine-hero-quote">{quote.slice(0, breakAt)} <em>{quote.slice(breakAt).trimStart()}</em></p>
-          <a className="sine-cta pearl-interaction" href={href} onClick={() => rememberReturn()}>
+          <a className="sine-cta pearl-interaction" href={href}
+            onPointerEnter={() => { void loadCorporateRecord().catch(() => {}); }}
+            onFocus={() => { void loadCorporateRecord().catch(() => {}); }}
+            onClick={() => rememberReturn()}>
             <span className="pearl-text">{SINE_COPY.cta[locale]}</span><EntryArrow />
           </a>
         </m.div>
@@ -128,9 +136,17 @@ export function SiNEShowcase({ active, href, slideIndex, slideCount }: {
               className={'sine-branch-card pearl-interaction' + (branch.restricted ? ' sine-branch-card--restricted' : '')}
               data-branch={branch.id} data-terminal-entry={branch.id === 'clepsydra' ? '' : undefined}
               data-preview={preview === i + 1}
-              onPointerEnter={event => { if (event.pointerType !== 'touch') setHover(i + 1); }}
+              onPointerEnter={event => {
+                if (branch.id === 'clepsydra') { void loadTerminal().catch(() => {}); prepareTerra(); }
+                else { void loadCorporateRecord().catch(() => {}); }
+                if (event.pointerType !== 'touch') setHover(i + 1);
+              }}
               onPointerLeave={() => setHover(null)} onPointerCancel={() => setHover(null)}
-              onFocus={event => { if (event.currentTarget.matches(':focus-visible')) { setHover(null); setFocus(i + 1); } }}
+              onFocus={event => {
+                if (branch.id === 'clepsydra') { void loadTerminal().catch(() => {}); prepareTerra(); }
+                else { void loadCorporateRecord().catch(() => {}); }
+                if (event.currentTarget.matches(':focus-visible')) { setHover(null); setFocus(i + 1); }
+              }}
               onBlur={() => setFocus(null)}
               style={{ '--mark-scale': branch.opticalScale } as CSSProperties}>
               <span className="vitrine-serial" aria-hidden="true">{folio(i + 1)}</span>

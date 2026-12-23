@@ -69,6 +69,7 @@ export const facets = crystal();
 function shell(group: SVGGElement, mesh: Face[]) {
   const paths = Array.from(group.querySelectorAll('path:not(.cp-sheen)'));
   const reflections = Array.from(group.querySelectorAll<SVGPathElement>('.cp-sheen'));
+  const wasRear: (boolean | undefined)[] = new Array(mesh.length);
   return (project: Project) => {
     mesh.forEach(({ vertices, finish }, index) => {
       const points = vertices.map(project);
@@ -76,11 +77,15 @@ function shell(group: SVGGElement, mesh: Face[]) {
       const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
       const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
       const nz = ux * vy - uy * vx;
+      const rear = nz <= 0;
       const path = paths[index];
-      path.toggleAttribute('data-rear', nz <= 0);
       const reflection = reflections[index];
-      reflection?.toggleAttribute('data-rear', nz <= 0);
-      if (nz <= 0) return;
+      if (wasRear[index] !== rear) {
+        wasRear[index] = rear;
+        path.toggleAttribute('data-rear', rear);
+        reflection?.toggleAttribute('data-rear', rear);
+      }
+      if (rear) return;
       const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz;
       const light = Math.max(0, (.52 * nx - .69 * ny + .5 * nz) / Math.hypot(nx, ny, nz));
       const glint = light ** 6;

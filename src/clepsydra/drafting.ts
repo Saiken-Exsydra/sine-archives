@@ -48,14 +48,51 @@ export class Projection {
     return this.project(x * this.cos - z * this.sin, this.depth(x, z), h);
   }
 
+  worldMoveTo(x: number, z: number, h: number) {
+    const depth = z * this.cos + x * this.sin;
+    const y = h - this.level;
+    const scale = 2140 / (2140 - depth * this.forward - y * this.up);
+    this.ctx.moveTo((x * this.cos - z * this.sin) * scale, (depth * this.up - y * this.forward) * scale);
+  }
+
+  worldLineTo(x: number, z: number, h: number) {
+    const depth = z * this.cos + x * this.sin;
+    const y = h - this.level;
+    const scale = 2140 / (2140 - depth * this.forward - y * this.up);
+    this.ctx.lineTo((x * this.cos - z * this.sin) * scale, (depth * this.up - y * this.forward) * scale);
+  }
+
   polar(r: number, a: number, h: number) {
     return this.project(r * Math.sin(a), r * Math.cos(a), h);
+  }
+
+  polarMoveTo(r: number, a: number, h: number) {
+    const depth = r * Math.cos(a);
+    const y = h - this.level;
+    const scale = 2140 / (2140 - depth * this.forward - y * this.up);
+    this.ctx.moveTo(r * Math.sin(a) * scale, (depth * this.up - y * this.forward) * scale);
+  }
+
+  polarLineTo(r: number, a: number, h: number) {
+    const depth = r * Math.cos(a);
+    const y = h - this.level;
+    const scale = 2140 / (2140 - depth * this.forward - y * this.up);
+    this.ctx.lineTo(r * Math.sin(a) * scale, (depth * this.up - y * this.forward) * scale);
   }
 
   arc(r: number, h: number, a = 0, b = tau, count = Math.max(1, Math.ceil(Math.abs(b - a) * 13))) {
     const points: XY[] = [];
     for (let i = 0; i <= count; i++) points.push(this.polar(r, a + (b - a) * i / count, h));
     return points;
+  }
+
+  arcToPath(r: number, h: number, a = 0, b = tau, count = Math.max(1, Math.ceil(Math.abs(b - a) * 13)), moveFirst = false) {
+    const span = b - a;
+    for (let i = 0; i <= count; i++) {
+      const angle = a + span * i / count;
+      if (i === 0 && moveFirst) this.polarMoveTo(r, angle, h);
+      else this.polarLineTo(r, angle, h);
+    }
   }
 
   path(points: XY[]) {
@@ -113,9 +150,17 @@ export class Projection {
       const j = (i + 1) % 4, a = top[i], b = top[j], c = bottom[j];
       if ((b[0] - a[0]) * (c[1] - a[1]) > (b[1] - a[1]) * (c[0] - a[0])) continue;
       this.face([a, b, c, bottom[i]], i % 2 ? '#10151f' : '#242d3b', line, .9);
-      for (let n = 1; n <= ribs; n++) {
-        const t = n / (ribs + 1);
-        this.stroke([along(a, b, t), along(bottom[i], c, t)], '#8c9caf', .65);
+      if (ribs > 0) {
+        const ctx = this.ctx;
+        ctx.beginPath();
+        for (let n = 1; n <= ribs; n++) {
+          const t = n / (ribs + 1);
+          ctx.moveTo(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+          ctx.lineTo(bottom[i][0] + (c[0] - bottom[i][0]) * t, bottom[i][1] + (c[1] - bottom[i][1]) * t);
+        }
+        ctx.strokeStyle = '#8c9caf';
+        ctx.lineWidth = .65;
+        ctx.stroke();
       }
     }
     this.face(top, this.shade(top[0], top[2], '#495360', '#171d2a', '#313948'), pale, 1.1);

@@ -9,21 +9,36 @@ function randomSequence(seed: number) {
   };
 }
 
+const glowSprites = new Map<string, HTMLCanvasElement | OffscreenCanvas>();
+function getGlowSprite(color: string) {
+  const existing = glowSprites.get(color);
+  if (existing) return existing;
+  const sprite = typeof OffscreenCanvas !== 'undefined'
+    ? new OffscreenCanvas(192, 192)
+    : document.createElement('canvas');
+  if (sprite.width !== 192) sprite.width = sprite.height = 192;
+  const b = sprite.getContext('2d') as Context | null;
+  if (!b) return undefined;
+  const g = b.createRadialGradient(96, 96, 0, 96, 96, 96);
+  g.addColorStop(0, 'rgba(' + color + ',1)');
+  g.addColorStop(0.12, 'rgba(' + color + ',0.7)');
+  g.addColorStop(0.36, 'rgba(' + color + ',0.32)');
+  g.addColorStop(0.68, 'rgba(' + color + ',0.09)');
+  g.addColorStop(1, 'rgba(' + color + ',0)');
+  b.fillStyle = g;
+  b.fillRect(0, 0, 192, 192);
+  glowSprites.set(color, sprite);
+  return sprite;
+}
+
 export function glow(c: Context, x: number, y: number, rx: number, ry: number, color: string, intensity: number) {
-  c.save();
-  c.translate(x, y);
-  c.scale(rx, ry);
-  const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-  [
-    [0, 1],
-    [0.12, 0.7],
-    [0.36, 0.32],
-    [0.68, 0.09],
-    [1, 0],
-  ].forEach(([t, v]) => g.addColorStop(t, 'rgba(' + color + ',' + v * intensity + ')'));
-  c.fillStyle = g;
-  c.fillRect(-1, -1, 2, 2);
-  c.restore();
+  if (rx <= 0 || ry <= 0 || intensity <= 0) return;
+  const sprite = getGlowSprite(color);
+  if (!sprite) return;
+  const prev = c.globalAlpha;
+  c.globalAlpha = prev * Math.min(1, intensity);
+  c.drawImage(sprite, x - rx, y - ry, rx * 2, ry * 2);
+  c.globalAlpha = prev;
 }
 // Draw the filaments and the bright core once per canvas size. Only the dust moves.
 export function paintField(ctx: Context, width: number, height: number) {
