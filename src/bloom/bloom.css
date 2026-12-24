@@ -333,11 +333,6 @@
 }
 .bl-study .bl-topics button + button { border-left: 1px solid var(--bloom-line); }
 .bl-topics span { color: var(--bloom-pollen); font: .72rem var(--font-mono, monospace); letter-spacing: .12em; }
-.bl-study .bl-topics button[aria-pressed=true] {
-  background: linear-gradient(0deg, #d5c58514, #d5c58506);
-  box-shadow: inset 0 -2px var(--bloom-pollen);
-  color: #fff9dc;
-}
 .bl-study .academy-figure {
   padding: clamp(16px, 1.6vw, 25px);
   background: radial-gradient(ellipse at 30% 54%, #1d332654, transparent 52%),

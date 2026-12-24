@@ -164,7 +164,7 @@ export function Coast() {
           {zones.map(zone => <p key={zone.id} aria-hidden={selected !== zone.id}>{zone.detail}</p>)}
         </div>
         <div className="sh-controls">
-          <div role="group" aria-label={pt ? 'Comparar as Margens conhecidas' : 'Compare known Shores'}>
+          <div className="sine-toggles" role="group" aria-label={pt ? 'Comparar as Margens conhecidas' : 'Compare known Shores'}>
             {(pt ? ['Abissal', 'Luminosa'] : ['Abyssal', 'Luminant']).map((label, i) => <button type="button" key={label}
               onClick={() => setLuminant(i === 1)} aria-pressed={luminant === (i === 1)}>
               <i aria-hidden="true" />{label}

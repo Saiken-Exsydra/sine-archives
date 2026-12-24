@@ -30,6 +30,10 @@ export const SINE_COPY = {
     'pt-br': 'SYNUS INTEGRATED NETWORK OF EQUILIBRIUM · FUND. AI 1026',
   },
   title: 'SiNE',
+  indexQuote: {
+    en: ['A wall against the dark.', 'A wonder in the light.'],
+    'pt-br': ['A Coroa pode deter a promessa.', 'Alguém ainda precisa sustentar o chão sob ela.'],
+  },
   quote: {
     en: 'The Crown may own the promise. Someone must still build the floor beneath it.',
     'pt-br': 'A Coroa pode deter a promessa. Alguém ainda precisa sustentar o chão sob ela.',

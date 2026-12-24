@@ -9,7 +9,8 @@
   color: var(--sine-pearl);
 }
 .lib-inner {
-  max-width: var(--academy-width);
+  width: 100%;
+  max-width: var(--library-width);
   margin: auto;
 }
 .lib-mast,
@@ -26,6 +27,14 @@
   gap: clamp(16px, 3vw, 48px);
   padding: 0 0 18px;
   border-bottom: 1px solid var(--border);
+}
+.library:has(.lib-reader) .lib-mast {
+  padding-bottom: 12px;
+  border-bottom-color: color-mix(in srgb, var(--border) 68%, transparent);
+}
+.library:has(.lib-reader) .lib-mast img {
+  width: 38px;
+  height: 38px;
 }
 .lib-desk-badge {
   font: 500 0.64rem/1.2 var(--font-mono);
@@ -88,14 +97,14 @@
 }
 .lib-feature {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: clamp(34px, 6vw, 98px);
+  gap: clamp(32px, 5vw, 96px);
   margin: clamp(20px, 3vh, 32px) 0;
-  padding: clamp(22px, 3vh, 38px) clamp(24px, 3.6vw, 48px);
+  padding: clamp(24px, 3vh, 44px) clamp(24px, 3.6vw, 56px);
 }
 .lib-feature-copy {
-  max-width: 660px;
+  max-width: 760px;
 }
 .lib-label {
   font: 500 0.71rem/1.5 var(--font-mono);
@@ -117,13 +126,13 @@
 .lib-sub {
   font: italic clamp(1.28rem, 1.72vw, 1.72rem)/1.26 var(--font-serif);
   margin: 0;
-  max-width: 29ch;
+  max-width: 36ch;
   text-wrap: balance;
   color: color-mix(in srgb, var(--sine-pearl) 86%, var(--sine-platinum));
 }
 .lib-intro {
   font: normal clamp(1.06rem, 1.24vw, 1.25rem)/1.6 var(--font-serif);
-  max-width: 47ch;
+  max-width: 54ch;
   color: var(--sine-pearl);
   margin: 20px 0;
 }
@@ -239,7 +248,7 @@
   font: normal clamp(1rem, 1.42vw, 1.4rem)/1.2 var(--font-serif);
 }
 .plate-drawing {
-  max-height: 350px;
+  max-height: clamp(300px, 26vw, 440px);
   width: 100%;
   height: auto;
   display: block;
@@ -431,16 +440,43 @@
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 .lib-catalog li {
   display: flex;
-  gap: 20px;
-  align-items: center;
-  padding: 18px 20px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px;
+  min-height: 100%;
+  overflow: hidden;
+  border-inline-start: 2px solid color-mix(in srgb, var(--sine-platinum) 26%, transparent);
+}
+.lib-catalog-card[data-outlet='dive-medicine'],
+.lib-catalog-card[data-outlet='assay-bench'] {
+  border-inline-start-color: color-mix(in srgb, var(--sine-aqua) 56%, transparent);
+}
+.lib-catalog-card[data-outlet='margin-review'] {
+  border-inline-start-color: color-mix(in srgb, var(--sine-lilac) 58%, transparent);
+}
+.lib-catalog-card[data-outlet='civic-almanac'],
+.lib-catalog-card[data-outlet='press-room'],
+.lib-catalog-card[data-outlet='academy-common'] {
+  border-inline-start-color: color-mix(in srgb, var(--sine-pearl) 48%, transparent);
+}
+.lib-catalog-card[data-outlet='industrial-reader'] {
+  border-inline-start-color: color-mix(in srgb, var(--sine-crimson) 60%, var(--sine-pearl));
 }
 .lib-catalog-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   min-width: 0;
+  padding-inline-end: 28px;
 }
 .lib-entry-ref {
   margin-bottom: 6px;
@@ -462,7 +498,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
 }
 .lib-catalog-card::after {
   background: var(--sine-pearl-spectrum);
@@ -487,6 +523,9 @@
 }
 .lib-catalog li small {
   display: block;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--sine-platinum) 12%, transparent);
   color: var(--sine-platinum);
   font: 500 0.72rem/1.45 var(--font-mono);
   letter-spacing: 0.08em;
@@ -503,13 +542,27 @@
   flex: none;
 }
 .lib-entry-mark {
-  flex: none;
-  margin-inline-start: auto;
-  width: clamp(68px, 7vw, 96px);
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: clamp(52px, 4.5vw, 76px);
   height: auto;
   opacity: .085;
+  z-index: 0;
   pointer-events: none;
   transition: opacity var(--selection) var(--ease), transform var(--settle) var(--ease);
+}
+@media (min-width: 1100px) {
+  .lib-catalog ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (min-width: 1850px) {
+  .lib-catalog ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
 @media (max-width: 1120px) {
   .lib-topic-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -603,12 +656,16 @@
     width: 32px;
     right: 12px;
     top: 10px;
-    z-index: -1;
+    bottom: auto;
+    z-index: 0;
     opacity: .16;
   }
   .lib-catalog li {
     padding: 14px;
     gap: 14px;
+  }
+  .lib-catalog-copy {
+    padding-inline-end: 0;
   }
   .plate-drawing {
     max-height: 300px;

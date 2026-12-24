@@ -29,7 +29,7 @@ export function ExaminationNavigation({ character, section, locale, inert, entry
   return <div className="examination-nav examination-chrome" inert={inert} aria-hidden={inert}>
     {!horizontal && primary && <AffiliationInsignia affiliation={primary} locale={locale}/>}
     <SiNEPlusColumn />
-    <div role="tablist" aria-label={locale === 'en' ? 'Record sections' : 'Seções do registro'}
+    <div className="sine-toggles" role="tablist" aria-label={locale === 'en' ? 'Record sections' : 'Seções do registro'}
       aria-orientation={horizontal ? 'horizontal' : 'vertical'}>
       {sections.map((item, index) => <a key={item} href={characterHref(character.id, item)} role="tab" className="pearl-interaction"
         id={'tab-' + item} aria-selected={item === section} tabIndex={item === section ? 0 : -1}

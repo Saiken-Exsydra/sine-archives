@@ -348,8 +348,22 @@ function Chamber({
   }
 
   useLayoutEffect(() => {
-    if (active) showSection(section, requestedScroll.current === section);
+    const smooth = requestedScroll.current === section;
+    if (active) showSection(section, smooth);
     requestedScroll.current = null;
+    // A direct lesson link can land before the folio fonts finish reflowing
+    // earlier plates. Correct its position only if the reader hasn't moved.
+    const area = surface.current;
+    if (!active || !area || smooth || section === 'threshold' || section === 'dive') return;
+    const initialTop = area.scrollTop;
+    const heading = document.activeElement;
+    let cancelled = false;
+    void document.fonts.ready.then(() => {
+      if (!cancelled && document.activeElement === heading && area.scrollTop === initialTop) {
+        showSection(section, false);
+      }
+    });
+    return () => { cancelled = true; };
   }, [section, active]);
 
   function navigateSection(event: MouseEvent<HTMLElement>, target: Section) {

@@ -112,7 +112,7 @@ export function InstrumentsBench({
           </p>
         </header>
 
-        <div className="ins-layer-strip" role="tablist" onKeyDown={navigateTabs} aria-label={pt ? 'Partes do Point' : 'Parts of the Point'}>
+        <div className="ins-layer-strip sine-toggles" role="tablist" onKeyDown={navigateTabs} aria-label={pt ? 'Partes do Point' : 'Parts of the Point'}>
           {instrumentLayers.map((layer) => {
             const selected = layer.id === activeLayer;
             return (
@@ -154,7 +154,7 @@ export function InstrumentsBench({
             <div className="ins-global-bar" aria-label={pt ? 'Formato e montagem do Point' : 'Point form factor and assembly view controls'}>
               <div className="ins-control-group">
                 <span className="ins-control-label">{pt ? 'CARCAÇA' : 'CASING'}</span>
-                <div className="ins-segmented" role="group" aria-label={pt ? 'Carcaça do Point' : 'Point casing'}>
+                <div className="ins-segmented sine-toggles" role="group" aria-label={pt ? 'Carcaça do Point' : 'Point casing'}>
                   {formFactors.map((ff) => {
                     const selected = formFactor === ff.id;
                     return (
@@ -177,7 +177,7 @@ export function InstrumentsBench({
                 <span className="ins-control-label">{pt ? 'MONTAGEM' : 'ASSEMBLY'}</span>
                 <button
                   type="button"
-                  className="ins-explode-btn"
+                  className="ins-explode-btn sine-toggle"
                   aria-pressed={exploded}
                   data-active={exploded}
                   onClick={() => setExploded((prev) => !prev)}
@@ -298,7 +298,7 @@ export function InstrumentsBench({
                   <span className="ins-micro-label">{pt ? 'ENCAIXE · ~1 CM' : 'LEAF BAY · ~1 CM'}</span>
                   <button
                     type="button"
-                    className="ins-mini-btn"
+                    className="ins-mini-btn sine-toggle"
                     aria-pressed={leafEjected}
                     onClick={() => setLeafEjected((prev) => !prev)}
                   >
@@ -330,7 +330,7 @@ export function InstrumentsBench({
                 <div className="ins-sub-section">
                   <div className="ins-sub-head">
                     <span className="ins-micro-label">{pt ? 'COMPARE OS SCRIPTS' : 'COMPARE SCRIPTS'}</span>
-                    <div className="ins-segmented ins-segmented--compact" role="group" aria-label={pt ? 'Compare a flexibilidade dos Scripts' : 'Script tolerance comparison'}>
+                    <div className="ins-segmented ins-segmented--compact sine-toggles" role="group" aria-label={pt ? 'Compare a flexibilidade dos Scripts' : 'Script tolerance comparison'}>
                       <button
                         type="button"
                         className="ins-seg-btn"
@@ -373,7 +373,7 @@ export function InstrumentsBench({
                       </p>
                       <button
                         type="button"
-                        className="ins-gate-btn"
+                        className="ins-gate-btn sine-toggle"
                         aria-pressed={gateOpen}
                         data-open={gateOpen}
                         onClick={() => setGateOpen((prev) => !prev)}
@@ -392,7 +392,7 @@ export function InstrumentsBench({
                   </div>
 
                   <p className="ins-caption">{pt ? 'Uma Quire é um conjunto de Folhas. A Academia fornece estas dez pra tarefas do dia a dia. Escolha uma pra conhecer o Script dela.' : 'A Quire is a set of Leaves. The Academy issues these ten for everyday tasks. Choose one to explore its Script.'}</p>
-                  <div className="ins-quire-tray" role="group" aria-label={pt ? 'Dez Folhas da Common Quire' : 'Common Quire ten-slot tray'}>
+                  <div className="ins-quire-tray sine-toggles" role="group" aria-label={pt ? 'Dez Folhas da Common Quire' : 'Common Quire ten-slot tray'}>
                     {commonQuireItems.map((item) => {
                       const selected = item.id === currentQuire.id;
                       return (
@@ -429,7 +429,7 @@ export function InstrumentsBench({
                         <div className="ins-sub-head">
                           <span className="ins-micro-label">{pt ? 'UMA CADEIRA · TRÊS ANCHORS' : 'ONE CHAIR · THREE ANCHORS'}</span>
                         </div>
-                        <div className="ins-segmented ins-segmented--compact" role="group" aria-label={pt ? 'Efeito da Anchor na cadeira articulada' : 'Anchor lens for Articulated Chair'}>
+                        <div className="ins-segmented ins-segmented--compact sine-toggles" role="group" aria-label={pt ? 'Efeito da Anchor na cadeira articulada' : 'Anchor lens for Articulated Chair'}>
                           {anchorLenses.map((lens) => {
                             const selected = lens.id === anchorLens;
                             return (

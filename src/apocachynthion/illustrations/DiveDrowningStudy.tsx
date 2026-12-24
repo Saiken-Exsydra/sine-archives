@@ -187,7 +187,7 @@ export function DiveDrowningStudy({ interactive = ENABLE_DROWNING_INTERACTION }:
     data-drowning-band={band}
     data-drowning-state={blocked ? 'blocked' : 'trapped'}>
 
-    <div className="drowning-band-bar" role="group" aria-label={text.bandLabel}>
+    <div className="drowning-band-bar sine-toggles" role="group" aria-label={text.bandLabel}>
       {(['shallow', 'deep', 'abyssal'] as const).map(key => (
         <button
           key={key}

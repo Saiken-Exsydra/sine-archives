@@ -371,7 +371,7 @@ export function DiveSinkingStudy({ interactive = ENABLE_SINKING_INTERACTION }: {
         <span className="sync-notation-kicker">{text.syncHeading}</span>
         <span className="sync-notation-step">{activeSync.code} // {activeSync.name}</span>
       </div>
-      <div className="sync-notation-grid" role="group" aria-label={text.syncGroupLabel}>
+      <div className="sync-notation-grid sine-toggles" role="group" aria-label={text.syncGroupLabel}>
         {relations.map(stage => {
           const selected = stage.id === relation;
           return (

@@ -175,7 +175,7 @@ export function HistoryShowcase({ active, href, slideIndex, slideCount }: {
       </div>
     </div>
     <div className="history-controls">
-      <button type="button" className="history-motion" onClick={toggleMotion} disabled={reduced}
+      <button type="button" className="history-motion sine-toggle" onClick={toggleMotion} disabled={reduced}
         aria-pressed={paused || reduced} aria-label={motionLabel[locale]}>
         {!reduced && <svg viewBox="0 0 12 12" width="11" aria-hidden="true" fill="currentColor">
           <path d={paused ? 'M2 1L11 6 2 11Z' : 'M2 1h2v10H2zM8 1h2v10H8z'} />

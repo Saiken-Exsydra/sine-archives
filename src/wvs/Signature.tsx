@@ -111,7 +111,7 @@ export function Antiphon() {
         <small>Antiphon · The Leviathan Call</small>
         <h2>{call[phase][0]}</h2>
         <p aria-live="polite">{call[phase][1]}</p>
-        <div className="w-row">
+        <div className="w-row sine-toggles">
           {call.map(([label], i) => (
             <button
               type="button"
@@ -209,7 +209,7 @@ export function Concordance({ open }: { open: boolean }) {
               ? 'Knowledge gives Weight to valid causal paths toward the established outcome. An unreachable outcome cannot become a Canon.'
               : 'Optical, Resonance and submerged observations agree on the envelope. Each contributing ship keeps its portion of the record if the link breaks. Canonization requires Opening.'}
         </p>
-        <div className="w-row">
+        <div className="w-row sine-toggles">
           {observations.map((label, i) => (
             <button
               type="button"

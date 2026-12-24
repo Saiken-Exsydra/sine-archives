@@ -48,7 +48,7 @@ export function BookCompendium({
           <InscriptionPlate />
         </header>
 
-        <div className="book-tab-bar" ref={tabs} onKeyDown={navigateTabs} role="tablist" aria-label={pt ? 'Pranchas de referência do Livro' : 'The Book reference plates'}>
+        <div className="book-tab-bar sine-toggles" ref={tabs} onKeyDown={navigateTabs} role="tablist" aria-label={pt ? 'Pranchas de referência do Livro' : 'The Book reference plates'}>
           {bookPlatesData.map((item, index) => {
             const selected = item.id === plate.id;
             return (

@@ -136,6 +136,33 @@ test('edge previews expose the adjacent room and continue into a selection', asy
   await expect(index).toHaveAttribute('data-domain', 'history');
 });
 
+test('History and Systems stay one room apart across both ends of the carousel', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto('/?lang=en#archive-index');
+  const index = page.locator('#archive-index');
+  await expect(index).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(index).toHaveAttribute('data-domain', 'history');
+  const rooms = index.locator('.domain-room');
+  const systems = rooms.first();
+  const history = rooms.last();
+  const left = (room: typeof systems) => room.evaluate(el => el.getBoundingClientRect().left);
+  await expect.poll(() => left(history)).toBeCloseTo(0, 0);
+
+  for (const [name, incoming, outgoing, direction] of [
+    ['Systems', systems, history, 1], ['History', history, systems, -1],
+  ] as const) {
+    const edge = index.getByRole('button', { name: 'Show ' + name });
+    await edge.hover();
+    await expect.poll(() => left(incoming)).toBeCloseTo(direction * 1200 * .92, 0);
+    await edge.click();
+    await expect(index).toHaveAttribute('data-domain', name.toLowerCase());
+    await expect.poll(() => left(incoming)).toBeCloseTo(0, 0);
+    expect(await left(outgoing)).toBeCloseTo(-direction * 1200, 0);
+  }
+});
+
 test('phone swipe, reduced motion and direct domain entries', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

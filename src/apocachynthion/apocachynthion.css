@@ -1,6 +1,7 @@
 .academy {
   --academy-gutter: clamp(20px, 4.5vw, 76px);
   --academy-width: 1240px;
+  --library-width: clamp(1240px, 84vw, 2400px);
   --rail-top: max(28px, env(safe-area-inset-top));
   --rail-clearance: calc(var(--rail-top) + 72px);
   --control-height: 36px;
@@ -83,6 +84,17 @@
   background: var(--glass-obsidian);
   border: 1px solid var(--glass-border-subtle);
   box-shadow: inset 0 1px var(--glass-highlight);
+  transition: max-width var(--settle) var(--ease);
+}
+
+.academy:has([data-room='library'][data-active='true']) .redactory-rail {
+  max-width: var(--library-width);
+}
+
+@media (min-width: 1161px) {
+  .academy:has([data-room='library'][data-active='true']) .redactory-rail {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, min(46%, 640px)) minmax(0, 1fr);
+  }
 }
 
 @supports (backdrop-filter: blur(1px)) {
@@ -642,6 +654,7 @@
  * ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .redactory-rail,
   .redactory-wing-link,
   .redactory-ledger-item::before,
   .redactory-ledger-item { transition: none; }

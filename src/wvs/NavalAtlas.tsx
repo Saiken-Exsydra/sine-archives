@@ -184,7 +184,7 @@ function Cores({ initial }: { initial: BlackId }) {
     <>
       <div className="w-study-heading">
         <h1>Black Cores</h1>
-        <div className="w-row w-tabs">
+        <div className="w-row w-tabs sine-toggles">
           {blackIds.map((id) => (
             <button type="button" aria-pressed={id === ship} key={id} onClick={() => setShip(id)}>
               {fleet[id].name}

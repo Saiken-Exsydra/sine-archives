@@ -265,7 +265,7 @@ function Examination({ id }: { id: VesselId }) {
         </div>
       )}
       <div className="w-controls">
-        <fieldset className="w-views" aria-label="Recognition view">
+        <fieldset className="w-views sine-toggles" aria-label="Recognition view">
           {modes.map((item) => (
             <button
               type="button"
@@ -279,7 +279,7 @@ function Examination({ id }: { id: VesselId }) {
           ))}
         </fieldset>
         {!compare && (
-          <div className="w-switches">
+          <div className="w-switches sine-toggles">
             <button
               type="button"
               className="w-authority"
@@ -297,7 +297,7 @@ function Examination({ id }: { id: VesselId }) {
         <>
           {authority && (
             <div className="w-authorities">
-              <div className="w-row">
+              <div className="w-row sine-toggles">
                 {(['Victorian Rite', 'SiNE', 'Together'] as const).map((choice, i) => (
                   <button
                     type="button"
@@ -320,7 +320,7 @@ function Examination({ id }: { id: VesselId }) {
           )}
           {systems && (
             <div className="w-stations" ref={instrument}>
-              <div className="w-row w-tabs">
+              <div className="w-row w-tabs sine-toggles">
                 {ship.stations.map(([, , label], i) => (
                   <button
                     type="button"

@@ -143,7 +143,7 @@ test('the Dive scrolls within the Threshold and restores the linked section in h
   const surface = page.locator('.academy-room');
   const dive = page.getByRole('heading', { name: 'The Dive', exact: true });
   const thresholdHeight = await surface.locator('.academy-chamber').evaluate(el => el.clientHeight);
-  await expect(surface.locator('.dive-return')).toBeAttached();
+  await expect(surface.locator('[data-dive-lesson=shores]')).toBeAttached();
   await expect(surface.locator('a[href*="/redactory/library/"]')).toHaveCount(0);
   await expect(dive).not.toBeInViewport();
   await expect(page.locator('.dive-ocean')).toHaveAttribute('data-test-ocean-prepared', '');
@@ -186,13 +186,13 @@ test('the Dive progresses and reverses with native scroll, then settles under re
   await move('depth');
   await expect.poll(depth).toBeGreaterThan(.7);
   await expect.poll(() => stage.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
-  await move('routing');
+  await move('sinking');
   await expect.poll(depth).toBeGreaterThan(.77);
   await move('entering');
   await expect.poll(depth).toBeLessThan(.5);
-  await move('return');
+  await move('synchronization');
   await expect.poll(depth).toBeGreaterThan(.8);
-  await move('limits');
+  await move('sinking');
   await expect(dive).toHaveAttribute('data-dive-tone', 'deep');
   await expect(page).toHaveURL(/\?section=dive$/);
   await surface.evaluate(el => { el.scrollTop = el.scrollHeight; });

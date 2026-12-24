@@ -340,8 +340,7 @@ function DivePassage({ title, scrollCue, returnLink, active, reduced, surface }:
       </div>
     </div>
     <div className="dive-content-shell">
-      <JohnDive title={title} scrollCue={scrollCue} surface={surface} reduced={reduced} />
-      <div className="dive-exit">{returnLink}</div>
+      <JohnDive title={title} scrollCue={scrollCue} active={active} reduced={reduced} returnLink={returnLink} />
     </div>
   </section>;
 }

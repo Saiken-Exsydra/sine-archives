@@ -79,7 +79,7 @@ function Collection() {
       </div>
 
       {/* Topic Filter Hairline Bar */}
-      <div className="lib-topic-bar" role="group" aria-label={pt ? 'Filtrar publicações por assunto' : 'Filter publications by desk topic'}>
+      <div className="lib-topic-bar sine-toggles" role="group" aria-label={pt ? 'Filtrar publicações por assunto' : 'Filter publications by desk topic'}>
         {topicIds.map((id) => {
           const selected = topic === id;
           const count =

@@ -1,0 +1,1004 @@
+@font-face {
+  font-family: DiveFolio;
+  src: url('./fonts/CormorantGaramond.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: DiveFolio;
+  src: url('./fonts/CormorantGaramond-Italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: DivePlex;
+  src: url('./fonts/IBMPlexMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+.dive-folio {
+  --ui: DivePlex, var(--font-mono);
+  --serif: DiveFolio, var(--font-serif);
+  --settle: var(--ease);
+  --edge: max(6.6vw, (100vw - 1500px)/2);
+  --pad: clamp(24px, 3.7vw, 76px);
+  --spectrum: var(--sine-pearl-spectrum);
+  --reading: var(--font-sans);
+  --sheet: #13161c;
+  --type: var(--sine-pearl);
+  --body: #d9dde5;
+  --dim: #c1c9d7;
+  --trim: #b6ccdc;
+  --ink: var(--sine-aqua);
+  --accent: var(--ink);
+  --veil: #cdd2de4a;
+  --wash: #50698322;
+  --foiled: var(--spectrum);
+  --foil-ink: #10151c;
+  --hot: #ffadb2;
+  --sea-edge: #a0b3c589;
+  padding-top: var(--rail-clearance);
+  background: linear-gradient(var(--bg) var(--rail-clearance), transparent var(--rail-clearance));
+}
+.dive-folio :is(h2, h3, h4, p, figure) {
+  margin: 0;
+}
+.dive-folio .folio-diver {
+  position: absolute;
+  width: 0;
+  pointer-events: none;
+  z-index: -1;
+  filter: drop-shadow(0 3px 6px #00112a66);
+}
+.dive-folio .academy-figure-heading {
+  position: absolute;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+.dive-folio .academy-figure-caption {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.dive-folio svg,
+.dive-folio canvas {
+  display: block;
+}
+.dive-folio button,
+.dive-folio a {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.dive-folio button {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+.dive-folio button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.dive-folio button:focus-visible,
+.dive-folio a:focus-visible,
+.dive-folio [tabindex='0']:focus-visible {
+  outline: 2px solid #bdeef0;
+  outline-offset: 5px;
+}
+.dive-folio a,
+.dive-folio button {
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    transform 0.18s var(--settle),
+    opacity 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.dive-folio button:active:not(:disabled),
+.dive-folio .enter:active {
+  transform: translateY(2px);
+}
+.dive-folio button:hover:not(:disabled),
+.dive-folio .enter:hover {
+  color: var(--accent);
+}
+.dive-folio .mono,
+.dive-folio .action,
+.dive-folio .reset,
+.dive-folio .choices button,
+.dive-folio .enter,
+.dive-folio .tag,
+.dive-folio .meter {
+  font: 500 11px/1.5 var(--ui);
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+}
+.dive-folio h2,
+.dive-folio h3,
+.dive-folio h4 {
+  font: 500 clamp(44px, 4.2vw, 80px)/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.dive-folio p {
+  text-wrap: pretty;
+}
+.dive-folio .cover {
+  height: clamp(540px, 43vw, 800px);
+  position: relative;
+  isolation: isolate;
+  color: var(--type);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--edge);
+  overflow: hidden;
+  background: var(--sheet);
+}
+.dive-folio .layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dive-folio .cover .layer {
+  z-index: -2;
+}
+.dive-folio .cover-text {
+  width: 47%;
+  position: relative;
+}
+.dive-folio .tag {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+}
+.dive-folio .tag:before,
+.dive-folio .tag:after {
+  content: '';
+  height: 1px;
+  width: 52px;
+  background: currentColor;
+  opacity: 0.68;
+}
+.dive-folio .cover .tag:after,
+.dive-folio .paper .tag:after {
+  display: none;
+}
+.dive-folio .cover .tag:before,
+.dive-folio .paper .tag:before {
+  width: 42px;
+}
+.dive-folio h2 {
+  font-size: clamp(108px, 10.65vw, 205px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  margin: 24px 0 14px -5px;
+}
+.dive-folio h2 i {
+  letter-spacing: -0.065em;
+  padding-right: 0.12em;
+  margin-right: -0.12em;
+  background: var(--spectrum);
+  background-clip: text;
+  color: transparent;
+}
+.dive-folio .subtitle {
+  font: italic 500 clamp(25px, 2.15vw, 42px)/1.12 var(--serif);
+  color: var(--accent);
+  letter-spacing: -0.016em;
+}
+.dive-folio .dek {
+  font: 500 clamp(19px, 1.49vw, 27px)/1.42 var(--serif);
+  max-width: 22em;
+  color: var(--body);
+  margin: 22px 0 30px;
+}
+.dive-folio .enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-size: 11px;
+  position: relative;
+}
+.dive-folio .enter svg {
+  height: 45px;
+  width: 45px;
+  transition: transform 0.4s var(--settle);
+  color: var(--accent);
+}
+.dive-folio .enter:hover svg {
+  transform: translateY(5px);
+}
+.dive-folio .enter:after {
+  content: '';
+  height: 1px;
+  width: 50px;
+  background: linear-gradient(90deg, var(--trim), transparent);
+}
+
+.dive-folio .enter:hover {
+  color: var(--type);
+}
+.dive-folio .enter:focus-visible,
+.dive-folio .paper :focus-visible {
+  outline-color: var(--accent);
+}
+
+.dive-folio .binding {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2px;
+  background: var(--spectrum);
+  z-index: 2;
+}
+.dive-folio .binding svg {
+  width: 94px;
+  position: relative;
+  top: -1px;
+}
+.dive-folio .binding path {
+  stroke: var(--trim);
+}
+.dive-folio .binding path:first-child {
+  fill: var(--sheet);
+}
+.dive-folio .paper {
+  position: relative;
+  color: var(--type);
+  isolation: isolate;
+  background: color-mix(in srgb, var(--sheet) 91%, transparent);
+  font: 400 clamp(16px, 1.19vw, 20px)/1.57 var(--reading);
+}
+.dive-folio .paper:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--wash), transparent 12%, transparent 88%, var(--wash)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.93' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0H180V180H0Z' filter='url(%23g)' opacity='.065'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+.dive-folio .paper:after {
+  content: '';
+  inset: 21px var(--pad);
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid var(--veil);
+  outline: 1px solid var(--veil);
+  outline-offset: 5px;
+  z-index: 2;
+}
+.dive-folio .plate {
+  margin: 0 var(--pad);
+  position: relative;
+  padding: clamp(72px, 6vw, 124px) calc(var(--edge) - var(--pad));
+  display: grid;
+  grid-template-columns: 41% 55%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+}
+.dive-folio .plate ~ .plate {
+  border-top: 1px solid var(--veil);
+}
+.dive-folio .plate {
+  background: radial-gradient(ellipse at 76% 50%, var(--wash), transparent 54%);
+}
+.dive-folio .plate.reverse {
+  background: radial-gradient(ellipse at 25% 50%, var(--wash), transparent 54%);
+}
+.dive-folio .plate ~ .plate:before {
+  content: '✧';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  font: 34px Georgia;
+  background: var(--sheet);
+  color: var(--trim);
+  padding: 0 14px;
+}
+.dive-folio .corner {
+  position: absolute;
+  top: 15px;
+  left: calc(var(--pad) - 6px);
+  width: 55px;
+  aspect-ratio: 1;
+  height: auto;
+  color: var(--trim);
+}
+.dive-folio .corner.right {
+  left: auto;
+  right: calc(var(--pad) - 6px);
+  transform: scaleX(-1);
+}
+.dive-folio .paper .tag {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+.dive-folio .paper h3 {
+  margin: 20px 0 23px;
+  font-size: clamp(43px, 3.86vw, 75px);
+  line-height: 1.02;
+}
+.dive-folio .copy p + p {
+  margin-top: 0.8em;
+}
+.dive-folio .paper .copy > p,
+.dive-folio .paper .note p {
+  color: var(--body);
+}
+.dive-folio .paper .copy p {
+  max-width: 51ch;
+}
+.dive-folio .paper .meter {
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
+
+.dive-folio .paper .note p {
+  font-size: 1.01em;
+  line-height: 1.57;
+  margin: 0;
+}
+
+.dive-folio .paper .action,
+.dive-folio .paper .choices button,
+.dive-folio .paper .reset {
+  font-size: 11px;
+}
+
+.dive-folio .paper .danger {
+  --accent: var(--hot);
+  --ink: var(--hot);
+}
+
+@media (min-width: 921px) {
+  .dive-folio .plate:not(.folio-entering) {
+    grid-template-columns: 43% 51%;
+  }
+  .dive-folio .plate.reverse {
+    grid-template-columns: 51% 43%;
+  }
+  .dive-folio .plate.reverse .diagram {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .dive-folio .plate.reverse .copy {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+.dive-folio .paper button:hover:not(:disabled) {
+  color: var(--type);
+  border-color: var(--accent);
+}
+.dive-folio .controls,
+.dive-folio .choices {
+  display: flex;
+  gap: 10px 23px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dive-folio .controls {
+  margin-top: 18px;
+}
+.dive-folio .choices {
+  gap: 4px 18px;
+}
+.dive-folio .action,
+.dive-folio .choices button,
+.dive-folio .reset {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  letter-spacing: 0.092em;
+}
+.dive-folio .action {
+  color: var(--ink);
+  position: relative;
+  border-block: 1px solid var(--veil);
+  padding: 10px 5px;
+}
+.dive-folio .folio-entering .controls {
+  gap: 16px 26px;
+  margin-top: 28px;
+}
+.dive-folio .folio-entering .action.primary {
+  position: relative;
+  overflow: hidden;
+  min-height: 62px;
+  padding: 14px 22px;
+  gap: 17px;
+  background: var(--foiled);
+  color: var(--foil-ink);
+  border: 0;
+  font: 500 14px/1.4 var(--ui);
+  letter-spacing: 0.14em;
+  outline: 1px solid var(--veil);
+  outline-offset: 4px;
+  transition:
+    transform 0.2s,
+    outline-color 0.25s,
+    box-shadow 0.3s;
+}
+.dive-folio .folio-entering .primary:hover,
+.dive-folio .folio-entering .primary:focus-visible {
+  outline-color: var(--accent);
+  box-shadow: 0 0 32px var(--wash);
+}
+.dive-folio .folio-entering .action.primary:before {
+  display: none;
+}
+.dive-folio .folio-entering .primary svg {
+  width: 26px;
+  height: 30px;
+}
+.dive-folio .reset {
+  font-size: 10px;
+  opacity: 0.83;
+}
+.dive-folio .reset::before {
+  content: '↺';
+  font: 19px Georgia;
+}
+.dive-folio .hint {
+  font: italic 500 clamp(18px, 1.38vw, 25px)/1.3 var(--serif);
+  color: var(--dim);
+  margin-top: 15px;
+}
+.dive-folio .note {
+  position: relative;
+  padding-top: 20px;
+  margin-top: 21px;
+  min-height: 9.5em;
+  border-top: 1px solid var(--veil);
+  font-size: 0.94em;
+}
+.dive-folio .note .mono {
+  display: block;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  margin-bottom: 10px;
+}
+.dive-folio .diagram {
+  position: relative;
+  min-width: 0;
+}
+.dive-folio .stage {
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dive-folio .stage:active {
+  cursor: grabbing;
+}
+.dive-folio .stage canvas,
+.dive-folio .stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dive-folio .bench-art {
+  aspect-ratio: 620/460;
+}
+.dive-folio .meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-block: 1px solid var(--veil);
+  padding: 4px 0;
+  min-height: 45px;
+  font-size: 10px;
+}
+.dive-folio .meter strong {
+  font-weight: 500;
+  color: var(--accent);
+}
+.dive-folio .folio-entering .solid {
+  filter: saturate(0.55) brightness(1.08);
+}
+
+.dive-folio .folio-entering {
+  padding-top: clamp(72px, 5.75vw, 115px);
+}
+
+.dive-folio .inkcut {
+  height: clamp(430px, 34vw, 650px);
+  background: #11222c;
+  outline: 1px solid var(--sea-edge);
+  outline-offset: 5px;
+}
+
+.dive-folio .folio-depth h4 {
+  font-style: italic;
+  font-size: clamp(32px, 2.55vw, 54px);
+  margin-bottom: 10px;
+}
+.dive-folio .folio-depth .note {
+  min-height: 12em;
+}
+.dive-folio .folio-depth .stage {
+  cursor: ns-resize;
+}
+.dive-folio .folio-depth input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  height: 100%;
+  pointer-events: none;
+  margin: 0;
+  writing-mode: vertical-lr;
+  direction: ltr;
+}
+.dive-folio .folio-depth .stage:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 9px;
+}
+.dive-folio .folio-depth .note h4 {
+  color: var(--type);
+  letter-spacing: -0.02em;
+}
+.dive-folio .danger h3,
+.dive-folio .danger .meter span {
+  color: var(--accent);
+}
+.dive-folio .relations {
+  margin-top: 22px;
+}
+.dive-folio .relations button {
+  flex-direction: column;
+}
+@media (min-width: 921px) and (max-width: 1250px) {
+  .dive-folio .folio-entering .action.primary {
+    padding-inline: 24px;
+    font-size: 12px;
+    min-height: 56px;
+  }
+  .dive-folio .folio-entering .controls {
+    gap: 15px;
+  }
+
+}
+@media (max-width: 920px) {
+  .dive-folio .cover {
+    height: 520px;
+  }
+  .dive-folio h2 {
+    font-size: clamp(80px, 11.4vw, 103px);
+  }
+  .dive-folio .dek {
+    font-size: 18px;
+  }
+  .dive-folio .subtitle {
+    font-size: 23px;
+  }
+  .dive-folio .plate {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .dive-folio .plate {
+    padding-block: 58px;
+  }
+
+  .dive-folio .plate .diagram {
+    width: min(100%, 650px);
+    margin: auto;
+  }
+  .dive-folio .plate .copy {
+    max-width: 650px;
+    width: 100%;
+    margin: auto;
+  }
+  .dive-folio .inkcut {
+    height: clamp(340px, 68vw, 510px);
+  }
+  .dive-folio .folio-entering .diagram {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .dive-folio .folio-entering .action.primary {
+    min-height: 53px;
+    font-size: 12px;
+    padding: 14px 22px;
+    gap: 10px;
+  }
+  .dive-folio .folio-entering .action.primary svg {
+    width: 21px;
+  }
+  .dive-folio .folio-entering .controls {
+    gap: 12px 18px;
+  }
+  .dive-folio .paper .hint {
+    font-size: 18px;
+  }
+  .dive-folio .paper .meter,
+  .dive-folio .paper .reset {
+    font-size: 9px;
+    letter-spacing: 0.035em;
+  }
+  .dive-folio .paper .choices button,
+  .dive-folio .paper .action {
+    font-size: 10px;
+  }
+
+  .dive-folio .paper .note {
+    min-height: 0;
+  }
+  .dive-folio .paper .note p {
+    font-size: 16px;
+  }
+  .dive-folio .paper .note .mono {
+    letter-spacing: 0.1em;
+  }
+  .dive-folio .paper .plate:not(.folio-entering) .controls {
+    margin-top: 14px;
+  }
+  .dive-folio .cover {
+    height: clamp(690px, 143vw, 810px);
+    align-items: flex-start;
+    padding-top: 38px;
+  }
+  .dive-folio .cover-text {
+    width: 100%;
+  }
+  .dive-folio h2 {
+    font-size: clamp(76px, 19.8vw, 104px);
+    margin: 14px 0 10px -3px;
+  }
+  .dive-folio .subtitle {
+    font-size: clamp(20px, 5.4vw, 26px);
+  }
+  .dive-folio .dek {
+    font-size: 17px;
+    max-width: 25em;
+    line-height: 1.32;
+    margin: 14px 0 16px;
+  }
+  .dive-folio .enter {
+    font-size: 10px;
+    gap: 10px;
+  }
+  .dive-folio .enter svg {
+    width: 34px;
+    height: 34px;
+  }
+  .dive-folio .tag,
+  .dive-folio .paper .tag {
+    gap: 9px;
+    font-size: 9px;
+    letter-spacing: 0.085em;
+  }
+  .dive-folio .cover .tag:before,
+  .dive-folio .paper .tag:before {
+    width: 25px;
+  }
+  .dive-folio .corner {
+    width: 34px;
+  }
+  .dive-folio .plate {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .dive-folio .plate .copy {
+    display: contents;
+  }
+  .dive-folio .plate .diagram {
+    margin: 20px auto 0;
+    order: 1;
+  }
+  .dive-folio .plate .note {
+    order: 2;
+    margin-top: 18px;
+  }
+  .dive-folio .paper .tag {
+    width: 100%;
+  }
+  .dive-folio .plate .choices {
+    row-gap: 0;
+  }
+  .dive-folio .plate .controls {
+    margin-top: 15px;
+  }
+  .dive-folio .paper h3 {
+    font-size: clamp(32px, 9.5vw, 52px);
+    margin: 17px 0;
+  }
+  .dive-folio .controls,
+  .dive-folio .choices {
+    gap: 6px 12px;
+  }
+
+  .dive-folio .meter,
+  .dive-folio .reset {
+    font-size: 9px;
+    letter-spacing: 0.025em;
+  }
+  .dive-folio .meter {
+    gap: 5px;
+  }
+  .dive-folio .mono {
+    font-size: 10px;
+  }
+  .dive-folio .relations button {
+    font-size: clamp(11px, 3vw, 15px);
+  }
+  .dive-folio .stage.inkcut {
+    height: clamp(300px, 87vw, 380px);
+  }
+  .dive-folio .action,
+  .dive-folio .choices button {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+  .dive-folio .action.primary {
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 395px) {
+  .dive-folio .folio-entering .action.primary {
+    padding-inline: 13px;
+    font-size: 11px;
+  }
+  .dive-folio .folio-entering .controls {
+    gap: 13px;
+  }
+}
+@media (max-width: 359px) {
+
+}
+.dive-folio .folio-entering .solid {
+  opacity: 0;
+}
+
+.dive-folio .choices {
+  margin-top: 15px;
+}
+.dive-folio .relations img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+.dive-folio .folio-glyph {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: 44%;
+  height: 48%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.dive-folio .folio-glyph img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.dive-folio .stage.fixed {
+  cursor: default;
+  touch-action: pan-y;
+}
+.dive-folio .inkcut + .academy-figure-caption {
+  margin-top: 20px;
+}
+
+.dive-folio .folio-entering .primary:hover:not(:disabled) {
+  color: var(--foil-ink);
+}
+.dive-folio .paper .sine-toggles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.dive-folio .paper .sine-toggles button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  gap: 8px;
+  padding: 6px 4px;
+  font-size: var(--toggle-size, 11px);
+  font-family: var(--ui);
+  cursor: pointer;
+}
+.dive-folio .paper .sine-toggles button:disabled {
+  cursor: default;
+}
+.dive-folio .paper .relations button {
+  padding-block: 10px;
+}
+.dive-folio .contact-status {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 15px;
+  border-block: 1px solid var(--mark-registration);
+  background: var(--glass-clear);
+  color: var(--sine-platinum);
+  font: 500 var(--toggle-size, 11px)/1.45 var(--ui);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  cursor: default;
+}
+.dive-folio .contact-status span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+}
+.dive-folio .contact-status span + span {
+  border-inline-start: 1px solid var(--mark-ghost);
+}
+.dive-folio .contact-status [aria-hidden='false'] {
+  color: var(--toggle-color, var(--sine-aqua));
+  background:
+    linear-gradient(0deg, color-mix(in srgb, currentColor 11%, transparent), transparent 85%),
+    var(--toggle-edge, var(--sine-pearl-spectrum)) bottom / 100% 2px no-repeat;
+}
+.dive-folio .contact-status span:first-child {
+  --toggle-color: var(--hot);
+  --toggle-edge: linear-gradient(90deg, var(--hot), var(--type), var(--hot));
+}
+.dive-folio .folio-sinking .note {
+  order: 0;
+  min-height: 8.5em;
+}
+.dive-folio .folio-sinking .controls button:first-child {
+  --toggle-color: var(--sine-ivory);
+}
+.dive-folio .folio-drowning:has([data-drowning-state='resurfacing']) {
+  --accent: var(--sine-aqua);
+  --ink: var(--sine-aqua);
+  --wash: #28548a45;
+}
+.dive-folio .folio-drowning :is(h3, .tag, .meter span) {
+  transition: color var(--selection) var(--ease);
+}
+.dive-folio .folio-drowning .controls button:last-child:disabled {
+  color: var(--sine-aqua);
+  opacity: 1;
+}
+.dive-folio .folio-drowning .controls button + button {
+  --accent: var(--sine-aqua);
+}
+.dive-folio[data-reduced='false'] .note p {
+  animation: dive-reading var(--selection) var(--ease);
+}
+@keyframes dive-reading {
+  from { opacity: .38; transform: translateY(3px); }
+}
+.dive-folio .folio-drowning .contact-status + p {
+  margin-top: 20px;
+}
+.dive-folio .folio-drowning .note {
+  padding: 0;
+  margin: 0;
+  min-height: 8.2em;
+  border: 0;
+  font-size: 1em;
+}
+.dive-folio .folio-drowning:has([data-contact='stable']) .note .mono {
+  color: var(--sine-aqua);
+}
+.dive-folio .folio-drowning .controls svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  color: var(--accent);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.45;
+}
+.dive-folio :is(.folio-depth, .folio-synchronization) .note {
+  margin-top: 0;
+  border: 0;
+}
+.dive-folio .folio-synchronization .note {
+  min-height: 9.7em;
+}
+.dive-folio[data-reduced='true'] *,
+.dive-folio[data-reduced='true'] .choices button::after {
+  transition: none;
+}
+@media (max-width: 920px) {
+  .dive-folio {
+    --edge: 7.4vw;
+    --pad: 3.2vw;
+  }
+}
+@media (max-width: 680px) {
+  .dive-folio {
+    --edge: 7.8vw;
+    --pad: 3.6vw;
+  }
+  .dive-folio .folio-depth details.explanation {
+    order: 0;
+    margin-top: 5px;
+  }
+  .dive-folio .folio-depth .hint {
+    margin-top: 2px;
+  }
+  .dive-folio .folio-depth .choices {
+    order: 2;
+    margin-top: 20px;
+  }
+  .dive-folio .folio-depth .note {
+    order: 3;
+  }
+  .dive-folio :is(.folio-drowning, .folio-synchronization) .note {
+    order: 0;
+    min-height: 9.7em;
+  }
+  .dive-folio .folio-synchronization .note {
+    min-height: 11.3em;
+  }
+  .dive-folio .folio-drowning .controls svg {
+    width: 16px;
+  }
+  .dive-folio .folio-drowning .controls:has(button:nth-child(3)) button {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .dive-folio .paper .folio-sinking .note {
+    min-height: 10.2em;
+  }
+  .dive-folio .relations button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .dive-folio .meter {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 359px) {
+  .dive-folio .folio-drowning .note {
+    min-height: 11.3em;
+  }
+  .dive-folio .folio-drowning .controls button {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .dive-folio .sine-toggles {
+    --toggle-size: 9px;
+  }
+}
+@media (forced-colors: active) {
+  .dive-folio h2 i {
+    color: CanvasText;
+  }
+  .dive-folio button {
+    border: 1px solid ButtonText;
+  }
+  .dive-folio [aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}

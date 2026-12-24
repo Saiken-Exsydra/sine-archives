@@ -1,0 +1,111 @@
+/* Keep selection, focus and contrast consistent across the lazy-loaded rooms.
+   A room owns the layout of its rail and the artwork inside a choice. */
+:root .sine-toggles,
+:root .locale-selector {
+  gap: 0;
+}
+
+:root .sine-toggles,
+:root button.sine-toggle,
+:root .locale-selector {
+  border: 0;
+  border-block: 1px solid var(--mark-registration);
+  background: var(--glass-clear);
+}
+
+:root :is(.sine-toggles > :is(button, [role='tab']), button.sine-toggle, .locale-option) {
+  --pearl-ink: var(--sine-platinum);
+  position: relative;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--sine-platinum);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  transition: color var(--control) var(--ease), background-color var(--control) var(--ease);
+}
+:root .sine-toggles > :is(button, [role='tab']) {
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  font-size: var(--toggle-size, 11px);
+  line-height: 1.45;
+  text-align: center;
+  justify-content: center;
+}
+:root .sine-toggles > :is(button, [role='tab']) + :is(button, [role='tab']),
+:root .locale-option + .locale-option {
+  border-inline-start: 1px solid var(--mark-ghost);
+}
+:root .sine-toggles[aria-orientation='vertical'] > :is(button, [role='tab']) + :is(button, [role='tab']) {
+  border-inline-start: 0;
+  border-block-start: 1px solid var(--mark-ghost);
+}
+:root :is(.sine-toggles > :is(button, [role='tab']), button.sine-toggle, .locale-option):is(:hover, :focus-visible):not(:disabled) {
+  color: var(--sine-pearl);
+  background-color: var(--mark-ghost);
+}
+:root :is(.sine-toggles > :is(button, [role='tab']), button.sine-toggle, .locale-option):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+
+/* The language control already moves its own measured selection across the labels. */
+:root .sine-toggles > :is(button, [role='tab'])::after,
+:root button.sine-toggle::after,
+:root .locale-selection {
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--toggle-color, var(--sine-aqua)) 11%, transparent), transparent 85%),
+    var(--toggle-edge, var(--sine-pearl-spectrum)) bottom / 100% 2px no-repeat;
+  pointer-events: none;
+}
+:root .sine-toggles > :is(button, [role='tab'])::after,
+:root button.sine-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1px;
+  height: auto;
+  scale: none;
+  transform: none;
+  opacity: 0;
+  transition: opacity var(--selection) var(--ease);
+}
+:root .sine-toggles > :is(button, [role='tab']):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+  background: transparent;
+  box-shadow: none;
+}
+:root button.sine-toggle:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+  background: var(--glass-clear);
+  box-shadow: none;
+}
+:root :is(.sine-toggles > :is(button, [role='tab']), button.sine-toggle):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']),
+:root .locale-option[aria-current] {
+  --pearl-ink: var(--toggle-color, var(--sine-aqua));
+  color: var(--pearl-ink);
+}
+:root :is(.sine-toggles > :is(button, [role='tab']), button.sine-toggle):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']):is(:hover, :focus-visible):not(:disabled) {
+  color: var(--sine-pearl);
+  background-color: var(--mark-ghost);
+}
+:root :is(.sine-toggles > :is(button, [role='tab']), button.sine-toggle):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'])::after {
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .sine-toggles { --toggle-size: clamp(10px, 2.65vw, 11px); }
+  :root .sine-toggles > :is(button, [role='tab']) { letter-spacing: .02em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .sine-toggles > :is(button, [role='tab']),
+  :root .sine-toggles > :is(button, [role='tab'])::after,
+  :root button.sine-toggle,
+  :root button.sine-toggle::after { transition: none; }
+}
+@media (forced-colors: active) {
+  :root :is(.sine-toggles > :is(button, [role='tab']), button.sine-toggle):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    text-decoration: underline;
+  }
+}

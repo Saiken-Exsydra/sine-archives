@@ -72,8 +72,7 @@ export function SiNEShowcase({ active, href, slideIndex, slideCount }: {
   const playing = active && !reduced && !paused;
   const preview = hover ?? focus;
   const [network, founded] = SINE_COPY.eyebrow[locale].split(' · ');
-  const quote = SINE_COPY.quote[locale];
-  const breakAt = quote.indexOf('. ') + 1;
+  const [opening, closing] = SINE_COPY.indexQuote[locale];
   const motionLabel = reduced ? SINE_COPY.reducedMotion : paused ? SINE_COPY.resumeMotion : SINE_COPY.pauseMotion;
   const settle = { duration: paused || reduced ? 0 : motionTokens.settle, ease: motionTokens.ease };
   const pose = active || reduced || paused ? { opacity: 1, y: 0 } : { opacity: .72, y: 8 };
@@ -117,7 +116,7 @@ export function SiNEShowcase({ active, href, slideIndex, slideCount }: {
           <h2 className="sine-hero-title" aria-label={SINE_COPY.title}><Signature /></h2>
           <p className="vitrine-inscription" lang="en">{network}</p>
           <span className="vitrine-rule" aria-hidden="true" />
-          <p className="sine-hero-quote">{quote.slice(0, breakAt)} <em>{quote.slice(breakAt).trimStart()}</em></p>
+          <p className="sine-hero-quote"><strong>{opening}</strong> <em>{closing}</em></p>
           <a className="sine-cta pearl-interaction" href={href}
             onPointerEnter={() => { void loadCorporateRecord().catch(() => {}); }}
             onFocus={() => { void loadCorporateRecord().catch(() => {}); }}
@@ -161,7 +160,7 @@ export function SiNEShowcase({ active, href, slideIndex, slideCount }: {
         </m.nav>
       </div>
       <div className="sine-footer-bar">
-        <button type="button" className="sine-motion-toggle" onClick={toggleMotion} disabled={reduced}
+        <button type="button" className="sine-motion-toggle sine-toggle" onClick={toggleMotion} disabled={reduced}
           aria-pressed={paused || reduced}>
           {!reduced && <svg viewBox="0 0 12 12" width="11" aria-hidden="true" fill="currentColor">
             <path d={paused ? 'M2 1L11 6 2 11Z' : 'M2 1h2v10H2zM8 1h2v10H8z'} />

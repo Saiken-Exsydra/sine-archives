@@ -91,7 +91,7 @@ export function Convergence() {
   const [flag, setFlag] = useState(0);
   return (
     <>
-      <div className="w-row w-tabs">
+      <div className="w-row w-tabs sine-toggles">
         {['Combined screens', 'WVS · ' + activeCount, 'IVS · 288'].map((item, i) => (
           <button type="button" key={item} aria-pressed={flag === i} onClick={() => setFlag(i)}>
             {item}
@@ -166,7 +166,7 @@ export function Convergence() {
           </div>
         </div>
       </div>
-      <div className="w-row w-sequence">
+      <div className="w-row w-sequence sine-toggles">
         {protocol.map(([name], i) => (
           <button type="button" key={name} aria-pressed={step === i} onClick={() => setStep(i)}>
             {name}

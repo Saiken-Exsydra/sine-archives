@@ -261,7 +261,7 @@ export function IndividualRegistry({ current, pending, position, onSelect, onAnt
               <span>{pt ? 'Dossiês arquivados' : 'Dossiers filed'} {filed} / {collection.length}</span><SiNEDiamond /><span>{counter}</span>
             </span>
           </div>
-          <div className="registry-filters" role="group" aria-label={pt ? 'Filtrar pessoas' : 'Filter individuals'}>
+          <div className="registry-filters sine-toggles" role="group" aria-label={pt ? 'Filtrar pessoas' : 'Filter individuals'}>
             {filters.map(entry => <button key={entry.id} type="button"
               title={pt && entry.id === 'all' ? 'Mostrar todos os registros' : undefined} aria-pressed={filter === entry}
               onClick={() => {

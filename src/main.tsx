@@ -18,6 +18,7 @@ import { SiNEViewportFrame } from './chrome/SiNEViewportFrame';
 import './styles.css';
 import './chrome/tokens.css';
 import './grand-index/pearl-interaction.css';
+import './chrome/toggles.css';
 
 import SystemsEntrance from './systems/SystemsEntrance';
 const SystemsFallback = lazy(() => import('./systems/SystemsFallback'));

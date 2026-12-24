@@ -111,7 +111,7 @@ export function InteractiveWaterDiagram({
     <WaterStudy label={title} description={description} annotations={<>
       <span className="figure-surface-label" aria-hidden="true">{surfaceLabel}</span>
       {markerLabel && <span className="depth-john" style={{ top: y / waterStudy.height * 100 + '%' }} aria-hidden="true">{markerLabel}</span>}
-      <div className="depth-bands" role="group" aria-label={title}>
+      <div className="depth-bands sine-toggles" role="group" aria-label={title}>
         {bands.map((band, index) => {
           const selected = index === bandIndex;
           return <button

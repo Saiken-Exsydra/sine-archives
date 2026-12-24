@@ -1,523 +1,317 @@
 .dive-lesson {
-  --dive-rule: color-mix(in srgb, var(--sine-platinum) 24%, transparent);
-  --dive-secondary: color-mix(in srgb, var(--sine-pearl) 82%, var(--sine-platinum));
-  --dive-sticky-top: max(var(--rail-clearance), 10dvh);
   color: var(--sine-pearl);
 }
+.dive-lesson [data-dive-lesson] {
+  scroll-margin-block-start: var(--rail-clearance);
+}
+.dive-lesson :is(h3, h4, [data-dive-focus]):focus {
+  outline: none;
+}
 
-.dive-frame {
-  inline-size: min(var(--academy-width), calc(100% - 2 * var(--page-inset)));
-  margin-inline: auto;
+.dive-folio .bench-story {
+  min-height: 15.2em;
+  color: var(--body);
 }
-.dive-lesson [data-dive-lesson] { scroll-margin-block-start: var(--rail-clearance); }
-.dive-lesson :is(h3, h4, [data-dive-focus]):focus { outline: none; }
-
-.dive-display {
-  margin: 0;
-  color: var(--sine-pearl);
-  font: 400 clamp(2.3rem, 4.75vw, 4.5rem)/1.02 var(--font-serif);
-  letter-spacing: -.037em;
-  text-wrap: balance;
-}
-.dive-display--opening {
-  font-size: clamp(3.45rem, 6.6vw, 6.9rem);
-  text-wrap: initial;
-}
-.dive-prose p, .dive-note {
-  max-inline-size: 48ch;
-  margin: .85rem 0 0;
-  color: var(--dive-secondary);
-  font: 400 clamp(.97rem, 1.6vw, 1.15rem)/1.65 var(--font-sans);
-  text-wrap: pretty;
-}
-.dive-prose > .dive-display + p,
-.dive-prose .dive-display--opening + p { margin-block-start: 1.15rem; }
-
-.dive-entry {
-  position: relative;
-  display: grid;
-  grid-template-rows: 1fr auto;
+.dive-folio .progress {
+  display: flex;
+  gap: 24px;
   align-items: center;
-  min-block-size: min(100dvh, 58rem);
-  gap: 1.5rem;
-  padding-block: clamp(5.75rem, 11dvh, 8.5rem) clamp(1.8rem, 5dvh, 3.5rem);
+  color: var(--dim);
+  border-top: 1px solid var(--veil);
+  padding-block-start: 26px;
+  margin: 34px 0 20px;
 }
-.dive-entry-grid, .dive-depth {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6.8rem);
-}
-.dive-entry-grid {
-  grid-template-areas: 'intro bench' 'anchor bench';
-  row-gap: clamp(1.35rem, 3vw, 2.15rem);
-  align-items: start;
-}
-.dive-intro { grid-area: intro; align-self: end; }
-.dive-anchor { grid-area: anchor; }
-.dive-bench-figure { grid-area: bench; align-self: center; }
-.dive-bench-drawing { position: relative; }
-.dive-bench-drawing span {
-  position: absolute;
-  color: var(--sine-aqua);
-  font: 500 clamp(.55rem, 1.05vw, .66rem)/1.15 var(--font-mono);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-.dive-bench-nail { inset: auto auto 56% 54%; }
-.dive-bench-wood { inset: auto auto 37.25% 61%; }
-.dive-surface-approach { position: absolute; inset-block-start: 74%; }
-.dive-eyebrow {
+.dive-folio .progress span + span {
   display: flex;
   align-items: center;
-  gap: .75rem;
-  margin: 0 0 1.1rem;
-  color: var(--sine-platinum);
-  font: 500 .72rem/1.35 var(--font-mono);
-  letter-spacing: .22em;
-  text-transform: uppercase;
+  gap: 11px;
 }
-.dive-eyebrow::before {
-  content: '';
-  inline-size: 1.9rem;
-  block-size: 1px;
-  background: var(--sine-platinum);
+.dive-folio .progress i {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--accent);
+  transition: background var(--selection) var(--ease);
 }
-.dive-anchor {
-  padding-block-start: 1.15rem;
-  border-block-start: 1px solid var(--dive-rule);
+.dive-folio .progress i.filled {
+  background: var(--accent);
 }
-.dive-anchor h4 {
-  margin: 0;
-  font: 400 clamp(1.3rem, 2.4vw, 1.75rem)/1.18 var(--font-serif);
+.dive-folio .prompt {
+  color: var(--accent);
+  font: italic 500 clamp(30px, 2.65vw, 50px)/1.07 var(--serif);
+  letter-spacing: -0.025em;
 }
-.dive-anchor p { margin-block-start: .42rem; font-size: clamp(.91rem, 1.47vw, 1.03rem); }
-
-/* Collapsible SiNE Technical Note Drawer */
-.dive-tech-note {
-  margin-block-start: .95rem;
-  max-inline-size: 48ch;
+.dive-folio .bench-story p + p {
+  margin-top: 14px;
 }
-.dive-tech-trigger {
-  display: inline-flex;
+.dive-folio .folio-entering .action.primary {
+  width: min(100%, 310px);
+  justify-content: space-between;
+  text-align: left;
+  letter-spacing: 0.095em;
+}
+.dive-folio .folio-entering .primary svg {
+  width: 22px;
+  flex: none;
+}
+.dive-folio .folio-entering .controls {
+  margin-top: 15px;
+}
+.dive-folio .folio-entering .outline path {
+  stroke-dasharray: 1;
+  animation: folio-trace 0.78s var(--ease) both;
+}
+.dive-folio .folio-entering .outline {
+  animation: folio-flicker 1.2s ease-in-out infinite alternate;
+}
+.dive-folio .blueprint {
+  filter: drop-shadow(0 0 3px #bdeef080);
+}
+.dive-folio .anchor-study svg > g {
+  filter: saturate(0.55) brightness(1.18) drop-shadow(0 0 1px #cdd2de);
+}
+.dive-folio .anchor-study svg g[opacity] {
+  transition: opacity var(--selection) var(--ease);
+}
+@keyframes folio-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes folio-flicker {
+  0%,
+  52% {
+    opacity: 0.94;
+  }
+  24%,
+  100% {
+    opacity: 0.49;
+  }
+  72% {
+    opacity: 0.76;
+  }
+}
+.dive-folio[data-reduced='true'] .bench-art * {
+  animation: none;
+  transition: none;
+}
+.dive-folio .more {
+  display: flex;
   align-items: center;
-  gap: .55rem;
-  min-block-size: 36px;
-  padding: .35rem .65rem .35rem 0;
-  border: 0;
-  border-block-end: 1px solid color-mix(in srgb, var(--sine-platinum) 26%, transparent);
-  border-radius: 0;
-  background: transparent;
-  color: var(--sine-platinum);
-  font: 500 .66rem/1.2 var(--font-mono);
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--accent);
+  text-align: left;
   cursor: pointer;
-  transition: color var(--control) var(--ease), border-color var(--control) var(--ease);
-}
-.dive-tech-trigger:is(:hover, :focus-visible),
-.dive-tech-note[data-open='true'] .dive-tech-trigger {
-  color: var(--sine-pearl);
-  border-block-end-color: var(--sine-aqua);
-}
-.dive-tech-trigger:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
-}
-.dive-tech-mark {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 16px;
-  block-size: 16px;
-  border: 1px solid color-mix(in srgb, var(--sine-aqua) 56%, transparent);
-  color: var(--sine-aqua);
-  font: 500 .72rem/1 var(--font-mono);
-}
-.dive-tech-drawer {
-  margin-block-start: .65rem;
-  padding: .15rem 0 .15rem .9rem;
-  border-inline-start: 1px solid var(--sine-aqua);
-}
-.dive-tech-drawer p {
-  margin: 0;
-  color: var(--sine-platinum);
-  font: 400 .86rem/1.6 var(--font-sans);
-}
-
-.dive-cue {
-  --arrow-size: 21px;
-  --arrow-angle: 90deg;
-  display: inline-grid;
-  align-self: end;
-  justify-self: center;
-  justify-items: center;
-  gap: .65rem;
-  min-block-size: 44px;
-  padding: .4rem .9rem;
-  color: var(--sine-pearl);
-  font: 500 .67rem/1.5 var(--font-mono);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-.dive-entry-water, .dive-return {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  min-block-size: clamp(23rem, 60dvh, 34rem);
-  padding-block: clamp(3rem, 11dvh, 7rem);
-  text-align: center;
-}
-.dive-entry-water .dive-prose p, .dive-return .dive-prose p { margin-inline: auto; max-inline-size: 54ch; }
-.dive-entry-water .dive-prose p:last-child { color: var(--sine-platinum); font-size: .93rem; }
-
-.dive-passage {
-  border-block-start: 1px solid var(--dive-rule);
-  padding-block: clamp(2.7rem, 7.25dvh, 5.25rem);
-}
-
-/* Frameless Pearl Spectrum Drafting Plates — zero dark-teal card containers */
-.hammer-plate,
-.manifest-plate {
-  border: 0;
-  background: transparent;
-}
-.hammer-guides { color: color-mix(in srgb, var(--sine-platinum) 44%, transparent); }
-.hammer-blueprint { color: var(--sine-pearl); }
-.hammer-wire { stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-.hammer-wire-detail { stroke: var(--sine-platinum); stroke-opacity: .68; stroke-width: .85; }
-.hammer-dimension { color: var(--sine-platinum); opacity: .66; }
-.hammer-measure { color: color-mix(in srgb, var(--sine-platinum) 76%, transparent); }
-.hammer-route, .hammer-impact { color: var(--sine-aqua); }
-.hammer-shaded {
-  fill: color-mix(in srgb, var(--sine-aqua) 18%, var(--sine-platinum));
-  stroke: var(--sine-aqua);
-  stroke-opacity: .42;
-  stroke-width: .85;
-}
-.hammer-focal-dot { fill: var(--sine-aqua); }
-.hammer-focal-ring {
-  fill: none;
-  stroke: var(--sine-aqua);
-  stroke-width: 1;
-  stroke-opacity: .45;
-  stroke-dasharray: 2 3;
-}
-.hammer-seated-guide {
-  stroke: var(--sine-aqua);
-  stroke-opacity: .65;
-}
-
-/* Isometric Wireframe Wood Block */
-.hammer-wood-veil {
-  fill: rgb(16 17 21 / .36);
-  stroke: none;
-}
-.hammer-wood-hatch {
-  fill: none;
-  stroke: var(--sine-platinum);
-  stroke-width: .85;
-  stroke-opacity: .34;
-  vector-effect: non-scaling-stroke;
-}
-.hammer-wood-hatch--side {
-  stroke-opacity: .46;
-}
-.hammer-wood-grain {
-  fill: none;
-  stroke: var(--sine-platinum);
-  stroke-width: .8;
-  stroke-opacity: .36;
-  stroke-dasharray: 6 5;
-  vector-effect: non-scaling-stroke;
-}
-.hammer-wood-hidden {
-  fill: none;
-  stroke: var(--sine-platinum);
-  stroke-width: .8;
-  stroke-opacity: .22;
-  stroke-dasharray: 3 5;
-  vector-effect: non-scaling-stroke;
-}
-.hammer-wood-outline {
-  fill: none;
-  stroke: var(--sine-pearl);
-  stroke-width: 1.25;
-  stroke-linejoin: miter;
-  vector-effect: non-scaling-stroke;
-}
-.hammer-wood-edge {
-  fill: none;
-  stroke: var(--sine-pearl);
-  stroke-width: 1;
-  stroke-opacity: .76;
-  vector-effect: non-scaling-stroke;
-}
-.hammer-wood-target {
-  fill: none;
-  stroke: var(--sine-aqua);
-  stroke-width: 1;
-  stroke-opacity: .7;
-  stroke-dasharray: 2 3;
-}
-
-/* Re-inked Pearl & Platinum Nail */
-.hammer-nail-body {
-  fill: color-mix(in srgb, var(--sine-platinum) 18%, var(--bg));
-  stroke: var(--sine-pearl);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.hammer-nail-hatch {
-  fill: none;
-  stroke: var(--sine-platinum);
-  stroke-width: .75;
-  stroke-opacity: .55;
-}
-.hammer-nail-highlight {
-  stroke: var(--sine-pearl);
-  stroke-width: .9;
-  stroke-opacity: .8;
-}
-.hammer-nail-head {
-  fill: color-mix(in srgb, var(--sine-pearl) 85%, var(--sine-platinum));
-  stroke: var(--sine-pearl);
-  stroke-width: .9;
-}
-.hammer-nail-seam {
-  stroke: var(--bg);
-  stroke-width: 1;
-  stroke-opacity: .65;
-}
-
-.dive-sequence {
-  display: grid;
-  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
-  grid-template-areas: 'steps figure';
-  align-items: start;
-  gap: clamp(2rem, 5.6vw, 5.3rem);
-  margin-block-start: clamp(1.55rem, 4.4vw, 3rem);
-}
-.dive-sequence-figure { grid-area: figure; }
-.dive-sequence--scroll .dive-sequence-figure {
-  position: sticky;
-  z-index: 1;
-  inset-block-start: var(--dive-sticky-top);
-}
-.dive-beat-column { grid-area: steps; }
-.dive-sequence--scroll .dive-beat-column { padding-block-end: clamp(6rem, 17dvh, 10rem); }
-.dive-beats {
-  grid-area: steps;
-  display: grid;
-  grid-auto-rows: 1fr;
-  margin: 0;
-  padding: 0;
+  line-height: 1.55;
   list-style: none;
 }
-.dive-beats li {
-  display: grid;
-  align-content: center;
-  border-block-start: 1px solid var(--dive-rule);
-  border-inline-start: 1px solid transparent;
-  padding: 1rem clamp(.85rem, 2vw, 1.55rem);
+.dive-folio .more::-webkit-details-marker {
+  display: none;
 }
-.dive-beats li:last-child { border-block-end: 1px solid var(--dive-rule); }
-.dive-sequence--scroll .dive-beats li { min-block-size: clamp(8rem, 24dvh, 13.25rem); }
-.dive-workbench .dive-sequence--scroll .dive-beats li { min-block-size: clamp(10rem, 29dvh, 16.5rem); }
-.dive-beats [data-current='true'] {
-  border-inline-start-color: var(--sine-aqua);
-  background: linear-gradient(105deg, color-mix(in srgb, var(--sine-aqua) 7%, transparent), transparent 78%);
+.dive-folio .more > span,
+.dive-folio summary.more:before {
+  font-size: 18px;
+  font-family: var(--serif);
 }
-.dive-beats h4 {
-  margin: 0;
-  color: var(--sine-pearl);
-  font: 400 clamp(1.23rem, 2.38vw, 1.72rem)/1.15 var(--font-serif);
+.dive-folio summary.more:before {
+  content: '+';
 }
-.dive-beats p {
-  max-inline-size: 36ch;
-  margin: .5rem 0 0;
-  color: var(--dive-secondary);
-  font: .97rem/1.55 var(--font-sans);
+.dive-folio details[open] summary.more:before {
+  content: '−';
 }
-.dive-stage-picker {
-  display: grid;
-  gap: .4rem;
-  margin-block-start: .75rem;
-  color: var(--sine-platinum);
-  font: 500 .66rem/1.3 var(--font-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
+.dive-folio :is(.explanation, .dive-tech-drawer) p {
+  color: var(--dim);
+  font-size: 0.95em;
 }
-.dive-stage-picker select {
-  min-block-size: 44px;
-  inline-size: 100%;
-  padding-inline: .65rem;
-  border: 1px solid var(--figure-rule);
-  border-radius: 0;
-  background: var(--glass-obsidian);
-  color: var(--sine-pearl);
-  color-scheme: dark;
+.dive-folio .explanation,
+.dive-folio .more {
+  margin-top: 12px;
 }
-
-.dive-prose .dive-complete {
-  inline-size: fit-content;
-  margin-block-start: 1.65rem;
-  padding-block-start: .9rem;
-  border-block-start: 1px solid var(--dive-rule);
-  color: var(--sine-pearl);
-  font: italic 400 clamp(1.38rem, 2.8vw, 1.9rem)/1.2 var(--font-serif);
+.dive-folio .folio-anchor-line .note {
+  min-height: 10.5em;
 }
-.dive-sinking-zone {
-  --dive-rule: color-mix(in srgb, var(--sine-platinum) 26%, transparent);
-  --dive-secondary: color-mix(in srgb, var(--sine-pearl) 84%, var(--sine-platinum));
+.dive-folio .folio-anchor-line .choices {
+  gap: 3px 18px;
 }
-.dive-sinking-grid, .dive-drowning-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+.dive-folio .folio-anchor-line .choices button {
+  letter-spacing: 0.04em;
+}
+.dive-folio .sensation {
+  display: block;
+  margin-top: 0.65em;
+  color: var(--dim);
+}
+.dive-folio .folio-drowning .copy em {
+  color: var(--accent);
+  font: italic 500 1.3em/1.14 var(--serif);
+}
+.dive-folio .folio-ending {
+  position: relative;
+  isolation: isolate;
+  margin-top: 0;
+  text-align: center;
+  padding: 0 var(--edge);
+  overflow: hidden;
+}
+.dive-folio .folio-ending > .layer {
+  z-index: -1;
+}
+.dive-folio .folio-ending::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--pad) auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--veil), var(--accent), var(--veil));
+}
+.dive-folio .folio-ending section {
+  display: flex;
   align-items: center;
-  gap: clamp(2rem, 5.6vw, 5.3rem);
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
 }
-.dive-sinking-detail {
-  margin-block-start: 1.75rem;
-  padding-block-start: 1.25rem;
-  border-block-start: 1px solid var(--dive-rule);
+.dive-folio .folio-ending .tag {
+  width: auto;
 }
-.dive-sinking-detail h4 {
-  margin: 0;
-  color: var(--sine-pearl);
-  font: 400 clamp(1.35rem, 2.5vw, 1.85rem)/1.18 var(--font-serif);
+.dive-folio .folio-ending .tag::after {
+  display: block;
+  width: 42px;
 }
-
-.dive-drowning-zone, .dive-void-panel, .dive-strata-floor {
-  --dive-abyss-mono: var(--font-mono);
+.dive-folio .dive-void-panel {
+  min-height: clamp(430px, 52dvh, 680px);
+  padding-block: clamp(64px, 8vw, 115px) 152px;
 }
-.dive-drowning-zone {
-  --dive-rule: color-mix(in srgb, var(--sine-crimson) 34%, transparent);
-  --dive-secondary: color-mix(in srgb, var(--sine-pearl) 82%, var(--sine-crimson));
-  padding-block: clamp(4.2rem, 12dvh, 8rem);
+.dive-folio .end-anchor {
+  position: absolute;
+  width: min(460px, 100%);
+  height: 238px;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  pointer-events: none;
 }
-.dive-drowning-zone .dive-abyss-display,
-.dive-strata-floor .dive-abyss-display {
-  color: var(--sine-pearl);
-  font: 400 clamp(1.85rem, 3.8vw, 3.25rem)/1.12 var(--dive-abyss-mono);
-  letter-spacing: -.03em;
-  overflow-wrap: break-word;
+.dive-folio .dive-strata-floor {
+  min-height: clamp(620px, 70dvh, 870px);
+  padding-block: 134px 185px;
 }
-.dive-drowning-zone .dive-prose p {
-  max-inline-size: 48ch;
-  color: var(--dive-secondary);
-  font: 400 clamp(.89rem, 1.38vw, 1rem)/1.72 var(--dive-abyss-mono);
+.dive-folio .folio-ending h3 {
+  font-size: clamp(42px, 4.4vw, 84px);
+  margin-bottom: 24px;
 }
-
-.dive-void-panel {
-  display: grid;
-  place-items: center;
-  min-block-size: clamp(30rem, 84dvh, 48rem);
-  padding-block: clamp(5rem, 18dvh, 10rem);
-  border-block-start: 1px solid color-mix(in srgb, var(--sine-crimson) 18%, transparent);
-  text-align: center;
+.dive-folio .folio-ending p {
+  max-width: min(54ch, 65vw);
+  color: var(--body);
+  line-height: 1.64;
+  text-wrap: balance;
 }
-.dive-void-copy {
-  display: grid;
-  justify-items: center;
-  gap: .85rem;
+.dive-folio .folio-ending .hint {
+  color: var(--accent);
 }
-.dive-void-heading {
-  margin: 0;
-  color: var(--sine-pearl);
-  font: 400 clamp(1.25rem, 2.3vw, 1.75rem)/1.3 var(--dive-abyss-mono);
-  letter-spacing: -.01em;
+.dive-folio .dive-strata-floor .shores-detail {
+  color: var(--dim);
+  max-width: 44ch;
+  margin-top: 20px;
 }
-.dive-void-copy p {
-  max-inline-size: 42ch;
-  margin: 0;
-  color: color-mix(in srgb, var(--sine-platinum) 74%, transparent);
-  font: 400 clamp(.78rem, 1.2vw, .88rem)/1.7 var(--dive-abyss-mono);
-}
-.dive-void-cue { color: var(--sine-platinum); }
-.dive-void-drop {
-  display: grid;
-  justify-items: center;
-  margin-block-start: 1.5rem;
-}
-.dive-void-line {
-  inline-size: 1px;
-  block-size: clamp(4.5rem, 14dvh, 8rem);
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--sine-platinum) 25%, transparent), color-mix(in srgb, var(--sine-platinum) 75%, transparent));
-}
-.dive-void-arrow {
-  inline-size: 9px;
-  block-size: 9px;
-  margin-block-start: -7px;
-  border-inline-end: 1px solid var(--sine-platinum);
-  border-block-end: 1px solid var(--sine-platinum);
-  transform: rotate(45deg);
-}
-
-.dive-strata-floor {
-  display: grid;
-  justify-items: center;
-  padding-block: clamp(4rem, 13dvh, 7.5rem) clamp(2rem, 6dvh, 4rem);
-  border-block-start: 1px solid color-mix(in srgb, var(--sine-lilac) 20%, transparent);
-  text-align: center;
-}
-.dive-strata-floor .dive-strata-display {
-  color: var(--sine-pearl);
-  font-size: clamp(1.65rem, 3.2vw, 2.75rem);
-}
-.dive-strata-floor .dive-prose p {
-  max-inline-size: 50ch;
-  margin-inline: auto;
-  color: var(--sine-platinum);
-  font: 400 clamp(.82rem, 1.25vw, .93rem)/1.75 var(--dive-abyss-mono);
-}
-.dive-strata-floor .dive-prose .dive-abyss-eyebrow {
-  margin: 0 auto .9rem;
+.dive-folio .shores-detail em {
   color: var(--sine-lilac);
-  font: 500 .68rem/1.35 var(--dive-abyss-mono);
-  letter-spacing: .22em;
+  font: italic 500 1.36em var(--serif);
+}
+.dive-folio .dive-exit {
+  padding: 30px 0 0;
+}
+.dive-folio .dive-exit .academy-link {
+  opacity: 1;
+  color: var(--accent);
+}
+.dive-folio .dive-exit .academy-link-label {
+  font: 500 11px/1.5 var(--ui);
+  letter-spacing: 0.105em;
   text-transform: uppercase;
 }
-.dive-strata-floor .dive-prose .dive-shores-warning {
-  margin-block-start: 1.35rem;
-  padding-block-start: 1.1rem;
-  border-block-start: 1px solid color-mix(in srgb, var(--sine-lilac) 48%, transparent);
-  color: color-mix(in srgb, var(--sine-lilac) 65%, var(--sine-pearl));
-}
-
-@media (max-width: 760px) {
-  .dive-entry { min-block-size: 0; gap: 1.25rem; }
-  .dive-entry-grid, .dive-depth, .dive-sinking-grid, .dive-drowning-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .dive-entry-grid { grid-template-areas: 'intro' 'bench' 'anchor'; }
-  .dive-display--opening { font-size: clamp(3rem, 11vw, 5rem); }
-  .dive-prose p, .dive-note { max-inline-size: 60ch; }
-  .dive-entry-water, .dive-return { text-align: start; align-content: center; justify-items: start; }
-  .dive-entry-water .dive-prose p, .dive-return .dive-prose p { margin-inline: 0; }
-  .dive-sequence {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'figure' 'steps';
-    gap: 1rem;
+@media (max-width: 920px) {
+  .dive-folio .folio-ending > .layer {
+    mask-image:
+      linear-gradient(90deg, #000, #0008 15%, #0008 85%, #000), linear-gradient(transparent 60%, #000 86%);
   }
-  .dive-sequence-figure .academy-diagram { max-block-size: 33dvh; }
-  .dive-sequence--scroll .dive-beat-column { padding-block-end: 0; }
-  .dive-beats li[data-dive-lesson] { scroll-margin-block-start: min(55dvh, 21rem); }
-  .dive-sequence--still .dive-beats li[data-dive-lesson] { scroll-margin-block-start: var(--rail-clearance); }
+  .dive-folio .bench-story {
+    min-height: 12.8em;
+  }
+  .dive-folio .folio-anchor-line .note {
+    min-height: 0;
+  }
+  .dive-folio .folio-ending p {
+    max-width: 100%;
+  }
+  .dive-folio .dive-void-panel {
+    padding-bottom: 125px;
+  }
+  .dive-folio .dive-strata-floor {
+    padding-top: 96px;
+  }
 }
-@media (max-height: 590px) and (min-width: 761px) {
-  .dive-sequence-figure .academy-diagram { max-block-size: calc(100dvh - 11rem); min-block-size: 8rem; }
-}
-@media (forced-colors: active) {
-  .dive-lesson { --dive-rule: CanvasText; --dive-secondary: CanvasText; }
-  .dive-sinking-zone, .dive-drowning-zone, .dive-void-panel, .dive-strata-floor { --dive-rule: CanvasText; --dive-secondary: CanvasText; }
-  .dive-drowning-zone .dive-abyss-display,
-  .dive-strata-floor .dive-abyss-display,
-  .dive-strata-floor .dive-prose .dive-abyss-eyebrow,
-  .dive-strata-floor .dive-prose .dive-shores-warning,
-  .dive-void-heading,
-  .dive-void-copy p,
-  .dive-tech-trigger,
-  .dive-tech-mark,
-  .dive-tech-drawer p { color: CanvasText; border-color: CanvasText; }
-  .hammer-blueprint, .hammer-guides, .hammer-measure, .hammer-route, .hammer-impact { color: CanvasText; }
-  .hammer-metal path, .hammer-wood path, .hammer-nail path { stroke: CanvasText; }
+@media (max-width: 680px) {
+  .dive-folio .folio-entering {
+    padding-top: 46px;
+  }
+  .dive-folio .folio-entering .controls {
+    margin: 16px 0 0;
+    order: 2;
+  }
+  .dive-folio .folio-entering .action.primary {
+    width: 100%;
+    min-height: 52px;
+    padding-inline: 20px;
+  }
+  .dive-folio .folio-entering .diagram {
+    margin-top: 8px;
+  }
+  .dive-folio .bench-story {
+    min-height: 0;
+  }
+  .dive-folio .bench-story p + p {
+    margin-top: 8px;
+    line-height: 1.5;
+    min-height: 7.5em;
+  }
+  .dive-folio .progress {
+    margin: 0 0 11px;
+    padding-top: 12px;
+  }
+  .dive-folio .prompt {
+    font-size: 27px;
+  }
+  .dive-folio .folio-anchor-line .choices {
+    gap: 6px 12px;
+  }
+  .dive-folio .folio-anchor-line .choices button {
+    font-size: clamp(9px, 2.5vw, 11px);
+    gap: 6px;
+    letter-spacing: 0;
+  }
+  .dive-folio .plate .more,
+  .dive-folio .plate details {
+    order: 3;
+  }
+  .dive-folio .folio-ending h3 {
+    font-size: clamp(35px, 10vw, 52px);
+    margin-block: 15px;
+  }
+  .dive-folio .dive-void-panel {
+    padding-block: 68px 105px;
+    min-height: 380px;
+  }
+  .dive-folio .dive-strata-floor {
+    padding-block: 80px 174px;
+    min-height: 540px;
+  }
+  .dive-folio .folio-ending .tag::after {
+    width: 24px;
+  }
+  .dive-folio .dive-exit .academy-link-label {
+    font-size: 10px;
+  }
 }

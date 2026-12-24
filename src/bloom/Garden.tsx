@@ -9,7 +9,7 @@ function GardenStudy() {
   const [index, setIndex] = useState(0);
   const study = text.studies[index];
   return <section className="bl-study" aria-label={text.explore}>
-    <div className="bl-topics" role="group" aria-label={text.diagram}>
+    <div className="bl-topics sine-toggles" role="group" aria-label={text.diagram}>
       {text.studies.map((entry, i) => <button key={entry.id} aria-pressed={study === entry}
         onClick={() => setIndex(i)}>
         <span aria-hidden="true">0{i + 1}</span>{entry.name}

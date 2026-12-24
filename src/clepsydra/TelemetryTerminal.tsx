@@ -34,7 +34,7 @@ function PriorityPanel({ priority, set }: { priority: Priority; set: (p: Priorit
         <h2 className="cp-meta" id="cp-access">Access levels</h2>
         <span>Used for every Watcher scan and Threader link.</span>
       </div>
-      <div className="cp-switches" role="group" aria-labelledby="cp-access">
+      <div className="cp-switches sine-toggles" role="group" aria-labelledby="cp-access">
         {priorities.map(name => <button key={name} type="button" aria-pressed={priority === name}
           onClick={() => set(name)} className="pearl-interaction">
           <span className="pearl-text">{name}</span><small>{doctrine[name].mode}</small>
@@ -67,7 +67,7 @@ function ExchangePanel({ index, select, still }: {
           <Icon name={playing ? 'pause' : 'play'}/>{playing ? 'Pause example' : 'Play example'}
         </button>}
       </div>
-      <div className="cp-switches" role="group" aria-label="Message timeline">
+      <div className="cp-switches sine-toggles" role="group" aria-label="Message timeline">
         {exchange.map((step, i) => <button key={step.time} type="button" aria-pressed={i === index}
           onClick={() => { setPlaying(false); select(i); }} className="pearl-interaction">
           <span className="pearl-text">{step.time}</span><small>{step.label}</small>
@@ -189,7 +189,7 @@ export default function TelemetryTerminal({ view }: { view: TerminalView }) {
             </a> : <span className="cp-meta">
               <Icon name="rotate"/>{ground ? 'Drag to rotate' : 'Drag to rotate · Select to zoom'}
             </span>}
-            <button type="button" role="switch" aria-checked={overlay} aria-label="CrystalLink Network" className="cp-network"
+            <button type="button" role="switch" aria-checked={overlay} aria-label="CrystalLink Network" className="cp-network sine-toggle"
               onClick={() => {
                 const base = ground ? 'glass-sink' : orbitalReturn.current;
                 window.location.hash = terminalHref(overlay ? base : network);

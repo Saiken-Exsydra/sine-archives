@@ -249,3 +249,56 @@ test('library entry slides up from below and down on close', async ({ page }) =>
   await expect(outgoing).toHaveCount(0);
   await expect.poll(() => incoming.evaluate(offset)).toBe(0);
 });
+
+test('library and reader adapt dynamically across desktop, widescreen, ultrawide, and phone viewports', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+
+  const viewports = [
+    [3440, 1440],
+    [2560, 1080],
+    [1920, 1080],
+    [1440, 900],
+    [1024, 768],
+    [390, 844],
+  ] as const;
+
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/?lang=en#/systems/redactory/library');
+    expect(await page.locator('.academy-room').evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+
+    const cardCols = await page.locator('.lib-catalog ul').evaluate(
+      el => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length,
+    );
+    if (width >= 1850) expect(cardCols).toBe(3);
+    else if (width >= 1100) expect(cardCols).toBe(2);
+    else expect(cardCols).toBe(1);
+
+    await page.goto('/?lang=en#/systems/redactory/library/index-theorem');
+    await expect(page.locator('.lib-reader')).toBeVisible();
+    expect(await page.locator('.academy-room').evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+
+    if (width === 3440 || width === 2560) {
+      const readerBox = (await page.locator('.lib-reader').boundingBox())!;
+      const mastBox = (await page.locator('.lib-mast').boundingBox())!;
+      expect(Math.abs(readerBox.width - mastBox.width)).toBeLessThanOrEqual(2);
+      expect(readerBox.width).toBeGreaterThan(width === 3440 ? 2100 : 1900);
+
+      const railBox = (await page.locator('.manuscript-rail').boundingBox())!;
+      const sheetBox = (await page.locator('.manuscript-sheet').boundingBox())!;
+      const marginaliaBox = (await page.locator('.manuscript-marginalia').boundingBox())!;
+      expect(railBox.x + railBox.width).toBeLessThan(sheetBox.x);
+      expect(sheetBox.x + sheetBox.width).toBeLessThan(marginaliaBox.x);
+    }
+
+    if (width === 1440) {
+      const railBox = (await page.locator('.manuscript-rail').boundingBox())!;
+      const sheetBox = (await page.locator('.manuscript-sheet').boundingBox())!;
+      const marginaliaBox = (await page.locator('.manuscript-marginalia').boundingBox())!;
+      expect(railBox.x + railBox.width).toBeLessThan(sheetBox.x);
+      expect(marginaliaBox.y).toBeGreaterThan(sheetBox.y);
+    }
+  }
+});

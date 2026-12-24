@@ -107,7 +107,7 @@ export function Practice() {
       <text x="141" y="26">Pathway</text>
       <text x="74" y="177">{text.presence}</text><text x="210" y="177">{text.vessel}</text><text x="346" y="177">{text.fire}</text>
     </DiagramSvg>
-    <div role="group" aria-label={text.practiceGroup} className="dv-options">
+    <div role="group" aria-label={text.practiceGroup} className="dv-options sine-toggles">
       {practice.map(([label], i) => <button key={label} aria-pressed={step === i} onClick={() => setStep(i)}>{label}</button>)}
     </div>
   </AcademyFigure>;
@@ -161,7 +161,7 @@ export function Aperture() {
       </g>
       <text x="73" y="178">{text.presence}</text><text x="347" y="178">{text.vessel}</text>
     </DiagramSvg>
-    <div role="group" aria-label={text.compareOpenings} className="dv-options">
+    <div role="group" aria-label={text.compareOpenings} className="dv-options sine-toggles">
       {openings.map(([name], i) => <button key={name} aria-pressed={name === label} onClick={() => setWide(i === 1)}>{name}</button>)}
     </div>
   </AcademyFigure>;
