@@ -1,6 +1,6 @@
 # PERSONAL DOSSIER - RESTRICTED
 ## DANIEL DEGURECHAFF
-*Filed and maintained by the Joint Custody Secretariat of the Marta Chord*
+*Filed and maintained by the Joint Custody Secretariat of the Marta-Akkord*
 *Imperial copy held under Apocachynthion diplomatic restriction; Ardeatan original sealed under Covenant authority*
 
 ---
@@ -16,7 +16,7 @@
 
 *This is not an Apocachynthion registration file. Daniel Degurechaff is not a Redactor. He has never been registered as one, has never required Academy instruction, and does not operate through overlay routing in the Redactory sense. Imperial attempts to classify his capabilities as a Redactory-adjacent metallurgical Anchor have been repeatedly rejected by Ardeatan diplomatic staff and, less publicly, by the assessors who actually observed him work.*
 
-*This file exists because Daniel has become the load-bearing human component of the Marta Chord: the transfer protocol by which Ardeatan-born Redactors are removed from Covenant custody and delivered into imperial registration rather than imprisoned, killed, or misclassified as Ashborne. The Chord is procedural. Daniel is not. Daniel is a man, and the difference matters because the procedure fails wherever he is absent for too long.*
+*This file exists because Daniel has become the load-bearing human component of the Marta-Akkord: the transfer protocol by which Ardeatan-born Redactors are removed from Covenant custody and delivered into imperial registration rather than imprisoned, killed, or misclassified as Ashborne. The Chord is procedural. Daniel is not. Daniel is a man, and the difference matters because the procedure fails wherever he is absent for too long.*
 
 *The methodological problem is equally obvious. Ardeatus considers him a necessary concession. The Empire considers him a useful foreign instrument. The Apocachynthion considers him an irritant with diplomatic immunity. The Covenant considers him obedient enough to remain useful and disobedient enough to require watching. The Redactors he transfers generally consider him frightening until they realize he is the reason they are still alive.*
 
@@ -31,18 +31,18 @@
 | Field | Entry |
 |---|---|
 | **Full Name** | Daniel Degurechaff |
-| **Ardeatan Formal Name** | Daniel ker-Degurechaff, institutional particle suppressed in imperial usage |
+| **Ardeatan Formal Name** | Daniel Amts-Degurechaff, institutional particle suppressed in imperial usage |
 | **Year of Birth** | c. Imperial Year 1525 (age 98 Lunar Years at time of filing, Imperial Year 1568) |
 | **Nation of Origin** | Ardeatus |
-| **Birthplace** | Kovansk, Western Furnace District |
+| **Birthplace** | Hohenstein, Western Furnace District |
 | **Civil Status** | Ardeatan citizen under diplomatic residence in the Empire of Synus |
-| **Institutional Position** | Chief Ardeatan Liaison to the Marta Chord; Senior Tempering Witness of the Joint Custody Secretariat |
-| **Religious Affiliation** | The Covenant; formerly attached to the Order of the Forge-Keepers under the Kovansk Hearth Directorate |
+| **Institutional Position** | Chief Ardeatan Liaison to the Marta-Akkord; Senior Tempering Witness of the Joint Custody Secretariat |
+| **Religious Affiliation** | The Covenant; formerly attached to the Order of the Forge-Keepers under the Hohenstein Hearth Directorate |
 | **Divination Status** | Confirmed Tempered; long-stabilized vessel of Vhaldr, the Tempering Witness |
-| **Fragment Classification** | Ardenke-tier fragment of Vekrath's Manifold; Forge / heated metal / quenching / structural judgment domain |
+| **Fragment Classification** | Großfeuer-tier fragment of Vekrath's Manifold; Forge / heated metal / quenching / structural judgment domain |
 | **Redactory Status** | Non-Redactor. Repeated imperial assessments confirm divine fusion rather than overlay routing. |
 | **Primary Operational Function** | Classification of Ardeatan-born Redactors, Tempered, Ashborne, and mixed-indexing cases prior to transfer or containment |
-| **Current Residence** | Sarn Pell diplomatic compound, Southern Region of Synus; frequent movement between frontier custody sites and Apocachynthion receiving houses |
+| **Current Residence** | Eastbar diplomatic compound, Southern Region of Synus; frequent movement between frontier custody sites and Apocachynthion receiving houses |
 | **Public Standing in Ardeatus** | Controversial treaty official; publicly defended as a servant of lawful removal, privately resented by Covenant hardliners |
 | **Public Standing in the Empire** | Foreign religious liaison with limited immunity; respected for competence and distrusted for doctrine |
 | **Private Standing (Secretariat Assessment)** | Essential, overextended, politically exposed, and increasingly difficult to replace |
@@ -56,12 +56,12 @@
 **Mark:** None  
 **Anchor:** Unassessed; non-applicable  
 **Point:** Not applicable  
-**CAS Access:** Not applicable  
+**Script and Leaf Access:** Not applicable  
 **Leaf Permissions:** Not applicable  
 **Point Register:** Not applicable  
 **Anchor Depth:** Not applicable  
 **Reach:** Not applicable  
-**Pager Note:** None
+**Margin Note:** None
 
 ---
 
@@ -113,7 +113,7 @@ In private he is less severe, though not substantially softer. He remembers the 
 
 ### IV.1 Nature of the Fragment
 
-Daniel is fused to **Vhaldr, the Tempering Witness**, an Ardenke-tier fragment of Vekrath's Manifold.
+Daniel is fused to **Vhaldr, the Tempering Witness**, a Großfeuer-tier fragment of Vekrath's Manifold.
 
 Vhaldr is not a general fire fragment. It does not express wildfire, volcanic eruption, radiant blessing, domestic hearth, or simple combustion. Its domain is narrower and more exacting:
 
@@ -183,9 +183,9 @@ The assessment state for which he is most politically valuable. Daniel does not 
 
 ## V. EARLY LIFE AND FORMATION
 
-### V.1 Kovansk, c. Imperial Years 1525-1535
+### V.1 Hohenstein, c. Imperial Years 1525-1535
 
-Daniel was born c. **Imperial Year 1525** in Kovansk's Western Furnace District, the second son of **Oskar Degurechaff**, a metallurgical inspector attached to the state rail foundries, and **Mina Harven Degurechaff**, a Covenant-licensed furnace chaplain whose parish served workers injured in industrial heat accidents.
+Daniel was born c. **Imperial Year 1525** in Hohenstein's Western Furnace District, the second son of **Oskar Degurechaff**, a metallurgical inspector attached to the state rail foundries, and **Mina Harven Degurechaff**, a Covenant-licensed furnace chaplain whose parish served workers injured in industrial heat accidents.
 
 The Degurechaff family was not noble. It was institutional: educated, disciplined, useful, and close enough to the Covenant's industrial apparatus that Daniel grew up understanding theology as something that happened in foundries before it happened in sermons. His earliest surviving school reports describe a child with unusual patience for repetitive technical work and an unsettling habit of correcting adults on whether metal had cooled enough to touch.
 
@@ -197,7 +197,7 @@ He was removed from ordinary schooling within the month.
 
 ### V.2 Candidate Years, c. Imperial Years 1535-1540
 
-Daniel entered the Kovansk Hearth Directorate as an assessment candidate c. **Imperial Year 1535**. His instructors initially classified him as a heat-domain Tempered with secondary metallurgical sensitivity. This was revised c. **Imperial Year 1536** after repeated exercises demonstrated that ordinary flame did not answer him unless metal was present as conductor, target, or conceptual anchor.
+Daniel entered the Hohenstein Hearth Directorate as an assessment candidate c. **Imperial Year 1535**. His instructors initially classified him as a heat-domain Tempered with secondary metallurgical sensitivity. This was revised c. **Imperial Year 1536** after repeated exercises demonstrated that ordinary flame did not answer him unless metal was present as conductor, target, or conceptual anchor.
 
 The senior assessor **Hedren Volsk**, later one of Daniel's most important institutional opponents, wrote the first accurate line in his file:
 
@@ -205,7 +205,7 @@ The senior assessor **Hedren Volsk**, later one of Daniel's most important insti
 
 Vhaldr's name emerged during a controlled contact rite c. **Imperial Year 1538**. Daniel described the fragment not as a voice but as a hammer-stroke heard after the hammer had already fallen. The name **Vhaldr** appeared in his spoken report, though no instructor present recognized it from approved liturgical lists. The Covenant's Keeper-Archivists accepted it after three months of comparison with older forge-fragment records.
 
-He completed full Forge-Keeper investiture c. **Imperial Year 1540**, at age thirty-four Lunar Years, and received the institutional particle **ker-** for appointment status. From that point forward, his Ardeatan formal name became **Daniel ker-Degurechaff**.
+He completed full Forge-Keeper investiture c. **Imperial Year 1540**, at age thirty-four Lunar Years, and received the institutional particle **Amts-** for appointment status. From that point forward, his Ardeatan formal name became **Daniel Amts-Degurechaff**.
 
 He almost never uses it in Synus.
 
@@ -215,7 +215,7 @@ He almost never uses it in Synus.
 
 ### VI.1 The Case, Imperial Year 1548
 
-The case that changed Daniel's life began on **day 17, Imperial Year 1548**, in the industrial settlement of **Ruskvar-Heth**, forty kilometers south of Kovansk.
+The case that changed Daniel's life began on **day 17, Imperial Year 1548**, in the industrial settlement of **Rußhütte**, forty kilometers south of Hohenstein.
 
 The subject was **Marta Vesk**, age eleven, daughter of a foundry riveter and a boiler-scribe. Reports claimed that tools bent around her when she cried, furnace grates warped in her presence, and two younger children had been burned by a door latch after she touched it. Local Covenant clergy suspected Ashborne indexing. Civil authorities requested Forge-Keeper assessment.
 
@@ -231,7 +231,7 @@ He filed an objection to Ashborne containment. Volsk overruled him.
 
 ### VI.2 Death of the Subject
 
-On **day 19, Imperial Year 1548**, Marta was transferred to a temporary containment chamber beneath the Ruskvar-Heth Covenant house. During restraint preparation, a junior guard tightened her wrist irons after she began crying. The irons heated. One guard shouted that the Ashborne state had advanced. Someone initiated the wrong suppression rite. Marta panicked, the chamber's wall braces softened, and the containment frame partially collapsed.
+On **day 19, Imperial Year 1548**, Marta was transferred to a temporary containment chamber beneath the Rußhütte Covenant house. During restraint preparation, a junior guard tightened her wrist irons after she began crying. The irons heated. One guard shouted that the Ashborne state had advanced. Someone initiated the wrong suppression rite. Marta panicked, the chamber's wall braces softened, and the containment frame partially collapsed.
 
 She died under heated iron and stone before Daniel could reach the room.
 
@@ -257,15 +257,15 @@ He did not publish it.
 
 He sent it upward.
 
-The silence that followed lasted until Vahrn.
+The silence that followed lasted until Stahlhammer.
 
 ---
 
-## VII. THE VAHRN FOUNDRY INCIDENT AND THE MARTA CHORD
+## VII. THE STAHLHAMMER FOUNDRY INCIDENT AND THE MARTA-AKKORD
 
-### VII.1 Vahrn, Imperial Year 1554
+### VII.1 Stahlhammer, Imperial Year 1554
 
-On **day 4, Imperial Year 1554**, a twenty-Lunar-Year-old artillery machinist named **Tobias Nerk** manifested under extreme stress in the Vahrn siege-casting foundry. The initial event warped a line of shell-molds and ruptured a feed valve. Local security identified him as Ashborne. The Covenant Guard attempted armed containment inside an active industrial hall.
+On **day 4, Imperial Year 1554**, a twenty-Lunar-Year-old artillery machinist named **Tobias Nerk** manifested under extreme stress in the Stahlhammer siege-casting foundry. The initial event warped a line of shell-molds and ruptured a feed valve. Local security identified him as Ashborne. The Covenant Guard attempted armed containment inside an active industrial hall.
 
 The containment failed.
 
@@ -273,9 +273,9 @@ The resulting cascade killed one hundred and twelve workers, fourteen Covenant p
 
 Daniel's sealed case archive became politically useful overnight.
 
-### VII.2 The Ruskvar Memorandum, 1535
+### VII.2 The Rußhütte Memorandum, 1535
 
-In **1535**, Daniel submitted the **Ruskvar Memorandum** to a restricted joint session of the Federal Council's Security Furnace, the Covenant's Inner Hearth, and the military frontier administration. Its thesis was simple enough to be unforgivable:
+In **1535**, Daniel submitted the **Rußhütte Memorandum** (*Rußhütter Denkschrift*) to a restricted joint session of the Federal Council's Security Furnace, the Covenant's Inner Hearth, and the military frontier administration. Its thesis was simple enough to be unforgivable:
 
 > *Ardeatus cannot lawfully punish what it refuses to accurately name.*
 
@@ -287,7 +287,7 @@ It was useful first.
 
 ### VII.3 Drafting of the Chord, Imperial Years 1554-1555
 
-Negotiations began in **1536** under ceasefire conditions at the broken central span of the Iron Bastion near **Helvar Gate**. The first Ardeatan delegation was led by **Councilor Anja Kreutzen**, a federal legalist from Veltrachsen; **Rector-Hearth Malkor Dhen**, representing the Covenant; and Daniel, then still formally listed as technical witness rather than negotiator.
+Negotiations began in **1536** under ceasefire conditions at the broken central span of the Iron Bastion near **Schlackentor**. The first Ardeatan delegation was led by **Councilor Anja Kreutzen**, a federal legalist from Eisenbrück; **Rector-Hearth Malkor Dhen**, representing the Covenant; and Daniel, then still formally listed as technical witness rather than negotiator.
 
 The imperial side included **Folio-Delegate Cael'ros Taven** of the Apocachynthion, **Southern Prefect Mar'cell Veyr**, and an observer from SiNE's logistics apparatus whose name was entered in the record only as **Evanote Liaison Three**.
 
@@ -297,19 +297,19 @@ The first draft was called the **Transitional Custody Chord**.
 
 Daniel refused to sign it under that name.
 
-On **day 2, 1538**, he entered a proposed revision renaming the instrument the **Marta Chord**, after Marta Vesk. The Ardeatan delegation objected on grounds of impropriety, sentimentality, and political provocation. Daniel answered that if the procedure could not bear the name of the child whose death made it necessary, it did not deserve to exist.
+On **day 2, 1538**, he entered a proposed revision renaming the instrument the **Marta-Akkord**, after Marta Vesk. The Ardeatan delegation objected on grounds of impropriety, sentimentality, and political provocation. Daniel answered that if the procedure could not bear the name of the child whose death made it necessary, it did not deserve to exist.
 
-The final treaty was ratified in **Imperial Year 1555** as the **Marta Chord on Irregular Redactory Custody and Frontier Transfer**.
+The final treaty was ratified in **Imperial Year 1555** as the **Marta-Akkord über den Gewahrsam bei irregulärer Redaktur und die Überstellung an der Grenze**. The imperial instrument reads **Marta Chord on Irregular Redactory Custody and Frontier Transfer**. The short name carries Marta Vesk’s given name and the seven notes of the procedure.
 
 No public Ardeatan announcement used the full name for the first nine Lunar Years.
 
 ---
 
-## VIII. THE MARTA CHORD
+## VIII. THE MARTA-AKKORD
 
 ### VIII.1 What The Chord Is
 
-The Marta Chord is not a peace treaty. It does not end the Long War, soften the frontier, or reconcile Ardeatan theology with imperial Redactor governance.
+The Marta-Akkord is not a peace treaty. It does not end the Long War, soften the frontier, or reconcile Ardeatan theology with imperial Redactor governance.
 
 It is a custody mechanism.
 
@@ -323,14 +323,14 @@ This is considered progress.
 
 ### VIII.2 The Chord Sequence
 
-The Chord requires seven procedural notes, each named in Daniel's original metallurgical language:
+The Chord requires seven procedural notes. In Daniel’s working language they are *Erz, Hitze, Hammer, Zeuge, Abschrecken, Akkord* and *Zeichen*. The joint register gives the imperial headings below.
 
 1. **Ore** - Initial report of irregular manifestation. No execution, battlefield disposal, or Ashborne finalization permitted until preliminary witness review.
 2. **Heat** - Emergency containment under minimum force, with prohibition on rites that permanently alter the vessel unless Ashborne status is confirmed.
 3. **Hammer** - First classification by local Covenant or civil authority.
 4. **Witness** - Second classification by a certified Tempering Witness or approved neutral assessor. Daniel personally performed most early Witness reviews.
 5. **Quench** - Cooling period of thirty-one days unless the subject poses immediate mass-casualty risk.
-6. **Chord** - Frontier transfer under joint seal, usually at Helvar Gate, Sarn Pell Receiving House, or the Black Span neutral rail depot.
+6. **Chord** - Frontier transfer under joint seal, usually at Schlackentor, Eastbar Receiving House, or the Black Span neutral rail depot.
 7. **Mark** - Apocachynthion registration and Ardeatan family notice. The subject becomes an imperial institutional responsibility and may not be returned to Ardeatan punitive custody.
 
 Breaking sequence invalidates the transfer and triggers diplomatic review.
@@ -343,7 +343,7 @@ In practice, breaking sequence usually means Daniel appears with a ledger, three
 The small bilateral administrative body responsible for record comparison, witness certification, and transfer scheduling. Publicly boring by design. Privately one of the most politically sensitive offices on the frontier.
 
 **The Ember Gate Office**  
-The informal name for Daniel's liaison staff in Sarn Pell. Redactors use the term more often than officials do. The phrase originally referred to the heated inspection chamber where Daniel conducted intake assessments during the Chord's first years.
+The informal name for Daniel's liaison staff in Eastbar. Redactors use the term more often than officials do. The phrase originally referred to the heated inspection chamber where Daniel conducted intake assessments during the Chord's first years.
 
 **The Marta Registry**  
 A restricted list of transferred Ardeatan-born Redactors. The Ardeatan copy records them as removed from domestic jurisdiction. The imperial copy records them under Apocachynthion intake classification. Daniel's private copy includes letters sent, letters returned, family deaths, and whether the transferred subject ever asked to know more.
@@ -357,9 +357,9 @@ A Chord-specific assessor credential. The name was Daniel's second successful pr
 
 ### IX.1 First Transfers, 1556–1557
 
-The first legal transfer under the Marta Chord occurred on **day 11, 1556**. The subject was **Ilren Koss**, age sixteen, a rural bridge-worker's son whose uncontrolled Redactory expressed through stone shear and rivet failure. His village had petitioned for execution after a bridge collapse killed six people. Daniel's Witness review found no Ashborne activity and no malicious intent.
+The first legal transfer under the Marta-Akkord occurred on **day 11, 1556**. The subject was **Emil Brückner**, age sixteen, a rural bridge-worker's son whose uncontrolled Redactory expressed through stone shear and rivet failure. His village had petitioned for execution after a bridge collapse killed six people. Daniel's Witness review found no Ashborne activity and no malicious intent.
 
-Ilren survived transfer.
+Emil survived transfer.
 
 The second subject died before reaching the frontier. The fourth was sedated so heavily by local authorities that Apocachynthion physicians nearly lost her during intake. The seventh attempted to run back across the neutral line when she realized her family had not come to say goodbye. Daniel caught her himself and stood with her for forty minutes in the rain before she agreed to cross.
 
@@ -367,9 +367,9 @@ The Chord's early years were ugly.
 
 They were still better than what came before.
 
-### IX.2 The Helvar Gate Riot, 1557
+### IX.2 The Schlackentor Riot, 1557
 
-On **day 29, 1557**, hardline Covenant demonstrators and veterans' leagues attempted to block a transfer convoy at Helvar Gate. The convoy carried twelve suspected Redactors, three of them children. Local Ardeatan security hesitated to use force against decorated veterans.
+On **day 29, 1557**, hardline Covenant demonstrators and veterans' leagues attempted to block a transfer convoy at Schlackentor. The convoy carried twelve suspected Redactors, three of them children. Local Ardeatan security hesitated to use force against decorated veterans.
 
 Daniel stepped between the crowd and the convoy.
 
@@ -383,7 +383,7 @@ Transferred Redactors began calling him **Gatekeeper**.
 
 He has never acknowledged either title.
 
-### IX.3 The Sarn Pell Inquiry, 1557
+### IX.3 The Eastbar Inquiry, 1557
 
 Later in **1557**, the Apocachynthion accused Ardeatan local offices of deliberately delaying Chord subjects until their abilities destabilized, making them easier to justify as non-transferable dangers. Daniel did not defend Ardeatus. He produced his own records confirming thirty-seven suspect delays across nine districts.
 
@@ -393,7 +393,7 @@ The resulting inquiry removed six Covenant administrators, two civil judges, and
 
 ### IX.4 Present Status, 1568
 
-As of year **1568**, the Marta Chord has transferred approximately **3,840** Ardeatan-born Redactors into imperial custody. Of these, **2,917** survived initial Apocachynthion registration and entered some form of training, restricted residence, or supervised civil placement. **411** were reclassified as non-Redactor divine or Ashborne-adjacent cases and returned to special review. **196** died during containment, transfer, or post-transfer stabilization. The remaining cases are sealed, disputed, or lost in frontier record damage.
+As of year **1568**, the Marta-Akkord has transferred approximately **3,840** Ardeatan-born Redactors into imperial custody. Of these, **2,917** survived initial Apocachynthion registration and entered some form of training, restricted residence, or supervised civil placement. **411** were reclassified as non-Redactor divine or Ashborne-adjacent cases and returned to special review. **196** died during containment, transfer, or post-transfer stabilization. The remaining cases are sealed, disputed, or lost in frontier record damage.
 
 Daniel knows the names of all 196.
 
@@ -411,7 +411,7 @@ The Apocachynthion respects him because he sends them living subjects with usabl
 
 His most stable imperial counterpart is **Se'vran Orholt**, a Stylus-rank Apocachynthion intake authority assigned to southern foreign transfers in **1551**. Orholt and Daniel dislike one another with the durability of professionals who have saved too many of the same people to indulge in open contempt. Orholt believes Daniel's doctrine remains morally contaminated. Daniel believes Orholt's institution hides coercion behind education whenever it suits imperial needs. Both are correct often enough to keep the relationship honest.
 
-Daniel has also developed a guarded working relationship with **Mar'cell Veyr**, Southern Prefect of Sarn Pell, whose office provides civil infrastructure for Chord arrivals. Veyr once described Daniel as "the only foreign official I know who can make a room safer by making everyone in it more afraid." Daniel replied that fear, unlike trust, can be produced on schedule.
+Daniel has also developed a guarded working relationship with **Mar'cell Veyr**, Southern Prefect of Eastbar, whose office provides civil infrastructure for Chord arrivals. Veyr once described Daniel as "the only foreign official I know who can make a room safer by making everyone in it more afraid." Daniel replied that fear, unlike trust, can be produced on schedule.
 
 No one present could determine whether this was humor.
 
@@ -427,7 +427,7 @@ He does not denounce doctrine. He cites it. He does not defend imperial Redactor
 
 Covenant hardliners hate this more than they would hate open apostasy.
 
-His principal Ardeatan opponent remains **Rector-Hearth Hedren Volsk**, the same senior assessor who overruled him in the Marta Vesk case. Volsk has risen steadily despite the shadow of Ruskvar-Heth and now leads the **Office of Hearth Integrity**, an internal Covenant body tasked with preventing imperial contamination of Ardeatan religious life. Volsk argues that the Marta Chord has become a pipeline by which Ardeatan souls are surrendered to the enemy. Daniel argues that Volsk would rather bury errors than survive correction.
+His principal Ardeatan opponent remains **Rector-Hearth Hedren Volsk**, the same senior assessor who overruled him in the Marta Vesk case. Volsk has risen steadily despite the shadow of Rußhütte and now leads the **Office of Hearth Integrity**, an internal Covenant body tasked with preventing imperial contamination of Ardeatan religious life. Volsk argues that the Marta-Akkord has become a pipeline by which Ardeatan souls are surrendered to the enemy. Daniel argues that Volsk would rather bury errors than survive correction.
 
 Their conflict is not merely personal. It represents the unresolved argument inside Ardeatus:
 
@@ -448,7 +448,7 @@ Daniel understands the official distinction between Divination and Redactory bet
 
 Redactory routes local expression through directed indexing and Anchor-mediated selection. Divination expresses divine coherence through fusion with a stabilized attractor or fragment. The distinction is structurally real. Daniel knows this. He has seen Redactors work. He has felt the difference in the room. A Redactor imposes configuration. A diviner becomes a place where domain pressure answers.
 
-The problem is that the resemblance is not imaginary. Redactory uses the Dive. Divination uses the Pathway and Communion. At the deepest theoretical level, both touch adjacent access architecture, and frightened institutions rarely care about the distinction as much as the people endangered by misclassification need them to.
+Redactory and Divination can resemble one another because their distinct practices approach the same interface. Daniel knows the difference between the ways they act and how little that distinction can matter to an institution deciding which label to punish.
 
 The deeper problem is that frightened institutions tend to care less about structural distinction than about social meaning. A child who bends metal in Ardeatus is terrifying whether the mechanism is Redactory, Ashborne pressure, or unsupervised divine emergence. The old system resolved terror by choosing the most punishable name.
 
@@ -492,31 +492,31 @@ He does not believe any of them are ready.
 ## XIV. ASSOCIATED PERSONS
 
 **Marta Vesk**  
-Ardeatan child, age eleven Lunar Years at death. Misclassified as Ashborne in Imperial Year 1548. Her death became the moral and procedural origin of the Marta Chord. Daniel does not speak her name in public unless the full treaty name is being suppressed.
+Ardeatan child, age eleven Lunar Years at death. Misclassified as Ashborne in Imperial Year 1548. Her death became the moral and procedural origin of the Marta-Akkord. Daniel does not speak her name in public unless the full treaty name is being suppressed.
 
 **Hedren Volsk**  
 Former senior assessor in the Marta Vesk case; current Rector-Hearth of the Office of Hearth Integrity. Daniel's oldest institutional enemy and the clearest representative of the Covenant hardline position.
 
 **Anja Kreutzen**  
-Federal Council legalist who helped move the Ruskvar Memorandum from sealed embarrassment to negotiable policy. Publicly pragmatic, privately sympathetic to Daniel's reforms. Died in 1560 after a short illness; Daniel attended the funeral under heavy protest.
+Federal Council legalist who helped move the Rußhütte Memorandum from sealed embarrassment to negotiable policy. Publicly pragmatic, privately sympathetic to Daniel's reforms. Died in 1560 after a short illness; Daniel attended the funeral under heavy protest.
 
 **Se'vran Orholt**  
 Stylus-rank Apocachynthion intake authority and Daniel's principal imperial counterpart. Responsible for several reforms in post-transfer stabilization after Daniel exposed preventable deaths in Apocachynthion receiving houses.
 
 **Mar'cell Veyr**  
-Southern Prefect of Sarn Pell. Provides civil cover, housing, and legal pathways for Chord arrivals. Politically careful enough to survive proximity to Daniel.
+Southern Prefect of Eastbar. Provides civil cover, housing, and legal pathways for Chord arrivals. Politically careful enough to survive proximity to Daniel.
 
 **Tobias Nerk**  
-Vahrn foundry machinist whose death in Imperial Year 1554 forced Ardeatus to reopen Daniel's sealed case archive. Officially remembered as a contamination casualty in Ardeatus. Privately listed by Daniel as the first adult proof that Marta's case was not an aberration.
+Stahlhammer foundry machinist whose death in Imperial Year 1554 forced Ardeatus to reopen Daniel's sealed case archive. Officially remembered as a contamination casualty in Ardeatus. Privately listed by Daniel as the first adult proof that Marta's case was not an aberration.
 
-**Ilren Koss**  
+**Emil Brückner**  
 First successful Chord transfer, 1556. Currently alive under Apocachynthion-supervised industrial placement in the Empire. Sends Daniel one letter every year on the date of his transfer. Daniel answers every third year and never explains the pattern.
 
 ---
 
 ## XV. WHAT HE DOES NOT SAY
 
-Daniel does not say that he dreams of Ruskvar-Heth.
+Daniel does not say that he dreams of Rußhütte.
 
 He does not say that Marta Vesk's death sounded, through Vhaldr, like metal cooled too quickly and cracked through the center.
 
@@ -546,7 +546,7 @@ His divination expresses the same principle as his politics: heat, pressure, jud
 
 At ninety-eight, Daniel remains physically young, operationally precise, and politically overburdened. Vhaldr's fusion continues to stabilize him, but the fragment's influence has also made him increasingly severe in his expectations of institutions and people. He is less patient with excuses than he was twenty Lunar Years ago. This has improved Chord compliance and worsened every relationship he has with a superior.
 
-The Marta Chord survives because Daniel made it difficult to violate quietly.
+The Marta-Akkord survives because Daniel made it difficult to violate quietly.
 
 This is not the same as making it safe.
 

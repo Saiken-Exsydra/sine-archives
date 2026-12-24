@@ -3,7 +3,7 @@
   "shortName": "Le’nore",
   "designation": {
     "en": "Hunger in Silk",
-    "pt-BR": "Quill · Mark 2"
+    "pt-BR": "Fome em Seda"
   },
   "summary": {
     "en": "Le'nore takes genuine pleasure in the company of others. She is affectionate, gracious, and possessed of a hunger no less sincere than her kindness.",
@@ -84,8 +84,8 @@
       {
         "kind": "bloom",
         "inheritance": {
-          "en": "Vodden’s prototype Flower",
-          "pt-BR": "Flor protótipo de Vodden"
+          "en": "Orphan Flower",
+          "pt-BR": "Flor Órfã"
         }
       }
     ]

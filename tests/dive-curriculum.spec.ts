@@ -183,9 +183,9 @@ for (const [locale, width, height, surface, attemptLabel] of [
       await expect(hostile).toHaveAttribute('aria-hidden', 'true');
       await expect(note).toContainText('The guide is connected');
       const explanation = drowning.locator('.contact-status + p');
-      await expect(explanation).toContainText('As his Synchronizer, John’s teacher');
-      await expect(explanation).toContainText('“Hey, this way is up.”');
-      await expect(explanation).toContainText('no recorded survivors of Drowning');
+      await expect(explanation).toContainText(pt ? 'Como Synchronizer, o professor de John' : 'As his Synchronizer, John’s teacher');
+      await expect(explanation).toContainText(pt ? '“É por aqui que se sobe”' : '“Hey, this way is up.”');
+      await expect(explanation).toContainText(pt ? 'Não há registro de recuperação completa' : 'No full recovery from Drowning has been confirmed');
       await expect(onset).toHaveAttribute('data-drowning-band', 'abyssal');
       await drowning.getByRole('button', { name: 'Deep', exact: true }).click();
       await expect(onset).toHaveAttribute('data-contact', 'stable');

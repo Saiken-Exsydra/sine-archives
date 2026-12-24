@@ -1,7 +1,7 @@
 ---
 title: "Redactory"
 type: "System"
-summary: "The deliberate routing of local reality through the Dive: temporary, causally bounded, and limited to what the Archive already permits."
+summary: "A Redactor uses the Dive to bring about a possible change. Some effects need constant attention. Others endure after the Redactor lets go."
 tags: ["systems", "Redactory", "Dive", "Anchor", "Reach", "Instancing", "Causal Closure", "Shores"]
 status: "public"
 created: "2026-02-12"
@@ -11,7 +11,7 @@ image: "../../assets/uploads/sys-redactory.png"
 
 **Redactory** is the deliberate routing of local expression through recursive compression and indexed alignment.
 
-It does not write new information, rewrite the grammar of the world, or make an impossible result lawful by force. A Redactor selects an Archive-valid configuration and compels local reality to express it for as long as the route can be safely held.
+It does not write new information, rewrite the grammar of the world, or make an impossible result lawful by force. A Redactor selects a configuration the Archive permits. A sustained effect ends when the route closes. A stable result can endure if local conditions support it.
 
 ## Routing, not authorship
 
@@ -37,7 +37,7 @@ Repairing a damaged object from its surviving material, reshaping metal, or comp
 
 The **Dive** is Redactory's compression interface, not a physical place or hallucination. It is experienced as descent because the Page has conceptual depth: shallow expressions are specific; deeper ones are broader and more foundational.
 
-Every Redactor has an **Anchor**, their most stable conceptual route into difficult work. An Anchor is not a power category, a spell list, a Mark, or a guarantee of combat ability.
+Every Redactor has to find a way into the Dive. For most, an **Anchor** provides the steadiest route into difficult work. In rare cases, a Redactor can follow a scar-route without a stable Anchor.
 
 Three measures must stay distinct:
 
@@ -51,7 +51,7 @@ Training can deepen route familiarity, precision, tolerance, recovery, and usabl
 
 Depth, Reach, scale, output, ambiguity, exhaustion, injury, local thinness, and poor preparation all make a route harder to sustain. A failed attempt may misinstance, collapse, recoil into the Redactor, bruise or fray the Anchor, or drop the practitioner into unintended Depth.
 
-**Sinking** is involuntary descent driven by environmental instability. **Drowning** is a separate catastrophe in which a hyper-coherent presence prevents independent ascent. Neither is a measure of character or a synonym for ordinary fatigue.
+**Sinking** is an involuntary descent beyond the depth a Redactor intended or can manage. **Drowning** begins when the Redactor can no longer ascend independently. A presence, a structure, the environment or the route itself can block the return at any depth.
 
 At extreme Depth, Redactory may meet Shore-class danger. **Shorefall** is catastrophic loss of self-address through that threshold. The rare theories and sealed cases concerning successful Shorewalking are not ordinary practice, Academy curriculum, or a further Rank.
 

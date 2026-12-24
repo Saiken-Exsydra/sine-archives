@@ -123,19 +123,19 @@ He crossed it once, cleanly. He did not write about the experience. The Cloister
 
 ### II.5 The Exsydra Line — Five Hundred Lunar Years Later
 
-Around Imperial Year 1333, a Wonderwall predecessor survey of anomalous Northern thinness phenomena returned a recursive architecture profile from a family in Aelketh that Al'uxxios did not immediately understand. He read it twice. He set it aside. He did not pick it up again for three days. The record predates the First Winding of IY 1381.
+Around Imperial Year 1333, a Wonderwall predecessor survey of anomalous Northern thinness phenomena returned a recursive architecture profile from a family in Coldbeck that Al'uxxios did not immediately understand. He read it twice. He set it aside. He did not pick it up again for three days. The record predates the First Winding of IY 1381.
 
 What the profile documented: a recursive architecture carrying, at its foundational level, the structural character of an Interval-sensitive lineage. Not the same as his own — filtered through generations of ordinary human inheritance and geographical imprinting near a specific Darkmargin location he had been privately researching for two hundred years. But present. Unmistakable. The structural echo of what the Exsydra house had developed across three generations of Anchor work, diminished by time and diluted by distance, but there.
 
 The condemned woman's child had lived. The line had survived under the name Lasgall, through generations who had no idea what they carried.
 
-He did not reveal the connection. He did not approach the family. He did not do anything that a person acting on grief or sentiment would do. What he did instead was what he always does: he made sure the conditions were maintained. Quiet resources channeled through untraceable intermediaries. Infrastructure support for the Northern settlements where that lineage lived. A discreet arrangement with the regional governor ensuring certain families in Aelketh's vicinity were not caught in the periodic reorganizations that swept through northern borderlands. He told himself it was research. The preservation of a structurally interesting lineage for later study.
+He did not reveal the connection. He did not approach the family. He did not do anything that a person acting on grief or sentiment would do. What he did instead was what he always does: he made sure the conditions were maintained. Quiet resources channeled through untraceable intermediaries. Infrastructure support for the Northern settlements where that lineage lived. A discreet arrangement with the regional governor ensuring certain families in Coldbeck's vicinity were not caught in the periodic reorganizations that swept through northern borderlands. He told himself it was research. The preservation of a structurally interesting lineage for later study.
 
 He was lying to himself. He knew he was lying to himself. He filed both states in a private notation and did not revisit them.
 
 He kept the name Exsydra alive in private. The family knew nothing of it. Allowing it to disappear entirely would mean the Founding Houses had won, and there is a part of Al'uxxios — the part that had stood by while they struck his family from the rolls — that will not let them win completely.
 
-A profile of the Aelketh lineage returned data in Year 1550 that he held for a full day before annotating. Its structural pattern warranted a protected family file. The predecessor survey of c.1333 and the Apocachynthion survey of 1459 remained distinct holdings. The file concerned the line as a whole. He first took an interest in Taven and Carine’s son when they brought the boy to the Apocachynthion.
+A profile of the Coldbeck lineage returned data in Year 1550 that he held for a full day before annotating. Its structural pattern warranted a protected family file. The predecessor survey of c.1333 and the Apocachynthion survey of 1459 remained distinct holdings. The file concerned the line as a whole. He first took an interest in Taven and Carine’s son when they brought the boy to the Apocachynthion.
 
 That file is maintained separately.
 
@@ -267,11 +267,11 @@ Al'uxxios has only his own observations and indirect evidence for his theory of 
 
 He suspects that Shores are not merely extreme Dive events, but borderlands where the Page's deepest conceptual strata become spatially experienceable under Terra's exceptional thin-site conditions.
 
-He also suspects that A'licia's posthumous persistence, Athena's integration into Al'ithia, and E'lla's crossing in the Horaveil laboratory are not three unrelated anomalies. They are three different contacts with the same class of phenomenon.
+He also suspects that A'licia's posthumous persistence, Athena's integration into Al'ithia, and E'lla's crossing in the Cinderborough laboratory are not three unrelated anomalies. They are three different contacts with the same class of phenomenon.
 
 He has not proven this.
 
-Ec'lesia has complicated the theory further. Her provisional Persistence-variant Anchor, Stilllight, trails visible afterimages that Al'uxxios recognizes as Luminant Shore wake—direct bloodline bleed from the continuous ontological pressure of the First Radiance's aperture. When E'lla reported in quiet alarm that Ec'lesia had glimpsed and briefly pinned one of the seven bound ghosts over tea in Horaveil, Al'uxxios understood what inherited Light sensibility and Stilllight together could expose. Rather than isolating her and alarming the Hearth Council or the Apocachynthion, he chose patronage as containment: publicly sponsoring her Quill studies at Londrina with top-tier resources and formally nominating her to enter SiNE under the Meridian Council as a personal Hand of the Seat. He assigned Saik'en Lasgall as her uniformed guard. His private fear remains that the Remainder is also drawn toward her through the thinning boundary created by the First Radiance's aperture.
+Ec'lesia has complicated the theory further. Her provisional Persistence-variant Anchor, Stilllight, trails visible afterimages that Al'uxxios recognizes as Luminant Shore wake—direct bloodline bleed from the continuous ontological pressure of the First Radiance's aperture. When E'lla reported in quiet alarm that Ec'lesia had glimpsed and briefly pinned one of the seven bound ghosts over tea in Cinderborough, Al'uxxios understood what inherited Light sensibility and Stilllight together could expose. Rather than isolating her and alarming the Hearth Council or the Apocachynthion, he chose patronage as containment: publicly sponsoring her Quill studies at Lindenford with top-tier resources and formally nominating her to enter SiNE under the Meridian Council as a personal Hand of the Seat. He assigned Saik'en Lasgall as her uniformed guard. His private fear remains that the Remainder is also drawn toward her through the thinning boundary created by the First Radiance's aperture.
 
 He is careful with the theory because the difference between the Dive becoming spatial at sufficient Depth and stable conceptual borderlands existing at Terra's edge is not semantic. It changes what he believes happened to A'licia. It changes what he thinks Al'ithia is. It changes what E'lla might become.
 
@@ -426,7 +426,7 @@ He was trying to recover a passage. His wife was trying to understand why she ha
 
 KL-01 through KL-06 collapsed under Shore pressure. The First Radiance took each into itself to survive the Sovereign Iris. All six persist as living, post-human recursive singularities without biological needs. With the first E'lla they account for seven distinct wills within the composite. A'licia's Tidebound continuity remains its core.
 
-In IY 1559, at five Lunar Years of age, KL-07 crossed intact during a refractive alignment trial in Horaveil. The Sovereign Iris noticed her. Its gaze bled through her Abyssal Light Anchor, melting instruments, walls and personnel into iridescent non-matter. The First Radiance shielded her and thrust her back onto the Page. In the seconds the crossing lasted, all seven bound continuities fastened onto her recursive singularity.
+In IY 1559, at five Lunar Years of age, KL-07 crossed intact during a refractive alignment trial in Cinderborough. The Sovereign Iris noticed her. Its gaze bled through her Abyssal Light Anchor, melting instruments, walls and personnel into iridescent non-matter. The First Radiance shielded her and thrust her back onto the Page. In the seconds the crossing lasted, all seven bound continuities fastened onto her recursive singularity.
 
 Al'ithia was inside the laboratory. She could not arrest the gaze. Across the bond she felt the First Radiance's fury at what both of them had done. For eleven Imperial Years they had been able to call it containment. That afternoon she could no longer say it.
 
@@ -448,9 +448,9 @@ He has had centuries to learn to accept outcomes that differ from his plans. Thi
 
 The Thirteenth Ledger Failure made Selia legible to me in political form.
 
-The recovered Twelvefold Cadence Assembly was a secondary Exsydra correction array from Aelketh. Nine active timing relations surrounded three empty cradles. It did physically what the senior apparatus at Selia had done doctrinally: it gave missing participants operational places so the sequence could continue without them.
+The recovered Twelvefold Cadence Assembly was a secondary Exsydra correction array from Coldbeck. Nine active timing relations surrounded three empty cradles. It did physically what the senior apparatus at Selia had done doctrinally: it gave missing participants operational places so the sequence could continue without them.
 
-In Year 1380, the apparatus passed from local discovery to Wonderwall isolation, Apocachynthion classification, SiNE carriage, Kelrath transit, and Crown containment. Every institution narrowed its responsibility because ownership would have exposed a different founding contradiction. House authority ended before Crown receipt. SiNE carried without owning. Local law recorded without accepting. For eleven hours, the apparatus was present and no office held the whole obligation.
+In Year 1380, the apparatus passed from local discovery to Wonderwall isolation, Apocachynthion classification, SiNE carriage, Kilnstead transit, and Crown containment. Every institution narrowed its responsibility because ownership would have exposed a different founding contradiction. House authority ended before Crown receipt. SiNE carried without owning. Local law recorded without accepting. For eleven hours, the apparatus was present and no office held the whole obligation.
 
 I could have halted the transfer.
 
@@ -476,7 +476,7 @@ I can see it because no one else holds all of the necessary positions:
 
 The resulting model is not that the Remainder causes every gap.
 
-Most institutional failures are human and ordinary. Some repeat Selia closely enough to become conceptually resonant against the Wound. Rare seams become Remainder-active: directed pressure, persistent interval residue, traversal redirection, or an attempt at recognition. Kelrath was a human custody failure that left a readable scar. Ec'lesia is an active seam.
+Most institutional failures are human and ordinary. Some repeat Selia closely enough to become conceptually resonant against the Wound. Rare seams become Remainder-active: directed pressure, persistent interval residue, traversal redirection, or an attempt at recognition. Kilnstead was a human custody failure that left a readable scar. Ec'lesia is an active seam.
 
 The Remainder can use persistent unresolved transitions as a distributed conceptual body. Clockwork adds missing careers, denied causes, and Zenith closures to that body. It does not own the Empire. The Empire keeps giving it nerves, and I built one of the cleanest nervous systems it may eventually learn to read.
 
@@ -486,7 +486,7 @@ The proof remains incomplete. Public confirmation would reopen the Green Warrant
 
 Naming may also increase addressability. A public doctrine of the Remainder could provide it with more observers, more repeated forms, and more stable routes through the Empire's own attempts to detect it. A state that learned unresolved custody can become metaphysically legible might close seams. It might also manufacture them as instruments.
 
-I am protecting Ec'lesia, E'lla, Al'ithia, Saik'en, the Kelrath survivors, and people whose lives would be broken by uncontrolled disclosure.
+I am protecting Ec'lesia, E'lla, Al'ithia, Saik'en, the Kilnstead survivors, and people whose lives would be broken by uncontrolled disclosure.
 
 I am also protecting the Crown, the Company, the House, and myself from judgment.
 
@@ -566,7 +566,7 @@ He had married A'licia roughly 542 Imperial Years ago. For much of the time sinc
 
 What survives between them is half agreement and half devotion. His best friend steals his pens, criticizes his posture and has yet to forgive him for the tea. He returns the favor whenever she hands him anything written in her own hand. Neither needs reassurance of the other's loyalty before an argument.
 
-In 1559 Al'ithia told the Empire that she had fused with the First Radiance. He knew exactly what it cost her to let strangers argue over A'licia. He also knew where those strangers would have been looking if she had kept quiet. The two of them needed time to bring E'lla home from Horaveil.
+In 1559 Al'ithia told the Empire that she had fused with the First Radiance. He knew exactly what it cost her to let strangers argue over A'licia. He also knew where those strangers would have been looking if she had kept quiet. The two of them needed time to bring E'lla home from Cinderborough.
 
 She refused the founder's estates, offices and Seat outright. The Crown, Senate, Imperial Court, Church and Apocachynthion spent the following year making that refusal binding beyond her case.
 
@@ -625,7 +625,7 @@ The assessors saw a displacement they could measure and an Anchor they could not
 
 For five Lunar Years he followed the young man's HourGlass service. The reports gave him a squad leader with an exceptional record and an Imperial grant to write his name Saik'en. The instruments gave him a disturbance each time the man crossed a room. His Point had never routed a single act.
 
-After the Tea Table Incident, as he took on Ec'lesia's public sponsorship, a request for transfer to civilian security came across his desk. Saik'en had left Special Operations of his own accord. Al'uxxios approved the request and sent him to guard Ec'lesia in Horaveil.
+After the Tea Table Incident, as he took on Ec'lesia's public sponsorship, a request for transfer to civilian security came across his desk. Saik'en had left Special Operations of his own accord. Al'uxxios approved the request and sent him to guard Ec'lesia in Cinderborough.
 
 Al'uxxios is aware that the arrangement may be catalytic. Saik'en's traversal enters the cadential margin in which the Remainder persists, and repeated movement through that margin near Ec'lesia may draw notice from what is already pressing toward the Shore through her. What the Exsydra lineage carries and what the Remainder inhabits are not the same thing, but they are dangerously adjacent. The interaction between Saik'en's structural profile and the altered topology near Ec'lesia is something Al'uxxios is watching with the attention he gives to things he does not yet have a theoretical framework for but cannot afford to ignore.
 
@@ -659,7 +659,7 @@ Al'uxxios's current political condition is defined by four separations he create
 
 1. House Wonderwall is not SiNE. The Hearth Council governs recognition, dependents, rites, and family property.
 2. Meridian is not ceremonial. Eleven voting offices can reject him, and every override survives him in the Dissent Ledger.
-3. Clepsydra is not his anomaly property. Its Keeper may refuse a technically false or custody-invalid order.
+3. Clepsydra is not his anomaly property. Its Glass-Delegate may refuse a technically false or custody-invalid order.
 4. E'lla, Ec'lesia, Al'ithia, and Saik'en are not instruments of his continuity, regardless of how directly his decisions shaped their conditions.
 5. The private accord permits Al'uxxios to originate Stasis deployments. The Dial retains command and consent. Any successor needs separate recognition.
 

@@ -273,7 +273,7 @@ export const fleet: Record<VesselId, Vessel> = {
         541,
         231,
         'Supply',
-        'The tenders draw on a supply chain extending through Aelrath to the Northern Coastal Freight Route.',
+        'The tenders draw on a supply chain extending through Cliffhaven to the Northern Coastal Freight Route.',
       ],
       [814, 199, 'Consecration', 'The Rite retains authority over the sacred work undertaken during repair.'],
     ],

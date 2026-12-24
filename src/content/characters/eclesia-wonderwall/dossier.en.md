@@ -18,11 +18,11 @@
 | **Birthplace** | Kaltsen, Central Region, Empire of Synus |
 | **Height** | 162 cm |
 | **Nationality** | Synesian |
-| **Current Residence** | Horaveil, Southern Region (Academy of Londrina term residence) |
+| **Current Residence** | Cinderborough, Southern Region (Academy of Lindenford term residence) |
 | **House & Branch** | House Wonderwall — Cadet Branch Yalara |
-| **Parents** | Al'yana Yalara Wonderwall-Kjackter (Civic Reformer; Hearth Council voice) and Gal'ahad Kjackter (Non-Redactor tunnel engineer; deceased, Krel Tunnel collapse) |
+| **Parents** | Al'yana Yalara Wonderwall-Kjackter (Civic Reformer; Hearth Council voice) and Gal'ahad Kjackter (Non-Redactor tunnel engineer; deceased, Thornwall Tunnel collapse) |
 | **Younger Sister** | El'ytra Yalara Wonderwall |
-| **Current Standing** | Quill in training at the **Academy of Londrina** (Apocachynthion) |
+| **Current Standing** | Quill in training at the **Academy of Lindenford** (Apocachynthion) |
 | **Designated Path** | Seat-Sponsored Quill; nominated by **Al'uxxios Kael Wonderwall** to transition into **SiNE** under the **Meridian Council** as a direct, Seat-appointed **Hand** upon completion of her studies |
 | **Anchor Classification** | **Stilllight** *(Provisional Category — Persistence Variant; Synchronizer-designated, mechanics under active review)* |
 | **Anchor Depth** | Abyssal Anchor |
@@ -41,9 +41,9 @@ Her defining flaw is **compulsive curiosity paired with overacceptance**. She do
 
 ### II.1 Apocachynthion Classification
 
-During her evaluation at the Academy of Londrina, Ec'lesia's Anchor broke standard Persistence metrics. After extensive testing, the **Synchronizers** formally agreed to establish a new provisional category: **Stilllight**.
+During her evaluation at the Academy of Lindenford, Ec'lesia's Anchor broke standard Persistence metrics. After extensive testing, the **Synchronizers** formally agreed to establish a new provisional category: **Stilllight**.
 
-They classify it as a rare variation of a **Persistence Anchor** at Abyssal depth, though they openly admit they do not understand its upper mechanics or the origin of its optical anomalies. Her standing remains under active review while she completes her Quill training at Londrina.
+They classify it as a rare variation of a **Persistence Anchor** at Abyssal depth, though they openly admit they do not understand its upper mechanics or the origin of its optical anomalies. Her standing remains under active review while she completes her Quill training at Lindenford.
 
 ### II.2 Core Mechanics: State-Persistence
 
@@ -76,7 +76,7 @@ Stilllight remains bounded by Tier 0 conservation, independent Time, and recursi
 
 Ec'lesia's trajectory changed during a private, otherwise ordinary afternoon over tea with **E'lla Rae Wonderwall**.
 
-Wonderwalls inherit a sensibility for Light resonance much as Exsydras once sensed cadence. Across the tea table in Horaveil, Ec'lesia caught sight of a pale figure trailing her cousin. It was **one of seven** bound within the composite First Radiance and tethered to E'lla since the Kaleidoscope crossing. Ec'lesia knew none of that.
+Wonderwalls inherit a sensibility for Light resonance much as Exsydras once sensed cadence. Across the tea table in Cinderborough, Ec'lesia caught sight of a pale figure trailing her cousin. It was **one of seven** bound within the composite First Radiance and tethered to E'lla since the Kaleidoscope crossing. Ec'lesia knew none of that.
 
 Curious, she reached out with **Stilllight**. The same Luminant Shore wake that leaves her afterimages hanging in the air pinned the figure into brief, unmistakable Page-side focus.
 
@@ -93,9 +93,9 @@ E'lla's report meant that a Wonderwall outside the primary household could see a
 
 Rather than isolating or suppressing her—which would raise alarms across the Hearth Council and the Apocachynthion—Al'uxxios chose **patronage as containment**.
 
-### IV.1 Public Sponsorship at Londrina
+### IV.1 Public Sponsorship at Lindenford
 
-Al'uxxios permitted Ec'lesia to finish her studies as a **Quill** at the Academy of Londrina, but stepped forward publicly as her direct patron:
+Al'uxxios permitted Ec'lesia to finish her studies as a **Quill** at the Academy of Lindenford, but stepped forward publicly as her direct patron:
 
 - **Visible Elevation:** Previously comfortable but never extravagant, Ec'lesia is now unmistakably backed by the Seat. She has top-tier equipment, privileged institutional access, and quiet, virtually bottomless financial support routed indirectly into her accounts. Everyone at the Academy knows who is paying for her.
 - **The Future Post:** Al'uxxios has formally nominated her to enter **SiNE** under the **Meridian Council**—not as a clerk or secretary, but as a personal **Hand of the Seat**, undergoing specialized training to work directly beneath him.
@@ -122,7 +122,7 @@ Al'yana is a civic reformer, Hearth Council voice for the Yalara branch, and a p
 
 ### V.3 Gal'ahad Kjackter
 
-Gal'ahad was a non-Redactor tunnel engineer employed in rail and subterranean infrastructure work. He died in the Krel Tunnel expansion collapse when Ec'lesia was young. His death was an ordinary structural failure—neither magical nor engineered. His practical influence endures in how Ec'lesia thinks about load, stability, boundaries, and what keeps a structure standing when external forces try to bring it down.
+Gal'ahad was a non-Redactor tunnel engineer employed in rail and subterranean infrastructure work. He died in the Thornwall Tunnel expansion collapse when Ec'lesia was young. His death was an ordinary structural failure—neither magical nor engineered. His practical influence endures in how Ec'lesia thinks about load, stability, boundaries, and what keeps a structure standing when external forces try to bring it down.
 
 ### V.4 El'ytra Yalara Wonderwall
 
@@ -162,7 +162,7 @@ Ec'lesia sees the leash for what it is and steps into the collar deliberately, b
 
 ### VII.3 Saik'en Lasgall and Hisui Kirasagi
 
-After the Tea Table Incident, Al'uxxios assigned **Saik'en Lasgall** to guard Ec'lesia in Horaveil. On his first day he presented his credentials at Londrina’s Margin desk and waited on a bench outside the gate. Ec'lesia recognized her sponsor’s hand in the appointment. On the walk to her own house she began trying to find out what her new guard knew about Wonderwall.
+After the Tea Table Incident, Al'uxxios assigned **Saik'en Lasgall** to guard Ec'lesia in Cinderborough. On his first day he presented his credentials at Lindenford’s Margin desk and waited on a bench outside the gate. Ec'lesia recognized her sponsor’s hand in the appointment. On the walk to her own house she began trying to find out what her new guard knew about Wonderwall.
 
 Saik'en believes he has found a quiet post after HourGlass. Al'uxxios wants to see what Stilllight reveals when he crosses the gap between states. **Hisui Kirasagi** came to the family through a separate domestic placement. Her Flower responds to the presence of each of them in a different way. The trust they develop is their own.
 

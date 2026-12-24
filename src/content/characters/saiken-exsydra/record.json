@@ -3,7 +3,7 @@
   "shortName": "Saik’en",
   "designation": {
     "en": "The Interval",
-    "pt-BR": "Edgerunner"
+    "pt-BR": "O Intervalo"
   },
   "summary": {
     "en": "Saik’en calls it “the weather.” A clear sky, no sign of trouble, and he knows it’s about to rain. By the time anyone else senses danger, he’s already moved.",
@@ -24,11 +24,14 @@
       "imperialYear": 1557,
       "approximate": true
     },
-    "birthplace": "Aelketh",
+    "birthplace": {
+      "en": "Coldbeck, northeastern borderlands of Synus",
+      "pt-BR": "Coldbeck, nas terras fronteiriças do nordeste de Synus"
+    },
     "height": {
       "cm": 180
     },
-    "residence": "Horaveil",
+    "residence": "Cinderborough",
     "nationality": [
       {
         "en": "Synesian",

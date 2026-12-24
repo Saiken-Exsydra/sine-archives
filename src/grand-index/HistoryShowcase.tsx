@@ -120,11 +120,11 @@ export function HistoryShowcase({ active, href, slideIndex, slideCount }: {
             </a>
           </div>
           <div className="history-hero-rule">
-            <span>{pt ? 'AI 0' : 'IY 0'}</span><SiNEDiamond /><span>1568</span>
+            <span>{pt ? 'Antes da Fratura' : 'Pre-Fracture'}</span><SiNEDiamond /><span>1568</span>
           </div>
           <p className="history-subtext">
-            {pt ? <>Da <em>Fratura da Lua</em> ao ano de 1568, conheça sete eras de reinados e acordos pelos registros que chegaram até nós.</>
-              : <>From the <em>Twelvefold Fracture</em> of the Moon to the <em>Long Green</em> of 1568 — seven eras of crowns, compacts, and surviving records.</>}
+            {pt ? <>Da <em>Terra antiga</em> ao reinado de <em>Art’vice</em> em 1568, conheça sete eras pelos registros que chegaram até nós.</>
+              : <>From <em>ancient Terra</em> to the reign of <em>Art’vice</em> in 1568, follow seven eras through the records that survive.</>}
           </p>
           <div className="history-destinations">
             <a className="history-entry pearl-interaction" href={href}>

@@ -64,7 +64,7 @@
     "roman": "IV",
     "label": "Imperial Founding & Cisma",
     "span": "IY 1025–1248",
-    "summary": "Selia falls, the Empire of Synus rises under House Faldryn, Ardeatus breaks away, and the northern front hardens.",
+    "summary": "After Selia falls, House Faldryn leads the new Empire of Synus. Eastern states and southern migrants form Ardeatus as the northern front hardens.",
     "atmosphere": {
       "primary": "228, 171, 122",
       "secondary": "148, 78, 52",
@@ -76,7 +76,7 @@
     "pt-BR": {
       "label": "Fundação do Império e Cisma",
       "span": "AI 1025–1248",
-      "summary": "Selia cai. A Casa Faldryn assume o novo Império de Synus, Ardeatus se separa e a frente norte se fortalece."
+      "summary": "Após a queda de Selia, a Casa Faldryn assume o novo Império de Synus. Estados do leste e migrantes do sul formam Ardeatus, e a frente norte se fortalece."
     }
   },
   {
@@ -84,7 +84,7 @@
     "roman": "V",
     "label": "Industry & Continuance",
     "span": "IY 1249–1403",
-    "summary": "SiNE takes its charter, the White Vein Calling tests the limits of imperial command, and operators gain the right to isolate unsafe systems.",
+    "summary": "SiNE takes its charter, the White Vein Calling tests the limits of imperial command, and operators gain the authority and duty to isolate unsafe systems.",
     "atmosphere": {
       "primary": "205, 210, 222",
       "secondary": "110, 140, 172",
@@ -96,7 +96,7 @@
     "pt-BR": {
       "label": "Indústria e continuidade",
       "span": "AI 1249–1403",
-      "summary": "A SiNE ganha sua carta oficial. O Chamado do Veio Branco põe o comando imperial à prova e os operadores conquistam o direito de isolar sistemas em risco."
+      "summary": "A SiNE ganha sua carta oficial. O Chamado do Veio Branco põe o comando imperial à prova e os operadores passam a ter autoridade e dever de isolar sistemas em risco."
     }
   },
   {

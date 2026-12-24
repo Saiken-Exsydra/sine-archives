@@ -8,8 +8,8 @@
 - **Pronouns** — They/them. The Haberdasher speaks of themself exclusively in the third person.
 - **Age** — Unknown. The business spans several generations of the same families.
 - **Height** — Approximately 180 cm in the usual top hat.
-- **Origin** — First known in Horaveil. Date and circumstances of appearance unknown.
-- **Occupation** — Independent master haberdasher and bespoke milliner in Horaveil.
+- **Origin** — First known in Cinderborough. Date and circumstances of appearance unknown.
+- **Occupation** — Independent master haberdasher and bespoke milliner in Cinderborough.
 - **Stasis designation** — SOE-019, active. Open Civic Containment by voluntary routine.
 - **Nature** — Unresolved.
 
@@ -27,7 +27,7 @@ A visitor once ventured that this seemed rather a waste of tea.
 
 ## The account of the brown felt
 
-No opening notice survives for the shop in Horaveil. By the time the earliest surviving trade ledgers take notice of The Haberdasher, people are already sending hats back for repairs. One account, kept under the description *brown felt, narrow band*, runs through three generations.
+No opening notice survives for the shop in Cinderborough. By the time the earliest surviving trade ledgers take notice of The Haberdasher, people are already sending hats back for repairs. One account, kept under the description *brown felt, narrow band*, runs through three generations.
 
 The first owner was a young merchant who had just taken over her mother's business. She wanted a severe hat. She had six clerks, all older than she was, and every morning one of them helped her out of her coat, put her in the good chair and went away to decide things.
 
@@ -99,7 +99,7 @@ Stasis keeps SOE-019 under Open Civic Containment. In this case the perimeter co
 
 SiNE follows the movement of the inlaid pieces and the prominent clients who buy them. The Apocachynthion keeps its inquiry into the workmanship open. The Haberdasher remains independent of all three institutions.
 
-A historical Calling in Horaveil, perhaps in contact with local BrightCrystal, has been proposed as an explanation for their appearance. No particular Calling has been linked to them. The surviving accounts begin with a skilled milliner already at work.
+A historical Calling in Cinderborough, perhaps in contact with local BrightCrystal, has been proposed as an explanation for their appearance. No particular Calling has been linked to them. The surviving accounts begin with a skilled milliner already at work.
 
 Asked how long they have been in business, The Haberdasher consulted the appointment book.
 

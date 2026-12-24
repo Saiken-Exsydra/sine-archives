@@ -1,7 +1,7 @@
 # PERSONNEL DOSSIER - RESTRICTED
 ## KATHERINE FLARIAN
-**SiNE Stasis (S-AE) - Continuity Architect - Type None - Post-Entry Continuity Scar - Meridian-tier internal clearance**
-*Filed by: SiNE Anticipatory Evaluation branch, Continuity Office - Entropy hire c. 1562 - unauthorized Himmelreich contact event 1563 - Stasis transfer 1563 - permanent placement 1564 - file active, Year 1568*
+**Stasis Continuity Office — Continuity Architect — Type None — Post-Entry Continuity Scar — compartmented clearance**
+*Filed by the Stasis Continuity Office — Entropy hire c. IY 1562 — unauthorized Himmelreich contact and Stasis transfer, IY 1563 — permanent placement, IY 1564 — active, IY 1568.*
 
 ---
 
@@ -29,20 +29,20 @@
 | **Core Ability** | Continuity Mapping; Local Continuity Lock; singular Continuity Severance |
 | **Institutional Position** | Former Entropy systems-security analyst; currently Continuity Architect of the Stasis Continuity Office |
 | **Current Residence** | Kaltsen secure quarters, Pluribus Hill lower administrative ring; frequent rotation through Stasis field sites |
-| **Public Standing** | SiNE systems-security specialist credited with major relay-hardening and archive-resilience reforms; limited public association with Stasis |
+| **Public Standing** | SiNE systems-security specialist credited with major relay-hardening and archive-resilience reforms; her Stasis work is concealed |
 | **Private Standing (Stasis Assessment)** | Foundational Continuity-Sensitive case; architect of modern lock doctrine; only confirmed severance operator; physically deteriorated by sustained exposure and continued field use |
 
 ---
 
 ## II. CLASSIFICATION NOTE - WHAT SHE IS, AND WHAT SHE IS NOT
 
-Katherine Flarian matters to S-AE precisely because she is not legible to the existing power systems.
+Katherine Flarian matters to Stasis precisely because she is not legible to the existing power systems.
 
-She is not a Redactor. She cannot Dive, does not carry an Anchor, and has never produced routed output of any kind. She is not an Indexed Vessel under the Divination framework. No Divination fusion pressure has ever been detected around her. She is, in the blunt language the branch used before it developed a more careful one, an ordinary human being who spent too long too close to an extraordinary failure and did not come back ordinary.
+She is not a Redactor. She cannot Dive, does not carry an Anchor, and has never produced routed output of any kind. She is not an Indexed Vessel under the Divination framework. No Divination fusion pressure has ever been detected around her. She is, in the blunt language the institution used before it developed a more careful one, an ordinary human being who spent too long too close to an extraordinary failure and did not come back ordinary.
 
-S-AE's current internal term is **Continuity-Sensitive**. The category did not exist before her. It exists because her post-Himmelreich condition proved reproducible enough, in observed consequences if not in safe induction, to require a name.
+Stasis's current internal term is **Continuity-Sensitive**. The category did not exist before her. It exists because her post-Himmelreich condition proved reproducible enough, in observed consequences if not in safe induction, to require a name.
 
-A Continuity-Sensitive is a non-practitioner whose nervous system has been structurally altered by direct exposure to non-sequential phenomena, such that local continuity failure registers in the body before standard instruments resolve it clearly. In Katherine's case this registration is painful, cognitively expensive, and operationally invaluable. Her body reads imminent contradiction as pain, delay, pressure, and alignment drift. Given instruments calibrated to her responses, that suffering becomes usable data.
+Continuity-Sensitive is the Office's term for non-practitioners in whom anomalous disagreement registers bodily or perceptually before standard instruments resolve it. Katherine's post-entry injury is a documented case; it is not a demonstrated origin mechanism for her singular faculty. In Katherine's case this registration is painful, cognitively expensive, and operationally invaluable. Her body reads imminent contradiction as pain, delay, pressure, and alignment drift. Given instruments calibrated to her responses, that suffering becomes usable data.
 
 This is not magic. It is not a gift. It is a wound made technically productive.
 
@@ -72,7 +72,7 @@ She had no House name, no Redactory inheritance, no sign of divine alignment, no
 
 She was not socially easy. She made acquaintances faster than friends and let most of them remain acquaintances. People who knew her in those years describe a woman who could sit in companionable silence for hours, then break that silence only to point out the exact inconsistency in a document no one else in the room had seen. She preferred systems to gatherings, encrypted back-channels to open discussion, and the company of one or two precise people to the management of a wider circle.
 
-The quality that later made her foundational to S-AE was visible then in civilian form: she did not stop at noticing that something was wrong. She wanted to know what shape the wrongness had.
+The quality that later made her foundational to Stasis was visible then in civilian form: she did not stop at noticing that something was wrong. She wanted to know what shape the wrongness had.
 
 Entropy hired her c. Imperial Year 1562 out of that Velharan reputation. The official recruitment logic was straightforward: SiNE wanted a systems-security analyst with proven intrusion skill, infrastructure literacy, and no sentimental attachment to old architecture that ought to have been retired years earlier. She joined Entropy on a research-security track and became, within three Lunar Years, one of the more useful people in its internal hardening programme.
 
@@ -90,11 +90,11 @@ In Evanote relay records it appeared only as an obsolete maintenance sink: HMR, 
 
 Katherine found that pattern in Imperial Year 1563 while performing an internal Entropy security review across logistics-adjacent relay architecture. She followed it because the behavior offended her professionally. Hidden infrastructure was common. Hidden infrastructure whose timing disagreed with itself in a stable way was not.
 
-What Himmelreich actually was: an off-book buried relay-and-research complex beneath the Carendis Salt Flat complex in the North, built around a decommissioned Glass Threader sink and later repurposed jointly by Entropy and Stasis personnel as an observation well for non-sequential manifestation. By the time Katherine found it, the site had already accumulated the branch's worst habits: total compartmentalization, elegant security, and an operational confidence not yet supported by theory.
+What Himmelreich actually was: an off-book buried relay-and-research complex beneath the Whitbank Salt Flats in the North, built around a decommissioned Glass Threader sink and later repurposed by Stasis personnel using Entropy-sourced equipment and expertise as an observation well for non-sequential manifestation. By the time Katherine found it, the site had already accumulated the institution’s worst habits: total compartmentalization, elegant security, and an operational confidence not yet supported by theory.
 
 She gained access the way she did everything in those years: through a combination of patience, technical arrogance, and being right about where the locks actually were. She ghosted a maintenance credential, inserted herself into a northern freight cycle that was not meant to carry passengers, and got below ground before anyone at the site understood that the breach had already happened.
 
-The site personnel did detain her. What they did not do was dispose of her or bury her in a permanent black archive, for three reasons that became increasingly inseparable as the incident worsened. First: she had already penetrated their systems deeply enough that she knew the facility existed and had touched architecture the branch could not treat as merely compromised by one dead intruder. Second: she had reached conclusions about the site's contradiction behavior that several on-site staff had not yet reached themselves. Third: the facility was already in the process of failing.
+The site personnel did detain her. What they did not do was dispose of her or bury her in a permanent black archive, for three reasons that became increasingly inseparable as the incident worsened. First: she had already penetrated their systems deeply enough that she knew the facility existed and had touched architecture the institution could not treat as merely compromised by one dead intruder. Second: she had reached conclusions about the site's contradiction behavior that several on-site staff had not yet reached themselves. Third: the facility was already in the process of failing.
 
 By the time Stasis command had to decide what to do with her, the question had ceased to be whether she knew too much and become whether the people present were willing to waste someone who understood, in real time, what kind of mistake they had built.
 
@@ -102,7 +102,7 @@ By the time Stasis command had to decide what to do with her, the question had c
 
 ## VI. THE HIMMELREICH INCIDENT
 
-Himmelreich's active case file centered on a traversal-independent entity now retained in S-AE restricted records under the designation **SOE-127**, colloquial field name **White Interval**.
+Himmelreich's active case file centered on a traversal-independent entity now retained in Stasis restricted records under the designation **SOE-127**, colloquial field name **White Interval**.
 
 The entity's presence produced a specific pattern of contradiction:
 
@@ -133,15 +133,15 @@ That last fact is the one her body has never forgiven.
 
 The Himmelreich Incident killed fourteen confirmed personnel, left the site formally dark, and produced the post-entry condition that defines the rest of Katherine's life.
 
-It also ended her career in Entropy as anything resembling an ordinary systems analyst. She was transferred to Stasis under emergency internal authorization before the site review process was complete, initially on a provisional basis and then permanently once the branch understood what exposure had done to her and what that damage made possible.
+It also ended her career in Entropy as anything resembling an ordinary systems analyst. She was transferred to Stasis under emergency Stasis authorization before the site review process was complete, initially on a provisional basis and then permanently once the institution understood what exposure had done to her and what that damage made possible.
 
 ---
 
 ## VII. THE STABILIZATION CONDITION
 
-The Stase Codex's general profile for post-entry exposure applies to Katherine only partially. Her case is worse in one respect and more useful in another.
+The Stasis Codex's general profile for post-entry exposure applies to Katherine only partially. Her case is worse in one respect and more useful in another.
 
-What Himmelreich left her with is best described by the language S-AE eventually borrowed from her: **fractional lateness**. Her nervous system behaves, under stress, as though parts of it are arriving a fraction behind the rest. The result is chronic pain with no simple anatomical seat. It radiates through the spine, hands, jaw, and left eye most consistently, spikes in proximity to thinness or non-sequential contradiction, and worsens sharply in underground environments where active continuity pressure is already unstable.
+What Himmelreich left her with is best described by the language Stasis eventually borrowed from her: **fractional lateness**. Her nervous system behaves, under stress, as though parts of it are arriving a fraction behind the rest. The result is chronic pain with no simple anatomical seat. It radiates through the spine, hands, jaw, and left eye most consistently, spikes in proximity to thinness or non-sequential contradiction, and worsens sharply in underground environments where active continuity pressure is already unstable.
 
 What distinguishes the condition from ordinary post-traumatic damage is the way it behaves around continuity failure. Her body does not merely hurt more in dangerous places. It changes mode. Contradiction stress registers across multiple channels at once:
 
@@ -153,7 +153,7 @@ What distinguishes the condition from ordinary post-traumatic damage is the way 
 
 She experiences this not as a vision but as a forced bodily argument with the room. If a chamber is beginning to fail, she does not "see" the fault line. She feels the local world trying and failing to keep a single answer. Years of exposure and notation have taught her how to translate those sensations into map, sequence, and forecast.
 
-The branch's word for what she does with this damage is **stabilization**.
+The institution's word for what she does with this damage is **stabilization**.
 
 Stabilization, in her case, does not mean healing the wound. It means forcing local self-agreement long enough for human beings to act inside it. Her body continuously attempts this in miniature. When exposed to contradiction, it braces: muscles lock, breathing shallows, pain spikes, cognition narrows, and attention collapses toward the point of disagreement. Left alone, this is suffering. Instrumented properly, it becomes data and then method.
 
@@ -173,7 +173,7 @@ The psychological consequences are subtler and in some ways worse. She has diffi
 
 The cruel symmetry of the condition is that the pain is also her instrument. The same nervous-system damage that disabled her ordinary life made her capable of registering continuity stress before the machines could formalize it. She knows a site is beginning to fail because it hurts in a pattern she has spent twelve Lunar Years teaching others to measure.
 
-Stasis did not bring her in out of gratitude. It brought her in because the branch immediately recognized that no existing sensor platform could do what her damaged body was already doing.
+Stasis did not bring her in out of gratitude. It brought her in because the institution immediately recognized that no existing sensor platform could do what her damaged body was already doing.
 
 She accepted for a simpler reason: she had seen the alternative.
 
@@ -187,11 +187,11 @@ Katherine's primary operational function is **Continuity Mapping**.
 
 Given an active site, she can read contradiction gradients across a room, system, relay structure, or incident archive and identify where sequence pressure is thinning first. She does not perceive this as imagery in any mystical sense. It is a composite of pain, pressure, wrongness, and timing drag, translated through long practice into technical judgment. A healthy analyst looking at the same telemetry sees noise, delay, and uncertain anomalies. Katherine sees a shape.
 
-This is the skill that made her indispensable to S-AE incident review. She can work forward from physical evidence, backward from corrupted logs, or laterally through cross-site pattern recurrence and identify the point at which a system stopped agreeing with itself.
+This is the skill that made her indispensable to Stasis incident review. She can work forward from physical evidence, backward from corrupted logs, or laterally through cross-site pattern recurrence and identify the point at which a system stopped agreeing with itself.
 
 In practice, Continuity Mapping is used for:
 
-- breach prediction at active S-AE field sites
+- breach prediction at active Stasis field sites
 - post-incident reconstruction
 - security hardening for contradiction-prone archives
 - triage of whether a reported anomaly is SOE-adjacent, Redactory, industrial, or fraud
@@ -209,7 +209,7 @@ Her field lock requires:
 - contradiction buffers built into the local power grid
 - Katherine physically present inside the control geometry
 
-When the lock holds, a room or relay chamber becomes temporarily harder for a traversal-independent entity to fork against itself. This window is usually measured in minutes, not hours. S-AE uses those minutes to evacuate, destroy a node, finish a containment geometry, or deny an entity fresh contradictions to exploit.
+When the lock holds, a room or relay chamber becomes temporarily harder for a traversal-independent entity to fork against itself. This window is usually measured in minutes, not hours. Stasis uses those minutes to evacuate, destroy a node, finish a containment geometry, or deny an entity fresh contradictions to exploit.
 
 The lock always costs her. Severe post-lock pain, vomiting, tremor, and concentration loss are standard. After two locks in a single day she is medically removed from the field whether she agrees with the decision or not.
 
@@ -222,6 +222,8 @@ Katherine is not the only trained lock operator. The Continuity Office maintains
 A lock forces a room, body, system, or event-set to answer as itself for a bounded interval. A severance cuts or weakens the continuity relation by which one selected event sequence is claiming the affected people, actions, memories, records, and consequences as its exclusive continuation.
 
 The capability does not arise from equipment alone. Katherine perceives the relation through the same post-entry wound that makes contradiction bodily legible and acts directly upon that relation while it is exposed. No Redactory route occurs. She does not Dive, does not acquire an Anchor, and does not enter Divination. No other Continuity-Sensitive or trained lock operator has reproduced the act.
+
+Her direct perception and severance are anomalous capacities, not an application of Stabilistics or a fourth magical discipline. Their effects can be measured; what makes the faculty possible is unknown. A wound, a lock, or an instrument is not a proven means of obtaining it. The Continuity conjecture is one explanation of the relation she experiences; her ability does not supply an exhaustive theory or a direct instrument for measuring the Continuity of another person.
 
 Continuity Severance does not:
 
@@ -246,39 +248,38 @@ Severance costs Katherine more than a lock. Immediate effects include loss of mo
 
 ### VIII.4 Stabilistics
 
-The discipline Katherine founded inside S-AE is now known internally as **Stabilistics**.
+The discipline Katherine founded inside Stasis is now known internally as **Stabilistics**.
 
-Stabilistics is not Redactory, Divination, or conventional engineering. It is the operational grammar that emerged when Katherine's condition was combined with Entropy signal theory, Evanote systems design, S-AE breach data, and BrightCrystal continuity buffering. It is the study of how to keep a contradiction from becoming a habitat.
+Stabilistics is not Redactory, Divination, or conventional engineering. It is the operational grammar that emerged when Katherine's condition was combined with Entropy signal theory, Evanote systems design, Stasis breach data, and BrightCrystal continuity buffering. It is the study of how to keep a contradiction from becoming a habitat.
 
 In Shore-adjacent terms, Stabilistics concerns prevention rather than expression. Katherine does not Shorewalk and does not Shorefall by default. Her work keeps rooms, systems, and people in forced self-agreement long enough that Shorefall-like collapse, aperture widening, or Shore-Breach conditions do not become locally available.
 
-She is still the branch's best Stabilistics practitioner and lock operator. She has spent the last decade ensuring those institutional skills do not depend on her alone. Continuity Severance remains hers alone.
+She is still the institution’s best Stabilistics practitioner and lock operator. She has spent the last decade ensuring those institutional skills do not depend on her alone. Continuity Severance remains hers alone.
 
 ---
 
-## IX. STASIS WORK - WHY THE BRANCH KEPT HER
+## IX. STASIS WORK - THE CONTINUITY OFFICE
 
-Katherine entered Stasis from Entropy through a black-site failure and remained because she solved the branch's most embarrassing problem: Stasis had been trying to study non-sequential intrusion using ordinary secure systems, and ordinary secure systems assume chronology.
+Katherine entered Stasis from Entropy through a black-site failure and remained because she solved the institution’s most embarrassing problem: Stasis had been trying to study non-sequential intrusion using ordinary secure systems, and ordinary secure systems assume chronology.
 
-She redesigned that assumption out of the branch wherever she could reach it.
+She redesigned that assumption out of the institution wherever she could reach it.
 
 Her most important institutional contributions are threefold:
 
 **1. The Palisade Architecture**
 
-The current S-AE archive security stack is largely her work. Palisade replaced elegant centralized security with ugly survivable layered security: segmented access, analog mirror logs, timestamp triplication, contradiction alarms, manual sign-off chains, and cold rooms that never auto-sync to external time references. It is slower than the systems it replaced. It is much harder for non-sequential contamination to learn.
+The current Stasis archive security stack is largely her work. Palisade replaced elegant centralized security with ugly survivable layered security: segmented access, analog mirror logs, timestamp triplication, contradiction alarms, manual sign-off chains, and cold rooms that never auto-sync to external time references. It is slower than the systems it replaced. It is much harder for non-sequential contamination to learn.
 
 **2. Glass Threader Anomaly Isolation**
 
-Katherine's post-Himmelreich protocols are the reason S-AE traffic can travel across the Glass Threader lattice without giving contradiction events free apprenticeship in the Company's communications habits. The protocols were later expanded Company-wide in cover form as a security modernization program. Most personnel using them do not know whose wound they are benefiting from.
+Katherine’s post-Himmelreich protocols protect Stasis handling of traffic using Glass infrastructure. Some of the same measures reached SiNE under an ordinary security modernization program. The modernization records do not identify Stasis or Himmelreich.
 
 **3. The Continuity Office**
 
-S-AE's Continuity Office exists because Katherine insisted that incident review, systems security, and field containment could no longer remain separate conversations. She built the office into the branch as a permanent argument: that every serious breach is at once a field problem, a data problem, and a theory problem.
+Stasis's Continuity Office exists because Katherine insisted that incident review, systems security, and field containment could no longer remain separate conversations. She built the office into the institution as a permanent argument: that every serious breach is at once a field problem, a data problem, and a theory problem.
 
-The branch accepted that argument because Himmelreich proved the alternative intolerable. White Interval had nearly turned a black-site relay failure into a breach of the wider Glass estate. Katherine's manual isolation of the backbone link is the reason the Company's first major contradiction-transmission attempt remained a black-site disaster instead of a civilizational one. This systems cut was not the metaphysical capability later classified as Continuity Severance.
+The institution accepted that argument because Himmelreich proved the alternative intolerable. White Interval had nearly turned a black-site relay failure into a breach of the wider Glass estate. Katherine's manual isolation of the backbone link is the reason the first major contradiction-transmission attempt recorded at the facility remained a black-site disaster instead of a civilizational one. This systems cut was not the metaphysical capability later classified as Continuity Severance.
 
-The branch name is **Stasis** in all current operational records.
 
 Publicly, where public recognition could not be avoided, her work has been attributed to Entropy systems modernization, northern relay hardening, or routine resilience upgrades. She has received awards under those cover descriptions and accepted them with visible discomfort. Every official citation she has ever been handed has subsequently been redirected in conversation toward the teams who implemented it.
 
@@ -288,7 +289,7 @@ That humility is not false modesty. She genuinely believes that surviving a woun
 
 ## X. THE MEMBRANE THEORY
 
-Katherine's defining intellectual contribution to S-AE is the framework now referred to, sometimes admiringly and sometimes with irritation, as **Membrane Theory**.
+Katherine's defining intellectual contribution to Stasis is the framework now referred to, sometimes admiringly and sometimes with irritation, as **Membrane Theory**.
 
 Her claim is simple enough to be dangerous:
 
@@ -306,9 +307,9 @@ Her memorandum language is unusually blunt for internal circulation:
 
 > *If we keep knocking in the same rhythm, eventually something on the other side will learn the rhythm before we do.*
 
-S-AE has not endorsed the full theory as doctrine. It has, however, quietly adopted many of its operational consequences. Sites are now rotated more aggressively. Observation schedules are made deliberately irregular. Long-term monitoring arrays are salted with analog noise and false patterns to prevent clean reciprocal learning. Katherine considers these half-measures. She uses them anyway.
+Stasis has not endorsed the full theory as doctrine. It has, however, quietly adopted many of its operational consequences. Sites are now rotated more aggressively. Observation schedules are made deliberately irregular. Long-term monitoring arrays are salted with analog noise and false patterns to prevent clean reciprocal learning. Katherine considers these half-measures. She uses them anyway.
 
-The person outside S-AE who has taken the theory most seriously is Al'uxxios Kael Wonderwall. He has never formally endorsed it. He has also never permitted it to be buried.
+The person outside Stasis who has taken the theory most seriously is Al'uxxios Kael Wonderwall. He has never formally endorsed it. He has also never permitted it to be buried.
 
 ---
 
@@ -318,13 +319,13 @@ The person outside S-AE who has taken the theory most seriously is Al'uxxios Kae
 
 The Wonderwall Seat has read every memorandum Katherine has written once it became clear that her theory work was not merely operational improvisation. Their relationship is formal, distant, and structurally important.
 
-He provides resources, shields her office when other branches complain about budget or methodological ugliness, and withholds from her a quantity of contextual truth he has judged either unsafe or premature to share. She knows he is doing this. He knows she knows. Neither has yet forced the confrontation because the work continues more productively in that narrow band of mutual non-disclosure than it would under open conflict.
+He provides resources, shields her office when procurement or political pressure threatens her office, and withholds from her a quantity of contextual truth he has judged either unsafe or premature to share. She knows he is doing this. He knows she knows. Neither has yet forced the confrontation because the work continues more productively in that narrow band of mutual non-disclosure than it would under open conflict.
 
-His private notation on one restricted review reads: *She is wrong in ways I can tolerate and right in ways the branch cannot afford to dismiss.*
+His private notation on one restricted review reads: *She is wrong in ways I can tolerate and right in ways the institution cannot afford to dismiss.*
 
 ### XI.2 Maelin Voss
 
-Maelin Voss, current S-AE field lead for northern continuity response, is the operative who pulled Katherine out of Himmelreich and later argued against the recommendation that she be memory-stripped and released under a fabricated civilian narrative.
+Maelin Voss, current Stasis field lead for northern continuity response, is the operative who pulled Katherine out of Himmelreich and later argued against the recommendation that she be memory-stripped and released under a fabricated civilian narrative.
 
 Voss's position was pragmatic: anyone who had understood the site fast enough to save the relay lattice should not be wasted. The argument won.
 
@@ -334,9 +335,9 @@ Across twelve Lunar Years of joint work, Voss has become the nearest thing Kathe
 
 Katherine's file on Rouxinol Kaise is marked with unusual density.
 
-The reason is not personal fascination but structural utility. Rouxinol's Threshold Anchor behavior, as observed through limited S-AE cross-reference material and one restricted emergency contractor deployment in 1566, interacts with breach edges in a way Katherine describes as *needle-like*. Where Katherine reads continuity stress and braces it with systems, Rouxinol appears capable of touching the transition itself with direct Redactory consequence.
+The reason is not personal fascination but structural utility. Rouxinol's Threshold Anchor behavior, as observed through limited Stasis cross-reference material and one restricted emergency contractor deployment in 1566, interacts with breach edges in a way Katherine describes as *needle-like*. Where Katherine reads continuity stress and braces it with systems, Rouxinol appears capable of touching the transition itself with direct Redactory consequence.
 
-Katherine wanted her retained on recurring S-AE contract. Rouxinol declined. Mutual respect followed at a cautious distance.
+Katherine wanted her retained on recurring Stasis contract. Rouxinol declined. Mutual respect followed at a cautious distance.
 
 Katherine's one recorded private remark after their field overlap was: *If I ever have to go back into Himmelreich, I want her somewhere on the same map.*
 
@@ -366,7 +367,7 @@ Exceptionally high in the specific direction that matters to her work. She is no
 
 **Relationship to secrecy**
 
-Secrecy comes naturally to her, but not because she enjoys exclusion for its own sake. She learned early that systems reveal themselves under pressure and people reveal themselves under incentive. Both are safer studied before being trusted. Even within S-AE she rarely discloses a whole chain of inference until she has tested it privately first.
+Secrecy comes naturally to her, but not because she enjoys exclusion for its own sake. She learned early that systems reveal themselves under pressure and people reveal themselves under incentive. Both are safer studied before being trusted. Even within Stasis she rarely discloses a whole chain of inference until she has tested it privately first.
 
 **Relationship to pain**
 
@@ -382,7 +383,7 @@ Narrow, deliberate, and mostly private. She remains a loner by temperament and b
 
 **Belief**
 
-Her governing moral instinct is exactly the principle assigned to her in branch shorthand: stability. Not stagnation. Not cowardice. The preservation of conditions under which human beings can continue being human beings without the room deciding otherwise around them.
+Her governing moral instinct is exactly the principle assigned to her in the Office’s shorthand: stability. Not stagnation. Not cowardice. The preservation of conditions under which human beings can continue being human beings without the room deciding otherwise around them.
 
 That principle is the nearest thing she has to faith.
 
@@ -390,8 +391,8 @@ That principle is the nearest thing she has to faith.
 
 *END OF FILE*
 
-*Katherine Flarian - b. c. Imperial Year 1553, Velhara - SiNE S-AE Continuity Architect - Type None - unauthorized Himmelreich contact 1563 - permanent S-AE placement 1564 - active file, Year 1568*
+*Katherine Flarian - b. c. Imperial Year 1553, Velhara - Stasis Continuity Architect - Type None - unauthorized Himmelreich contact 1563 - permanent Stasis placement 1564 - active file, Year 1568*
 
 ---
 
-> *Internal distribution only. Not for civilian circulation. Continuity-Sensitive designation remains S-AE internal language and does not constitute medical, Redactory, or ecclesiastical classification outside branch use. Reference to Himmelreich, White Interval, Palisade Architecture, or the Continuity Office outside Meridian-authorized channels is prosecutable under corporate secrecy law.*
+> *Internal distribution only. Not for civilian circulation. Continuity-Sensitive designation remains Stasis internal language and does not constitute medical, Redactory, or ecclesiastical classification outside the institution. Reference to Himmelreich, White Interval, Palisade Architecture, or the Continuity Office is confined to named custodians and Stasis command.*

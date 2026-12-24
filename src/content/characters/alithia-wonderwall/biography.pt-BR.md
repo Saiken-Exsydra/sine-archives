@@ -1,4 +1,4 @@
-Athena Rae cresceu em Lumia, onde a Primeira Radiância era uma presença familiar em casa. Aos quinze anos lunares, iniciou uma comunhão que duraria vinte e três anos. Aos trinta e oito, a mulher que emergiu dessa união escolheu o próprio nome, Al’ithia.
+Athena Rae cresceu em Glasswick, onde a Primeira Radiância era uma presença familiar em casa. Aos quinze anos lunares, iniciou uma comunhão que duraria vinte e três anos. Aos trinta e oito, a mulher que emergiu dessa união escolheu o próprio nome, Al’ithia.
 
 Em 1559, ela contou a Synus que a Primeira Radiância preservava a continuidade de A’licia Rae Wonderwall e que as duas vidas haviam se unido nela. Quando lhe perguntaram o que reivindicaria dos bens, cargos e da cadeira da fundadora, respondeu “Não quero nada disso”.
 

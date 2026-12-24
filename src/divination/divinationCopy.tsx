@@ -35,7 +35,7 @@ const en = {
   returnLink: '↑ Return to Divination',
   redactory: 'A Redactor enters the Dive and routes a change through an Anchor.',
   divination: 'A vessel fuses with a Presence through the Pathway. Communion sustains the bond.',
-  bloom: 'A bearer carries a Flower, a living symbiont linked to the Garden by a Rootline.',
+  bloom: 'A Flower lets its bearer express part of an Elemental’s inheritance. A Rootline sustains that bond.',
 };
 
 const pt: typeof en = {
@@ -75,7 +75,7 @@ const pt: typeof en = {
   returnLink: '↑ Voltar para Divination',
   redactory: 'O Redactor faz o Dive, um mergulho mental, e usa sua Anchor como ponto de apoio para direcionar uma mudança.',
   divination: 'O receptáculo se funde a uma Presença pelo Pathway. A Comunhão mantém o vínculo.',
-  bloom: 'O portador carrega uma Flower, um simbionte vivo ligado ao Jardim por uma Rootline.',
+  bloom: 'A Flower permite que seu portador manifeste parte da herança de um Elemental. A Rootline sustenta esse vínculo.',
 };
 
 export const divinationCopy = { en, 'pt-br': pt };

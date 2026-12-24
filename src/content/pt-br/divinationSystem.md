@@ -1,8 +1,8 @@
 ---
 title: "Divination"
 type: "System"
-summary: "Fusão recursiva entre um vessel mortal e coerência divina: não roteamento, mas carga compartilhada sob pressão de domínio."
-tags: ["systems", "Divination", "Vessel", "Fragments", "Constellations", "Beatification", "Crowning", "Fusion", "Pathway", "Communion", "Manifestation", "Covenant", "Grace", "Sacrament", "Resurrection", "Demonology", "Continuity", "Magnitude", "Obsidian"]
+summary: "Pelo Pathway, um receptáculo entra em Comunhão com uma Presença. Esse vínculo permite que ele manifeste um poder do domínio dela."
+tags: ["systems", "Divination", "Vessel", "Fragments", "Constellations", "Beatification", "Crowning", "Fusion", "Pathway", "Communion", "Manifestation", "Covenant", "Grace", "Sacrament", "Resurrection", "Demonology", "Continuity", "Glória", "Obsidian"]
 status: "public"
 created: "2026-02-12"
 updated: "2026-08-14"
@@ -90,11 +90,11 @@ Compatibilidade pode vir de fé, obsessão, exposição ritual, psicologia, ress
 
 Termos voltados à Igreja ficam sobre essa categoria estrutural.
 
-Um **Divine Vessel** é uma pessoa que carrega Presence angelical ativa e que pode ainda não ter sido reconhecida, processada, treinada ou designada pela Igreja.
+Na linguagem da Igreja, **Divine Vessel** é quem carrega uma Presença e ainda pode estar fora dos registros, da formação ou dos cuidados da instituição.
 
-Um **Diviner** é um Divine Vessel reconhecido pela Igreja, treinado e designado para Obsidian. Não existem Diviners reconhecidos pela Igreja fora de Obsidian, e nem todos em Obsidian são Diviners.
+Um **Diviner** pratica Divination por meio do contato ativo com uma Presença. Há Diviners de diferentes linhagens celestes, dentro e fora da Obsidian.
 
-Em contextos de verdade do codex, **Indexed Vessel** permanece o termo estrutural neutro para o fenômeno mais amplo, incluindo casos que nenhum ofício da Igreja classificaria corretamente.
+**Indexed Vessel** é o termo técnico para o receptáculo, qualquer que seja sua filiação institucional.
 
 ---
 
@@ -106,11 +106,11 @@ O termo de acesso é o **Pathway**. O primeiro contato estável com um fragmento
 
 Na linguagem da Divination, **Communion** é o estado ativo. Teóricos do Apocachynthion podem compará-la a um Redactor entrando no Dive, mas a experiência é diferente. Um Redactor desce para selecionar e rotear. Um vessel entra em contato e sustenta pressão de domínio.
 
-Em profundidade de verdade do codex, Pathway e o Dive da Redactory podem ser lidos como arquitetura profunda de interface relacionada. Os sistemas usam essa profundidade de modos diferentes. Redactory roteia através de Dive e Anchor. Divination funde através de Pathway e Communion. Bloom cria raízes. Shores são a classe compartilhada de endpoint Terra-local onde essas pressões podem se tornar espacialmente experienciáveis.
+O Pathway e o Dive dão acesso à mesma interface. No Dive, o Redactor se volta para dentro e escolhe uma configuração possível. Na Comunhão, o receptáculo entra em contato com uma Presença e sustenta a pressão do domínio dela.
 
 Uma **Manifestation** é o uso deliberado comum de uma expressão de domínio já disponível pela fusão. Ela não exige um novo pedido a cada ato. Um Diviner alinhado à proteção escolhe formar um escudo; a Presence se expressa através dessa escolha.
 
-Um **Covenant** é uma petição por expressão extraordinária além do que o vessel normalmente carrega: Magnitude maior, abertura mais ampla, uma capacidade normalmente inacessível àquele vessel, expressão mais completa do domínio ou um ato que arrisque vessel e fragmento.
+Um **Covenant** é uma petição por expressão extraordinária além do que o vessel normalmente carrega: Glória maior, abertura mais ampla, uma capacidade normalmente inacessível àquele vessel, expressão mais completa do domínio ou um ato que arrisque vessel e fragmento.
 
 Um Covenant é poderoso porque é concedido. Ele pode ser recusado, estreitado, retirado, reinterpretado pelo domínio ou condicionado a uma troca. Um fragmento pode preservar um vessel valioso recusando um ato que destruiria a relação. Permissão e recusa costumam ser sentidas conceitualmente, não como negociação falada.
 
@@ -142,31 +142,18 @@ Quando os doze Skyphons foram desassentados durante a Fratura, a falha propagou-
 
 ## Fragmentos e Constelações
 
-Linhas divinas são famílias organizadas de fragmentos, não escadas planas.
+Uma constelação reúne Presenças aparentadas. Até os menores fragmentos conscientes têm vontade própria. Cada patamar da linhagem radiante tem um equivalente abissal.
 
-Uma linha de alta ordem pode se externalizar como uma **constellation**:
+| Linhagem radiante | Linhagem abissal |
+|---|---|
+| Seraphim · Estrela-Nexo | Abyssarch · Nexo Negro |
+| Estrela Cardeal | Estrela Negra |
+| Stellate | Brasa |
+| Centelha | Cinza |
 
-- uma identidade Seraphic ou Abyssal central;
-- fragmentos descendentes principais;
-- expressões menores abaixo deles;
-- pequenos motes, sparks, ashes ou resíduos equivalentes abaixo disso.
+Um **Vestígio** é um resíduo sem vontade própria. Pode afetar um lugar ou uma pessoa, mas não escolhe um receptáculo, não mantém a Comunhão e não firma um Pacto.
 
-Isso importa porque aquilo que observadores comuns chamam de "um anjo" ou "um demônio" pode ser, na verdade, uma hierarquia interna de pressões de fusão alinhadas, mas não idênticas.
-
-Também importa para a profundidade do vessel. Contato com um mote menor não é o mesmo evento que alinhamento direto com uma estrela central, mesmo que ambos pertençam à mesma família divina.
-
-Hierarquia de fonte e **Magnitude** expressa são distintas. A hierarquia identifica a que o vessel está conectado. A Magnitude expressa descreve quanta Presence o vessel carrega ou expressa agora. Nenhuma das duas é rank institucional.
-
-- **Gleam**: contato mínimo, breve ou quase inteiramente perceptivo.
-- **Spark**: contato menor, mas repetível, com Weight limitado.
-- **Mote**: contato com fragmento pequeno capaz de efeitos estáveis sob pressão.
-- **Stellate**: ofício angelical ou demoníaco menor capaz de formar um vessel estável.
-- **Cardinal**: contato de estrela principal, Weight de domínio mais amplo e maior risco de erosão.
-- **Cynosure**: contato de estrela central com a identidade governante da constelação.
-
-Rank da Igreja pertence ao comando de Obsidian. A hierarquia de fonte pertence ao fragmento. A Magnitude expressa pertence à carga presente do vessel.
-
-Um vessel conectado a uma estrela central ainda pode expressar apenas uma parte limitada dela. Capacidade da fonte, Weight atual, Bearing do vessel e escala manifestada permanecem distintos.
+A Igreja chama de **Glória** a escala do poder divino. O patamar da Presença identifica a fonte. Quanto desse poder o receptáculo consegue manifestar depende da abertura, da capacidade de sustentar a carga e das condições do encontro. A posição na hierarquia da Igreja é uma questão de ofício.
 
 ---
 
@@ -233,7 +220,7 @@ Vampires, ghouls, estados do tipo werewolf, Saints, Living Relics, vessels possu
 
 Resurrection existe, mas é rara, específica de domínio, perigosa e custosa. Uma Presence capaz precisa alcançar a continuidade sobrevivente da pessoa morta, reancorar essa mesma pessoa à existência Page-real corporificada e sustentar a transição por Covenant, Grace ou Sacrament.
 
-Ela não pode criar uma pessoa do nada nem substituir o morto por uma cópia portadora de memórias. Domínio da Presence, capacidade da fonte, Magnitude expressa, Bearing, estado e endereçabilidade da continuidade morta e qualquer troca exigida limitam o ato.
+Ela não pode criar uma pessoa do nada nem substituir o morto por uma cópia portadora de memórias. Domínio da Presence, capacidade da fonte, Glória expressa, Bearing, estado e endereçabilidade da continuidade morta e qualquer troca exigida limitam o ato.
 
 Um Sacrament possível é **vida por vida**. Uma vida corporificada termina para que outra seja restaurada. A alma da pessoa entregue não é consumida como combustível; essa pessoa atravessa sua própria transição postmortem.
 
@@ -290,7 +277,7 @@ Isso inclui:
 
 A teologia pode variar. As mecânicas de fusão permanecem reais por baixo dela.
 
-Dentro da Igreja, Diviners reconhecidos são exclusivos de Obsidian. Um Divine Vessel fora de Obsidian é uma pessoa Presence-bearing não processada, não uma operativa reconhecida da Igreja. Oracles são a função sight-bearing de Obsidian associada ao Gift of Sight; não devem ser confundidos com Oracle, the Bearer of Adjacent Consequence. A lei de Oracle não criou Divination nem o Gift of Sight.
+Na Obsidian, os Oráculos exercem uma função ligada ao Dom da Visão. Esse ofício, por si só, não confere o título de Diviner. Oracle, o Skyphon da Clarividência, não concedeu o Dom da Visão nem fundou esse ofício.
 
 ---
 

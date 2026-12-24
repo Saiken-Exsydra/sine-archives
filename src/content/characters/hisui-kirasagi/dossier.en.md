@@ -14,7 +14,7 @@
 
 *The file that led to Hisui Kirasagi was not one I opened. It was opened for me.*
 
-*Stasis receives lawfully reportable foreign-anomaly flags through the imperial border-health compact when physiological markers in an applicant's medical intake fall outside standard profiles. Protected health detail remains subject to sealed review and purpose limits. The flags arrive quarterly. Most are unremarkable — metabolic anomalies, inherited resonance sensitivity in lineages that never produced practitioners, or minor Dive complications recorded without a complete framework. The Hisui brief reached me through Meridian anomaly review, not Clockwork; immigration screening is not a covert military objective.*
+*The imperial border-health compact generates lawfully reportable foreign-anomaly flags for authorized recipients when physiological markers in an applicant's medical intake fall outside standard profiles. Protected health detail remains subject to sealed review and purpose limits. The quarter’s flags reached me through my Imperial and commercial contacts. Most are unremarkable — metabolic anomalies, inherited resonance sensitivity in lineages that never produced practitioners, or minor Dive complications recorded without a complete framework. The Hisui brief reached me through Meridian anomaly review, not Clockwork; immigration screening is not a covert military objective.*
 
 *The flag for Hisui Kirasagi arrived in the second quarter of 1565. The physiological profile the border physicians had recorded — because they are trained to be thorough, and she was thorough enough in her own presentation that nothing in her manner prompted them to be less so — contained structural markers they classified as a minor circulatory irregularity. It was not a circulatory irregularity. What they had measured, without knowing what they were measuring, was an unusual vascular signature also recorded in the Kirasagi household files.*
 
@@ -59,7 +59,7 @@
 | **Combat Training** | Classified as domestic only. Actual: advanced close-quarters, concealed-blade work, environmental defense. Trained in the Kirasagi household tradition. |
 | **Institutional Affiliation (public)** | None. Domestic staff, Wonderwall cadet-branch estate, Kaltsen. |
 | **Institutional Affiliation (actual)** | Wonderwall Seat — indirect placement. Not a direct report. Not briefed. Not aware of any connection to the Seat. |
-| **Current Posting** | Wonderwall cadet-branch estate, eastern residential quarter, Kaltsen (employed 1566) |
+| **Current Posting** | Wonderwall cadet-branch estate, East Lantern Quarter, Kaltsen (employed 1566) |
 
 ---
 
@@ -155,7 +155,7 @@ With Ec'lesia, the Flower settles into its calmest sustained state when Hisui is
 
 With Saik'en, the Flower does not calm. It oscillates — not dangerously, but in a rhythmic pattern that follows changes in Saik'en's structural profile. His traversal-phase displacement produces a localized topology distortion. 
 
-The two of them are comfortable with each other in a way that exceeds professional routine. Hisui entered the household through an agency. Saik'en came to guard Ec'lesia in Horaveil two Imperial Years later. Neither knows how much I had to do with the other's appointment. She calls him *the scarecrow* — a reference to his lean build and his habit of standing very still in doorways. It is one of the few times I see his guard drop. I note this. I do not interfere with it.
+The two of them are comfortable with each other in a way that exceeds professional routine. Hisui entered the household through an agency. Saik'en came to guard Ec'lesia in Cinderborough two Imperial Years later. Neither knows how much I had to do with the other's appointment. She calls him *the scarecrow* — a reference to his lean build and his habit of standing very still in doorways. It is one of the few times I see his guard drop. I note this. I do not interfere with it.
 
 ---
 
@@ -187,7 +187,7 @@ I placed Hisui Kirasagi in Ec'lesia's household for three reasons, which I recor
 
 **Second:** containment. If proximity to the Remainder's density genuinely dampens the Flower's volatility — and two Imperial Years of monitoring suggest it does — then Hisui is safer here than anywhere else she could be. I have placed someone in a position where their condition is measurably improved by their assignment. This is not altruism. It is efficient architecture. But it is also a good outcome for a woman who did not ask for what she carries.
 
-**Third:** the one I am least comfortable stating. In Kaltsen her mother managed without understanding and her sister was too young to be involved. In Horaveil Saik'en is responsible for her safety. No one occupies the role of someone who is simply present, without agenda, without mandate, without the weight of what they were placed there to observe. What I have observed over two Imperial Years is that Hisui's service has become something else — something that functions, operationally, as care. She attends to Ec'lesia with an attention that exceeds professional obligation. She has noticed things about Ec'lesia's routines, her stress patterns, her quiet moments of difficulty, that the household administrator's notes do not record.
+**Third:** the one I am least comfortable stating. In Kaltsen her mother managed without understanding and her sister was too young to be involved. In Cinderborough Saik'en is responsible for her safety. No one occupies the role of someone who is simply present, without agenda, without mandate, without the weight of what they were placed there to observe. What I have observed over two Imperial Years is that Hisui's service has become something else — something that functions, operationally, as care. She attends to Ec'lesia with an attention that exceeds professional obligation. She has noticed things about Ec'lesia's routines, her stress patterns, her quiet moments of difficulty, that the household administrator's notes do not record.
 
 Whether this is the Flower responding to the Remainder's field, or whether it is simply what happens when a kind person serves someone who needs kindness, I cannot determine. I suspect both. I do not consider the distinction urgent.
 

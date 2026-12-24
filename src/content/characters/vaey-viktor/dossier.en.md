@@ -1,7 +1,7 @@
 # PERSONAL DOSSIER - RESTRICTED
 ## VAEY VIKTOR
 *Filed and maintained by the Interior Council, restricted duplicate held under Obsidian seal*
-*Access class: Bishop, Rector-Ascendant, Ecclesiastic Surgeon, Keepers of Before by direct authorization only*
+*Access class: Bishop, Grand Vicar of Obsidian, Exarch, Preceptor, Ecclesiastic Surgeon, Keepers of Before by direct authorization only*
 
 ---
 
@@ -32,7 +32,7 @@
 | **Ecclesiastical Style** | Father Viktor; retired Assessor-Priest of Obsidian |
 | **Year of Birth** | c. Imperial Year 1539 (age 66 Lunar Years at time of filing, Imperial Year 1568) |
 | **Birth Status** | Natural birth; provincial ecclesiastical registry; parentage unremarkable in surviving record |
-| **Birthplace** | Ubelius, Central Region, Empire of Synus |
+| **Birthplace** | Watersmeet, Central Region, Empire of Synus |
 | **Height** | Approximately 185 cm |
 | **Nationality** | Synesian |
 | **Civil Standing** | Retired priest in good public standing; not formally censured |
@@ -54,7 +54,7 @@ Vaey Viktor is a retired priest of Obsidian, a former assessor of saint-candidat
 
 This fact cannot be separated from what he has become.
 
-He did not enter Obsidian as a front-line Votary. He was not known first for strength, radiance, exorcistic authority, or heroic conduct along the Threshold. His gift was colder and rarer: discernment. He could enter a room where a child had spoken in a voice not their own, where a dying woman had healed by accident, where a soldier had survived something no body should survive, where a minor saint-cult had begun forming around a frightened young man in a rural parish, and he could determine what sort of Presence had entered the vessel.
+He did not enter Obsidian as a frontline Executor. He was not known first for strength, radiance, exorcistic authority, or heroic conduct along the Threshold. His gift was colder and rarer: discernment. He could enter a room where a child had spoken in a voice not their own, where a dying woman had healed by accident, where a soldier had survived something no body should survive, where a minor saint-cult had begun forming around a frightened young man in a rural parish, and he could determine what sort of Presence had entered the vessel.
 
 Angelic. Demonic. Sight-adjacent. False. Unstable. Politically convenient but spiritually empty. Genuinely holy but psychologically unready. Recoverable. Dangerous. Worth taking. Worth watching. Worth burying.
 
@@ -66,7 +66,7 @@ The repeated act shaped him. Each assessment required him to reconstruct the dis
 
 By the end of his service, Father Viktor was no longer merely assessing potential. His recursive singularity had become organized around the act of measurement itself. Meruel did not fall upon an unprepared man. Meruel found a mind that had spent four decades becoming a suitable instrument.
 
-What followed was not possession. It was not demonic erosion. It was not one of Obsidian's rare Answered-class or Lucent-class Seraphic extremes. It was not even, in the Church's most comfortable language, corruption. It was Crowned stabilization under genuine angelic Presence the Church did not know how to pastor once it became severe.
+What followed was not possession. It was not demonic erosion. It was not the Cynosure-tier Seraphic extremity of one of the Seven Answers. It was not even, in the Church's most comfortable language, corruption. It was Crowned stabilization as a Cardinal Star vessel under genuine angelic Presence—Meruel, beneath Aequoriel—that the Church did not know how to pastor once it became severe.
 
 Father Viktor did not stop believing.
 
@@ -143,7 +143,7 @@ When he decides it is not, someone dies.
 
 ## V. EARLY LIFE AND ORDINATION
 
-The surviving birth record places Vaey Viktor in Ubelius, in the Central Region. His parents, Revan Viktor and Maela Viktor, appear in the parish ledgers as ordinary people: literate, devout, economically stable enough to send a child into Church education, not prominent enough to draw House attention.
+The surviving birth record places Vaey Viktor in Watersmeet, in the Central Region. His parents, Revan Viktor and Maela Viktor, appear in the parish ledgers as ordinary people: literate, devout, economically stable enough to send a child into Church education, not prominent enough to draw House attention.
 
 The absence of an apostrophe in his recorded name has produced occasional administrative comment. The original parish documents preserve it as **Vaey Viktor**, with no Synus-style alteration. Later ecclesiastical copies retain the form. No correction was ever made. The best explanation is clerical inheritance from a non-imperial family line absorbed into the Central Region two generations prior. Father Viktor himself has never treated the matter as interesting.
 
@@ -165,7 +165,7 @@ Obsidian noticed.
 
 ### VI.1 Entry Into Assessment Work
 
-Vaey Viktor was ordained at twenty-two and attached to Obsidian within the year, not as a candidate for field Votary formation but as an assessment specialist. His first superior was Rector-Ascendant Halvek Sorn, a protection-domain veteran of the northern formations whose surviving notes show early irritation with Viktor's lack of battlefield instinct and later reliance on precisely the same quality.
+Vaey Viktor was ordained at twenty-two and attached to Obsidian within the year, not as a candidate for frontline Executor formation but as an assessment specialist. His first superior was Preceptor Halvek Sorn, a protection-domain veteran of the northern formations whose surviving notes show early irritation with Viktor's lack of battlefield instinct and later reliance on precisely the same quality.
 
 Halvek's third-year evaluation contains the sentence most often quoted in internal summaries:
 
@@ -175,7 +175,7 @@ His early work placed him in the aftermath of minor miracles, uncontrolled Crown
 
 Several names recur in his service record:
 
-- **Rector-Ascendant Halvek Sorn**, first Obsidian superior; protection-domain vessel; later died in Threshold service.
+- **Preceptor Halvek Sorn**, first Obsidian superior; protection-domain vessel; later died in Threshold service.
 - **Mother Calienne Voss**, confessor priest and later Interior Council critic; one of the first to warn that Viktor's assessment language had become punitive.
 - **Sister Aramina Thale**, Ecclesiastic Surgeon; collaborated with Viktor on twenty-seven candidate examinations and privately opposed his final retirement classification.
 - **Saint Ilyra of Veyr**, living mercy-domain saint first identified by Viktor at age nine Lunar Years.
@@ -227,7 +227,7 @@ He wrote afterward:
 
 > *"For the first time, the distance was not imagined. It stood there. She stood beside herself like a cathedral beside its foundation."*
 
-The Rector-Ascendant supervising the case interpreted the event as an assessor's Crowning. Sister Aramina Thale requested extended monitoring. The request was approved, delayed, reduced, and finally absorbed into ordinary follow-up when Liora's case became politically urgent.
+The Exarch supervising the case interpreted the event as an assessor's Crowning. Sister Aramina Thale requested extended monitoring. The request was approved, delayed, reduced, and finally absorbed into ordinary follow-up when Liora's case became politically urgent.
 
 By the time anyone returned to the question, Viktor was already using the sight without distress.
 
@@ -420,7 +420,7 @@ Ema Thorne was a former candidate for Obsidian investiture who withdrew after a 
 
 She was found alive.
 
-This remains the most useful surviving witness account. She reports that Viktor placed Meruel's pressure upon her and showed her the Votary she might have become. She could not sustain the state. He wept. Then he apologized and left.
+This remains the most useful surviving witness account. She reports that Viktor placed Meruel's pressure upon her and showed her the Executor she might have become. She could not sustain the state. He wept. Then he apologized and left.
 
 No one knows why he spared her.
 

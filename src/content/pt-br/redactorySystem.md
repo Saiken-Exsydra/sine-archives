@@ -1,7 +1,7 @@
 ---
 title: "Redactory"
 type: "System"
-summary: "O roteamento deliberado da realidade local através do Dive: temporário, limitado pela causalidade e pelo que o Archive já permite."
+summary: "Pelo Dive, um Redactor realiza uma mudança possível. Alguns efeitos exigem atenção contínua. Outros se mantêm depois que o Redactor solta a rota."
 tags: ["systems", "Redactory", "Dive", "Anchor", "Reach", "Instancing", "Causal Closure", "Shores"]
 status: "public"
 created: "2026-02-12"
@@ -11,7 +11,7 @@ image: "../../assets/uploads/sys-redactory.png"
 
 A **Redactory** é o roteamento deliberado da expressão local por compressão recursiva e alinhamento indexado.
 
-Ela não escreve informação nova, não reescreve a gramática do mundo e não torna legítimo um resultado impossível pela força. Um Redactor seleciona uma configuração válida no Archive e obriga a realidade local a expressá-la enquanto a rota puder ser mantida com segurança.
+Ela não escreve informação nova, não reescreve a gramática do mundo e não torna legítimo um resultado impossível pela força. Um Redactor escolhe uma configuração permitida pelo Archive. Um efeito que depende da rota termina quando ela se fecha. Um resultado estável pode persistir se as condições locais o sustentarem.
 
 ## Roteamento, não autoria
 
@@ -37,7 +37,7 @@ Reparar um objeto danificado com seu material sobrevivente, moldar metal ou conc
 
 O **Dive** é a interface de compressão da Redactory, não um lugar físico ou alucinação. Ele é vivido como descida porque a Page possui profundidade conceitual: expressões rasas são específicas; as mais profundas são mais amplas e fundamentais.
 
-Todo Redactor tem uma **Anchor**, uma ideia familiar que serve de ponto de apoio durante o Dive. Ela ajuda nas tarefas difíceis, mas não define uma categoria de poder, uma lista de feitiços, um Mark ou a habilidade de lutar.
+Todo Redactor tem de encontrar um caminho para o Dive. Para a maioria, a **Anchor** oferece a rota mais segura nas tarefas difíceis. Em casos raros, um Redactor consegue seguir a rota de uma cicatriz sem ter uma Anchor estável.
 
 Três medidas devem permanecer separadas:
 
@@ -51,7 +51,7 @@ O treinamento pode ajudar você a conhecer melhor cada rota, ganhar precisão, a
 
 Depth, Reach, escala, resultado, ambiguidade, exaustão, lesão, thinness local e preparação ruim tornam uma rota mais difícil de sustentar. Uma tentativa que falha pode produzir uma instanciação defeituosa, colapsar, causar recoil no Redactor, machucar ou desgastar a Anchor, ou levar a pessoa para uma Depth não pretendida.
 
-**Sinking** é uma descida involuntária causada por instabilidade ambiental. **Drowning** é uma catástrofe separada na qual uma presença hipercoerente impede a ascensão independente. Nenhuma delas mede caráter ou é sinônimo de cansaço comum.
+**Sinking** é a descida involuntária além da profundidade pretendida ou suportável. No **Drowning**, o Redactor perde a capacidade de subir sozinho. Uma presença, uma estrutura, o ambiente ou a própria rota podem impedir a volta em qualquer faixa de profundidade.
 
 Em Depth extrema, a Redactory pode encontrar perigo de classe Shore. **Shorefall** é a perda catastrófica de autoendereço nesse limiar. As teorias raras e os casos selados sobre Shorewalking bem-sucedido não são prática comum, currículo de Academy nem um Rank posterior.
 

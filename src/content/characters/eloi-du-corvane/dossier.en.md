@@ -18,7 +18,7 @@
 
 *This file exists because Éloi du Corvane can no longer be treated as an isolated cultural criminal, an unstable artist, or an unregistered vessel requiring ordinary containment. He is a Divine Vessel in active fusion with a powerful stabilized attractor-fragment whose domain expresses through absence, dread, painted night, raven-symbolism, and the refusal of return. He is also a person whose life can be understood without excusing what he has done.*
 
-*The methodological problem is equally obvious. Most hostile vessels become easier to describe when their motive is simplified. Éloi becomes less legible when simplified. He is not merely grieving. He is not merely mad. He is not merely possessed. His grief was present before the fusion; the fusion strengthened what was already structurally available. His crimes are therefore not a departure from his history. They are his history given domain-expression.*
+*The methodological problem is equally obvious. Most hostile vessels become easier to describe when their motive is simplified. Éloi becomes less legible when simplified. He is not merely grieving. He is not merely mad. His grief made sustained contact possible. The faint telluric ballast of his Auroran line keeps him present under the pressure of fusion. The man who might be mistaken for an empty vessel has taken considerable pains to stage his entrance as the Messenger of Nevermore. His crimes are therefore not a departure from his history. They are his history given domain-expression.*
 
 *This file attempts to record both facts at once.*
 
@@ -30,13 +30,14 @@
 |---|---|
 | **Full Name** | Éloi du Corvane |
 | **Common Epithet** | The Painter of the Night |
-| **Secondary Designations** | The Nevermore Diviner; Black Refrain Case; Corvane Vessel |
+| **Secondary Designations** | The Nevermore Diviner; Black Refrain Case; Corvane Vessel; The Messenger of Nevermore |
 | **Year of Birth** | c. Imperial Year 1554 (age 31 Lunar Years at time of filing, Imperial Year 1568) |
 | **Birthplace** | Aurora |
 | **Height** | 165 cm |
 | **Nationality** | Auroran |
-| **Current Residence** | Valerie, capital of Aurora |
+| **Current Residence** | Valérie, capital of Aurora |
 | **Family Status** | Sole surviving direct heir of the Corvane family after the death of his mother |
+| **Lineage / Descent** | Diluted Auroran Elven (telluric) descent, many generations removed from a common water-domain Elemental. Effectively human physiology. No Flower succession or active Elemental faculty. |
 | **Civil Register** | Auroran particle-form name; Corvane family formerly attached to old-canton civic politics and cultural patronage |
 | **Known Profession** | Painter; former gallery exhibitor; private portraitist; cultural salon participant prior to disappearance from ordinary public life |
 | **Divination Classification** | Indexed Vessel. Unregulated. Active fusion with non-Sovereign attractor-fragment. |
@@ -45,7 +46,7 @@
 | **Highest Manifestation** | The Nevermore: large humanoid raven-crowned or raven-headed figure expressing concentrated dread and fatal certainty. |
 | **Operational Threat Level** | Severe in prepared interiors, galleries, theatres, private studios, civic archives, and low-light environments. Extreme if prior marking has occurred. |
 | **Current Public Standing** | Officially absent from public cultural life. Unofficially associated with disappearances, ruined works, and several unexplained dread-manifestation events targeting artists and performers. |
-| **Private Assessment** | A grief-structured vessel whose fusion advanced through compatibility rather than ordinary coercion. Capable of tactical deception, psychological destabilization, and domain-based predation against emotionally exposed targets. |
+| **Private Assessment** | Grief sustains compatibility. Persistent friction between his telluric inheritance and the Nevermore prevents overwrite and preserves deliberate agency. Skilled in tactical deception and psychological destabilization. Takes pride in public displays of power calculated to make the complacent feel the value of what he takes from them. |
 
 ---
 
@@ -59,11 +60,13 @@ His life before manifestation had already been organized around grief. His famil
 
 The Nevermore did not create this pattern. It answered it.
 
+The curious difficulty is that he can agree with the Nevermore almost without reservation and still offer it continuous resistance. The resistance lies in the trace of Terra he carries in common with so many Auroran families. It costs him considerable strain to bear his friend. He remains very much the man who invited it in.
+
 This distinction matters because Éloi's danger does not lie only in the power he manifests. It lies in the moral coherence he has built around that power. He believes that loss is the only honest tutor. He believes beauty becomes obscene when it forgets that it will end. He believes the living routinely insult the dead by growing comfortable. He believes artists, musicians, writers, singers, and performers are especially guilty, because they are surrounded by evidence that moments vanish and yet they still behave as though applause, affection, youth, patronage, and inspiration might remain.
 
 He does not consider himself a murderer in the ordinary sense.
 
-He considers himself a reminder.
+He calls himself **the Messenger of Nevermore**. In his account he is what comes of taking a life, a kindness or another morning together for granted. He means to make the cost of that presumption felt while someone is still alive to reckon it. He wants that person to remember his face.
 
 This is not mitigation. It is motive.
 
@@ -85,21 +88,23 @@ His hands are the most consistently noted physical detail after his eyes. They a
 
 Socially, Éloi once had considerable charm. Accounts from his early gallery years describe him as quiet but not withdrawn, severe but not unkind, capable of dry humor, and particularly attentive to other artists whose work he respected. He was not warm in the easy sense. He was observant. In salons he spoke little until he had understood the room, then made remarks that people remembered longer than they wished.
 
-The present version retains the polish and has lost much of the mercy behind it.
+He retains the polish and has lost much of the mercy behind it.
 
 He remains courteous. He apologizes when interrupting. He asks permission before touching a canvas. He compliments technique with precision. He can speak to terrified people in a voice so measured that the civility itself becomes threatening. He does not rant. He does not need theatrical anger to dominate a room. When displeased, he becomes quieter.
 
 This is one reason survivors often report shame after encounters with him. They remember being treated politely by a man who was preparing to ruin them.
 
+It is a mistake to infer modesty from his volume of speech. Éloi likes to show off. He takes particular pleasure in making an entrance in a bright civic gallery, where a single stroke of Painted Night suspended clear of the wall can command the attention of every trained eye in the room.
+
 ---
 
 ## III.A TEMPERAMENT AND PREDATORY STYLE
 
-Eloi is charming, refined, controlled, and deeply unsettling.
+Éloi understands the etiquette of a cultured room well enough to know precisely when everyone will turn to look.
 
-He does not present himself like a brute or zealot. He can be courteous, soft-spoken, attentive, and almost painfully precise in the way he speaks. He understands etiquette, artistic language, grief, silence, and the social rituals of cultured rooms. He can compliment a painting, apologize before interrupting, or speak to a terrified person with such calm civility that the politeness itself becomes threatening. Survivors consistently remember the contradiction: he can behave like a gentleman while preparing to destroy something irreplaceable.
+He wants two things of the witnesses. They must see what the Nevermore can do. They must also see how little effort it appears to cost the gentleman holding the brush.
 
-He is intimate rather than explosive. Eloi does not merely strike people from the outside. He studies them. He observes their work, their emotional habits, their attachments, their unfinished griefs, and the places where identity is bound to beauty. He is especially dangerous to artists because artists expose themselves through what they make. A painting, song, manuscript, role, or performance gives him a route inward. He does not only wound the body. He wounds the meaning around the person.
+He is intimate rather than explosive. Éloi does not merely strike people from the outside. He studies them. He observes their work, their emotional habits, their attachments, their unfinished griefs, and the places where identity is bound to beauty. He is especially dangerous to artists because artists expose themselves through what they make. A painting, song, manuscript, role, or performance gives him a route inward. He does not only wound the body. He wounds the meaning around the person.
 
 His manipulation is emotional and symbolic rather than crudely power-seeking. He does not lie simply to obtain compliance. He arranges rooms, shadows, paintings, marks, memories, and silences so that a target begins to feel what he wants them to feel. He wants fear to feel like recognition. He wants dread to feel like truth. He wants the victim to participate in their own collapse and then mistake that collapse for revelation.
 
@@ -109,15 +114,15 @@ He is affectionate in ways that have become unsafe. He can show tenderness, but 
 
 He is obsessive, especially where grief, art, and attempted recovery are concerned. Temporary happiness after suffering offends him more than innocence does. He does not hate joy simply because it exists. He hates joy that has survived grief and begun to behave as though grief no longer has authority. To him, that feels like betrayal: betrayal of the dead, betrayal of beauty, betrayal of memory, betrayal of the fact that everything ends.
 
-He is theatrical, but quietly so. Eloi does not need loud speeches or obvious madness. His theatricality lives in composition. A black stroke left on a wall. A raven appearing in a painting where none had been drawn. A figure removed from a canvas and replaced with an empty chair. A voice failing during rehearsal. A room becoming darker in a way that feels intentional. His violence is staged like a gallery piece: precise, symbolic, and designed for the victim to understand too late.
+He composes for two distances. From the far side of the gallery the whole company can admire his command of darkness. Close to the canvas, one person knows who ought to be sitting in the empty chair. Éloi relishes the instant that person looks up from the work to find the painter. He takes it for recognition, both of the value of the life so casually counted on and of the herald who has delivered the verdict.
 
 He is cruel, but his cruelty feels like instruction rather than rage. He does not usually lash out because he has lost control. He punishes because he believes he has seen something others refuse to see. He has made himself critic, priest, judge, and executioner of impermanence. He no longer allows people to encounter loss according to the pace of their own lives. He imposes it and then calls the imposition a lesson.
 
 He is emotionally cold, but not emotionless. His inner life is intense. It is simply organized around absence rather than warmth. He feels grief, attachment, reverence, aesthetic devotion, and even care. But those emotions no longer lead him toward mercy. They lead him toward finality. If he loves something, he may preserve its ending more carefully than its life. If he respects an artist, he may decide they deserve to be broken in a way that makes their work honest.
 
-He is most frightening because he can sound right. Eloi's horror is built from incomplete truths. Everything ends. The dead do not return. Beauty is temporary. Joy can become vain. Art can lie when it pretends permanence exists. None of these recognitions are inherently foolish. The atrocity begins when he decides that truth gives him the right to wound others.
+He is most frightening because he can sound right. He deals in incomplete truths. Everything ends. The dead do not return. Beauty is temporary. Joy can become vain. Art can lie when it pretends permanence exists. None of these recognitions are inherently foolish. The atrocity begins when he decides that truth gives him the right to wound others.
 
-The simplest accurate shorthand is that Eloi du Corvane is a refined grief-predator: a courteous, intimate, artistically precise vessel of absence who turns tenderness into dread and convinces himself that every wound he creates is merely truth arriving early.
+The simplest accurate shorthand is that Éloi du Corvane is a refined grief-predator: a courteous, intimate, artistically precise vessel of absence who turns tenderness into dread and convinces himself that every wound he creates is merely truth arriving early.
 
 ---
 
@@ -128,6 +133,8 @@ The simplest accurate shorthand is that Eloi du Corvane is a refined grief-preda
 The Corvanes were not a ruling family in the grand historical sense. They were important in the smaller and often more dangerous sense: attached to canton politics, cultural patronage, and civic legitimacy. They were known in the rooms where appointments were discussed before being announced. They funded galleries, sat on committees, arranged introductions, and maintained enough old-canton respectability that their support mattered during factional contests.
 
 This made them useful until it made them inconvenient.
+
+In descent they were as ordinary as their neighbors. The family traced its Elven blood back many generations to a water-domain Elemental of a kind common in the district. No personal name survives in the record. The connection conferred neither rank nor privilege. Éloi was born effectively human. His birth was no After Spring. There was no Flower in the household, no surviving Living Accord and no Elemental patron to whom his mother could appeal.
 
 During a political purge whose details remain deliberately fragmented across surviving records, the Corvane household was attacked and almost entirely extinguished. The killings were not battlefield deaths. They were domestic, direct, and intended to end a line's influence rather than defeat an armed threat.
 
@@ -197,11 +204,15 @@ Painting allowed Éloi to place grief outside his body. It did not heal him. It 
 
 ### V.2 Auroran Context
 
-Éloi's importance as an Auroran artist should be read against Aurora itself. The nation defines itself through light, governance, and responsibility for what it keeps. Valerie, its capital, is a city deliberately built to receive Moon-light: white and black marble, open air, reflected surfaces, architecture treated as theological participation in radiance.
+On a clear High Radiance day in Valérie, Moon-light falls so sharply across the white and black marble that a painter can follow the edge of an arcade by its reflection alone. Wind shafts draw air through the galleries. A patron crossing the plaza can send word ahead on a personal BrightCrystal handset and have an answer before reaching the doors.
 
-Éloi learned that language. He understood it technically and culturally. He could paint Auroran light with great skill.
+The federal republic is young beside the Elven nation whose continuity it celebrates. Families speak proudly of Elemental descent long after the last visible sign of it has gone. A local Elemental has an accepted place in civic life. In its reverence for the **Everlasting Spring**, Aurora takes comfort in the survival of ancestral inheritances even where the bloodlines that carried them have ended.
+
+The Rite of Radiance teaches a measure of care in what one permits another to see. *Show enough to save; veil enough to spare.* Éloi learned that language. He could paint Auroran light with great skill.
 
 He chose to become known for the dark surrounding it.
+
+To Éloi the capital is a study in refined complacency. In the shelter of its bright rooms everything lent seems owed. There will be light for the next hanging, money for the next commission, a voice at the other end of the instrument. Even the extinction of a family admits of consolation. He knows exactly how much comfort the survival of an inheritance would have afforded his mother at a table set for two.
 
 This made his early reputation more compelling rather than less. Auroran galleries have room for melancholy. The Rite of Radiance itself understands that light is meaningful because darkness exists to be answered. Éloi's work initially appeared to belong to that tradition: luminous compositions whose shadows carried weight. Viewers described feeling as though the dark areas in his paintings were not empty, but waiting.
 
@@ -277,7 +288,7 @@ This is the beginning of the fusion.
 
 ### VII.1 Classification
 
-Éloi is an Indexed Vessel in active fusion with a powerful non-Sovereign attractor-fragment identified in this file as **the Nevermore**.
+Éloi is an Indexed Vessel in active fusion with a powerful foreign non-Sovereign attractor-fragment identified in this file as **the Nevermore**.
 
 The Nevermore should not be classified as an angelic fragment of the Sovereign. It should not be classified as an ordinary demonic possession. It expresses hunger and predation, but not through the familiar demonic appetite for domination, corruption, or bodily consumption. Its domain is narrower and more conceptually coherent: grief, absence, finality, dread, memory after loss, and the irreversible condition of no-longer.
 
@@ -317,6 +328,14 @@ This language should not be dismissed as metaphor. For him, the Nevermore is not
 
 It is the last remaining relationship he trusts.
 
+### VII.3.A Telluric Ballast and Fusion Friction
+
+The Corvane inheritance survives in Éloi as a faint trace of Terra's living continuity. He has no command of water, no jurisdiction over the ancestral site and no connection to a Flower. His manifestations proceed from the Nevermore.
+
+Within his recursive singularity that trace acts as **structural ballast**. The Nevermore is a foreign, non-Sovereign attractor of irreversible absence. Where it presses deepest, the living continuity in Éloi resists assimilation. The resulting **ontological friction** anchors his self-address and prevents the total overwrite of Possession that would leave the Presence acting in his stead.
+
+The strain is continuous. Even at high manifestation output his ego remains sharp, his composure exact and his pride very much in evidence. He can judge the effect of a stroke on a room and decide to prolong it. The choice to stand before that room as the Nevermore's herald remains his own.
+
 ### VII.4 Fusion Progression
 
 The fusion appears to have advanced through four broad stages:
@@ -324,7 +343,7 @@ The fusion appears to have advanced through four broad stages:
 1. **Resonant Compatibility** - childhood grief, artistic fixation on absence, counterfactual mourning, repeated emotional orientation toward non-return.
 2. **Stabilized Contact** - post-maternal death paintings, anomalous pigment behavior, raven-symbol emergence, auditory or certainty-based response.
 3. **Manifest Expression** - painted night adhering to canvas and then to non-canvas surfaces, false presence phenomena, early marking incidents, first artist-targeted attacks.
-4. **Identity Reweighting** - Éloi's ideology fully reorganized around the Nevermore's domain; creation of absence becomes moralized as instruction; full manifestation of the Nevermore becomes possible under sufficient preparation.
+4. **Identity Reweighting** - The domain governs his sense of value. He regards the deliberate creation of absence as instruction. With sufficient preparation he can manifest the Nevermore in full and still direct his own conduct. Agency remains intact at this depth of fusion.
 
 By his own later statements, Éloi believes separation is no longer possible. Whether this is technically accurate has not been established. It may be true. It may also be a domain-consistent belief encouraged by the fragment: the conviction that what has been lost cannot be recovered, applied to his own remaining humanity.
 
@@ -477,6 +496,8 @@ Painters. Musicians. Writers. Singers. Sculptors. Actors. Conservators. Gallery 
 
 He is especially drawn to people experiencing temporary happiness after prior sorrow. This appears to offend him more than innocence does. He does not hate joy in a simple way. He hates joy that has survived grief and begun to behave as though grief has lost authority.
 
+The point of selection is often a small presumption. A singer counts on having a voice tomorrow. A painter counts on the sitter coming home. Éloi means to break that confidence by imposing a real loss. He expects the survivor to understand, at last, what an ordinary day was worth.
+
 His attacks often follow a recognizable progression:
 
 1. **Observation** - He studies the target's work and emotional habits.
@@ -507,11 +528,13 @@ His stated philosophy, assembled from notes and survivor accounts, can be summar
 - Closure is a lie told by those who are tired of being responsible to the dead.
 - The world is cruelest when it allows people to believe things will return.
 
-There is truth inside several of these statements. That is what makes him dangerous as an antagonist rather than merely deranged. Éloi's horror is built around recognitions that are not entirely false. People do forget. Art can become vanity. Joy can become careless. The dead can be abandoned by convenience.
+Several of these propositions sound reasonable enough to secure a hearing even from people who fear him. People do forget. Art can become vanity. Joy can become careless. The dead can be abandoned by convenience.
 
 The crime is what he does with the recognition.
 
 He has made himself priest, critic, judge, and executioner of impermanence. He no longer permits others to discover loss according to their own lives. He imposes it, then calls the imposition instruction.
+
+There is vanity in the office of Messenger. The attention he condemns a performer for expecting is precisely what he wants when he steps into view. He allows himself the pleasure of a full house on the ground that the occasion is solemn.
 
 His compassion has not vanished. It has become structurally perverse. He can speak tenderly to a crying victim while arranging the next loss. He can preserve a murdered artist's final sketch with reverence. He can apologize before destroying the thing a person loves. These gestures are not false. They are worse than false. They are sincere and subordinated to a monstrous conclusion.
 
@@ -551,6 +574,8 @@ Survivors describe a tall raven-crowned figure standing in the main hall while �
 
 The phrase *paint you, no more* was found written across the back wall in a medium that absorbed all directed light.
 
+The most instructive agreement among the witnesses concerns the composition. They could not place Éloi in the hall. They could place him beside the towering figure, calmly working. He had put the grandeur of the verdict and his own command of Painted Night on exhibition together. No one was to mistake the Messenger for another frightened man in the room.
+
 ---
 
 ## XIII. OPERATIONAL CONSIDERATIONS
@@ -558,6 +583,8 @@ The phrase *paint you, no more* was found written across the back wall in a medi
 Éloi should not be pursued casually into interior spaces.
 
 He is strongest where the environment offers surfaces, shadows, emotional meaning, and prior preparation. Galleries, theatres, studios, archives, old houses, chapels, rehearsal halls, and storage rooms containing personal works are all high-risk environments. Open civic spaces are safer but not safe if marked shadows or air-strokes are present.
+
+Do not infer Possession from the depth of fusion. His telluric ballast leaves a lucid, prideful man free to read the room and change his intentions. Attempts to bait him into a display presume that his vanity has impaired his judgment. A conspicuous flourish may be the very thing he wants an observer watching.
 
 Recommended measures:
 
@@ -591,6 +618,7 @@ Meaning is part of his battlefield.
 - that the friends who left him did not all abandon him lightly;
 - that several tried to return and were turned away by his own cruelty;
 - that some of his victims understood impermanence better than he did;
+- that a singer may have cherished her voice every day she possessed it, and learn nothing of gratitude from losing it;
 - that grief can remain real without being sovereign;
 - that he may be less beyond rescue than the Nevermore needs him to believe.
 
@@ -602,7 +630,7 @@ He knows he has caused losses that cannot be repaired.
 
 He has taken these facts and arranged them into a conclusion convenient to the fragment: if no return is possible, then no refusal remains meaningful.
 
-This may be his final self-deception.
+The effort of bearing the Nevermore is itself evidence against him. Something of the living world resists it in him at every moment. Whether he can separate from it remains uncertain. Whether he can refuse it is a question he still answers each time he lifts the brush.
 
 ---
 
@@ -626,9 +654,11 @@ It is incomplete.
 
 Every atrocity he commits begins in that incompletion.
 
-He calls himself a reminder. The file should not preserve his self-description without correction.
+He calls himself the Messenger of Nevermore. He means to teach a complacent world to cherish what it has while it still has it.
 
-Éloi du Corvane is not a reminder.
+The singer recovered her voice in fourteen days. She refused all further solo work. The file contains no evidence that she ever took the privilege lightly.
+
+Éloi du Corvane still chooses the hour of another person's loss. He is less completely gone than he believes, and more responsible than he allows.
 
 He is a man teaching the world to grieve before it has finished living.
 

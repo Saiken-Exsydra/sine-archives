@@ -24,7 +24,7 @@
       "approximate": true
     },
     "residence": {
-      "en": "Forests of the central region",
+      "en": "Forests of the Central Region (no fixed residence)",
       "pt-BR": "Florestas da Região Central (sem residência fixa)"
     },
     "livedAgeContext": {
@@ -50,12 +50,12 @@
   "name": "Sol’ytra",
   "shortName": "Sol’ytra",
   "designation": {
-    "en": "CrownBorn Princess",
-    "pt-BR": "Elemental Crownborn"
+    "en": "Crownborn Princess",
+    "pt-BR": "Princesa Crownborn"
   },
   "summary": {
-    "en": "The CrownBorn Princess, the only Elemental born from the Crown. She sleeps in the forests for ages, and when she wakes she lives in the shadow of the woman she was made to look like.",
-    "pt-BR": "Sol'ytra alterna longos períodos de sono nas florestas centrais com uma vida desperta à sombra de Syr'lene. Carrega os traços de alguém cujo sacrifício ainda tenta compreender."
+    "en": "The Crownborn Princess, the only Elemental born from the Crown. She sleeps in the forests for ages, and when she wakes she lives in the shadow of the woman she was made to look like.",
+    "pt-BR": "Sol’ytra alterna longos períodos de sono nas florestas centrais com uma vida desperta à sombra de Syr’lene. Carrega os traços de alguém cujo sacrifício ainda tenta compreender."
   },
   "hero": "solytra-hero",
   "portrait": "solytra-portrait",

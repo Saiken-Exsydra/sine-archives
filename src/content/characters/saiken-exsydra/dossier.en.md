@@ -12,13 +12,13 @@
 |---|---|---|
 | **Full Name** | **Saik'en Lasgall** | Born **Saiken Lasgall**; fourth-letter apostrophe granted by individual Imperial authorization for HourGlass Spec Ops service. |
 | **Age (IY 1568)** | ~25–26 Lunar Years | Consistent with intake at adolescence, Cloister training, and five Lunar Years of active Spec Ops deployment. |
-| **Birth** | c. IY 1557, Aelketh, eastern borderlands of Synus | The Lasgall family has no record of its Exsydra descent. |
+| **Birth** | c. IY 1557, Coldbeck, northeastern borderlands of Synus | The Lasgall family has no record of its Exsydra descent. |
 | **Height** | 180 cm | — |
-| **Residence** | Horaveil, Southern Region | — |
+| **Residence** | Cinderborough, Southern Region | — |
 | **Origin** | Ordinary Synesian civil household (parents: **Taven Lasgall** and **Carine Lasgall**). | Distant descendant (8+ generations post-Green Warrant) of a surviving, undocumented branch of the erased **House Exsydra**. |
 | **Classification** | Registered **Inkless** Redactor (Apocachynthion registry; trained at SiNE's **Cloister of Applied Structure**). | **Stasis Observed Entity (SOE)** — non-Redactor, non-Diviner, non-Bloom. Manifestation rooted in the **Selia Interval Wound / Remainder** fallout. |
 | **Former Affiliation** | **HourGlass (S-IF)** — Special Operations (5 Lunar Years; former squad leader). Voluntarily stepped down during an operational lull. | Under discreet observation by **Al'uxxios Wonderwall** since initial Apocachynthion intake. |
-| **Current Post (IY 1568)** | **SiNE Security Personnel** — Wonderwall Jurisdiction. Assigned as personal bodyguard to Seat-sponsored Quill **Ec'lesia Yalara Wonderwall** at the **Academy of Londrina** (Horaveil). | Placed near Ec'lesia by Al'uxxios as an opportunistic diagnostic bet: whether **Stilllight** will expose what Saik'en actually is. |
+| **Current Post (IY 1568)** | **SiNE Security Personnel** — Wonderwall Jurisdiction. Assigned as personal bodyguard to Seat-sponsored Quill **Ec'lesia Yalara Wonderwall** at the **Academy of Lindenford** (Cinderborough). | Placed near Ec'lesia by Al'uxxios as an opportunistic diagnostic bet: whether **Stilllight** will expose what Saik'en actually is. |
 | **Stasis Standing** | Unaware of Stasis's interest. | Active sealed **SOE Reconnaissance File** opened on direct order of **the Dial**; left at liberty under observation. |
 
 ---
@@ -92,14 +92,14 @@ Saiken Lasgall grew up in a normal, grounded Synesian household with his father 
 ### 3. The Voluntary Pivot & Al'uxxios's Lucky Break (IY 1568)
 Following five years of high-tempo deployments, Synus entered a brief operational lull. Spec Ops call-outs slowed, and Saik'en realized he had no life or goal outside deployment cycles. He voluntarily stepped down from HourGlass entirely and submitted an internal application to transfer into **regular SiNE civilian security**.
 
-Purely by coincidence, his transfer paperwork crossed **Al'uxxios Wonderwall's** desk right as Al'uxxios was moving **Ec'lesia Yalara Wonderwall** under his public sponsorship following the **Tea Table Incident**. Al'uxxios—who had kept a quiet eye on Saik'en for years without fully understanding how the surviving branch had produced a man who could cross the interval—treated the transfer like a gift from fate. He approved it immediately and assigned Saik'en to **Wonderwall-jurisdiction security** as Ec'lesia's personal bodyguard in Horaveil.
+Purely by coincidence, his transfer paperwork crossed **Al'uxxios Wonderwall's** desk right as Al'uxxios was moving **Ec'lesia Yalara Wonderwall** under his public sponsorship following the **Tea Table Incident**. Al'uxxios—who had kept a quiet eye on Saik'en for years without fully understanding how the surviving branch had produced a man who could cross the interval—treated the transfer like a gift from fate. He approved it immediately and assigned Saik'en to **Wonderwall-jurisdiction security** as Ec'lesia's personal bodyguard in Cinderborough.
 
 ---
 
 ## VI. KEY RELATIONSHIPS & DYNAMICS (IY 1568)
 
-### 1. Ec'lesia Yalara Wonderwall (The Londrina Dynamic)
-* **First Meeting:** Saik'en arrives at the **Academy of Londrina** in full SiNE security uniform, presents his credentials to the Margin desk to obtain a copy of Ec'lesia's student file, and waits calmly on a bench outside the academy gate until she walks out for the day (Ec'lesia lives in her own house in Horaveil rather than the dormitories).
+### 1. Ec'lesia Yalara Wonderwall (The Lindenford Dynamic)
+* **First Meeting:** Saik'en arrives at the **Academy of Lindenford** in full SiNE security uniform, presents his credentials to the Margin desk to obtain a copy of Ec'lesia's student file, and waits calmly on a bench outside the academy gate until she walks out for the day (Ec'lesia lives in her own house in Cinderborough rather than the dormitories).
 * **An Uneven Exchange:** Extroverted and sharp, Ec'lesia immediately clocks that Saik'en was sent by Al'uxxios. Rather than dodging him, she plays along—chatting him up, welcoming his presence, and subtly probing him for information to get on Al'uxxios's good side and pry loose Wonderwall's secrets.
 * **What Saik'en Knows:** Ec'lesia assumes Saik'en knows *why* Al'uxxios placed him at her shoulder. Saik'en genuinely believes he took a quiet post-Spec Ops bodyguard transfer for an unusually talkative Wonderwall Quill.
 * **Stilllight and Gap-Space:** Ec'lesia's **Stilllight** locks a state in place and drags Luminant Shore wake into visibility; Saik'en's **gap-space** lives strictly in the transition between states.
@@ -114,4 +114,4 @@ Al'uxxios knows Saik'en carries Exsydra blood and knows he is not a conventional
 * **Current Posture:** Because he poses no active containment crisis—and because the Dial takes an unsentimental interest in mortal novelty—Stasis leaves him at liberty under passive observation.
 
 ### 4. Rouxinol Kaise
-Rouxinol and Saik'en met on opposite sides of an HourGlass capture order. Each came away with a reluctant respect for the other. Now that Saik'en has relocated to **Horaveil** for his Londrina bodyguard post, he is operating directly in Rouxinol's backyard.
+Rouxinol and Saik'en met on opposite sides of an HourGlass capture order. Each came away with a reluctant respect for the other. Now that Saik'en has relocated to **Cinderborough** for his Lindenford bodyguard post, he is operating directly in Rouxinol's backyard.

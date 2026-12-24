@@ -36,10 +36,10 @@
     "category": "other",
     "emblem": "apocachynthion-emblem"
   },
-  "academy-londrina": {
+  "academy-lindenford": {
     "name": {
-      "en": "Academy of Londrina",
-      "pt-BR": "Academia de Londrina"
+      "en": "Academy of Lindenford",
+      "pt-BR": "Academia de Lindenford"
     },
     "category": "other",
     "parent": "apocachynthion"
@@ -66,10 +66,10 @@
     "name": "Obsidian",
     "category": "religious"
   },
-  "marta-chord": {
+  "marta-akkord": {
     "name": {
-      "en": "Marta Chord",
-      "pt-BR": "Acorde de Marta"
+      "en": "Marta-Akkord",
+      "pt-BR": "Marta-Akkord"
     },
     "category": "other"
   },

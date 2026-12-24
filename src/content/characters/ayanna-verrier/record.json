@@ -6,8 +6,8 @@
     "pt-BR": "Primeiro Vidro"
   },
   "summary": {
-    "en": "Ayanna can spot a fault in a machine while everyone else still sees it running. In Valerie she has begun asking equally precise questions about her own childhood.",
-    "pt-BR": "Ayanna percebe a falha de uma máquina que para os outros ainda funciona bem. Em Valerie, começou a fazer perguntas igualmente precisas sobre a própria infância."
+    "en": "Ayanna can spot a fault in a machine while everyone else still sees it running. In Valérie she has begun asking equally precise questions about her own childhood.",
+    "pt-BR": "Ayanna percebe a falha de uma máquina que para os outros ainda funciona bem. Em Valérie, começou a fazer perguntas igualmente precisas sobre a própria infância."
   },
   "hero": "ayanna-aedh-aibhilyn-hero",
   "portrait": "ayanna-aedh-aibhilyn-portrait",
@@ -21,11 +21,11 @@
       "imperialYear": 1557,
       "approximate": true
     },
-    "birthplace": "Valerie",
+    "birthplace": "Valérie",
     "height": {
       "cm": 167
     },
-    "residence": "Valerie",
+    "residence": "Valérie",
     "nationality": [
       {
         "en": "Auroran",
@@ -40,19 +40,15 @@
   "classifications": {
     "profiles": [
       {
-        "kind": "redactory",
-        "anchors": [
-          {
-            "type": "mechanism",
-            "depth": "deep",
-            "reading": {
-              "en": "Confirmed",
-              "pt-BR": "Confirmada"
-            }
-          }
-        ],
-        "rank": "quill",
-        "mark": 2
+        "kind": "exceptional",
+        "classification": {
+          "en": "Biological processing",
+          "pt-BR": "Processamento biológico"
+        },
+        "expression": {
+          "en": "Nonlinear pattern recognition",
+          "pt-BR": "Reconhecimento de padrões não lineares"
+        }
       }
     ]
   },

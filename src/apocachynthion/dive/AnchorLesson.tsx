@@ -81,7 +81,7 @@ export function AnchorLesson() {
       <p>
         {locale === 'pt-br'
           ? text.anchor
-          : 'Every Redactor has something they understand by instinct. That’s their Anchor. Look at the hammer again. Which part came most easily to John?'}
+          : 'Most Redactors have a subject they understand by instinct. That’s their Anchor. Look at the hammer again. Which part came most easily to John?'}
       </p>
       <Choices
         label="Compare the parts of the hammer"

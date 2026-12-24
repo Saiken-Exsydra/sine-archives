@@ -178,7 +178,7 @@ export function Convergence() {
           <small className="w-gold">WVS · 60 active hulls</small>
           <h2>Victorian Rite</h2>
           <p>
-            The Vicar of Victoria commands from Aelrath. Four independent Black ships and fifty-six standard compact
+            The Vicar of Victoria commands from Cliffhaven. Four independent Black ships and fifty-six standard compact
             ships bring specialized interpretation, separation and fixation.
           </p>
         </div>

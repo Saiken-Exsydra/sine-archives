@@ -63,7 +63,7 @@ export default function NavalAtlas({ view }: { view: FleetView }) {
           <Fleet vessel={vessel} />
         ) : (
           <div className="w-chapter" key={index}>
-            <small>Aelrath · WVS Fleet &nbsp; / &nbsp; IY 1568</small>
+            <small>Cliffhaven · WVS Fleet &nbsp; / &nbsp; IY 1568</small>
             {view !== 'black-cores' && <h1>{index === 3 ? 'Combined Naval Convergence' : labels[index]}</h1>}
             {view === 'victorian-rite' && <Rite />}
             {view === 'black-cores' && <Cores initial={isBlack(last) ? last : blackIds[0]} />}
@@ -89,9 +89,9 @@ function Rite() {
       <div className="w-rite-intro">
         <div>
           <small>The Victorian Formation</small>
-          <h2>The watch at Aelrath</h2>
+          <h2>The watch at Cliffhaven</h2>
           <p>
-            The Church keeps its northern watch from Aelrath. Under an autonomous charter, the Victorian Rite commands
+            The Church keeps its northern watch from Cliffhaven. Under an autonomous charter, the Victorian Rite commands
             the sixty ships of the Northern Compact across the Darkmargin.
           </p>
           <p>
@@ -107,7 +107,7 @@ function Rite() {
         />
       </div>
       <section className="w-copy">
-        <small>Aelrath Consolidation Articles · IY 1542</small>
+        <small>Cliffhaven Consolidation Articles · IY 1542</small>
         <h2>One crew, two responsibilities</h2>
         <div className="w-compact-bar">
           <span>~60% · Victorian Rite</span>
@@ -146,7 +146,7 @@ function Rite() {
         <p>
           Holding the aperture open accelerates the erosion of a Lord-Captain’s identity. Ecclesiastic Surgeons and
           Confessor Priests follow each Diviner’s condition. The Vicar orders rotations in consultation with the
-          Surgeons. Crews return to Aelrath for recovery.
+          Surgeons. Crews return to Cliffhaven for recovery.
         </p>
       </section>
       <div className="w-affiliations">

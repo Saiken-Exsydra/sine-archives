@@ -1,89 +1,34 @@
 ---
 title: "Bloom"
 type: "System"
-summary: "Biological resonance expressed through symbiont, host biology, tissue, memory, blood, nerve, growth, and rare Rootline inheritance."
-tags: ["systems", "Bloom", "Rootline", "Abyssal Flower", "Murmuring", "Continuity", "Biological Resonance", "Symbiosis", "Lineage"]
+summary: "A Flower carries part of an Elemental’s inheritance from one bearer to the next. When that inheritance finds expression in a bearer, we call it Bloom."
+tags: ["systems", "Bloom", "Flower", "Rootline", "Abyssal Flower", "Flower Zero", "Walking Root"]
 status: "public"
 created: "2026-06-25"
 updated: "2026-08-14"
 image: ""
 ---
 
-> *"Bloom does not Dive. Bloom does not fuse. Bloom roots."*
-> - Bloom systems notation
+## The Flower
 
----
+**Bloom** is the expression of an Elemental inheritance through a living bearer. A Flower preserves a limited part of an Elemental’s domain in living syntax. The Elemental keeps their own memories, judgement and authority.
 
-## Definition
+Hisui Kirasagi carries the Abyssal Flower. When it responds to resonance, structures like petals can appear on her forearms. Her relatives may share the same ancestry even though only one of them bears that Flower.
 
-**Bloom** is biological resonance expressed through symbiont, host biology, tissue, memory, blood, nerve, growth, and recursive proximity.
+## The Everlasting Spring
 
-Bloom is not Redactory, not Divination, and not generic life magic. It is living resonance growing into Page-real biology under specific compatibility conditions.
+Early in the Long Inbreath, human families and participating Elementals agreed to preserve these inheritances. Xhi’zen, the Skyphon of Life, drew on her Authority to establish the Garden and the completed Flower system. Flower Zero sustains the network. Its bearer, the Gardener, tends it.
 
----
+## Succession
 
-## Rootline
+Each completed Flower has one **Rootline** to the Garden and one active succession. An eligible descendant may inherit the Flower. If no eligible descendant remains alive, the Flower can reroot in an unrelated person anywhere on Terra.
 
-A **Rootline** is the persistent root-address carried by a Bloom organism or floritic symbiont.
+Succession usually proceeds on its own. The Gardener can prune, redirect or sever a Rootline in his care. His authority ends at the bounds of the network.
 
-Not every Bloom is actively Shorewalking. Not every Bloom host is Shore-adjacent in the same intensity. True Shore-descended or Shore-rooted Bloom strains carry an ancestral root-address. Their oldest growth remembers the Shore from which the strain emerged, rooted, or became entangled.
+## The Walking Root
 
-The Rootline is not a route selected by a Redactor and not a fragment fused into a vessel. It is a living address held through growth.
+The Garden lies alongside the Shores. To enter it, a visitor must first reach the Shores and receive the Gardener’s permission. A Rootline keeps the inheritance alive even if the bearer never visits.
 
----
+A bearer admitted to the Garden may draw on the bond to hold on to their own identity under Shore pressure. A successful crossing this way is called **the Walking Root**. The bearer can exercise limited authority through the aperture for as long as the passage holds.
 
-## Bloom Shorefall
-
-Some Bloom-facing traditions call catastrophic downward pull **Rootfall**.
-
-Rootfall occurs when the Rootline pulls downward.
-
-The host, symbiont, and nearby recursive singularities may be dragged through the Bloom's root-address into the Shore ecology. The falling axis may not be the host's singularity alone. It may be the root, the symbiont, the host-symbiont composite, prior host impressions, Murmuring pressure, or a rooted Shore ecology using the host as access.
-
-This makes Bloom Shorefall uniquely dangerous.
-
-The core question in Bloom Shorefall is: **is the host falling through the Bloom, or is the Bloom dragging the host home?**
-
----
-
-## Bloom Shorewalking
-
-Stable Bloom Shorewalking is **Symbiogenesis**.
-
-Some Bloom lineages call the same endpoint **the Walking Root**, but Bloom traditions are not standardized. A dynasty bound to one flower, fungus, root-agent, or biological anomaly may build its own names around the experience.
-
-The host does not fall through the root. The host internalizes the Rootline until the host-symbiont interface ceases to be an interface.
-
-Host and symbiont become one syntax-bearing living structure—an organ not born with the host yet no longer separable into user and tool—without dragging the host into the Shore. Host self-address remains. The body becomes the walking garden, root-mouth, blood-soil, or flowering aperture.
-
-Symbiogenesis carries temporary **aperture authority** within the compatible jurisdiction of host, symbiont, Rootline, place, relation, and Shore. It is not native sovereignty. Stable Bloom Shorewalking requires host primacy. If the host ceases to remain primary, the state becomes Overbloom, consumption, Murmuring takeover, Root-Stranding, or biological Shore-Breach.
-
-Rootfall is being pulled down by the root. Symbiogenesis is becoming one living grammar without becoming soil.
-
----
-
-## Continuity Requirements
-
-Bloom survival is a continuity problem before it is a power problem.
-
-The host must remain identifiable as the same person across symbiotic growth, biological alteration, memory pressure, Murmuring influence, and Shore-root proximity. A Bloom expression that erases the host is not stable Shorewalking. It is consumption or takeover.
-
-Continuity mapping and continuity locks may help detect or delay Bloom failure states. They do not command the Rootline.
-
----
-
-## Failure States
-
-Bloom failure states include:
-
-- **Overbloom**: growth exceeds host mediation.
-- **Consumption**: the host ceases to remain primary.
-- **Murmuring takeover**: distributed Bloom pressure speaks through or over the host.
-- **Root-Stranding**: the host remains caught along the root-address without stable return.
-- **Biological Shore-Breach**: Shore pressure expresses through living tissue without adequate mediation.
-
----
-
-## In One Sentence
-
-Bloom roots: it is biological resonance carrying root-address through living tissue, and Symbiogenesis is the rare aperture state in which host and symbiont become one living grammar while the host remains. See [[syntax-authority|Syntax Authority and Recursive Sovereignty]].
+Entry alone grants no inheritance. A visiting Redactor without a Flower would still have to cross by Redactory.

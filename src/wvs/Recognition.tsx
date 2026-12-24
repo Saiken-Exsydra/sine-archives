@@ -144,7 +144,7 @@ function Examination({ id }: { id: VesselId }) {
       <div className="w-identity">
         <div>
           <small>
-            WVS Fleet &nbsp; / &nbsp; Aelrath &nbsp; · &nbsp; IY 1568
+            WVS Fleet &nbsp; / &nbsp; Cliffhaven &nbsp; · &nbsp; IY 1568
             <span className="w-total"> &nbsp; / &nbsp; {activeCount} active hulls</span>
           </small>
           <h1>
@@ -369,7 +369,7 @@ function Dossier({ id, dialog }: { id: VesselId; dialog: React.RefObject<HTMLDia
         <button type="button" className="w-dismiss" onClick={() => dialog.current?.close()}>
           Close ×
         </button>
-        <small>Aelrath · IY 1568</small>
+        <small>Cliffhaven · IY 1568</small>
         <h2 id="w-dossier-title">{black ? 'WVS ' + ship.name : ship.name + ' class'}</h2>
         <p>{ship.role}</p>
         <dl>

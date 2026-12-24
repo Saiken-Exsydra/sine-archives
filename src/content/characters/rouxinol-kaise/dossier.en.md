@@ -6,7 +6,7 @@
 ---
 
 > *"She does not carry ghosts. She carries what ghosts are made of — the shape of a person after the person is gone."*
-> — Annotation in a Pager field report, Horaveil District, source designation redacted, filed under Anomalous Redactory Incidents
+> — Annotation in a Penknife field report, Cinderborough District, source designation redacted, filed under Anomalous Redactory Incidents
 
 ---
 
@@ -24,7 +24,7 @@
 | **Designation** | None — Inkless designation considered and rejected; both Anchors identified, but the architecture producing them has no existing classification framework |
 | **Anchor Stratal Position** | Mirror Anchor: deep but derived, still suspended above the strata. Threshold Anchor: far deeper, likely suspended extremely close to the strata; whether it qualifies as Abyssal remains an open theoretical question. The two Anchors do not rest at the same depth. This distinction is structurally significant and underlies most of the anomalous features documented in this file. |
 | **House** | None |
-| **Residence** | Horaveil, Southern Region — no fixed address on file; contact maintained through licensed contractor registry |
+| **Residence** | Cinderborough, Southern Region — no fixed address on file; contact maintained through licensed contractor registry |
 | **Occupation** | Independent contractor — Marked for operational engagement under conditional terms |
 | **Build** | Compact; tensile; built for precision rather than force |
 | **Complexion** | Pale olive; under sustained dual-Anchor Dive, faint doubled shimmer visible across vein-lines — secondary-loop routing expressing through surface tissue |
@@ -44,7 +44,7 @@
 **Margins:** Assignment disclosure within forty-eight hours; lethal outcomes and impression acquisition reported on review schedule; blade impression count change reported immediately; scheduled Depth assessments every six months  
 **Restrictions:** Blade impression count reporting; scheduled Depth assessments every six months; restricted artifact terms apply  
 **Point:** Academy-issued; carried; restricted artifact interface separately logged  
-**CAS Access:** Basic CAS; professional and martial CAS under Mark 4 sealed Margins  
+**Script and Leaf Access:** Common Quire. Professional and martial Scripts under sealed Mark 4 Margins  
 **Leaf Permissions:** Licensed Leaves by Mark permission; Restricted Leaves by explicit seal only  
 **Point Register:** Protected; specialist review windows tied to assignment disclosure and artifact reporting  
 **Anchor:** Mirror / Threshold  
@@ -57,8 +57,8 @@
 **Academy Record:** Compelled intake c. 1565; dual-track formation; dual certification c. 1567
 **Practice Record:** Contractor field work under specialist review  
 **Blots:** Compelled intake initiated after pre-registration dual-routing incident; one civilian death on original field report  
-**Pager Note:** Review  
-**Current Seal:** Council of Volumes dual-certification notation; Horaveil specialist panel countersignature
+**Margin Note:** Review  
+**Current Seal:** Council of Volumes dual-certification notation; Cinderborough specialist panel countersignature
 
 ---
 
@@ -84,7 +84,7 @@ Sael Kaise died when Rouxinol was four. The Institute's record lists the cause a
 
 Rouxinol Kaise holds two concurrent active rank certifications — Stylus in her Mirror Anchor domain and Quill in her Threshold Anchor domain. This is without recorded precedent in the Apocachynthion's registry.
 
-Standard rank progression assumes a single stabilizing Anchor, deepening over years of practice. All classification instruments, all rank examinations, all Depth assessment protocols were designed for this model. A Redactor with two independently functional Anchor pathways — each capable of sustaining Dive without collapsing into Overreach, each stabilizing around its own distinct conceptual domain — does not fit anywhere in the framework as written. The Council of Volumes, following the formal certification review c. Imperial Year 1567, issued a registry notation acknowledging that dual certification had been assigned as the closest available institutional representation of an anomalous structural condition, not as a claim that the framework adequately describes what this subject is.
+Standard rank progression assumes a single stabilizing Anchor and a route that deepens over years of practice. All classification instruments, all rank examinations, all Depth assessment protocols were designed for this model. A Redactor with two independently functional Anchor pathways — each capable of sustaining Dive without collapsing into Overreach, each stabilizing around its own distinct conceptual domain — does not fit anywhere in the framework as written. The Council of Volumes, following the formal certification review c. Imperial Year 1567, issued a registry notation acknowledging that dual certification had been assigned as the closest available institutional representation of an anomalous structural condition, not as a claim that the framework adequately describes what this subject is.
 
 ### III.2 — Stylus (Mirror Anchor)
 
@@ -92,7 +92,7 @@ Elevation to Stylus in the Mirror Anchor domain was conferred by the Council of 
 
 The review was not without dissent. Two Council members voted against elevation on the grounds that the interaction between the Mirror Anchor's depth operations and the secondary Threshold Anchor's concurrent routing creates instability conditions that standard Stylus certification does not account for. Their dissent is noted in the record. The majority position held that her demonstrated Mirror Anchor performance, assessed independently, met or exceeded the Council's criteria, and that refusing elevation because a second Anchor complicated the picture was not a principled institutional position.
 
-She carries the Stylus insignia modified with the dual-certification notation mark. No standard form exists for this modification. The Registry Branch developed one specifically for this file.
+She carries the Stylus insignia modified with the dual-certification notation mark. No standard form exists for this modification. The Concordance developed one specifically for this file.
 
 ### III.3 — Quill (Threshold Anchor)
 
@@ -110,7 +110,7 @@ Quill certification was issued because leaving a confirmed functional Anchor dom
 
 *The following section is written in accordance with Index Theorem classification standards as applied during the c. 1565 intake assessment and the c. 1567 Stylus review. The Index Theorem represents the Apocachynthion's current best theoretical account of Redactory phenomena. It does not claim completeness, and the subject's case contains elements it does not fully account for.*
 
-The Mirror Anchor was identified during the subject's first supervised session c. Imperial Year 1565, by the intake assessment panel at the Horaveil regional Academy. Panel composition: three Stylus-rank members, one holding specialist background in rare Anchor classification. The identification required a second session to confirm — initial output was complicated by simultaneous activity from the then-unidentified Threshold Anchor. When the second session isolated the Mirror domain through a protocol adjustment proposed by the specialist panelist, classification was confirmed within the hour.
+The Mirror Anchor was identified during the subject's first supervised session c. Imperial Year 1565, by the intake assessment panel at the Cinderborough regional Academy. Panel composition: three Stylus-rank members, one holding specialist background in rare Anchor classification. The identification required a second session to confirm — initial output was complicated by simultaneous activity from the then-unidentified Threshold Anchor. When the second session isolated the Mirror domain through a protocol adjustment proposed by the specialist panelist, classification was confirmed within the hour.
 
 Under the Index Theorem, Mirror-class Redactory is understood as a Redactor whose Anchor stabilizes through conceptual alignment with correspondence — the relational property between a structure and an accurate replication of that structure. In the strata framework now formalized in the Redactory Codex, this is a deep derived expression: *correspondence* is not a surface-adjacent concept, but it is downstream of something more foundational — the grammar of structural equivalence itself, the Page's deeper account of how two configurations can be parallel. The Mirror Anchor hangs above the strata, though closer to it than most derived Anchors. It accesses correspondence cleanly and at useful operational depth. It does not reach the bedrock grammar itself.
 
@@ -168,14 +168,14 @@ The practical consequence remains unchanged: an observer without briefing will r
 
 ### IV.3 — On the Bifurcated Architecture
 
-*The following is a supplementary theoretical note submitted by Senior Assessor Vel'omis, Horaveil Academy specialist panel, Imperial Year 1567, preserved in the registry file per Council directive. It represents the Apocachynthion's best current account of the subject's architecture under the Index Theorem. It is presented as a working theoretical position, not a resolved understanding.*
+*The following is a supplementary theoretical note submitted by Senior Assessor Vel'omis, Cinderborough Academy specialist panel, Imperial Year 1567, preserved in the registry file per Council directive. It represents the Apocachynthion's best current account of the subject's architecture under the Index Theorem. It is presented as a working theoretical position, not a resolved understanding.*
 
 ---
 
 **SUPPLEMENTARY THEORETICAL NOTE — BIFURCATED RECURSIVE ARCHITECTURE**
-*Senior Assessor Vel'omis, Horaveil Academy, Imperial Year 1567*
+*Senior Assessor Vel'omis, Cinderborough Academy, Imperial Year 1567*
 
-The Index Theorem's standard model of a Redactor describes a single recursive structure — a self-sustaining coherence loop that achieves sufficient density to interact with the configuration space accessible through the Dive. The Anchor is the conceptual stabilizing pathway through which this loop accesses specific domains of configuration selection. A Redactor has one loop. The loop has one Anchor. Variation in Anchor character, Depth tolerance, and output behaviour occurs within this model without threatening the model itself.
+The Index Theorem's standard model of a Redactor describes a single recursive structure — a self-sustaining coherence loop that achieves sufficient density to interact with the configuration space accessible through the Dive. The Anchor is the conceptual alignment through which the loop stabilizes access to particular domains. The Anchor Line provides that access during a Dive. The standard model assigns one loop and one Anchor. Variation in Anchor character, Depth tolerance, and output behaviour occurs within this model without threatening the model itself.
 
 The subject's architecture does not fit this model.
 
@@ -196,7 +196,7 @@ The working term proposed in this panel's c. Imperial Year 1566 notation — *na
 ---
 
 **SUPPLEMENTARY THEORETICAL NOTE — STRATAL DEPTH DIFFERENTIAL IN THE BIFURCATED ARCHITECTURE**
-*Registry annotation, Horaveil Academy specialist panel*
+*Registry annotation, Cinderborough Academy specialist panel*
 
 The Imperial Year 1567 supplementary note correctly identified the subject's architecture as a natural bifurcation — two independent recursive loops, each with its own Anchor, neither derived from the other. What it could not account for, because the framework was not yet available, is the stratal depth relationship between the two Anchors.
 
@@ -234,17 +234,17 @@ The subject carries a long-bladed artifact instrument logged at compelled intake
 
 ---
 
-## VII. COMPELLED INTAKE — PAGER INVOLVEMENT
+## VII. COMPELLED INTAKE — PENKNIFE INTERVENTION
 
-Rouxinol Kaise was brought to the Apocachynthion's attention through a Pager field investigation in Horaveil c. Imperial Year 1564.
+Rouxinol Kaise was brought to the Apocachynthion's attention through a Penknife field investigation in Cinderborough c. Imperial Year 1564.
 
-A field Pager operating in the lower industrial district filed an incident report following an operation in which a grey-space contractor had produced Redactory outputs consistent with simultaneous dual-Anchor Dive activity — at a Depth that exceeded anything a Quill-level practitioner should have demonstrated — without registration in the imperial system. The incident produced one civilian death, localized thinness disturbance, and a structural anomaly that the Pager's instruments registered as two concurrent routing signatures from a single source. The dual-signature observation was the flag that elevated the report to internal review.
+A Penknife operating in the lower industrial district filed an incident report following an operation in which a grey-space contractor had produced Redactory outputs consistent with simultaneous dual-Anchor Dive activity — at a Depth that exceeded anything a Quill-level practitioner should have demonstrated — without registration in the imperial system. The incident produced one civilian death, localized thinness disturbance, and a structural anomaly that the Penknife's instruments registered as two concurrent routing signatures from a single source. The dual-signature observation was the flag that elevated the report to review by the Revisors.
 
-The Pager division located her through the grey-space contractor network in Horaveil within six weeks. The apprehension was not without incident. Two Pagers sustained minor structural injuries during contact. One injury was produced by the secondary-loop external expression rather than direct Redactory output. The Pager's incident report notes, in plain language, that they were struck by something they could see but that was not physically present in the way a person is physically present, and that this experience was filed under *other* in the incident categorization system because no available category covered it.
+The Penknives located her through the grey-space contractor network in Cinderborough within six weeks. The apprehension was not without incident. Two Penknives sustained minor structural injuries during contact. One injury was produced by the secondary-loop external expression rather than direct Redactory output. The Penknife's incident report notes, in plain language, that they were struck by something they could see but that was not physically present in the way a person is physically present, and that this experience was filed under *other* in the incident categorization system because no available category covered it.
 
-Rouxinol was held in the Horaveil holding facility for forty-one days pending classification. She did not resist registration after the initial contact event. She cooperated with assessment procedures, provided accurate self-reporting on both Anchor domains once formal identification was confirmed, and disclosed the blade and its retention function voluntarily in the first week — before the assessors had independently identified the impression-retention mechanism.
+Rouxinol was held in the Cinderborough holding facility for forty-one days pending classification. She did not resist registration after the initial contact event. She cooperated with assessment procedures, provided accurate self-reporting on both Anchor domains once formal identification was confirmed, and disclosed the blade and its retention function voluntarily in the first week — before the assessors had independently identified the impression-retention mechanism.
 
-Her cooperation is noted in the file. It did not remove the compelled intake designation, which is a procedural requirement for all cases in which registration occurred through Pager enforcement action. This notation remains in her permanent registry record and affects the Margins attached to her current Mark.
+Her cooperation is noted in the file. It did not remove the compelled intake designation, which is a procedural requirement for all cases in which registration occurred through enforcement action by the Margin. This notation remains in her permanent registry record and affects the Margins attached to her current Mark.
 
 ---
 
@@ -268,9 +268,9 @@ At age fourteen Lunar Years, during an incident involving another subject in an 
 
 Before the Apocachynthion, Rouxinol's operational formation was the work of a single individual.
 
-Aldric Vonn was, by the subject's account during intake documentation, a former officer in one of the Empire's licensed Founding House retainer formations — house identity not disclosed to this office, and not pressed — who had separated from that service under disputed circumstances and rebuilt himself over a decade as the most effective close-operations coordinator in Horaveil's grey-space mercenary circuit. He was not a Redactor. The officer title belonged to lawful House security, not an independent House army. He had, by her account, a more complete intuitive understanding of how Redactors operate than most Redactors develop of themselves.
+Aldric Vonn was, by the subject's account during intake documentation, a former officer in one of the Empire's licensed Founding House retainer formations — house identity not disclosed to this office, and not pressed — who had separated from that service under disputed circumstances and rebuilt himself over a decade as the most effective close-operations coordinator in Cinderborough's grey-space mercenary circuit. He was not a Redactor. The officer title belonged to lawful House security, not an independent House army. He had, by her account, a more complete intuitive understanding of how Redactors operate than most Redactors develop of themselves.
 
-He found her within weeks of her arrival in Horaveil's outer district. She was fifteen. He made an offer framed as employment and structured, as she later understood it, as long-term investment. She accepted.
+He found her within weeks of her arrival in Cinderborough's outer district. She was fifteen. He made an offer framed as employment and structured, as she later understood it, as long-term investment. She accepted.
 
 Over four Lunar Years, he provided operational discipline, threat assessment and contract judgment, a practical understanding of what her architecture was actually producing rather than what it appeared to produce — developed through careful observation and inference rather than any theoretical framework — and, in the third year of their association, the blade. He presented it with a single statement she has memorized verbatim: *"This was made to hold what it takes. I don't know what it takes. You're going to find out."*
 
@@ -296,13 +296,13 @@ The escape from the Institute's outer-plateau facility c. Imperial Year 1562 is 
 
 She arrived in Velhara with the clothes she was wearing and a practical understanding of her own architecture the Institute had inadvertently given her by spending a decade attempting to map it.
 
-Aldric Vonn found her within a month. Their intensive association lasted four Lunar Years, through the period of the first Pager report. Over that period she became what the Pagers found c. Imperial Year 1564: a Redactor of significant Depth and operational precision, working without registration in the middle of imperial territory.
+Aldric Vonn found her within a month. Their intensive association lasted four Lunar Years, through the period of the first Penknife report. Over that period she became what the Penknives found c. Imperial Year 1564: a Redactor of significant Depth and operational precision, working without registration in the middle of imperial territory.
 
 ### Compelled Intake and Training — c. Imperial Years 1565 to 1567
 
-Forty-one days in the Horaveil holding facility. She cooperated. Intake was completed. Five years of structured training followed under a programme developed specifically for this case — no existing protocol was directly applicable. During this period her operational movements were restricted to Academy-supervised contexts. The artifact was held under review for the first two years before the custody agreement was reached.
+Forty-one days in the Cinderborough holding facility. She cooperated. Intake was completed. Five years of structured training followed under a programme developed specifically for this case — no existing protocol was directly applicable. During this period her operational movements were restricted to Academy-supervised contexts. The artifact was held under review for the first two years before the custody agreement was reached.
 
-She produced what the training assessors required, met the certification criteria for both Anchor domains, and occupied a category the institution had no precedent for with the patience and precision that her Pager intake file had described as her most consistent operational characteristic.
+She produced what the training assessors required, met the certification criteria for both Anchor domains, and occupied a category the institution had no precedent for with the patience and precision that her compelled-intake record had described as her most consistent operational characteristic.
 
 Stylus certification in the Mirror Anchor and Quill certification in the Threshold Anchor were issued concurrently c. Imperial Year 1567. Mark 4 was sealed within the month under specialist Margin.
 
@@ -310,7 +310,7 @@ Her close-operations competence did not come from the Academy's common defensive
 
 ### Present Condition — 1566 to 1568
 
-Rouxinol operates out of Horaveil under her conditional Mark. Her contractor registry is current. She takes assignments. She completes them. She does not take assignments she has assessed as requiring her to function as an instrument for an institution she does not trust. She has declined two formal recruitment overtures since her Mark was sealed — one from a Founding House security office, one from a private contractor operating under SiNE's indirect corporate structure. The refusals were not hostile. They were precise.
+Rouxinol operates out of Cinderborough under her conditional Mark. Her contractor registry is current. She takes assignments. She completes them. She does not take assignments she has assessed as requiring her to function as an instrument for an institution she does not trust. She has declined two formal recruitment overtures since her Mark was sealed — one from a Founding House security office, one from a private contractor operating under SiNE's indirect corporate structure. The refusals were not hostile. They were precise.
 
 The secondary loop's impression count has not changed since Imperial Year 1567.
 
@@ -341,7 +341,7 @@ She has not been observed looking for anything. She is operating. Whether this i
 ## XII. RELATIONSHIPS
 
 **Aldric Vonn — Former Handler and Trainer**
-She owes him the blade, the understanding of what the blade means, and the operational discipline that produced the Redactor this file describes rather than the uncontrolled anomaly the Pagers apprehended c. Imperial Year 1564. She does not owe him her choices. He understood this while training her. Current status unverified. She has continued operating in the interim.
+She owes him the blade, the understanding of what the blade means, and the operational discipline that produced the Redactor this file describes rather than the uncontrolled anomaly the Penknives apprehended c. Imperial Year 1565. She does not owe him her choices. He understood this while training her. Current status unverified. She has continued operating in the interim.
 
 **The Corvel Institute — Institutional Origin**
 She has not returned to Velhara since leaving c. Imperial Year 1562. Whether the Institute is still operational, whether the research she represented continues through other subjects, whether they are looking for her — these are questions she considers routinely. She does not find any of the possible answers relaxing.
@@ -352,11 +352,11 @@ Not a relationship in the conventional sense. An internal condition with the phe
 **The Apocachynthion — Institutional**
 She registers her contracts. She maintains her Mark. She attends scheduled Depth assessments. She does not volunteer information beyond what the institution requires. The relationship is functional and carries the specific quality that attaches to any arrangement that began with someone being taken somewhere they did not choose to go.
 
-**The Church — Horaveil Diocese**
-A pastoral intelligence report flagged Rouxinol to the Horaveil bishop c. Imperial Year 1564, prior to Apocachynthion intake. The Church's classification at that time was vessel-abomination — two presences in one body, interpreted as advanced multi-fragment demonic cohabitation at an integrated stage. The Church was formally notified of the Apocachynthion's intake and preliminary classification results c. Imperial Year 1565. No revision of the Church's internal classification has been communicated to this office. The two institutional frameworks for what she is do not resolve to the same conclusion, and the Church has not been presented with any account of bifurcated recursive architecture it has the doctrinal vocabulary to evaluate. Whether the Condemned designation remains active in the Horaveil Diocese's restricted pastoral record is not confirmed in any document available here. She is aware that it may be.
+**The Church — Cinderborough Diocese**
+A pastoral intelligence report flagged Rouxinol to the Cinderborough bishop c. Imperial Year 1564, prior to Apocachynthion intake. The Church's classification at that time was vessel-abomination — two presences in one body, interpreted as advanced multi-fragment demonic cohabitation at an integrated stage. The Church was formally notified of the Apocachynthion's intake and preliminary classification results c. Imperial Year 1565. No revision of the Church's internal classification has been communicated to this office. The two institutional frameworks for what she is do not resolve to the same conclusion, and the Church has not been presented with any account of bifurcated recursive architecture it has the doctrinal vocabulary to evaluate. Whether the Condemned designation remains active in the Cinderborough Diocese's restricted pastoral record is not confirmed in any document available here. She is aware that it may be.
 
 **Ec'lesia Wonderwall — Incidental Contact**
-One documented contact, in the Kaltsen outer transit district approximately four months before the date of this filing. Details are not included in this version of the file. Both parties survived. The Pager assessor reviewing the structural disturbance record noted that the coherence signatures produced during the encounter do not match the expected output of either subject operating independently, and that the interaction produced a combined routing pattern the assessor did not have a prior account of. The notation ends there.
+One documented contact, in Kaltsen's Iron Arches district approximately four months before the date of this filing. Details are not included in this version of the file. Both parties survived. The Revisor reviewing the structural disturbance record noted that the coherence signatures produced during the encounter do not match the expected output of either subject operating independently, and that the interaction produced a combined routing pattern the assessor did not have a prior account of. The notation ends there.
 
 ---
 
@@ -364,7 +364,7 @@ One documented contact, in the Kaltsen outer transit district approximately four
 
 Registry status: active. Both certifications current. Mark 4 sealed c. Imperial Year 1567, maintained under the following Margins:
 
-Operational assignments must be disclosed to the regional contractor registry within forty-eight hours of contract acceptance. Assignments involving lethal outcomes must be disclosed within ten days, including any impression acquisition through the artifact blade. The blade's impression count must remain stable or any change communicated immediately. Scheduled Depth assessments every six months at the Horaveil regional Academy, conducted by the specialist assessors holding the active file.
+Operational assignments must be disclosed to the regional contractor registry within forty-eight hours of contract acceptance. Assignments involving lethal outcomes must be disclosed within ten days, including any impression acquisition through the artifact blade. The blade's impression count must remain stable or any change communicated immediately. Scheduled Depth assessments every six months at the Cinderborough regional Academy, conducted by the specialist assessors holding the active file.
 
 These Margins were reached through negotiated agreement rather than standard protocol application. Standard Quill and Stylus Mark practice does not include mandatory assignment disclosure in this form. She accepted the additional terms without formal objection. The panel lead noted that her acceptance was prompt enough to suggest she had already determined, before the terms were offered, what she was and was not willing to agree to, and that these fell within that limit.
 
@@ -376,7 +376,7 @@ The impression accumulation in the secondary Threshold loop is the element of th
 
 The dual-certification framework has no established precedent. The Council of Volumes has flagged this file for ongoing theoretical review. No review panel has been formally constituted. This file remains the only active registry entry of its type.
 
-**Recommendation:** Maintain current file status. Ensure continuity of specialist assessor assignment at Horaveil. Flag any change in impression-load for immediate Council notification. Do not close the file.
+**Recommendation:** Maintain current file status. Ensure continuity of specialist assessor assignment at Cinderborough. Flag any change in impression-load for immediate Council notification. Do not close the file.
 
 ---
 

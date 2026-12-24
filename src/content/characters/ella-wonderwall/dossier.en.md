@@ -13,11 +13,11 @@
 
 ## PREAMBLE — WHAT THIS FILE IS FOR
 
-*This document is not the Project Kaleidoscope infrastructure record. That ledger preserves designations KL-01 through KL-07, refractive array telemetry, termination orders, and the wreckage report from the Horaveil vault.*
+*This document is not the Project Kaleidoscope infrastructure record. That ledger preserves designations KL-01 through KL-07, refractive array telemetry, termination orders, and the wreckage report from the Cinderborough vault.*
 
 *It is not the Wonderwall Lineage Record, nor is it the Shores Codex. Those documents govern the wider bloodline, the First Radiance's aperture, and the structural doctrine of the Luminant Shore.*
 
-*This file exists because E'lla Rae Wonderwall is twenty-five Lunar Years old, lives a disciplined, self-authored life in Horaveil, and believes she is my biological daughter who survived an early resonance accident. Every piece of that belief is a shelter Al'ithia and I built around a five-year-old child after the laboratory melted around her. Until recently, the shelter held.*
+*This file exists because E'lla Rae Wonderwall is twenty-five Lunar Years old, lives a disciplined, self-authored life in Cinderborough, and believes she is my biological daughter who survived an early resonance accident. Every piece of that belief is a shelter Al'ithia and I built around a five-year-old child after the laboratory melted around her. Until recently, the shelter held.*
 
 *Over private tea, a cadet cousin reached out with Stilllight and held one of the ghosts trailing E'lla in plain Page-side focus. The shelter is no longer sealed. I am writing this record accurately, because sentiment has already cost this family enough.*
 
@@ -36,7 +36,7 @@
 | **Actual Birthplace** | Project Kaleidoscope refractive facility |
 | **Height** | 170 cm |
 | **Nationality** | Synesian |
-| **Current Residence** | Horaveil *(occasional Company and House visits to Kaltsen)* |
+| **Current Residence** | Cinderborough *(occasional Company and House visits to Kaltsen)* |
 | **House Status** | Irrevocably adopted into the primary Kael-Rae household in Imperial Year 1559 under the Compact of Held Light *(believes herself biological daughter of Al'uxxios and Al'ithia)* |
 | **Redactory Classification** | Radiance-class; experienced Quill. Stable under ordinary and tailored practice; avoids deep native-Light expression |
 | **Anchor Classification** | **Light** — Abyssal Anchor |
@@ -44,7 +44,7 @@
 | **Shore Exposure** | Confirmed premature Luminant Shore crossing at age 5 Lunar Years (c. Imperial Year 1559); direct notice by the **Sovereign Iris**; expelled Page-side by the **First Radiance** |
 | **Kaleidoscope Condition** | Haunted by seven post-human continuities bound within the composite First Radiance (the **First E'lla** and **KL-01 through KL-06**), tethered to her recursive singularity |
 | **Primary Practice** | Adaptive optical-materials design, burned-in total-absorption black Light suppression, telekinetic seven-needle tailoring, and Light-thread Reach |
-| **Public Standing** | Quiet, technically gifted young member of House Wonderwall working in Horaveil optical materials; holds no corporate executive office or Seat nomination |
+| **Public Standing** | Quiet, technically gifted young member of House Wonderwall working in Cinderborough optical materials; holds no corporate executive office or Seat nomination |
 
 ---
 
@@ -76,7 +76,7 @@ Ontologically vast and indifferent to mortal survival, its gaze bled back throug
 
 In that same crossing, the seven bound continuities inside the composite First Radiance—the polarized **First E'lla** and **KL-01 through KL-06**—latched onto E'lla's recursive singularity.
 
-Al'ithia was standing in the Horaveil laboratory. She could neither turn the Iris aside nor bring E'lla back. When the First Radiance did what she could not, she felt its wrath through their bond. It was furious with us both.
+Al'ithia was standing in the Cinderborough laboratory. She could neither turn the Iris aside nor bring E'lla back. When the First Radiance did what she could not, she felt its wrath through their bond. It was furious with us both.
 
 Al'ithia terminated Project Kaleidoscope that day. She ordered the facility sealed, barred any further refraction of the First Radiance, and took the five-year-old survivor home under an irrevocable Hearth adoption.
 
@@ -104,10 +104,10 @@ To E'lla, these figures are not people. They are a private, shameful defect left
 
 ---
 
-## V. HORAVEIL, COUTURE, AND THE SEVEN NEEDLES
+## V. CINDERBOROUGH, COUTURE, AND THE SEVEN NEEDLES
 
-### V.1 Life in Horaveil
-E'lla prefers Horaveil to Kaltsen. The southern industrial city rewards practical craft, noise, and technical problem-solving over dynastic theater. Working through quiet SiNE materials channels, she has built a grounded life designing light-responsive textiles and adaptive black-light garments.
+### V.1 Life in Cinderborough
+E'lla prefers Cinderborough to Kaltsen. The southern industrial city rewards practical craft, noise, and technical problem-solving over dynastic theater. Working through quiet SiNE materials channels, she has built a grounded life designing light-responsive textiles and adaptive black-light garments.
 
 Tailoring is both her profession and her cognitive armor. She reads rooms the way a seamstress reads a coat: seams, load-bearing stitches, tension points, drape, and where a single pin halts an entire motion.
 
@@ -156,13 +156,13 @@ She loves Al'ithia deeply and trusts her instinctually. With me, her affection i
 
 ## VII. THE TEA TABLE INCIDENT AND EC'LESIA
 
-For twenty Lunar Years, those rules held. They broke over an ordinary afternoon of tea in Horaveil with her cadet cousin, **Ec'lesia Yalara Wonderwall**.
+For twenty Lunar Years, those rules held. They broke over an ordinary afternoon of tea in Cinderborough with her cadet cousin, **Ec'lesia Yalara Wonderwall**.
 
 Ec'lesia carries natural Wonderwall blood—and with it, Wonderwall's Light-resonance sensibility—paired with **Stilllight**, a provisional Persistence-variant Anchor whose visible afterimages are direct Luminant Shore wake bleeding through the First Radiance's aperture. Sitting across from E'lla, Ec'lesia caught sight of one of the bound Kaleidoscope ghosts trailing behind her cousin. Acting on pure curiosity, Ec'lesia reached out with Stilllight to hold the anomaly—and accidentally pinned it into brief, unmistakable Page-side focus.
 
 They were alone. Neither woman screamed. Once the figure faded, they finished their tea in polite silence. Ec'lesia walked away with her curiosity set ablaze; E'lla came straight to me in quiet alarm—not because she knows the truth of Project Kaleidoscope, but because the one boundary I swore could never be crossed had just shattered in front of a bright, fearless cousin who does not leave threads unpulled.
 
-My response—publicly sponsoring Ec'lesia at the Academy of Londrina, nominating her as a Seat-appointed Hand under the Meridian Council, and assigning **Saik'en Lasgall** as her uniformed guard—was built to contain that breach without alarming the Hearth Council. Al'ithia confronted me privately the moment the patronage was announced; we share complete trust where E'lla is concerned, and we both know the shelter we built in Year 1559 is running out of time.
+My response—publicly sponsoring Ec'lesia at the Academy of Lindenford, nominating her as a Seat-appointed Hand under the Meridian Council, and assigning **Saik'en Lasgall** as her uniformed guard—was built to contain that breach without alarming the Hearth Council. Al'ithia confronted me privately the moment the patronage was announced; we share complete trust where E'lla is concerned, and we both know the shelter we built in Year 1559 is running out of time.
 
 ---
 

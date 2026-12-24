@@ -360,9 +360,9 @@ export function Drowning() {
         {resurfacing
           ? 'Neither of them is safe yet. Whatever is down there with them can still pull them both deeper. Even with his teacher beside him, John has no guarantee of escape.'
           : guided
-          ? 'As his Synchronizer, John’s teacher can connect to his Anchor Line and tell him, “Hey, this way is up.” Even then, there’s no guarantee John can swim back to the surface and leave the Dive. There are no recorded survivors of Drowning.'
-          : locale === 'en'
-          ? 'John lets go of the hammer and tries to swim up. His Anchor Line hangs slack. He stops floating and loses all sense of up. He can’t climb out on his own. That’s Drowning. It can happen at any depth.'
+          ? locale === 'pt-br'
+            ? 'Como Synchronizer, o professor de John consegue se conectar à Anchor Line e dizer a ele “É por aqui que se sobe”. John ainda precisa fazer o caminho de volta. Não há registro de recuperação completa após um Drowning.'
+            : 'As his Synchronizer, John’s teacher can connect to his Anchor Line and tell him, “Hey, this way is up.” John still has to make the climb. No full recovery from Drowning has been confirmed.'
           : lessonCopy[locale].drowning}
       </p>
       <Choices label="Choose a depth" current={band} choose={change} options={bands} />

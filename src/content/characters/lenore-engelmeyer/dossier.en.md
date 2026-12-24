@@ -1,13 +1,13 @@
 # PERSONAL DOSSIER — RESTRICTED
 ## LE'NORE VOREN ENGELMEYER
 **Registered Practitioner · Quill · Mark 2 · Deception-Anchor (Confirmed Classification) · House Seat of Engelmeyer (Voren Restitution, 1567) · Sealed Practice File**
-*Filed by: Apocachynthion, Horaveil Regional Academy — initial intake completed c. 1565 · Quill certification issued c. 1566 · file active and open*
-*Secondary cross-reference filed: SiNE S-AE Branch, Central Region analytical registry — western-band liaison incidents, no formal classification, monitoring status*
+*Filed by: Apocachynthion, Cinderborough Regional Academy — initial intake completed c. 1565 · Quill certification issued c. 1566 · file active and open*
+*Secondary cross-reference filed: restricted Central Region analytical intake — western-band liaison incidents, no formal classification, monitoring status*
 
 ---
 
 > *"She sat across from me for forty minutes. She was polite, cooperative, answered every question with what I can only describe as genuine warmth. She has a laugh that makes you want to have said something funnier. Halfway through the third assessment battery, I looked up from my notes and she was looking at me. Not at the room, not at the ceiling, not in the middle distance the way people look when they're thinking. At me. And I had the very clear, very specific, very irrational sense that she was deciding something. I wrote that in my notes and then I crossed it out. I have thought about that crossing-out ever since."*
-> — Senior Assessor Vel'omis, Horaveil Academy, private notation appended to the Year 1566 review file. Not included in the formal assessment summary.
+> — Senior Assessor Vel'omis, Cinderborough Academy, private notation appended to the Year 1566 review file. Not included in the formal assessment summary.
 
 ---
 
@@ -23,9 +23,9 @@
 | **Registry Status** | Registered — intake c. 1565; Quill certification issued c. 1566; Mark 2 active and unmodified through five annual reviews |
 | **Rank** | Quill |
 | **Anchor Classification** | Deception — confirmed through specialist panel assessment, c. Imperial Year 1566. No Inkless designation. No outstanding classification review. Classification is not under contest. |
-| **Bloom Inheritance** | Bearer of Vodden's prototype Flower, inherited through the Voren lineage. Its Rootline reaches directly into the Shores, outside the Garden. |
+| **Bloom Inheritance** | Bearer of **the Orphan Flower**, Xhi'zen's first Flower and prototype, inherited through the Voren lineage. Its Rootline reaches directly into the Shores, outside the Garden. |
 | **House** | Engelmeyer — current lawful House Seat since 1567; one of seven recognized branches, Voren. The restored branch designation was her maternal civil surname before restoration. Her House Minister administers regional affairs under her authority. |
-| **Current Residence** | Velhara, independent western-band city-state — relocated Year 1567 under House arrangement. Registered through the Velhara–Apocachynthion inter-registry compact, with Horaveil Academy holding the imperial side of her file. |
+| **Current Residence** | Velhara, independent western-band city-state — relocated Year 1567 under House arrangement. Registered through the Velhara–Apocachynthion inter-registry compact, with Cinderborough Academy holding the imperial side of her file. |
 | **Occupation** | Independent practitioner — civic practice under conditional terms; no martial placement |
 | **Height** | 169 cm |
 | **Build** | Slight; compact without frailty; moves as though she has decided in advance how much space she intends to occupy and is not revising the estimate |
@@ -44,10 +44,10 @@
 **Rank:** Quill  
 **Mark:** Mark 2  
 **Open Mark:** None  
-**Margins:** Disclosure required for non-consenting perceptual influence; Depth assessments every eight months at Horaveil; no operational engagement near Apocachynthion-monitored diplomatic or Senate events without prior registry notice  
+**Margins:** Disclosure required for non-consenting perceptual influence; Depth assessments every eight months at Cinderborough; no operational engagement near Apocachynthion-monitored diplomatic or Senate events without prior registry notice  
 **Restrictions:** Disclosure required for non-consenting perceptual influence; no undisclosed operational engagement near monitored diplomatic or Senate events  
 **Point:** Academy-issued; carried  
-**CAS Access:** Basic CAS; perceptual protocols restricted by disclosure Margin  
+**Script and Leaf Access:** Common Quire. Perceptual protocols restricted by disclosure Margin  
 **Leaf Permissions:** Common Leaves; Licensed Leaves by Mark permission  
 **Point Register:** Protected; no open review  
 **Anchor:** Deception  
@@ -57,11 +57,11 @@
 **Overreach History:** Managed biological Overreach; no formal Blot  
 **Apparatus Permissions:** Ordinary Apparati; no martial apparati  
 **Registration Tenure:** 7 Lunar Years
-**Academy Record:** Horaveil intake c. 1565; specialist panel confirmation c. 1566; Quill certification c. 1566
+**Academy Record:** Cinderborough intake c. 1565; specialist panel confirmation c. 1566; Quill certification c. 1566
 **Practice Record:** Independent civic and contractor work under western-band inter-registry compact  
 **Blots:** None formally recorded  
-**Pager Note:** None  
-**Current Seal:** Horaveil regional authority; senior assessor review
+**Margin Note:** None  
+**Current Seal:** Cinderborough regional authority; senior assessor review
 
 ---
 
@@ -83,7 +83,7 @@ The full account is held in *The Engelmeyer Lineage Codex*. No current House fac
 
 Voren was documented as a place before it became a permanent branch designation: a gorge and estate at the center of a vast industrial territory of worker and residential districts, interconnected foundries, reservoirs, and BrightCrystal-assisted forge infrastructure. Central Region roads divided there west toward the independent ports and east through the southern furnace network. The Engelmeyers who administered it used *Voren* as a geographic branch marker before the Great Cisma.
 
-Vodden, the legitimate Elemental of Lake Vodden born during the primordial Night of Ksy'luer, is the ancient ancestral and etymological root. Xhi'zen gave Vodden the prototype Flower before the Fracture. Vodden's later genuine human union began an Accorded Lineage; the intermediary genealogy and the name's transmission into the later gorge and holding remain incomplete. The lake and Works are different locations. Biological inheritance, telluric relation, the unusual ontological signature, the acquired 1043 scar, and the later awareness adopting Quiet Moon are distinct layers. No assessor has traced all of these inheritances.
+Vodden, the legitimate Elemental of Lake Vodden born during the primordial Night of Ksy'luer, is the ancient ancestral and etymological root. Xhi'zen gave Vodden the Orphan Flower before the Fracture. Vodden's later union with a human produced Elven offspring and began the Accorded Lineage ancestral to Voren. The genealogy between them and Le'nore is incomplete, as is the history of the name's passage to the later gorge and holding. Lake Vodden and the Works occupy different sites. Le'nore has diluted Elven ancestry through successive human descent, compatible with her genuine Redactory. The surviving genealogy does not measure the precise natural traits she retains.
 
 During the Year 1043 catastrophe the Works exploded and the gorge collapsed. A regional industrial and Redactory cascade killed more than 12,000 people. Ys'ara's family-keyed emergency hold and other containment efforts saved lives and prevented further devastation. The initiating cause remains unresolved. Forty-three people carrying active Voren family signatures survived inside the routed field with the acquired injury. The lattice had used their recursive structures as continuity references while related people died through the network. It left those survivors able to retain partial family information and adjacent grammar without immediate rejection. The thermal lattice and its BrightCrystal routing are well attested. Whether they ever interacted with a surviving Fire-interface imprint of Ard'eathus is unknown. The surviving records cannot trace such an interaction from the Works into the later expression of Vodden's inheritance.
 
@@ -177,7 +177,7 @@ He has never asked Le'nore what happened. The absence is deliberate on both side
 
 Le'nore was named by a weaver from the demoted Voren family and a research physician with no House affiliation. Her civil registration was Le'nore Voren. Her given name was a declaration that her ancestry and her family's loss of standing need not define her possibilities. The apostrophe in the given name carried no legal claim to aristocracy.
 
-The Apocachynthion intake c. Imperial Year 1565 and a subsequent meeting with a House-connected representative in Horaveil c. 1566 made her abilities and identity legible to senior relatives. By then an influential Engelmeyer branch had investigated the history of the Voren family and its living descendants as part of a plan to gain practical control of the House.
+The Apocachynthion intake c. Imperial Year 1565 and a subsequent meeting with a House-connected representative in Cinderborough c. 1566 made her abilities and identity legible to senior relatives. By then an influential Engelmeyer branch had investigated the history of the Voren family and its living descendants as part of a plan to gain practical control of the House.
 
 **Restricted dynastic truth:** Vael'ric Soren Engelmeyer was assassinated in Year 1565 through a conspiracy originating within his House. The absence of an uncontested eligible successor was exploited to advance a genuine restitution claim. In 1566 House counsel petitioned the Imperial Courts on evidence of the loyal Voren family's disproportionate exclusion following the Works catastrophe. The Court restored their aristocratic eligibility. Political negotiation, a succession vote, and formal recognition followed. In Year 1567 Le'nore became the lawful Seat and acquired the legal name Le'nore Voren Engelmeyer. Voren is one of seven recognized branches; the Ardeatan family is legally independent.
 
@@ -195,7 +195,7 @@ Le'nore has never lived in Ardeatus. She is nevertheless blood-related to the ea
 
 She knows the register exists. She has not seen it.
 
-If the genealogy became public, Ardeatan factions would not agree on her meaning. Covenant hardliners could call her the completed consequence of unlawful Redactory. Vorn descendants could call her stolen kin, a western Imperial claimant, or the first House authority capable of opening records denied to both branches. Federal strategists could use her against the legitimacy of Engelmeyer war-industry jurisdiction. Marta Chord pragmatists could treat her as proof that Redactor inheritance has never obeyed national doctrine.
+If the genealogy became public, Ardeatan factions would not agree on her meaning. Covenant hardliners could call her the completed consequence of unlawful Redactory. Vorn descendants could call her stolen kin, a western Imperial claimant, or the first House authority capable of opening records denied to both branches. Federal strategists could use her against the legitimacy of Engelmeyer war-industry jurisdiction. Marta-Akkord pragmatists could treat her as proof that Redactor inheritance has never obeyed national doctrine.
 
 The political risk is not merely that Ardeatus might claim her. It is that living people on both sides might claim one another, and that the property and martyrdom of twelve Lunar centuries and the history of the Long War would then have to survive the discovery that the blood was never cleanly divided.
 
@@ -229,13 +229,13 @@ She was fifteen. The framework has held for eight Lunar Years. This is not a sma
 
 The incident occurred in Drevholt's market district c. Imperial Year 1564. Le'nore was fourteen Lunar Years old.
 
-A witness report filed with the local constabulary and eventually forwarded to the Horaveil regional registry describes three older adolescents confronting Le'nore in a public space — though if ***you*** had been there, you would not have been able to say precisely when the confrontation ended and the silence began. The confrontation was aggressive; Le'nore was its target. The report documents the aftermath: all three became simultaneously disoriented, losing both the thread of what they were doing and their awareness of Le'nore's presence for an estimated three to four minutes. They remained standing, physically unharmed, and resumed normal function after Le'nore had left the area.
+A witness report filed with the local constabulary and eventually forwarded to the Cinderborough regional registry describes three older adolescents confronting Le'nore in a public space — though if ***you*** had been there, you would not have been able to say precisely when the confrontation ended and the silence began. The confrontation was aggressive; Le'nore was its target. The report documents the aftermath: all three became simultaneously disoriented, losing both the thread of what they were doing and their awareness of Le'nore's presence for an estimated three to four minutes. They remained standing, physically unharmed, and resumed normal function after Le'nore had left the area.
 
 Le'nore left at a normal walking pace.
 
 What she did not ***know*** — what she would not understand until she had developed the vocabulary to examine it — was that she had not suggested anything to the three of them. She had not produced an impression or a fog or a false image. She had read the precise shape of their sensory fields, identified the exact configuration of what each of them was registering, and quietly closed the aperture. She had not edited what they saw. She had identified that they were seeing her, and she had removed that fact from what their nervous systems delivered forward. What they lost was not three minutes of time. It was the specific piece of data that contained her.
 
-A second incident c. Imperial Year 1565 — similar context, similar effect — accelerated the Apocachynthion's assessment timeline. The Horaveil Academy dispatched a field assessor.
+A second incident c. Imperial Year 1565 — similar context, similar effect — accelerated the Apocachynthion's assessment timeline. The Cinderborough Academy dispatched a field assessor.
 
 ---
 
@@ -263,7 +263,7 @@ Quill certification followed panel assessment and completion of foundational tra
 
 Le'nore passed the certification examination c. Imperial Year 1566. Performance noted as consistent with assessed capability — institutional language for passing at a level that confirms the classification without producing unexpected results. She gave them what they expected to see.
 
-Recorded Margins: all operational engagements involving application of perceptual influence on non-consenting parties disclosed to the regional registry within forty-eight hours; Depth assessments every eight months at Horaveil; no operational engagement in proximity to Apocachynthion-monitored diplomatic or Senate events without prior registry notification.
+Recorded Margins: all operational engagements involving application of perceptual influence on non-consenting parties disclosed to the regional registry within forty-eight hours; Depth assessments every eight months at Cinderborough; no operational engagement in proximity to Apocachynthion-monitored diplomatic or Senate events without prior registry notification.
 
 She accepted the terms without objection, and faster than acceptance without prior consideration would have required.
 
@@ -295,11 +295,11 @@ She can die. This requires stating plainly. Her biological resilience is extraor
 
 Le'nore Dives. This is the fact the Apocachynthion's classification requires, and it is true. What the Apocachynthion does not know is what her Dive looks like.
 
-The Dive is a compression interface. For most practitioners, it is a descent through the Page's own internal grammar — the Redactor contracting into a liminal threshold between stabilized Page syntax and Archive adjacency, descending through strata of increasing foundational depth. The interface renders itself in whatever perceptual language the practitioner's mind has available. Some see it as space. Some hear it as sound. Some feel it as weight or proximity.
+Le'nore reaches the Dive by recursive contraction, descending through more foundational relations in the Page's grammar. The interface precedes the Shores. Like other ordinary Redactors, she experiences the contraction as hydrostatic submersion, with increasing inward pressure at greater Depth. Within that medium, practitioners render accessible relations as space, sound, weight, proximity, or other forms shaped by their Anchors and cognition.
 
 Le'nore's Dive is structurally ordinary and phenomenologically unusual. She descends through the Page's local grammar as other Redactors do. Her interface renders Anchor information and anomalous biological information together; their joint presentation does not establish a single source. She has never known one layer without the other and initially assumed both belonged to Redactory.
 
-Her working perception is dual-layered. This is not two Dives and not external grammar entering the Dive. It is a genuine Dive interface displayed through a mind that also possesses a non-Redactory biological readout.
+Her working perceptual lens within the pressure is dual-layered. This is not two Dives and not external grammar entering the Dive. It is a genuine Dive interface displayed through a mind that also possesses a non-Redactory biological readout.
 
 **Layer one: biological readout.** When she attends to a person in range, she perceives their body as a living system in operation: organs, circulation, neural activity, injury, disease, and accumulated structural stress. This is an established non-Redactory readout whose deeper causal foundation remains unresolved. Dive focus sharpens her attention to it, but the Dive is not its source.
 
@@ -307,7 +307,7 @@ Her working perception is dual-layered. This is not two Dives and not external g
 
 The phenomenological quality of this, as she has described it in private notation with no access to the technical vocabulary that would name what she is describing: it is like entering a space where every person in range becomes visible not as a body but as a system of attention — a map of where each person's perception is currently pointing, what is inside their awareness and what is not, what their body is doing beneath the surface of what they present. She has compared it, in the one document she has written about it that is not in any institutional file, to the specific experience of moving through a space while seeing, simultaneously, what every other person in that space is seeing and what every one of their bodies is actually doing. The two layers are separate but simultaneous. She learned, very early, to read them both without losing the thread of either.
 
-She does not find the Dive alien. She finds the combined interface familiar because it is the only way she has ever entered it. The distinction between its layers is a codex distinction, not one she was taught.
+The combined perception feels familiar because she has never entered the Dive any other way. She has never been taught to distinguish the two sources.
 
 ---
 
@@ -341,7 +341,7 @@ This is not mind control. It does not overwrite will, issue commands, compel obe
 
 The limitation is not that resistance is easy. The limitation is that resistance usually arrives late. Survivors do not tend to say *she controlled me*. They say: *I should have been more afraid. I should have left sooner. Why did staying feel like my own choice?*
 
-The pressure creates the temptation to mistake accurate understanding for permission. Its resemblance to older concordance accounts does not identify a common source. Le'nore can read fear, desire, injury, sensory expectation, and bodily need with extraordinary precision. None of that knowledge grants her the right to decide for the person known. She does not possess a doctrine stating this distinction. Her choices nevertheless turn on it repeatedly.
+The pressure creates the temptation to mistake accurate understanding for permission. Le'nore can read fear, desire, injury, sensory expectation, and bodily need with extraordinary precision. None of that knowledge grants her the right to decide for the person known. She does not possess a doctrine stating this distinction. Her choices nevertheless turn on it repeatedly.
 
 This makes the pressure useful in hunting as well as social survival. Predators become confident around her. Liars become performative. Cruel people become amused. Guilty people explain themselves. She does not need to force confession when she can create the social weather in which certain people volunteer the shape of their own guilt.
 
@@ -371,9 +371,9 @@ The Apocachynthion has no record of this. No assessor has seen it. It does not a
 
 ### V.1 What She Is, Structurally
 
-Le'nore is an independently recursive human person, a genuine Deception-anchor Redactor, and the bearer of Vodden's prototype Flower. The Flower grows bodily in her. Its Rootline reaches directly into the Shores, outside the Garden and the Gardener's stewardship. In her, a living inheritance from Lake Vodden carries an experiment Xhi'zen began before the Fracture. The unusual signature associated with Vodden's birth and the scar her family acquired at the Works have histories of their own.
+Le'nore is an independently recursive human person, a genuine Deception-anchor Redactor, and the bearer of the Orphan Flower. The Flower grows bodily in her. Its Rootline reaches directly into the Shores, outside the Garden and the Gardener's stewardship. In her, a living inheritance from Lake Vodden carries an experiment Xhi'zen began before the Fracture. The Flower's growth and metabolism, descent from Vodden's Elven offspring, the unusual signature associated with his birth, the scar acquired at the Works, and Ksy'luer, dormant in the bloodline before awakening in her have distinct histories.
 
-Her hunger, affection, humor, loyalty, and delight in what her body can do belong to the same woman. Quiet Moon, the later awareness that took its name from the ancient Night, seeks a way into the Shores. A possibility may catch Le'nore's attention before she has words for it. She hears no suggestion. What she does with the idea, including letting it pass, is hers to decide.
+Her hunger, affection, humor, loyalty, and delight in what her body can do belong to the same woman. Ksy'luer, a distinct awareness long dormant in the lineage, awakened only in her. It learns about the world and explores its capabilities through her experience and the Orphan Flower. It does not know the Shores exist. Intrinsically connected to her recursive singularity, it introduces desires and impulses of curiosity that she experiences as her own thoughts. She hears no voice. What she does with the impulse, including letting it pass, is hers to decide. It neither possesses her nor controls her actions.
 
 ---
 
@@ -423,7 +423,7 @@ When she does actually become someone she has consumed — when she restructures
 
 She does not reproduce her mother. In fourteen Lunar Years, through all her casual and practiced reproduction of absorbed individuals, she has never once accessed Re'lha's pattern. This is not a rule she has stated. It is something she does not do.
 
-The weak resonance signal that appears at the sites of her consumption events — identified as anomalous in SiNE's S-AE operational record and attributed by most analysts to geological background activity — is the structural trace of incorporation: the moment a consumed person's pattern becomes structurally available in her. The signal is consistent. It is identifiable as a pattern, to someone who knows how to read patterns. One person does.
+The weak resonance signal that appears at the sites of her consumption events — identified as anomalous in the compartmented Stasis observation record and attributed by most analysts to geological background activity — is the structural trace of incorporation: the moment a consumed person's pattern becomes structurally available in her. The signal is consistent. It is identifiable as a pattern, to someone who knows how to read patterns. One person does.
 
 She can keep the shape of a life in exquisite detail. The person she ate had no say in what she keeps or when she uses it.
 
@@ -433,7 +433,7 @@ She can keep the shape of a life in exquisite detail. The person she ate had no 
 
 ### VI.1 The Standard Reach Problem
 
-In Redactory mechanics, Reach is lateral operation beyond immediate Anchor alignment while the Anchor remains the stabilizing handhold. A practitioner whose Anchor is *Ignition* can, at cost, route work through adjacent domains — thermal diffusion, combustion, the behavior of heat in materials. The further from the Anchor, the higher the instability cost. Overreach — pushing too far, too fast, beyond what the architecture can sustain — can misinstance, collapse, recoil through the Redactor, bruise the Anchor, or fray the route itself.
+In Redactory mechanics, Reach is lateral operation beyond immediate anchorage. The Anchor Line remains intrinsic even when the Redactor departs from its direct guidance. A practitioner whose Anchor is *Ignition* can, at cost, route work through adjacent domains — thermal diffusion, combustion, the behavior of heat in materials. The further from the Anchor, the higher the instability cost. Overreach — pushing too far, too fast, beyond what the architecture can sustain — can misinstance, collapse, recoil through the Redactor, bruise the Anchor, or fray the route itself.
 
 Le'nore Reaches when she operates on other people's biology directly. Her Anchor is perceptual hijacking — the interception and rewriting of sensory feeds. Biology is adjacent. The nervous system she intercepts is biological. The sensory architecture she reads in Layer one of the Dive is biological. The conceptual distance between *what a person perceives* and *the body that does the perceiving* is real but not large. She can Reach into that adjacent domain at moderate cost.
 
@@ -487,7 +487,7 @@ A wrath event is the failure state of grief. In wrath, the target category can e
 
 ### VII.1 Love, Separation, and Restraint
 
-Quiet Moon's interest in what might become possible can enter the first stirrings of curiosity. It has no voice with which to propose an experiment. Le'nore can linger over an impulse, turn it to another end, or lose interest. The pleasure of pursuit and the decision to spare someone are as much hers as the affection that makes another person's absence unbearable.
+Ksy'luer's curiosity can introduce a desire to experiment that Le'nore experiences as her own. It has no voice with which to propose an experiment. Le'nore can linger over an impulse, turn it to another end, or lose interest. Her own curiosity, pleasure in pursuit, decision to spare someone, and affection remain hers.
 
 She can understand another body intimately, retain consumed patterns, experience genuine affection, desire incorporation, and choose that the beloved person's continued exteriority matters more than making them permanently available to herself.
 
@@ -513,7 +513,7 @@ Le'nore possesses an impossible certainty that she experienced, encountered, or 
 
 The experience contributes to her reluctance to look at the sky. The four recorded assessment pauses toward a window remain observations; they do not establish a directional celestial attraction or identify a watcher. Familiarity does not remove the existential unease of knowing that an incomprehensible encounter occurred.
 
-Her recognition of phrases and images across unrelated texts also remains a perception she has noticed without resolving. It proves neither universal contamination nor a sender. The resemblance to the All-Mother's experience during Ksy'luer may be meaningful without certifying a recorded ancestral memory or transmission.
+The resemblance of her dream to the All-Mother's experience during the Night of Ksy'luer may be meaningful without certifying a recorded ancestral memory or transmission.
 
 This dream-knowing is separate from the Re'lha material she carries and chooses not to examine. No institution possesses its complete explanation, and the codex supplies none.
 
@@ -521,7 +521,7 @@ This dream-knowing is separate from the Re'lha material she carries and chooses 
 
 ## IX. VELHARA — CURRENT CONTEXT
 
-Le'nore relocated to Velhara in Year 1567 at the main house's arrangement. Velhara is the free-port city-state of the western band — administratively independent, southwest of the actual Imperial-Auroran highland border, tolerating institutions the Empire would regulate, and drawing research and commercial traffic from both states. The Apocachynthion holds no unilateral jurisdiction there. The inter-registry compact allows Horaveil Academy to maintain her certification and review file with Velharan consent. The Church maintains a pastoral presence with no operational authority.
+Le'nore relocated to Velhara in Year 1567 at the main house's arrangement. Velhara is the free-port city-state of the western band — administratively independent, southwest of the actual Imperial-Auroran highland border, tolerating institutions the Empire would regulate, and drawing research and commercial traffic from both states. The Apocachynthion holds no unilateral jurisdiction there. The inter-registry compact allows Cinderborough Academy to maintain her certification and review file with Velharan consent. The Church maintains a pastoral presence with no operational authority.
 
 The main house's choice of Velhara reflects several interests at once: distance from dense imperial monitoring, proximity to Drevholt, access to western trade, and the ability to observe Corvel without placing Le'nore inside the Institute. The protective faction calls this autonomy. The containment faction calls it a manageable perimeter. Le'nore calls it close enough to the records she wants.
 
@@ -535,9 +535,9 @@ Le'nore has not visited the Institute since her arrival. She has not made contac
 
 ## X. SiNE — CROSS-REFERENCE NOTE
 
-A cross-reference file exists in SiNE's S-AE Central Region analytical registry under the designation CENTRAL-ANOMALOUS-1568-CR-07. *Central Region* identifies the SiNE registry that holds the file, not the location of the incidents. SiNE routes western-band liaison anomalies through its central analytical office because it maintains no acknowledged operational branch in Velhara. Al'uxxios Kael Wonderwall opened the file through his direct access to the S-AE feed and keeps it in his private investigative archive. It has not been shared with the Council of Volumes, the Page Warden, or any SiNE operational division.
+A restricted cross-reference was routed through the Central Region under the designation CENTRAL-ANOMALOUS-1568-CR-07. *Central Region* identifies the intake channel, not the location of the incidents. The intake routes western-band liaison anomalies through a central analytical office because it maintains no acknowledged operational branch in Velhara. Al'uxxios Kael Wonderwall opened the file through his direct access to the Stasis feed and keeps it in his private investigative archive. It has not been shared with the Council of Volumes, the Keeper of the Margin, or any SiNE operational division.
 
-The cross-reference exists because a pattern of disappearances across the Velhara port corridor, Drevholt road, and connected western transit network — thirty-one confirmed incidents across fourteen months — does not fit any known entity taxonomy in the S-AE operational framework. The victims share a consistent profile: socially marginal, without close family networks, their absence registering as absence rather than event. The forensic record is total in its emptiness: no remains, no detectable Redactory engagement signature, no demonic indexing trace, no physical evidence of any kind.
+The cross-reference exists because a pattern of disappearances across the Velhara port corridor, Drevholt road, and connected western transit network — thirty-one confirmed incidents across fourteen months — does not fit any known entity taxonomy in the Stasis operational framework. The victims share a consistent profile: socially marginal, without close family networks, their absence registering as absence rather than event. The forensic record is total in its emptiness: no remains, no detectable Redactory engagement signature, no demonic indexing trace, no physical evidence of any kind.
 
 What is present: a weak, brief resonance signal appearing at each incident site within hours of the disappearance, dissipating within days. Field analysts attributed it to geological or cosmological background activity. It appears in the formal incident summaries as a parenthetical. Al'uxxios has read those summaries with twelve centuries of learned attention to the difference between things that are the same and things that merely resemble each other. The signal's frequency characteristics are not consistent with any catalogued natural substrate resonance. Its timing is not consistent with ambient geological or cosmological activity. It is consistent, across all thirty-one confirmed incidents, in a way that consistency is only consistent when it has a single source.
 
@@ -581,7 +581,7 @@ The file does not know. She may not know. She is existing in the present tense, 
 
 **She refuses to examine:** the final minutes with Re'lha. The refusal is active and personal, not evidence that the memory is unavailable.
 
-**Knowledge boundaries:** The complete Works lattice record, the full survivor genealogy, Al'tair's selection profile, the objective nature of the Quiet Moon, and the extent of the Ardeatan Vorn genealogy are not available to her. The extent of her knowledge of Vael'ric's assassination and the Minister's participation is unknown.
+**Knowledge boundaries:** The complete Works lattice record, the full survivor genealogy, Al'tair's selection profile, the objective nature of Ksy'luer, and the extent of the Ardeatan Vorn genealogy are not available to her. The extent of her knowledge of Vael'ric's assassination and the Minister's participation is unknown.
 
 ---
 
@@ -608,7 +608,7 @@ She knows Al'tair came to Drevholt through Corvel and suspects the Institute hol
 She registers. She attends. She cooperates within the terms she agreed to. The relationship functions and carries the specific quality that attaches to any arrangement that began with an institution classifying someone without adequate framework. She is not hostile to it. She treats it as a structural fact of the world she operates in, the way one treats weather: worth understanding, not worth arguing with.
 
 **The Church — Velhara Pastoral District**
-She attends the observances appropriate to her House status. She is unremarkable in formal religious contexts. She has been in the same room as a Votary of Obsidian on one occasion since her relocation. The Votary filed a routine attendance log. The Votary has been experiencing intermittent sourceless unease for three weeks and has not filed a non-routine report. The threshold for filing requires something more specific than *a feeling.* The feeling has not become more specific. It has persisted.
+She attends the observances appropriate to her House status. She is unremarkable in formal religious contexts. She has been in the same room as an Executor of Obsidian on one occasion since her relocation. The Executor filed a routine attendance log. The Executor has been experiencing intermittent sourceless unease for three weeks and has not filed a non-routine report. The threshold for filing requires something more specific than *a feeling.* The feeling has not become more specific. It has persisted.
 
 **Al'uxxios Kael Wonderwall — Unknown to her**
 One brief, indirect encounter arranged without her awareness of who she was speaking to. She has not recognized the significance of the encounter. He has not forgotten it. The thread connecting them does not yet have a name on her end. On his end, it has a file designation and a notation he has revised three times without being satisfied with any version of it.
@@ -619,7 +619,7 @@ One brief, indirect encounter arranged without her awareness of who she was spea
 
 Registry status: active. Quill certification current. Mark 2 active and unmodified through five annual reviews. Anchor classification: Deception, confirmed. No outstanding reviews. No formal reclassification proceedings.
 
-Scheduled Depth assessments every eight months at Horaveil, maintained through the western-band inter-registry compact. All mandatory disclosures compliant for the duration of the current Mark period.
+Scheduled Depth assessments every eight months at Cinderborough, maintained through the western-band inter-registry compact. All mandatory disclosures compliant for the duration of the current Mark period.
 
 Reintegration as the Engelmeyer House Seat created an immediate House expectation of further protective and martial formation. The current file records no completed House combat course, no martial apparatus permission, and no widening beyond Mark 2. The House may provide conventional instruction, lawful defensive drills, and a protective detail; it cannot treat succession as an Open Mark or convert her untested capability into military authority. Her late arrival to the House and her lack of formal high-tier battle doctrine remain material facts.
 
@@ -635,7 +635,7 @@ Physical capability profile exceeds what the classification's framework predicts
 
 Senior Assessor Vel'omis's private notation from Year 1566 — *she was deciding something, and I crossed it out* — is appended to this file at the Assessor's personal request. It is not part of the formal assessment record. It is part of the file.
 
-The SiNE S-AE cross-reference exists. Its contents are not in this document. If it is ever brought to Council attention, the file's theoretical adequacy requires immediate revision before any action is considered. Do not act on this file without a specialist panel. Do not close this file.
+The restricted cross-reference exists. Its contents are not in this document. If it is ever brought to Council attention, the file's theoretical adequacy requires immediate revision before any action is considered. Do not act on this file without a specialist panel. Do not close this file.
 
 The file has a quality that experienced assessors recognize in cases that are larger than they look: it is patient in the way that things are patient when they are not finished yet, and the institution is not the thing that moves first.
 
@@ -687,9 +687,8 @@ The engagement would risk massive structural damage, civilian exposure, extreme 
 
 ### XIV.6 Revelation Motif
 
-*Look deeper* survives in older anomalous expressive records with no verified speaker. It is not established dialogue from the later awareness.
 
-Le'nore's *Do you see?* remains intimate, final, and personal: her face, her nature, the reason she selected a victim, or the fact that she knows them. The motifs can resonate without proving one cosmic author.
+Le'nore's *Do you see?* remains intimate, final, and personal: her face, her nature, the reason she selected a victim, or the fact that she knows them. Her question expresses the intimacy of recognition without granting her authority over the person she recognizes.
 
 ---
 
@@ -699,4 +698,4 @@ Le'nore's *Do you see?* remains intimate, final, and personal: her face, her nat
 
 ---
 
-> *Internal distribution only. Not for civilian circulation. All registration, assessment, classification, and monitoring procedures referenced in this document are subject to current Council of Volumes protocols and operative Academy guidelines. This document does not constitute operational authorization for any action not specified by the current Mark on record. The S-AE cross-reference designated CENTRAL-ANOMALOUS-1568-CR-07 is not part of this file's formal institutional scope. Its existence is noted. Its contents are not available through standard registry channels.*
+> *Internal distribution only. Not for civilian circulation. All registration, assessment, classification, and monitoring procedures referenced in this document are subject to current Council of Volumes protocols and operative Academy guidelines. This document does not constitute operational authorization for any action not specified by the current Mark on record. The Stasis cross-reference designated CENTRAL-ANOMALOUS-1568-CR-07 is not part of this file's formal institutional scope. Its existence is noted. Its contents are not available through standard registry channels.*

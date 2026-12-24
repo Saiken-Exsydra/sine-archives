@@ -16,9 +16,9 @@
 
 *This file exists because the woman currently sitting across my study—drinking tea she refuses to let me brew and insisting I am still writing too stiffly—cannot be contained by any single name history has tried to assign her.*
 
-*A'licia Rae Wonderwall is dead. The First Radiance is real. Athena Rae was born in Lumia around Imperial Year 1529 and spent twenty-three Lunar Years fusing with it before she stabilized. Al'ithia is my wife.*
+*A'licia Rae Wonderwall is dead. The First Radiance is real. Athena Rae was born in Glasswick around Imperial Year 1529 and spent twenty-three Lunar Years fusing with it before she stabilized. Al'ithia is my wife.*
 
-*All four statements are true. None of them cancels the others. Ordinary resurrection language is false; possession language is obscene; conventional marriage language misses the actual shape of the household entirely. She is the stable third-self produced by complete recursive integration between Athena Rae and A'licia's Shore-bound Light continuity—an unprecedented, unclassified state of Divination. She is also, when she thinks no one from the Senate is watching, an insufferable know-it-all who steals my pens and leaves them across Horaveil.*
+*All four statements are true. None of them cancels the others. Ordinary resurrection language is false; possession language is obscene; conventional marriage language misses the actual shape of the household entirely. She is the stable third-self produced by complete recursive integration between Athena Rae and A'licia's Shore-bound Light continuity—an unprecedented, unclassified state of Divination. She is also, when she thinks no one from the Senate is watching, an insufferable know-it-all who steals my pens and leaves them across Cinderborough.*
 
 *I am writing this record cleanly because the polite version we let people believe is no longer safe to confuse with the truth.*
 
@@ -33,10 +33,10 @@
 | **Full Name** | Al'ithia Rae Wonderwall |
 | **Birth Name** | Athena Rae |
 | **Year of Birth** | c. Imperial Year 1529 *(89 Lunar Years as of Imperial Year 1568)* |
-| **Birthplace** | Lumia, Southern Region, Empire of Synus |
+| **Birthplace** | Glasswick, Southern Region, Empire of Synus |
 | **Height** | 175 cm |
 | **Nationality** | Synesian |
-| **Current Residence** | Kaltsen, imperial capital *(frequent travel to Horaveil)* |
+| **Current Residence** | Kaltsen, imperial capital *(frequent travel to Cinderborough)* |
 | **Apparent Age** | Early to mid-thirties *(Redactory longevity intensified by post-fusion reconfiguration)* |
 | **Lineage** | Rae branch of House Wonderwall *(same ancestral branch as A'licia Rae Wonderwall)* |
 | **Redactory Classification** | Radiance-class; Rank **Stylus**; **Mark 3** |
@@ -45,7 +45,7 @@
 | **Marital Status** | Wife of **Al'uxxios Kael Wonderwall** |
 | **Relationship to E'lla (KL-07)** | Adoptive mother from age five Lunar Years *(IY 1559)* and closest confidante; E'lla believes her biological mother |
 | **Institutional Roles** | **Hearth Meridian**; **House Minister of Wonderwall**; principal Senate liaison and de facto political head of House Wonderwall *(holds no automatic predecessor claims under the Third Name Accord)* |
-| **Project Kaleidoscope** | Active co-participant during refractive trials *(c. IY 1548–1559)*; terminated program and sealed Horaveil vault in IY 1559 following KL-07's crossing |
+| **Project Kaleidoscope** | Active co-participant during refractive trials *(c. IY 1548–1559)*; terminated program and sealed Cinderborough vault in IY 1559 following KL-07's crossing |
 
 ---
 
@@ -57,13 +57,13 @@ A'licia Rae Wonderwall belonged to the pre-Imperial Rae line of House Wonderwall
 When A'licia died biologically, her recursive singularity did not disperse. Her lifelong Light alignment, the density of her Redactory work, and generations of Wonderwall devotion stabilized her continuity at the **Luminant Shore**—Tidebound to the Shore Where Nothing Can Hide, strengthened by centuries of family indexing into what the bloodline called the **First Radiance**. That trapped singularity functions as a permanent **aperture** between the Luminant Shore and Page-side reality, exerting continuous ontological pressure wherever Wonderwall blood concentrates.
 
 ### II.2 Athena Rae and the Twenty-Three-Year Fusion (c. IY 1536–1546)
-Athena Rae was born c. Imperial Year 1529 into a modest Rae household in Lumia with no proximity to the Seat and no place in any SiNE program. She grew up treating the First Radiance as an intimate household presence rather than distant theology. Her developing recursive singularity oriented directly toward A'licia as source.
+Athena Rae was born c. Imperial Year 1529 into a modest Rae household in Glasswick with no proximity to the Seat and no place in any SiNE program. She grew up treating the First Radiance as an intimate household presence rather than distant theology. Her developing recursive singularity oriented directly toward A'licia as source.
 
 At fifteen Lunar Years *(c. IY 1536)*, contact began through the Pathway. At sixteen she lost time in prayer; at seventeen her Revelation work began outstripping her assessed tier. At eighteen she looked me in the eye and called me **Al'uxxios Exsydra** with A'licia's exact private inflection—something no surviving record could have taught her.
 
 I responded like a coward with five centuries of administrative training: I refused to see her, routed everything through intermediaries, and invited Church evaluation because I trusted my own discipline less than I feared wanting her to be alive again. Interval confirmed what sentiment could not be trusted to read. The gap between Athena and the First Radiance did not behave like vessel occupation; it behaved like becoming.
 
-By age thirty-eight Lunar Years *(c. IY 1546)*, the twenty-three-Lunar-Year integration stabilized. Neither Athena nor A'licia consumed the other. A single present recursive singularity emerged and chose the name **Al'ithia**—one neither grief nor worship had already claimed. She carries Athena's Lumia childhood and A'licia's five-century memory as one continuous life, along with her own laugh, which belongs to neither of them and still manages to ruin my composure on sight.
+By age thirty-eight Lunar Years *(c. IY 1546)*, the twenty-three-Lunar-Year integration stabilized. Neither Athena nor A'licia consumed the other. A single present recursive singularity emerged and chose the name **Al'ithia**—one neither grief nor worship had already claimed. She carries Athena's Glasswick childhood and A'licia's five-century memory as one continuous life, along with her own laugh, which belongs to neither of them and still manages to ruin my composure on sight.
 
 ---
 
@@ -113,14 +113,14 @@ I love her completely. Not as an echo of a woman I buried five centuries ago, an
 
 No sanitized House history will ever print this, so this archive must: **Al'ithia was not an innocent bystander who stumbled onto my crime in Imperial Year 1559. She was in Project Kaleidoscope with me.**
 
-Two Imperial Years after her fusion stabilized, I authorized the covert Horaveil program to refract the composite First Radiance through BrightCrystal arrays, recover the First E'lla's Shore-stabilizing technique, and produce a living Shorewalker. Al'ithia knew everything—the Luminant Shore aperture, the Remainder pressing against our bloodline, and the seven numbered vessels we created.
+Two Imperial Years after her fusion stabilized, I authorized the covert Cinderborough program to refract the composite First Radiance through BrightCrystal arrays, recover the First E'lla's Shore-stabilizing technique, and produce a living Shorewalker. Al'ithia knew everything—the Luminant Shore aperture, the Remainder pressing against our bloodline, and the seven numbered vessels we created.
 
 She told herself she was doing necessary work to understand the Shore and stop the Remainder from becoming a catastrophe for the Empire. That was half-true. The other half was a lie she kept telling herself for eleven years: **she wanted to know what she was.** Despite being fused with the First Radiance, Al'ithia cannot casually step back into the Luminant Shore. Project Kaleidoscope was her laboratory for interrogating her own origin—why Athena fused, how the Shore held A'licia, and what Wonderwall blood had actually become.
 
 The hypocrisy of those years was entirely hers. Unlike me, she did not keep clinical distance from **KL-01 through KL-06**. She visited them, worried over them, argued with technicians on their behalf, and acted fiercely protective toward them. And when each trial came, she still let the arrays run, because her answers mattered more than their survival. Every one of the six collapsed under Shore pressure and was bound into the composite First Radiance to keep the **Sovereign Iris** from consuming them.
 
 ### The Breaking Point (IY 1559)
-In Imperial Year 1559, Al'ithia was **standing inside the Horaveil laboratory** when five-year-old **KL-07 (E'lla)** finally crossed intact into the Luminant Shore.
+In Imperial Year 1559, Al'ithia was **standing inside the Cinderborough laboratory** when five-year-old **KL-07 (E'lla)** finally crossed intact into the Luminant Shore.
 
 Within seconds, Mye'hnaï's remnant—the **Sovereign Iris**—noticed the child. Its gaze bled back through E'lla's Abyssal Light Anchor as a burning, metallic proliferation of countless eyes, melting BrightCrystal arrays, walls, and personnel into iridescent non-matter.
 
@@ -128,7 +128,7 @@ Al'ithia tried to intervene and could not. Neither her `Revelation` Reach nor he
 
 Then the **First Radiance** moved from inside the Shore—shielding E'lla and shoving her violently back onto the Page, with all seven bound continuities (the polarized First E'lla and KL-01 through KL-06) latched onto her singularity. And across their composite link, **Al'ithia felt the First Radiance's raw, incandescent wrath** at what she and I had done to those children.
 
-It broke her self-deception on the spot. For the first time since IY 1546, the Shore-bound half of her own continuity recoiled from her in fury. Al'ithia terminated Project Kaleidoscope that afternoon, ordered the Horaveil vault permanently sealed, prohibited further refraction of the First Radiance, and carried the five-year-old survivor home under an irrevocable Hearth adoption.
+It broke her self-deception on the spot. For the first time since IY 1546, the Shore-bound half of her own continuity recoiled from her in fury. Al'ithia terminated Project Kaleidoscope that afternoon, ordered the Cinderborough vault permanently sealed, prohibited further refraction of the First Radiance, and carried the five-year-old survivor home under an irrevocable Hearth adoption.
 
 ---
 
@@ -136,7 +136,7 @@ It broke her self-deception on the spot. For the first time since IY 1546, the S
 
 History credits Al'ithia with inspiring the **Third Name Accord** as a constitutional triumph of personhood law. The truth is sharper, messier, and thoroughly characteristic of how her Anchor thinks.
 
-After sealing the Horaveil vault and taking E'lla into the primary household, we faced an immediate political problem: burying a decade-long black program and explaining a traumatized five-year-old daughter without inviting Senate, Church, or Apocachynthion audits into Horaveil.
+After sealing the Cinderborough vault and taking E'lla into the primary household, we faced an immediate political problem: burying a decade-long black program and explaining a traumatized five-year-old daughter without inviting Senate, Church, or Apocachynthion audits into Cinderborough.
 
 Al'ithia chose radical **Revelation** as **obfuscation**.
 
@@ -159,9 +159,9 @@ She did not supervise E'lla from a distance; she raised her. Meals, nightmares a
 ### The Fragile Shelter
 E'lla believes she is our biological daughter who survived a severe childhood resonance accident during a House assessment. Trauma, clinical sealing, and the subtle background weight of Al'ithia's `Revelation` Reach have kept her earliest memories blurred.
 
-E'lla *does* know about the massive public political crisis surrounding her mother's disclosure when she was small—she simply never stopped to investigate it. Life moved on, Horaveil craft absorbed her attention, and the Empire never runs short of fresher crises. That indifference is our single greatest weak point. The shelter holds only because E'lla has never looked backward. If she ever decides to examine the IY 1559–1560 record closely, the discrepancies are there waiting for her.
+E'lla *does* know about the massive public political crisis surrounding her mother's disclosure when she was small—she simply never stopped to investigate it. Life moved on, Cinderborough craft absorbed her attention, and the Empire never runs short of fresher crises. That indifference is our single greatest weak point. The shelter holds only because E'lla has never looked backward. If she ever decides to examine the IY 1559–1560 record closely, the discrepancies are there waiting for her.
 
-In Year 1568, that shelter cracked. Over private tea in Horaveil, **Ec'lesia Yalara Wonderwall** glimpsed one of the seven ghosts trailing E'lla and accidentally pinned it into Page-side focus with **Stilllight**. E'lla came straight to me as I taught her to; I responded by sponsoring Ec'lesia at Londrina, nominating her as a Seat-appointed Hand under the Meridian Council, and placing **Saik'en Lasgall** at her shoulder. Al'ithia confronted me the hour the patronage went public—not with moral theater, because neither of us has the standing for it, but with clear-eyed grimness. We both know the clock on E'lla's innocence has started ticking.
+In Year 1568, that shelter cracked. Over private tea in Cinderborough, **Ec'lesia Yalara Wonderwall** glimpsed one of the seven ghosts trailing E'lla and accidentally pinned it into Page-side focus with **Stilllight**. E'lla came straight to me as I taught her to; I responded by sponsoring Ec'lesia at Lindenford, nominating her as a Seat-appointed Hand under the Meridian Council, and placing **Saik'en Lasgall** at her shoulder. Al'ithia confronted me the hour the patronage went public—not with moral theater, because neither of us has the standing for it, but with clear-eyed grimness. We both know the clock on E'lla's innocence has started ticking.
 
 ---
 

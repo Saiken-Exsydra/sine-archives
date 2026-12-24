@@ -21,8 +21,8 @@
       "imperialYear": 1525,
       "approximate": true
     },
-    "birthplace": "Kovansk",
-    "residence": "Sarn Pell",
+    "birthplace": "Hohenstein",
+    "residence": "Eastbar",
     "nationality": [
       {
         "en": "Ardeatan",
@@ -30,16 +30,16 @@
       }
     ],
     "occupation": {
-      "en": "Chief Ardeatan Liaison to the Marta Chord",
-      "pt-BR": "Principal representante ardeatano junto ao Acorde de Marta"
+      "en": "Chief Ardeatan Liaison to the Marta-Akkord",
+      "pt-BR": "Principal representante ardeatano junto ao Marta-Akkord"
     },
     "height": {
       "cm": 183,
       "approximate": true
     },
     "formalName": {
-      "en": "Daniel ker-Degurechaff (Ardeatan use)",
-      "pt-BR": "Daniel ker-Degurechaff (uso ardeatano)"
+      "en": "Daniel Amts-Degurechaff (Ardeatan use)",
+      "pt-BR": "Daniel Amts-Degurechaff (uso ardeatano)"
     }
   },
   "dossier": [
@@ -66,7 +66,7 @@
   },
   "affiliations": [
     {
-      "institution": "marta-chord",
+      "institution": "marta-akkord",
       "kind": "service",
       "primary": true
     },

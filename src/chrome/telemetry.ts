@@ -93,7 +93,7 @@ export function resolveArchiveTelemetry(
     };
   }
   if (loc.fleet) {
-    return { ref: 'WVS · 1568', cat: 'AELRATH // ' + loc.fleet.replaceAll('-', ' ').toUpperCase(), status, indexCode: 'WVS' };
+    return { ref: 'WVS · 1568', cat: 'CLIFFHAVEN // ' + loc.fleet.replaceAll('-', ' ').toUpperCase(), status, indexCode: 'WVS' };
   }
   if (loc.domain === 'history') {
     if (loc.historyEventId) {

@@ -17,7 +17,7 @@ test('a single impact drives the material and the ordered reveal', async ({ page
   await page.goto('/');
   await page.clock.runFor(4000);
   await expect(phase(page)).toHaveAttribute('data-phase', 'dormant');
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('.obsidian canvas')).toHaveCount(0);
   await expect(page.locator('.archive-title')).toHaveCSS('opacity', '0');
   await expect(page.locator('.archive-motto')).toHaveCSS('opacity', '0');
   await expect(page.getByRole('link')).toHaveCount(0);
@@ -44,7 +44,7 @@ test('a single impact drives the material and the ordered reveal', async ({ page
   expect(await page.locator('.archive-motto').evaluate(el => Number(getComputedStyle(el).opacity))).toBeGreaterThan(.9);
   await page.clock.runFor(1150);
   await expect(phase(page)).toHaveAttribute('data-phase', 'manifested');
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('.obsidian canvas')).toHaveCount(0);
   await expect(page.locator('.archive-motto')).toHaveCSS('opacity', '1');
   await expect(page.locator('.home-masthead .wordmark')).toHaveCount(0);
   await expect(page.locator('.index-indicator')).toHaveCSS('border-top-width', '0px');
@@ -82,7 +82,7 @@ test('context loss, restoration and a live motion preference change share the sa
   await move(page);
   const surface = page.locator('.obsidian');
   await expect(surface).toHaveAttribute('data-renderer','webgl');
-  await page.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
+  await page.locator('.obsidian canvas').evaluate((canvas: HTMLCanvasElement) => {
     const extension = canvas.getContext('webgl')!.getExtension('WEBGL_lose_context')!;
     canvas.addEventListener('webglcontextlost', () => setTimeout(() => extension.restoreContext(), 350), {once:true});
     extension.loseContext();
@@ -91,7 +91,7 @@ test('context loss, restoration and a live motion preference change share the sa
   await expect(surface).toHaveAttribute('data-renderer','webgl');
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(phase(page)).toHaveAttribute('data-phase','manifested');
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('.obsidian canvas')).toHaveCount(0);
 });
 
 test('keyboard, deep links and disabled storage retain access', async ({ page }) => {
@@ -125,7 +125,7 @@ test('touch awakens the emblem and rotation preserves the composition', async ({
   await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await expect(phase(page)).toHaveAttribute('data-phase','awakening');
   await page.setViewportSize({width:844,height:390});
-  await expect(page.locator('canvas')).toHaveCSS('width','844px');
+  await expect(page.locator('.obsidian canvas')).toHaveCSS('width','844px');
   await page.setViewportSize({width:390,height:844});
   await expect(phase(page)).toHaveAttribute('data-phase','manifested');
   await page.screenshot({path:images+'/06-mobile.png'});

@@ -38,7 +38,7 @@ Like Al'uxxios Kael Wonderwall, V'rgil is a structural load-bearing pillar of th
 
 ### The Church Stalemate
 
-The Church—via Obsidian, **Halk'en Orveth** (Auctoriel's Answered), and the lineage of the **Seraphim of the Crown**—possesses the ontological firepower to contest him, but holds no clean advantage. Even a successful assassination would trigger catastrophic political and imperial destabilization:
+The Church—via Obsidian, **Halk'en Orveth** (carried publicly as one of the Seven Answers—Auctoriel's Answer), and the lineage of the **Seraphim of the Crown**—possesses the ontological firepower to contest him, but holds no clean advantage. Even after Orveth's devastating Covenant roughly thirty Lunar Years ago (c. IY 1555) reconfigured him into the frail, unscarred silhouette of an eighteen-year-old in a pale cardigan, Orveth remains a load-bearing pillar of the stalemate; V'rgil is not fooled by the vessel's fragile appearance and recognizes immediately that the mortal knight died in the Covenant, leaving Auctoriel's permanently open Aperture wearing Father Orveth's name and estate. Even a successful assassination would trigger catastrophic political and imperial destabilization:
 
 1. **The Rogue Detonation:** Centuries of tightly leashed Bloodbound embedded across northern society and infrastructure would instantaneously snap into destabilized **Rogues**.
 2. **Threshold Collapse:** Shattering Drauker's core command risks exposing the northern Threshold ridges and Dark Side border.
@@ -85,5 +85,5 @@ As an **Unconsumed**, V'rgil can invoke **Theophany** on command without losing 
 * **Manifestation:** His horns elongate, and his gilded thorn-crown fractures and inverts into a downward-pointing halo of molten gold and black-red blood.
 * **Local Syntax Clauses:**
   * *Unsevered Blood:* Spilled blood within his aperture remains syntactically bound to its source body.
-  * *Inversion of Precedence:* Borrowed or delegated hierarchies—consecrations, sealed wards, Votary Namings—invert under his weight; only unborrowed recursive sovereignty, such as Archtypes, true Answered, and Shorewalkers, can stand upright.
+  * *Inversion of Precedence:* Borrowed or delegated hierarchies—consecrations, sealed wards, Executor Namings—invert under his weight; only unborrowed recursive sovereignty, such as Archtypes, true Cynosure vessels of the Seven Answers, and Shorewalkers, can stand upright.
   * *Sovereign Claim:* Continuity damage is syntactically deferred onto the surrounding blood-field until the aperture closes.

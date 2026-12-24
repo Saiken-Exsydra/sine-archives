@@ -62,7 +62,7 @@ Syr'lene perceives through the architecture to which she is bound:
 - large Redactory disturbances as overlay-class anomaly;
 - the damaged seats, interfaces, relays, scars, harmonic filters, and loads as unequal jurisdictions rather than living voices.
 
-She does not possess omniscience. The apparatus defines her senses. A condition outside its coupling can remain unknown to her. The later awareness adopting Quiet Moon is not automatically intelligible to her.
+She does not possess omniscience. The apparatus defines her senses. A condition outside its coupling can remain unknown to her. Ksy'luer, the awareness awakened in Le'nore, is not automatically intelligible to her.
 
 ---
 

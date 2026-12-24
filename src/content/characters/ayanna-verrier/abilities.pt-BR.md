@@ -1,3 +1,3 @@
-Sua Anchor de mecanismo permite perceber como força, movimento e tensão passam por um sistema físico. Ela pode atuar nessas relações, como fez na bancada de ensaio. O efeito depende de compreender o sistema diante dela.
+Ayanna consegue acompanhar várias mudanças ao mesmo tempo. Num exame neurológico, ela percebe como as variações de um sinal correspondem a mudanças na rede de BrightCrystal. Enquanto outros analistas precisam comparar leituras separadas, ela vê o padrão se formar.
 
-[Redactory](#/systems/redactory)
+A capacidade de Ayanna é biológica. Ela consegue interpretar o que acontece num sistema, mas observá-lo não altera seu funcionamento. Como todos os elfos plenos, ela é incapaz de praticar Redactory.

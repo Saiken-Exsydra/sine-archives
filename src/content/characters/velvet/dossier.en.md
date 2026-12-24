@@ -65,7 +65,7 @@ Outside the estate, Vel'vet indulges two particular pastimes:
 
 ## IV. Cascavelle and House Rousseau
 
-Vel'vet resides in **Cascavelle**, an agricultural city in central Aurora, distant from the capital of Valerie and bisected by a river running near a prominent waterfall.
+Vel'vet resides in **Cascavelle**, an agricultural city in central Aurora, distant from the capital of Valérie and bisected by a river running near a prominent waterfall.
 
 ### The Dynasty
 

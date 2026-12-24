@@ -1,8 +1,8 @@
 ---
 title: "Divination"
 type: "System"
-summary: "Recursive fusion between a mortal vessel and divine coherence: not routing, but shared load under domain pressure."
-tags: ["systems", "Divination", "Vessel", "Fragments", "Constellations", "Beatification", "Crowning", "Fusion", "Pathway", "Communion", "Manifestation", "Covenant", "Grace", "Sacrament", "Resurrection", "Demonology", "Continuity", "Magnitude", "Obsidian"]
+summary: "Through the Pathway, a vessel enters Communion with a Presence. Their bond lets the vessel manifest a power of that Presence’s domain."
+tags: ["systems", "Divination", "Vessel", "Fragments", "Constellations", "Beatification", "Crowning", "Fusion", "Pathway", "Communion", "Manifestation", "Covenant", "Grace", "Sacrament", "Resurrection", "Demonology", "Continuity", "Glory", "Obsidian"]
 status: "public"
 created: "2026-02-12"
 updated: "2026-08-14"
@@ -90,11 +90,11 @@ Compatibility can come from faith, obsession, ritual exposure, psychology, crisi
 
 Church-facing terms sit on top of this structural category.
 
-A **Divine Vessel** is a person carrying active angelic Presence who may not yet be recognized, processed, trained, or assigned by the Church.
+In Church usage, a **Divine Vessel** carries a Presence and may still be outside formal recognition, training or care.
 
-A **Diviner** is a Church-recognized, trained, Obsidian-assigned Divine Vessel. There are no recognized Church Diviners outside Obsidian, and not everyone in Obsidian is a Diviner.
+A **Diviner** can practise Divination through active contact with a Presence. Diviners belong to many celestial lineages and may serve inside or outside Obsidian.
 
-In codex-truth contexts, **Indexed Vessel** remains the neutral structural term for the broader phenomenon, including cases no Church office would classify correctly.
+**Indexed Vessel** is the technical term for a vessel regardless of institutional affiliation.
 
 ---
 
@@ -106,11 +106,11 @@ The access term is the **Pathway**. First stable contact with a fragment is **Pa
 
 In Divination language, **Communion** is the active state. Apocachynthion theorists may compare it to a Redactor entering the Dive, but the experience is different. A Redactor descends to select and route. A vessel enters contact and bears domain pressure.
 
-At codex-truth depth, Pathway and the Redactory Dive may be read as related deep-interface architecture. The systems use that depth differently. Redactory routes through Dive and Anchor. Divination fuses through Pathway and Communion. Bloom roots. Shores are the shared Terra-local endpoint class where these pressures can become spatially experienceable.
+The Pathway and the Dive open onto the same underlying interface. In a Dive, a Redactor turns inward and selects a possible configuration. In Communion, a vessel makes contact with a Presence and bears the pressure of its domain.
 
 A **Manifestation** is ordinary deliberate use of domain expression already available through fusion. It does not require a fresh request each time. A protection-aligned Diviner chooses to form a shield; the Presence expresses through that choice.
 
-A **Covenant** is a petition for extraordinary expression beyond what the vessel ordinarily carries: greater Magnitude, a larger aperture, a capability not normally accessible to that vessel, a more complete expression of the domain, or an act that risks both vessel and fragment.
+A **Covenant** is a petition for extraordinary expression beyond what the vessel ordinarily carries: greater Glory, a larger aperture, a capability not normally accessible to that vessel, a more complete expression of the domain, or an act that risks both vessel and fragment.
 
 A Covenant is powerful because it is granted. It can be refused, narrowed, withdrawn, reinterpreted by domain, or made conditional on exchange. A fragment may preserve a valuable vessel by refusing an act that would destroy the relationship. Permission and refusal are usually experienced conceptually, not as spoken negotiation.
 
@@ -142,31 +142,18 @@ When the twelve Skyphons became unseated during the Fracture, the failure propag
 
 ## Fragments and Constellations
 
-Divine lines are organized families of fragments rather than flat ladders.
+A constellation is a family of Presences. Even its smallest sentient fragments have a will of their own. Each radiant tier has an abyssal counterpart.
 
-A high-order line may externalize as a **constellation**:
+| Radiant line | Abyssal line |
+|---|---|
+| Seraphim · Cynosure | Abyssarch · Black Nexus |
+| Cardinal Star | Black Star |
+| Stellate | Cinder |
+| Spark | Ash |
 
-- a central Seraphic or Abyssal identity;
-- major descending fragments;
-- lesser expressions beneath them;
-- tiny motes, sparks, ashes, or equivalent residues below that.
+A **Vestige** is residue without a will. It can affect a person or place passively. It cannot choose a vessel, sustain Communion or make a Covenant.
 
-This matters because what ordinary observers call "one angel" or "one demon" may actually be an internal hierarchy of aligned but non-identical fusion pressures.
-
-It also matters for vessel depth. Contact with a minor mote is not the same event as direct alignment with a central star, even if both belong to the same divine family.
-
-Source hierarchy and expressed **Magnitude** are separate. Source hierarchy identifies what the vessel is connected to. Expressed Magnitude describes how much Presence the vessel is carrying or expressing now. Neither is institutional rank.
-
-- **Gleam**: minimal, brief, or almost entirely perceptual contact.
-- **Spark**: minor but repeatable contact with limited Weight.
-- **Mote**: small fragment contact capable of stable effects under pressure.
-- **Stellate**: lesser angelic or demonic office capable of forming a stable vessel.
-- **Cardinal**: major star contact, broader domain Weight, and higher erosion risk.
-- **Cynosure**: central-star contact with the governing identity of the constellation.
-
-Church rank belongs to Obsidian command. Source hierarchy belongs to the fragment. Expressed Magnitude belongs to the vessel's present load.
-
-A vessel connected to a central star may still express only a limited portion of it. Source capacity, current Weight, vessel Bearing, and manifested scale remain distinct.
+The Church calls the scale of divine power **Glory**. The tier of the Presence identifies the source. The Aperture, the vessel’s Bearing and the circumstances of contact limit how much power the vessel can express. Rank in the Church describes an office.
 
 ---
 
@@ -233,7 +220,7 @@ Vampires, ghouls, werewolf-type conditions, Saints, Living Relics, possessed ves
 
 Resurrection exists, but it is rare, domain-specific, dangerous, and costly. A capable Presence must reach the deceased's surviving continuity, re-anchor that same person to embodied Page existence, and sustain the transition through Covenant, Grace, or Sacrament.
 
-It cannot create a person from nothing or substitute a memory-bearing copy. Presence domain, source capacity, expressed Magnitude, Bearing, the state and addressability of the deceased continuity, and any required exchange all constrain the act.
+It cannot create a person from nothing or substitute a memory-bearing copy. Presence domain, source capacity, expressed Glory, Bearing, the state and addressability of the deceased continuity, and any required exchange all constrain the act.
 
 One possible Sacrament is **life for life**. One embodied life ends so another can be restored. The surrendered person's soul is not consumed as fuel; that person undergoes their own postmortem transition.
 
@@ -290,7 +277,7 @@ This includes:
 
 The theology may vary. The fusion mechanics remain real underneath it.
 
-Within the Church, recognized Diviners are exclusive to Obsidian. A Divine Vessel outside Obsidian is an unprocessed Presence-bearing person, not a recognized Church operative. Oracles are the sight-bearing Obsidian role associated with the Gift of Sight; they are not to be confused with Oracle, the Bearer of Adjacent Consequence. Oracle's law did not create Divination or the Gift of Sight.
+Obsidian’s Oracles hold an office associated with the Gift of Sight. That office alone does not make someone a Diviner. Oracle, the Skyphon of Clairvoyance, neither granted the Gift of Sight nor founded the office.
 
 ---
 
